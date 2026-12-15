@@ -28,27 +28,27 @@
   <screenshots>
     <screenshot type="default">
       <caption>Main Dark mode view with study notes, multi-color bookmarks, and commentary sidebar</caption>
-      <image>https://raw.githubusercontent.com/Noremacam/Spatha-Bible/main/data/screenshots/main-view.png</image>
+      <image>https://raw.githubusercontent.com/Noremacam/Spatha-Bible/v0.1.0/data/screenshots/main-view.png</image>
     </screenshot>
     <screenshot>
       <caption>Side-by-side dual-translation split view in Light mode, including right-to-left script support</caption>
-      <image>https://raw.githubusercontent.com/Noremacam/Spatha-Bible/main/data/screenshots/split-view-light.png</image>
+      <image>https://raw.githubusercontent.com/Noremacam/Spatha-Bible/v0.1.0/data/screenshots/split-view-light.png</image>
     </screenshot>
     <screenshot>
       <caption>AMOLED dark theme with red-letter scripture formatting and synchronized commentary sidebar</caption>
-      <image>https://raw.githubusercontent.com/Noremacam/Spatha-Bible/main/data/screenshots/amoled-commentary.png</image>
+      <image>https://raw.githubusercontent.com/Noremacam/Spatha-Bible/v0.1.0/data/screenshots/amoled-commentary.png</image>
     </screenshot>
     <screenshot>
       <caption>Verse of the Day dialog with customizable accent color over the scripture reader</caption>
-      <image>https://raw.githubusercontent.com/Noremacam/Spatha-Bible/main/data/screenshots/verse-of-the-day.png</image>
+      <image>https://raw.githubusercontent.com/Noremacam/Spatha-Bible/v0.1.0/data/screenshots/verse-of-the-day.png</image>
     </screenshot>
     <screenshot>
       <caption>Multi-repository Module Manager for browsing and installing SWORD Bibles and commentaries</caption>
-      <image>https://raw.githubusercontent.com/Noremacam/Spatha-Bible/main/data/screenshots/module-manager.png</image>
+      <image>https://raw.githubusercontent.com/Noremacam/Spatha-Bible/v0.1.0/data/screenshots/module-manager.png</image>
     </screenshot>
     <screenshot>
       <caption>Preferences dialog with accent color swatches, red-letter text, and reading options</caption>
-      <image>https://raw.githubusercontent.com/Noremacam/Spatha-Bible/main/data/screenshots/preferences.png</image>
+      <image>https://raw.githubusercontent.com/Noremacam/Spatha-Bible/v0.1.0/data/screenshots/preferences.png</image>
     </screenshot>
   </screenshots>
   <releases>
