@@ -27,6 +27,10 @@
   </branding>
   <screenshots>
     <screenshot type="default">
+      <caption>Main Dark mode view with study notes, multi-color bookmarks, and commentary sidebar</caption>
+      <image>https://raw.githubusercontent.com/Noremacam/Spatha-Bible/main/data/screenshots/main-view.png</image>
+    </screenshot>
+    <screenshot>
       <caption>Side-by-side dual-translation split view in Light mode, including right-to-left script support</caption>
       <image>https://raw.githubusercontent.com/Noremacam/Spatha-Bible/main/data/screenshots/split-view-light.png</image>
     </screenshot>

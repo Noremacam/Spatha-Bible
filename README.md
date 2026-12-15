@@ -13,13 +13,18 @@
 ## Screenshots
 
 <p align="center">
-  <img src="data/screenshots/split-view-light.png" alt="Dual-translation split view in Light mode with RTL script support" />
+  <img src="data/screenshots/main-view.png" alt="Main reading view in Dark mode with study notes, multi-color verse bookmarks, red-letter text, and commentary sidebar" />
 </p>
 
 | | |
 | :---: | :---: |
-| ![AMOLED mode with commentary sidebar](data/screenshots/amoled-commentary.png)<br>**AMOLED Mode & Commentary Sidebar** | ![Verse of the Day dialog](data/screenshots/verse-of-the-day.png)<br>**Verse of the Day & Bookmarks** |
-| ![Module Manager](data/screenshots/module-manager.png)<br>**Multi-Repository Module Manager** | ![Preferences](data/screenshots/preferences.png)<br>**Accent Colors & Reading Preferences** |
+| ![Dual-translation split view in Light mode with RTL script support](data/screenshots/split-view-light.png)<br>**Dual-Translation Split View & RTL Support** | ![AMOLED mode with commentary sidebar](data/screenshots/amoled-commentary.png)<br>**AMOLED Mode & Commentary Sidebar** |
+| ![Verse of the Day dialog](data/screenshots/verse-of-the-day.png)<br>**Verse of the Day & Bookmarks** | ![Module Manager](data/screenshots/module-manager.png)<br>**Multi-Repository Module Manager** |
+
+<p align="center">
+  <img src="data/screenshots/preferences.png" width="415" alt="Preferences" /><br />
+  <strong>Accent Colors &amp; Reading Preferences</strong>
+</p>
 
 ---
 
