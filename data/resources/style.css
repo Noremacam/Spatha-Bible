@@ -507,6 +507,18 @@ headerbar button.bookmark-btn-active.bookmark-btn-green:active {
   background-color: transparent;
 }
 
+/* Preferences / Module Manager Dialog */
+/* Same as the Verse of the Day dialog: the AdwDialog widget spans the whole window, so the
+   generic `.amoled-mode` black must be cleared there and applied to the card (sheet) only */
+.module-manager-dialog.amoled-mode {
+  background: none;
+}
+
+.module-manager-dialog.amoled-mode sheet {
+  background-color: #000000;
+  color: #f6f5f4;
+}
+
 /* Verse of the Day Dialog */
 /* The AdwDialog widget itself spans the whole window; only its card (sheet) should be black */
 .votd-dialog.amoled-mode {
