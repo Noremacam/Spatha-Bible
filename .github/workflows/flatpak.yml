@@ -1,18 +1,32 @@
-# Builds the x86_64 Flatpak bundle on GitHub's x86_64 runners and uploads
-# it as a workflow artifact downloadable from the run's summary page.
+# Builds x86_64 and aarch64 Flatpak bundles on GitHub's native Linux runners.
+# Uploads each bundle as a workflow artifact, and when a version tag (v*) is
+# pushed, creates a draft GitHub Release with both bundles and SHA256SUMS.txt
+# attached (GitHub automatically adds Source code zip/tar.gz upon publish).
 name: Flatpak
 
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   flatpak:
-    name: Flatpak (x86_64)
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
+    name: Flatpak (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-latest
+          - arch: aarch64
+            runner: ubuntu-26.04-arm
     steps:
       - uses: actions/checkout@v4
 
@@ -33,7 +47,7 @@ jobs:
             ostree --repo="$HOME/.local/share/flatpak/repo" config set core.min-free-space-percent 0
           fi
 
-      - name: Build x86_64 Flatpak bundle
+      - name: Build ${{ matrix.arch }} Flatpak bundle
         run: |
           ostree --repo=repo init --mode=archive
           ostree --repo=repo config set core.min-free-space-percent 0
@@ -44,21 +58,56 @@ jobs:
             --repo=repo \
             --force-clean \
             --default-branch=master \
-            --arch=x86_64 \
+            --arch=${{ matrix.arch }} \
             flatpak_app \
             build-aux/io.github.noremacam.Spatha.json
           flatpak build-bundle \
             repo \
-            io.github.noremacam.Spatha-x86_64.flatpak \
+            io.github.noremacam.Spatha-${{ matrix.arch }}.flatpak \
             --runtime-repo=https://flathub.org/repo/flathub.flatpakrepo \
-            --arch=x86_64 \
+            --arch=${{ matrix.arch }} \
             io.github.noremacam.Spatha \
             master
           appstreamcli validate --no-net --explain flatpak_app/export/share/metainfo/io.github.noremacam.Spatha.metainfo.xml
-          ls -lh io.github.noremacam.Spatha-x86_64.flatpak
+          ls -lh io.github.noremacam.Spatha-${{ matrix.arch }}.flatpak
 
       - name: Upload Flatpak bundle
         uses: actions/upload-artifact@v4
         with:
-          name: io.github.noremacam.Spatha-x86_64.flatpak
-          path: io.github.noremacam.Spatha-x86_64.flatpak
+          name: io.github.noremacam.Spatha-${{ matrix.arch }}.flatpak
+          path: io.github.noremacam.Spatha-${{ matrix.arch }}.flatpak
+
+  release:
+    name: Draft GitHub Release
+    needs: flatpak
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Generate checksums
+        working-directory: release-assets
+        run: |
+          sha256sum *.flatpak > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          VERSION="${TAG#v}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" release-assets/* --clobber
+          else
+            gh release create "$TAG" release-assets/* \
+              --draft \
+              --title "Spatha Bible ${VERSION}" \
+              --generate-notes
+          fi
