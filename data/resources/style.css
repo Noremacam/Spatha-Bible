@@ -1,0 +1,902 @@
+/* Custom styling for Spatha Bible */
+
+@define-color spatha_desktop_accent_bg @accent_bg_color;
+@define-color spatha_desktop_accent_fg @accent_fg_color;
+
+.spatha-passage-button {
+  font-weight: bold;
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+.spatha-reader-view {
+  background-color: @theme_bg_color;
+  color: @theme_fg_color;
+}
+
+.reader-pane-bar {
+  padding: 6px 12px;
+  border-bottom: 1px solid alpha(@borders, 0.5);
+  background-color: @headerbar_bg_color;
+}
+
+.spatha-study-panel {
+  background-color: transparent;
+}
+
+/* AMOLED Mode: pure black background for reading canvas, sidebar, bookmarks, notes, and study panels */
+.amoled-mode,
+.amoled-mode .spatha-sidebar,
+.amoled-mode .spatha-sidebar viewswitcher,
+.amoled-mode .spatha-sidebar viewstack,
+.amoled-mode .spatha-sidebar scrolledwindow,
+.amoled-mode .spatha-sidebar scrolledwindow viewport,
+.amoled-mode .spatha-sidebar preferencesgroup,
+.amoled-mode .spatha-sidebar list,
+.amoled-mode .spatha-sidebar listbox,
+.amoled-mode .spatha-sidebar .boxed-list,
+.amoled-mode .spatha-sidebar row,
+.amoled-mode .spatha-reader-view,
+.amoled-mode .reader-pane-bar,
+.amoled-mode .spatha-study-panel,
+.amoled-mode .spatha-study-panel headerbar,
+.amoled-mode .spatha-study-panel viewstack,
+.amoled-mode .spatha-study-panel scrolledwindow,
+.amoled-mode .spatha-study-panel scrolledwindow viewport,
+.amoled-mode .spatha-notes-section,
+.amoled-mode .spatha-notes-section scrolledwindow,
+.amoled-mode .spatha-notes-section viewport,
+.amoled-mode .spatha-notes-textview,
+.amoled-mode textview.spatha-notes-textview,
+.amoled-mode .spatha-notes-textview text,
+.amoled-mode textview.spatha-notes-textview text,
+.amoled-mode .spatha-notes-textview > text,
+.amoled-mode textview.spatha-notes-textview > text,
+.amoled-mode textview,
+.amoled-mode textview text,
+.amoled-mode textview > text,
+.amoled-mode textview:focus,
+.amoled-mode textview:focus text,
+.amoled-mode textview:focus > text,
+.amoled-mode .amoled-notes,
+.amoled-mode .amoled-notes text,
+.amoled-mode .amoled-notes > text,
+.amoled-mode .reader-canvas {
+  background-color: #000000;
+  color: #f6f5f4;
+}
+
+.amoled-mode overlay-split-view > .sidebar-pane,
+.amoled-mode overlay-split-view > .overlay-pane {
+  background-color: #000000;
+  color: #f6f5f4;
+  border-right-color: #1a1a1a;
+}
+
+.amoled-mode overlay-split-view > dimming {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.amoled-mode .spatha-sidebar .boxed-list {
+  border: 1px solid #1a1a1a;
+  box-shadow: none;
+}
+
+.amoled-mode .spatha-sidebar .boxed-list > row {
+  border-bottom-color: #1a1a1a;
+}
+
+.amoled-mode .spatha-sidebar .boxed-list > row:hover {
+  background-color: #121212;
+}
+
+.amoled-mode .reader-pane-bar {
+  border-bottom-color: #1a1a1a;
+}
+
+/* Experiment: main top bar is much darker than stock, but not pure black */
+.amoled-mode headerbar.spatha-main-headerbar {
+  background-color: #0b0b0b;
+  background-image: none;
+  color: #f6f5f4;
+  box-shadow: inset 0 -1px #1a1a1a;
+}
+
+.amoled-mode headerbar.spatha-main-headerbar:backdrop {
+  background-color: #080808;
+}
+
+.amoled-mode .spatha-study-panel {
+  border-left-color: #1a1a1a;
+}
+
+.amoled-mode .spatha-study-panel headerbar {
+  border-bottom: 1px solid #1a1a1a;
+}
+
+.amoled-mode .spatha-notes-textview,
+.amoled-mode textview.spatha-notes-textview {
+  border: 1px solid #1a1a1a;
+  border-radius: 8px;
+  background-color: #000000;
+}
+
+.amoled-mode .spatha-notes-textview:focus,
+.amoled-mode textview.spatha-notes-textview:focus {
+  border-color: #3584e4;
+}
+
+.use-desktop-accent.amoled-mode .spatha-notes-textview:focus,
+.use-desktop-accent.amoled-mode textview.spatha-notes-textview:focus {
+  border-color: @accent_bg_color;
+}
+
+.study-resize-handle {
+  min-width: 8px;
+  background-color: transparent;
+  border-left: 1px solid alpha(@borders, 0.5);
+  transition: background-color 0.15s ease;
+}
+
+.study-resize-handle:hover,
+.study-resize-handle:active {
+  background-color: alpha(@accent_color, 0.35);
+}
+
+.book-grid-btn {
+  font-weight: 600;
+  font-size: 12px;
+  padding: 3px 2px;
+  min-width: 38px;
+  min-height: 28px;
+}
+
+/* Ptyxis-style circular theme selector in primary menu */
+.theme-selector-box {
+  padding: 6px 12px 8px 12px;
+}
+
+.theme-selector-btn {
+  padding: 0;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 9999px;
+  background-image: none;
+  box-shadow: none;
+  outline: none;
+  transition: border-color 150ms ease;
+}
+
+.theme-selector-btn.theme-light,
+.theme-selector-btn.theme-light:hover,
+.theme-selector-btn.theme-light:active,
+.theme-selector-btn.theme-light:focus {
+  background-color: #ffffff;
+  background-image: none;
+  border: 2px solid rgba(128, 128, 128, 0.4);
+}
+
+.theme-selector-btn.theme-dark,
+.theme-selector-btn.theme-dark:hover,
+.theme-selector-btn.theme-dark:active,
+.theme-selector-btn.theme-dark:focus {
+  background-color: #36363c;
+  background-image: none;
+  border: 2px solid rgba(160, 160, 168, 0.35);
+}
+
+.theme-selector-btn.theme-amoled,
+.theme-selector-btn.theme-amoled:hover,
+.theme-selector-btn.theme-amoled:active,
+.theme-selector-btn.theme-amoled:focus {
+  background-color: #000000;
+  background-image: none;
+  border: 2px solid rgba(160, 160, 168, 0.38);
+}
+
+.theme-selector-btn:hover {
+  border-color: rgba(160, 160, 168, 0.7);
+}
+
+.theme-selector-btn.selected,
+.theme-selector-btn.selected:hover,
+.theme-selector-btn.selected:active,
+.theme-selector-btn.selected:focus {
+  border: 2.5px solid #3584e4;
+}
+
+.theme-selector-check {
+  background-color: #3584e4;
+  color: #ffffff;
+  border-radius: 9999px;
+  min-width: 18px;
+  min-height: 18px;
+  padding: 2px;
+}
+
+.use-desktop-accent .theme-selector-btn.selected,
+.use-desktop-accent .theme-selector-btn.selected:hover,
+.use-desktop-accent .theme-selector-btn.selected:active,
+.use-desktop-accent .theme-selector-btn.selected:focus {
+  border-color: @accent_bg_color;
+}
+
+.use-desktop-accent .theme-selector-check {
+  background-color: @accent_bg_color;
+  color: @accent_fg_color;
+}
+
+.font-size-btn {
+  font-weight: 600;
+  font-size: 13px;
+  padding-left: 7px;
+  padding-right: 7px;
+  min-width: 32px;
+}
+
+.font-increase-btn,
+#font_increase_button,
+#primary_font_increase_button,
+#secondary_font_increase_button {
+  font-size: 14px;
+}
+
+.chapter-note-verse-num {
+  font-weight: 700;
+  min-width: 20px;
+}
+
+.chapter-note-content {
+  line-height: 1.4;
+}
+
+.book-notes-chapter-heading {
+  font-weight: 700;
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+.book-notes-chapter-divider separator {
+  opacity: 0.6;
+}
+
+.notes-bottom-bar {
+  padding-top: 6px;
+  border-top: 1px solid alpha(@borders, 0.4);
+}
+
+.amoled-mode .notes-bottom-bar {
+  border-top-color: #1a1a1a;
+}
+
+.notes-miller-row {
+  border-radius: 8px;
+}
+
+.notes-miller-item-title {
+  font-weight: 500;
+}
+
+.notes-count-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: alpha(@theme_fg_color, 0.1);
+  color: alpha(@theme_fg_color, 0.85);
+}
+
+row:selected .notes-count-badge {
+  background-color: alpha(@accent_color, 0.22);
+  color: @accent_color;
+}
+
+.bookmark-color-swatch {
+  min-width: 14px;
+  min-height: 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+}
+
+.bookmark-swatch-btn {
+  padding: 0;
+  min-width: 18px;
+  min-height: 18px;
+  border-radius: 999px;
+  background-image: none;
+  box-shadow: none;
+  border: 1.5px solid rgba(128, 128, 128, 0.45);
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.bookmark-swatch-btn:hover {
+  transform: scale(1.15);
+  border-color: rgba(128, 128, 128, 0.85);
+}
+
+.bookmark-color-swatch.swatch-yellow,
+.bookmark-swatch-btn.swatch-yellow,
+.bookmark-swatch-btn.swatch-yellow:hover,
+.bookmark-swatch-btn.swatch-yellow:active {
+  background-color: #f5c211;
+  background-image: none;
+}
+
+.bookmark-color-swatch.swatch-cyan,
+.bookmark-swatch-btn.swatch-cyan,
+.bookmark-swatch-btn.swatch-cyan:hover,
+.bookmark-swatch-btn.swatch-cyan:active {
+  background-color: #38bdf8;
+  background-image: none;
+}
+
+.bookmark-color-swatch.swatch-purple,
+.bookmark-swatch-btn.swatch-purple,
+.bookmark-swatch-btn.swatch-purple:hover,
+.bookmark-swatch-btn.swatch-purple:active {
+  background-color: #c084fc;
+  background-image: none;
+}
+
+.bookmark-color-swatch.swatch-red,
+.bookmark-swatch-btn.swatch-red,
+.bookmark-swatch-btn.swatch-red:hover,
+.bookmark-swatch-btn.swatch-red:active {
+  background-color: #f87171;
+  background-image: none;
+}
+
+.bookmark-color-swatch.swatch-green,
+.bookmark-swatch-btn.swatch-green,
+.bookmark-swatch-btn.swatch-green:hover,
+.bookmark-swatch-btn.swatch-green:active {
+  background-color: #4ade80;
+  background-image: none;
+}
+
+button.bookmark-btn-active,
+headerbar button.bookmark-btn-active {
+  background-image: none;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+button.bookmark-btn-active.bookmark-btn-yellow,
+headerbar button.bookmark-btn-active.bookmark-btn-yellow {
+  color: #d49b00;
+  background-color: rgba(245, 194, 17, 0.22);
+}
+
+button.bookmark-btn-active.bookmark-btn-yellow:hover,
+button.bookmark-btn-active.bookmark-btn-yellow:active,
+headerbar button.bookmark-btn-active.bookmark-btn-yellow:hover,
+headerbar button.bookmark-btn-active.bookmark-btn-yellow:active {
+  color: #d49b00;
+  background-color: rgba(245, 194, 17, 0.34);
+}
+
+.amoled-mode button.bookmark-btn-active.bookmark-btn-yellow,
+.amoled-mode headerbar button.bookmark-btn-active.bookmark-btn-yellow {
+  color: #f5c211;
+}
+
+button.bookmark-btn-active.bookmark-btn-cyan,
+headerbar button.bookmark-btn-active.bookmark-btn-cyan {
+  color: #0ea5e9;
+  background-color: rgba(56, 189, 248, 0.22);
+}
+
+button.bookmark-btn-active.bookmark-btn-cyan:hover,
+button.bookmark-btn-active.bookmark-btn-cyan:active,
+headerbar button.bookmark-btn-active.bookmark-btn-cyan:hover,
+headerbar button.bookmark-btn-active.bookmark-btn-cyan:active {
+  color: #0ea5e9;
+  background-color: rgba(56, 189, 248, 0.34);
+}
+
+.amoled-mode button.bookmark-btn-active.bookmark-btn-cyan,
+.amoled-mode headerbar button.bookmark-btn-active.bookmark-btn-cyan {
+  color: #38bdf8;
+}
+
+button.bookmark-btn-active.bookmark-btn-purple,
+headerbar button.bookmark-btn-active.bookmark-btn-purple {
+  color: #a855f7;
+  background-color: rgba(192, 132, 252, 0.22);
+}
+
+button.bookmark-btn-active.bookmark-btn-purple:hover,
+button.bookmark-btn-active.bookmark-btn-purple:active,
+headerbar button.bookmark-btn-active.bookmark-btn-purple:hover,
+headerbar button.bookmark-btn-active.bookmark-btn-purple:active {
+  color: #a855f7;
+  background-color: rgba(192, 132, 252, 0.34);
+}
+
+.amoled-mode button.bookmark-btn-active.bookmark-btn-purple,
+.amoled-mode headerbar button.bookmark-btn-active.bookmark-btn-purple {
+  color: #c084fc;
+}
+
+button.bookmark-btn-active.bookmark-btn-red,
+headerbar button.bookmark-btn-active.bookmark-btn-red {
+  color: #ef4444;
+  background-color: rgba(248, 113, 113, 0.22);
+}
+
+button.bookmark-btn-active.bookmark-btn-red:hover,
+button.bookmark-btn-active.bookmark-btn-red:active,
+headerbar button.bookmark-btn-active.bookmark-btn-red:hover,
+headerbar button.bookmark-btn-active.bookmark-btn-red:active {
+  color: #ef4444;
+  background-color: rgba(248, 113, 113, 0.34);
+}
+
+.amoled-mode button.bookmark-btn-active.bookmark-btn-red,
+.amoled-mode headerbar button.bookmark-btn-active.bookmark-btn-red {
+  color: #f87171;
+}
+
+button.bookmark-btn-active.bookmark-btn-green,
+headerbar button.bookmark-btn-active.bookmark-btn-green {
+  color: #22c55e;
+  background-color: rgba(74, 222, 128, 0.22);
+}
+
+button.bookmark-btn-active.bookmark-btn-green:hover,
+button.bookmark-btn-active.bookmark-btn-green:active,
+headerbar button.bookmark-btn-active.bookmark-btn-green:hover,
+headerbar button.bookmark-btn-active.bookmark-btn-green:active {
+  color: #22c55e;
+  background-color: rgba(74, 222, 128, 0.34);
+}
+
+.amoled-mode button.bookmark-btn-active.bookmark-btn-green,
+.amoled-mode headerbar button.bookmark-btn-active.bookmark-btn-green {
+  color: #4ade80;
+}
+
+/* Sidebar resize handle */
+.sidebar-resize-handle {
+  min-width: 8px;
+  background-color: transparent;
+  border-right: 1px solid alpha(@borders, 0.5);
+  transition: background-color 150ms ease-in-out;
+}
+
+.commentary-resize-handle {
+  min-width: 8px;
+  background-color: transparent;
+  border-left: 1px solid alpha(@borders, 0.5);
+  transition: background-color 150ms ease-in-out;
+}
+
+.sidebar-resize-handle:hover,
+.sidebar-resize-handle:active,
+.commentary-resize-handle:hover,
+.commentary-resize-handle:active {
+  background-color: alpha(@accent_color, 0.3);
+}
+
+.amoled-mode .sidebar-resize-handle {
+  border-right: 1px solid #1a1a1a;
+}
+
+.amoled-mode .commentary-resize-handle {
+  border-left: 1px solid #1a1a1a;
+}
+
+.amoled-mode .sidebar-resize-handle:hover,
+.amoled-mode .sidebar-resize-handle:active,
+.amoled-mode .commentary-resize-handle:hover,
+.amoled-mode .commentary-resize-handle:active {
+  background-color: alpha(@accent_color, 0.3);
+}
+
+/* Study Notes Rich Text Toolbar */
+.spatha-notes-toolbar {
+  padding: 2px 0px;
+}
+
+.spatha-notes-toolbar button {
+  min-width: 32px;
+  min-height: 32px;
+  padding: 4px;
+}
+
+.amoled-mode .spatha-notes-toolbar {
+  background-color: transparent;
+}
+
+/* Verse of the Day Dialog */
+/* The AdwDialog widget itself spans the whole window; only its card (sheet) should be black */
+.votd-dialog.amoled-mode {
+  background: none;
+}
+
+.votd-dialog.amoled-mode sheet {
+  background-color: #000000;
+  color: #f6f5f4;
+}
+
+.votd-date {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.1px;
+  opacity: 0.65;
+}
+
+.votd-title {
+  font-family: "Noto Serif", "Liberation Serif", Georgia, serif;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.votd-holiday-badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #ad731f;
+  background-color: rgba(173, 115, 31, 0.11);
+  border: 1px solid rgba(173, 115, 31, 0.28);
+}
+
+.dark .votd-holiday-badge,
+.amoled-mode .votd-holiday-badge {
+  color: #e6b85c;
+  background-color: rgba(230, 184, 92, 0.16);
+  border-color: rgba(230, 184, 92, 0.28);
+}
+
+.votd-topic-badge {
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.78;
+  background-color: alpha(currentColor, 0.06);
+}
+
+.votd-translation-btn > button {
+  padding: 4px 10px;
+  min-height: 28px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.votd-card {
+  padding: 18px 22px;
+  border-radius: 14px;
+  background-color: @card_bg_color;
+  border: 1px solid alpha(@borders, 0.75);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+.amoled-mode .votd-card {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: none;
+}
+
+.votd-quote-mark {
+  font-family: "Noto Serif", Georgia, serif;
+  font-size: 36px;
+  line-height: 0.5;
+  color: alpha(@accent_color, 0.5);
+}
+
+.votd-emdash {
+  color: alpha(@accent_color, 0.65);
+}
+
+.votd-is-holiday .votd-quote-mark,
+.votd-is-holiday .votd-emdash {
+  color: rgba(173, 115, 31, 0.55);
+}
+
+.dark.votd-is-holiday .votd-quote-mark,
+.amoled-mode.votd-is-holiday .votd-quote-mark,
+.dark.votd-is-holiday .votd-emdash,
+.amoled-mode.votd-is-holiday .votd-emdash,
+.dark .votd-is-holiday .votd-quote-mark,
+.amoled-mode .votd-is-holiday .votd-quote-mark,
+.dark .votd-is-holiday .votd-emdash,
+.amoled-mode .votd-is-holiday .votd-emdash {
+  color: rgba(230, 184, 92, 0.6);
+}
+
+.votd-ornament-rule {
+  min-height: 1px;
+  background-image: linear-gradient(to right, alpha(@accent_color, 0.32), transparent);
+}
+
+.votd-is-holiday .votd-ornament-rule {
+  background-image: linear-gradient(to right, rgba(230, 184, 92, 0.35), transparent);
+}
+
+/* Negative margins absorb the half-leading that line-height adds above the
+   first line and below the last line of the passage. */
+.votd-passage-scroller {
+  margin-top: -6px;
+  margin-bottom: -6px;
+}
+
+.votd-passage {
+  font-family: "Noto Serif", "Liberation Serif", Georgia, serif;
+  font-size: 19px;
+  line-height: 1.55;
+}
+
+.votd-passage.font-classic-serif {
+  font-family: "Liberation Serif", Georgia, serif;
+  font-size: 19px;
+}
+
+.votd-passage.font-sans {
+  font-family: "Inter", sans-serif;
+  font-size: 17.5px;
+}
+
+.votd-passage.font-atkinson {
+  font-family: "Atkinson Hyperlegible", sans-serif;
+  font-size: 17.5px;
+}
+
+.votd-passage.font-dyslexic {
+  font-family: "OpenDyslexic", sans-serif;
+  font-size: 16.5px;
+}
+
+.votd-reference {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.votd-translation-tag {
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  opacity: 0.72;
+  background-color: alpha(currentColor, 0.07);
+}
+
+.votd-copy-btn {
+  padding: 4px 8px;
+  min-height: 24px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  background-color: alpha(currentColor, 0.05);
+}
+
+.votd-copy-btn.copied {
+  color: @success_color;
+}
+
+.votd-fallback-banner {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  opacity: 0.8;
+  background-color: alpha(currentColor, 0.05);
+}
+
+.votd-startup-check {
+  font-size: 12.5px;
+  opacity: 0.82;
+}
+
+/* Module Manager encrypted / locked module indicators & unlock dialog */
+.download-category-switcher > button.toggle {
+  min-width: 128px;
+  padding: 6px 16px;
+}
+
+.module-row-box {
+  padding: 10px 12px;
+}
+
+.module-row-title {
+  font-weight: 500;
+}
+
+.module-row-subtitle {
+  font-size: 0.85em;
+  opacity: 0.72;
+}
+
+.module-lock-icon.locked {
+  color: @warning_color;
+}
+
+.module-lock-icon.unlocked {
+  opacity: 0.58;
+}
+
+.unlock-key-entry {
+  font-family: monospace;
+}
+
+.unlock-error-label {
+  color: @error_color;
+  font-size: 0.9em;
+}
+
+/* Headerbar Back/Forward navigation history */
+.spatha-history-nav-box {
+  margin-left: 2px;
+}
+
+.spatha-history-btn {
+  min-width: 30px;
+  padding-left: 6px;
+  padding-right: 6px;
+}
+
+.spatha-history-popover-header {
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.65;
+  padding: 4px 10px 2px 10px;
+}
+
+.spatha-history-item-btn {
+  min-width: 170px;
+  padding: 6px 10px;
+  font-weight: 500;
+  border-radius: 6px;
+}
+
+.amoled-mode .spatha-history-popover contents {
+  background-color: #0d0d0d;
+  border-color: #242424;
+}
+
+/* GNOME Settings-style Accent Color Picker */
+.accent-color-flowbox flowboxchild,
+.accent-color-flowbox flowboxchild:hover,
+.accent-color-flowbox flowboxchild:active {
+  padding: 0;
+  margin: 0;
+  background: none;
+  box-shadow: none;
+}
+
+button.toggle.accent-swatch-btn {
+  min-width: 0;
+  min-height: 0;
+  padding: 3px;
+  border-radius: 9999px;
+  border: 3px solid transparent;
+  background: transparent;
+  background-image: none;
+  box-shadow: none;
+  transition: border-color 150ms ease, transform 120ms ease;
+}
+
+button.toggle.accent-swatch-btn:hover,
+button.toggle.accent-swatch-btn:active,
+button.toggle.accent-swatch-btn:checked {
+  background: transparent;
+  background-image: none;
+  box-shadow: none;
+}
+
+button.toggle.accent-swatch-btn:active {
+  transform: scale(0.95);
+}
+
+.accent-swatch-dot {
+  min-width: 26px;
+  min-height: 26px;
+  border-radius: 9999px;
+}
+
+.accent-swatch-system-icon {
+  color: inherit;
+}
+
+.accent-swatch-system .accent-swatch-dot {
+  background-color: @spatha_desktop_accent_bg;
+  color: @spatha_desktop_accent_fg;
+}
+button.toggle.accent-swatch-btn.accent-swatch-system:checked {
+  border-color: @spatha_desktop_accent_bg;
+}
+button.toggle.accent-swatch-btn.accent-swatch-system:hover:not(:checked) {
+  border-color: alpha(@spatha_desktop_accent_bg, 0.45);
+}
+
+.accent-swatch-blue .accent-swatch-dot {
+  background-color: #3584e4;
+}
+button.toggle.accent-swatch-btn.accent-swatch-blue:checked {
+  border-color: #3584e4;
+}
+button.toggle.accent-swatch-btn.accent-swatch-blue:hover:not(:checked) {
+  border-color: rgba(53, 132, 228, 0.45);
+}
+
+.accent-swatch-teal .accent-swatch-dot {
+  background-color: #2190a4;
+}
+button.toggle.accent-swatch-btn.accent-swatch-teal:checked {
+  border-color: #2190a4;
+}
+button.toggle.accent-swatch-btn.accent-swatch-teal:hover:not(:checked) {
+  border-color: rgba(33, 144, 164, 0.45);
+}
+
+.accent-swatch-green .accent-swatch-dot {
+  background-color: #3a944a;
+}
+button.toggle.accent-swatch-btn.accent-swatch-green:checked {
+  border-color: #3a944a;
+}
+button.toggle.accent-swatch-btn.accent-swatch-green:hover:not(:checked) {
+  border-color: rgba(58, 148, 74, 0.45);
+}
+
+.accent-swatch-yellow .accent-swatch-dot {
+  background-color: #c88800;
+}
+button.toggle.accent-swatch-btn.accent-swatch-yellow:checked {
+  border-color: #c88800;
+}
+button.toggle.accent-swatch-btn.accent-swatch-yellow:hover:not(:checked) {
+  border-color: rgba(200, 136, 0, 0.45);
+}
+
+.accent-swatch-orange .accent-swatch-dot {
+  background-color: #ed5b00;
+}
+button.toggle.accent-swatch-btn.accent-swatch-orange:checked {
+  border-color: #ed5b00;
+}
+button.toggle.accent-swatch-btn.accent-swatch-orange:hover:not(:checked) {
+  border-color: rgba(237, 91, 0, 0.45);
+}
+
+.accent-swatch-red .accent-swatch-dot {
+  background-color: #e62d42;
+}
+button.toggle.accent-swatch-btn.accent-swatch-red:checked {
+  border-color: #e62d42;
+}
+button.toggle.accent-swatch-btn.accent-swatch-red:hover:not(:checked) {
+  border-color: rgba(230, 45, 66, 0.45);
+}
+
+.accent-swatch-pink .accent-swatch-dot {
+  background-color: #d56199;
+}
+button.toggle.accent-swatch-btn.accent-swatch-pink:checked {
+  border-color: #d56199;
+}
+button.toggle.accent-swatch-btn.accent-swatch-pink:hover:not(:checked) {
+  border-color: rgba(213, 97, 153, 0.45);
+}
+
+.accent-swatch-purple .accent-swatch-dot {
+  background-color: #9141ac;
+}
+button.toggle.accent-swatch-btn.accent-swatch-purple:checked {
+  border-color: #9141ac;
+}
+button.toggle.accent-swatch-btn.accent-swatch-purple:hover:not(:checked) {
+  border-color: rgba(145, 65, 172, 0.45);
+}
+
+.accent-swatch-slate .accent-swatch-dot {
+  background-color: #6f8396;
+}
+button.toggle.accent-swatch-btn.accent-swatch-slate:checked {
+  border-color: #6f8396;
+}
+button.toggle.accent-swatch-btn.accent-swatch-slate:hover:not(:checked) {
+  border-color: rgba(111, 131, 150, 0.45);
+}
+
+
+

@@ -1,0 +1,29 @@
+/target/
+/_build*/
+/_install*/
+/build/
+/builddir/
+/build-dir*/
+/build-repo/
+/.flatpak-builder/
+*.flatpak
+data/gschemas.compiled
+data/locale/
+**/*.gresource
+
+# Local AI/agent tooling
+/.agents/
+/.gemini/
+/.superpowers/
+
+# Editor / OS files
+.DS_Store
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Local environment / secrets
+.env
+.env.*

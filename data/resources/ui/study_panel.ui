@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface domain="spatha">
+  <template class="SpathaStudyPanel" parent="GtkBox">
+    <property name="orientation">vertical</property>
+    <property name="vexpand">true</property>
+    <property name="hexpand">true</property>
+    <style>
+      <class name="spatha-study-panel"/>
+    </style>
+
+    <!-- Personal Study Notes Editor -->
+    <child>
+      <object class="GtkBox">
+        <property name="orientation">vertical</property>
+        <property name="vexpand">true</property>
+        <property name="hexpand">true</property>
+        <property name="spacing">12</property>
+        <property name="margin-top">12</property>
+        <property name="margin-bottom">12</property>
+        <property name="margin-start">12</property>
+        <property name="margin-end">12</property>
+        <style>
+          <class name="spatha-notes-section"/>
+        </style>
+
+        <child>
+          <object class="GtkLabel" id="notes_verse_label">
+            <property name="label">Study Notes for John 1:1</property>
+            <property name="xalign">0</property>
+            <property name="wrap">true</property>
+            <property name="wrap-mode">word-char</property>
+            <style>
+              <class name="heading"/>
+            </style>
+          </object>
+        </child>
+
+        <child>
+          <object class="GtkStack" id="notes_mode_stack">
+            <property name="vexpand">true</property>
+            <property name="hexpand">true</property>
+            <property name="transition-type">crossfade</property>
+
+            <child>
+              <object class="GtkStackPage">
+                <property name="name">verse</property>
+                <property name="child">
+                  <object class="GtkBox">
+                    <property name="orientation">vertical</property>
+                    <property name="spacing">6</property>
+                    <property name="vexpand">true</property>
+                    <property name="hexpand">true</property>
+
+                    <!-- Rich Text Formatting Toolbar -->
+                    <child>
+                      <object class="GtkBox" id="notes_toolbar">
+                        <property name="orientation">horizontal</property>
+                        <property name="halign">start</property>
+                        <property name="spacing">8</property>
+                        <style>
+                          <class name="spatha-notes-toolbar"/>
+                        </style>
+
+                        <!-- Style Formatting Group -->
+                        <child>
+                          <object class="GtkBox">
+                            <property name="orientation">horizontal</property>
+                            <style>
+                              <class name="linked"/>
+                            </style>
+                            <child>
+                              <object class="GtkToggleButton" id="note_bold_button">
+                                <property name="icon-name">format-text-bold-symbolic</property>
+                                <property name="tooltip-text" translatable="yes">Bold (Ctrl+B)</property>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkToggleButton" id="note_italic_button">
+                                <property name="icon-name">format-text-italic-symbolic</property>
+                                <property name="tooltip-text" translatable="yes">Italic (Ctrl+I)</property>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkToggleButton" id="note_underline_button">
+                                <property name="icon-name">format-text-underline-symbolic</property>
+                                <property name="tooltip-text" translatable="yes">Underline (Ctrl+U)</property>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkToggleButton" id="note_strikethrough_button">
+                                <property name="icon-name">format-text-strikethrough-symbolic</property>
+                                <property name="tooltip-text" translatable="yes">Strikethrough (Ctrl+Shift+X)</property>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+
+                        <!-- Font Size Group -->
+                        <child>
+                          <object class="GtkBox">
+                            <property name="orientation">horizontal</property>
+                            <style>
+                              <class name="linked"/>
+                            </style>
+                            <child>
+                              <object class="GtkToggleButton" id="note_small_button">
+                                <property name="tooltip-text" translatable="yes">Small Text (Ctrl+Shift+&lt; / Ctrl+[)</property>
+                                <child>
+                                  <object class="GtkLabel">
+                                    <property name="use-markup">true</property>
+                                    <property name="label">&lt;b&gt;A&lt;small&gt;-&lt;/small&gt;&lt;/b&gt;</property>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkToggleButton" id="note_big_button">
+                                <property name="tooltip-text" translatable="yes">Large Text (Ctrl+Shift+&gt; / Ctrl+])</property>
+                                <child>
+                                  <object class="GtkLabel">
+                                    <property name="use-markup">true</property>
+                                    <property name="label">&lt;b&gt;A&lt;small&gt;+&lt;/small&gt;&lt;/b&gt;</property>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+
+                    <child>
+                      <object class="GtkScrolledWindow">
+                        <property name="vexpand">true</property>
+                        <property name="has-frame">true</property>
+                        <property name="child">
+                          <object class="GtkTextView" id="notes_textview">
+                            <property name="wrap-mode">word-char</property>
+                            <property name="left-margin">8</property>
+                            <property name="right-margin">8</property>
+                            <property name="top-margin">8</property>
+                            <property name="bottom-margin">8</property>
+                            <style>
+                              <class name="spatha-notes-textview"/>
+                            </style>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+              </object>
+            </child>
+
+            <child>
+              <object class="GtkStackPage">
+                <property name="name">chapter</property>
+                <property name="child">
+                  <object class="GtkScrolledWindow">
+                    <property name="hscrollbar-policy">never</property>
+                    <property name="vexpand">true</property>
+                    <property name="child">
+                      <object class="GtkBox">
+                        <property name="orientation">vertical</property>
+                        <property name="spacing">8</property>
+                        <property name="margin-bottom">8</property>
+                        <child>
+                          <object class="AdwPreferencesGroup">
+                            <child>
+                              <object class="GtkListBox" id="chapter_notes_list">
+                                <property name="selection-mode">none</property>
+                                <style>
+                                  <class name="boxed-list"/>
+                                  <class name="chapter-notes-list"/>
+                                </style>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                      </object>
+                    </property>
+                  </object>
+                </property>
+              </object>
+            </child>
+
+            <child>
+              <object class="GtkStackPage">
+                <property name="name">book</property>
+                <property name="child">
+                  <object class="GtkScrolledWindow">
+                    <property name="hscrollbar-policy">never</property>
+                    <property name="vexpand">true</property>
+                    <property name="child">
+                      <object class="GtkBox" id="book_notes_container">
+                        <property name="orientation">vertical</property>
+                        <property name="spacing">12</property>
+                        <property name="margin-bottom">8</property>
+                      </object>
+                    </property>
+                  </object>
+                </property>
+              </object>
+            </child>
+          </object>
+        </child>
+
+        <child>
+          <object class="GtkBox" id="notes_bottom_bar">
+            <property name="orientation">vertical</property>
+            <property name="spacing">6</property>
+            <property name="vexpand">false</property>
+            <child>
+              <object class="GtkButton" id="all_chapter_notes_button">
+                <property name="label" translatable="yes">All Notes in Chapter</property>
+                <property name="hexpand">true</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkButton" id="all_book_notes_button">
+                <property name="label" translatable="yes">All Notes in Book</property>
+                <property name="hexpand">true</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkButton" id="all_study_notes_button">
+                <property name="label" translatable="yes">All Study Notes...</property>
+                <property name="hexpand">true</property>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+  </template>
+</interface>

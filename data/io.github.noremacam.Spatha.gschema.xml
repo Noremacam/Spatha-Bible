@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="spatha">
+  <schema id="io.github.noremacam.Spatha" path="/io/github/noremacam/Spatha/">
+    <key name="window-width" type="i">
+      <default>1080</default>
+      <summary>Default window width</summary>
+    </key>
+    <key name="window-height" type="i">
+      <default>720</default>
+      <summary>Default window height</summary>
+    </key>
+    <key name="is-maximized" type="b">
+      <default>false</default>
+      <summary>Window maximized state</summary>
+    </key>
+    <key name="active-bible" type="s">
+      <default>'KJV'</default>
+      <summary>Currently selected primary Bible module</summary>
+    </key>
+    <key name="active-verse-key" type="s">
+      <default>'John 1:1'</default>
+      <summary>Currently active book, chapter, and verse</summary>
+    </key>
+    <key name="secondary-bible" type="s">
+      <default>'KJV'</default>
+      <summary>Currently selected secondary Bible module for split view</summary>
+    </key>
+    <key name="secondary-verse-key" type="s">
+      <default>'John 1:1'</default>
+      <summary>Currently active book, chapter, and verse in secondary pane</summary>
+    </key>
+    <key name="split-view-enabled" type="b">
+      <default>false</default>
+      <summary>Whether the dual-translation split view is active</summary>
+    </key>
+    <key name="split-view-linked" type="b">
+      <default>true</default>
+      <summary>Whether the two translation panes are synchronized on passage and verse</summary>
+    </key>
+    <key name="font-scale" type="d">
+      <default>1.0</default>
+      <summary>Relative font size multiplier for the primary reader</summary>
+    </key>
+    <key name="secondary-font-scale" type="d">
+      <default>1.0</default>
+      <summary>Relative font size multiplier for the secondary split reader</summary>
+    </key>
+    <key name="color-scheme" type="s">
+      <default>'system'</default>
+      <summary>Color scheme for UI and scripture reader: system, light, dark, or amoled</summary>
+    </key>
+    <key name="show-headings" type="b">
+      <default>true</default>
+      <summary>Display section headings in scripture</summary>
+    </key>
+    <key name="search-sort-order" type="s">
+      <default>'canonical'</default>
+      <summary>Order for search results: canonical or relevance</summary>
+    </key>
+    <key name="font-family" type="s">
+      <default>'system'</default>
+      <summary>Font family for scripture reader: system, serif, classic-serif, sans, atkinson_hyperlegible, or dyslexic</summary>
+    </key>
+    <key name="active-commentary" type="s">
+      <default>''</default>
+      <summary>Currently selected SWORD commentary module</summary>
+    </key>
+    <key name="commentary-sidebar-visible" type="b">
+      <default>false</default>
+      <summary>Whether the right commentary sidebar is visible</summary>
+    </key>
+    <key name="show-verse-of-the-day-on-startup" type="b">
+      <default>true</default>
+      <summary>Show Verse of the Day on startup</summary>
+      <description>Display the daily verse dialog automatically when the application launches.</description>
+    </key>
+    <key name="persist-navigation-history" type="b">
+      <default>true</default>
+      <summary>Persist navigation history between sessions</summary>
+      <description>Save Back and Forward passage navigation history so it is restored when the application restarts.</description>
+    </key>
+    <key name="show-red-letter-words" type="b">
+      <default>true</default>
+      <summary>Highlight words of Christ in red</summary>
+      <description>Display the words of Jesus in red when supported by the active Bible translation.</description>
+    </key>
+    <key name="copy-poetry-formatting" type="b">
+      <default>false</default>
+      <summary>Keep poetry formatting when copying verses</summary>
+      <description>Preserve poetic line breaks, indentation and stanza breaks when copying verses to the clipboard.</description>
+    </key>
+    <key name="use-desktop-accent-color" type="b">
+      <default>true</default>
+      <summary>Use accent color in reader and commentary</summary>
+      <description>Apply the selected accent color to verse highlights, chapter overscroll buttons, and commentary text.</description>
+    </key>
+    <key name="accent-color" type="s">
+      <default>'system'</default>
+      <summary>Application accent color</summary>
+      <description>Accent color preference: system (follow desktop), blue, teal, green, yellow, orange, red, pink, purple, or slate.</description>
+    </key>
+  </schema>
+</schemalist>

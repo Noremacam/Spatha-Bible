@@ -1,0 +1,57 @@
+{
+  "app-id": "io.github.noremacam.Spatha",
+  "runtime": "org.gnome.Platform",
+  "runtime-version": "50",
+  "sdk": "org.gnome.Sdk",
+  "sdk-extensions": [
+    "org.freedesktop.Sdk.Extension.rust-stable"
+  ],
+  "command": "spatha",
+  "finish-args": [
+    "--share=ipc",
+    "--share=network",
+    "--socket=fallback-x11",
+    "--socket=wayland",
+    "--device=dri"
+  ],
+  "build-options": {
+    "append-path": "/usr/lib/sdk/rust-stable/bin",
+    "build-args": [
+      "--share=network"
+    ],
+    "env": {
+      "RUST_BACKTRACE": "1",
+      "CARGO_BUILD_JOBS": "8",
+      "LIBSQLITE3_SYS_USE_PKG_CONFIG": "1"
+    }
+  },
+  "modules": [
+    {
+      "name": "spatha",
+      "buildsystem": "meson",
+      "license-files": [
+        "LICENSE"
+      ],
+      "sources": [
+        {
+          "type": "dir",
+          "path": "../",
+          "skip": [
+            ".git",
+            "_build*",
+            "build",
+            "builddir",
+            "target",
+            ".flatpak-builder",
+            "*.flatpak",
+            "build-dir*",
+            "build-repo*",
+            ".agents",
+            ".gemini",
+            ".superpowers"
+          ]
+        }
+      ]
+    }
+  ]
+}

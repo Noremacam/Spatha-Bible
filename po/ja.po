@@ -1,0 +1,713 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: spatha 0.1.0\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Spatha Bible"
+msgstr "Spatha 聖書"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "サイドバーの切り替え (F9)"
+
+msgid "Select Bible Translation"
+msgstr "聖書翻訳を選択"
+
+msgid "Previous Chapter (Alt+Left)"
+msgstr "前の章 (Alt+左)"
+
+msgid "Select Scripture Passage (Ctrl+J)"
+msgstr "聖書箇所を選択 (Ctrl+J)"
+
+msgid "Next Chapter (Alt+Right)"
+msgstr "次の章 (Alt+右)"
+
+msgid "Bookmark Current Passage (Ctrl+D)"
+msgstr "現在の箇所をブックマーク (Ctrl+D)"
+
+msgid "Main Menu"
+msgstr "メインメニュー"
+
+msgid "Decrease Font Size (Ctrl+-)"
+msgstr "フォントサイズを縮小 (Ctrl+-)"
+
+msgid "Increase Font Size (Ctrl++)"
+msgstr "フォントサイズを拡大 (Ctrl++)"
+
+msgid "Toggle Split View"
+msgstr "分割表示の切り替え"
+
+msgid "Search Scripture (Ctrl+F)"
+msgstr "聖書を検索 (Ctrl+F)"
+
+msgid "Bookmarks"
+msgstr "ブックマーク"
+
+msgid "Color"
+msgstr "色"
+
+msgid "Sort bookmarks by color"
+msgstr "ブックマークを色順で並べ替え"
+
+msgid "Date ↓"
+msgstr "日付 ↓"
+
+msgid "Date ↑"
+msgstr "日付 ↑"
+
+msgid "Sort bookmarks by date (click again to reverse chronological order)"
+msgstr "ブックマークを日付順で並べ替え（もう一度クリックすると逆順）"
+
+msgid "Study Notes"
+msgstr "スタディノート"
+
+msgid "Select Left Pane Translation"
+msgstr "左ペインの翻訳を選択"
+
+msgid "Decrease Left Pane Font Size"
+msgstr "左ペインのフォントサイズを縮小"
+
+msgid "Increase Left Pane Font Size"
+msgstr "左ペインのフォントサイズを拡大"
+
+msgid "Previous Chapter (Left Pane)"
+msgstr "前の章（左ペイン）"
+
+msgid "Select Passage (Left Pane)"
+msgstr "箇所を選択（左ペイン）"
+
+msgid "Next Chapter (Left Pane)"
+msgstr "次の章（左ペイン）"
+
+msgid "Bookmark Left Pane Passage"
+msgstr "左ペインの箇所をブックマーク"
+
+msgid "Welcome to Spatha Bible"
+msgstr "Spatha 聖書へようこそ"
+
+msgid "Select a Bible module and passage to begin reading."
+msgstr "聖書モジュールと箇所を選択して読書を始めましょう。"
+
+msgid "Select Right Pane Translation"
+msgstr "右ペインの翻訳を選択"
+
+msgid "Decrease Right Pane Font Size"
+msgstr "右ペインのフォントサイズを縮小"
+
+msgid "Increase Right Pane Font Size"
+msgstr "右ペインのフォントサイズを拡大"
+
+msgid "Link Panes (Synchronize Passages & Verses)"
+msgstr "ペインを連動（箇所と節を同期）"
+
+msgid "Previous Chapter (Right Pane)"
+msgstr "前の章（右ペイン）"
+
+msgid "Select Passage (Right Pane)"
+msgstr "箇所を選択（右ペイン）"
+
+msgid "Next Chapter (Right Pane)"
+msgstr "次の章（右ペイン）"
+
+msgid "Bookmark Right Pane Passage"
+msgstr "右ペインの箇所をブックマーク"
+
+msgid "Copy Verse"
+msgstr "聖句をコピー"
+
+msgid "Bookmark {}"
+msgstr "{} をブックマーク"
+
+msgid "Study Notes for {}"
+msgstr "{} のスタディノート"
+
+msgid "Bookmark Color"
+msgstr "ブックマークの色"
+
+msgid "Remove Bookmark"
+msgstr "ブックマークを削除"
+
+msgid "Copied {} ({}) to clipboard"
+msgstr "{} ({}) をクリップボードにコピーしました"
+
+msgid "Bookmarked {} ({})"
+msgstr "{} ({}) をブックマークしました"
+
+msgid "Removed bookmark for {}"
+msgstr "{} のブックマークを削除しました"
+
+msgid "Indexing search database for {}…"
+msgstr "{} の検索データベースをインデックス中…"
+
+msgid "\"{}\" installed and ready to read"
+msgstr "「{}」がインストールされ、読む準備ができました"
+
+msgid "\"{}\" uninstalled. Switched to {}"
+msgstr "「{}」をアンインストールしました。{} に切り替えました"
+
+msgid "\"{}\" uninstalled"
+msgstr "「{}」をアンインストールしました"
+
+msgid "Bookmarked {}"
+msgstr "{} をブックマークしました"
+
+msgid "System Default"
+msgstr "システムデフォルト"
+
+msgid "Noto Serif (Serif)"
+msgstr "Noto Serif（明朝体）"
+
+msgid "Liberation Serif (Classic)"
+msgstr "Liberation Serif（クラシック）"
+
+msgid "Inter (Sans-Serif)"
+msgstr "Inter（ゴシック体）"
+
+msgid "Atkinson Hyperlegible (Sans-Serif)"
+msgstr "Atkinson Hyperlegible（高視認性ゴシック体）"
+
+msgid "OpenDyslexic (Dyslexia Friendly)"
+msgstr "OpenDyslexic（ディスレクシア配慮）"
+
+msgid "Font"
+msgstr "フォント"
+
+msgid "Manage Modules…"
+msgstr "モジュール管理…"
+
+msgid "Tools"
+msgstr "ツール"
+
+msgid "Keyboard Shortcuts"
+msgstr "キーボードショートカット"
+
+msgid "About Spatha Bible"
+msgstr "Spatha 聖書について"
+
+msgid "Light Mode"
+msgstr "ライトモード"
+
+msgid "Dark Mode"
+msgstr "ダークモード"
+
+msgid "AMOLED Mode (Pitch Black)"
+msgstr "AMOLED モード（漆黒）"
+
+msgid "Translation changed to {}"
+msgstr "翻訳を {} に変更しました"
+
+msgid "Right pane translation changed to {}"
+msgstr "右ペインの翻訳を {} に変更しました"
+
+msgid "Search database ready for {}"
+msgstr "{} の検索データベースの準備ができました"
+
+msgid "The book of {} is not available in {}"
+msgstr "{} は {} に含まれていません"
+
+msgid "Passage {} {} unavailable in {}"
+msgstr "箇所 {} {} は {} で利用できません"
+
+msgid "Download More Translations…"
+msgstr "他の翻訳をダウンロード…"
+
+msgid "Select Translation: {}"
+msgstr "翻訳を選択: {}"
+
+msgid "Left Pane Translation: {}"
+msgstr "左ペインの翻訳: {}"
+
+msgid "Right Pane Translation: {}"
+msgstr "右ペインの翻訳: {}"
+
+msgid "Yellow"
+msgstr "黄色"
+
+msgid "Cyan"
+msgstr "シアン"
+
+msgid "Purple"
+msgstr "紫"
+
+msgid "Red"
+msgstr "赤"
+
+msgid "Green"
+msgstr "緑"
+
+msgid "Change bookmark color ({})"
+msgstr "ブックマークの色を変更 ({})"
+
+msgid "Delete bookmark"
+msgstr "ブックマークを削除"
+
+msgid "No Bookmarks Yet"
+msgstr "ブックマークはまだありません"
+
+msgid "Use Ctrl+D to bookmark scripture"
+msgstr "Ctrl+D で聖句をブックマークできます"
+
+msgid "January"
+msgstr "1月"
+
+msgid "February"
+msgstr "2月"
+
+msgid "March"
+msgstr "3月"
+
+msgid "April"
+msgstr "4月"
+
+msgid "May"
+msgstr "5月"
+
+msgid "June"
+msgstr "6月"
+
+msgid "July"
+msgstr "7月"
+
+msgid "August"
+msgstr "8月"
+
+msgid "September"
+msgstr "9月"
+
+msgid "October"
+msgstr "10月"
+
+msgid "November"
+msgstr "11月"
+
+msgid "December"
+msgstr "12月"
+
+msgid "Unknown Date"
+msgstr "日付不明"
+
+msgid "A clean, distraction-free Bible study application for GNOME."
+msgstr "GNOME 向けのシンプルで集中できる聖書研究アプリケーション。"
+
+msgid "Translations and Modules"
+msgstr "翻訳とモジュール"
+
+msgid "Available Bible translations and study modules are sourced from the CrossWire Bible Society and eBible.org repositories and remain the property of their respective copyright holders. Modules are distributed under their respective Public Domain, Creative Commons, or Free-Use licenses as specified in each module's configuration metadata."
+msgstr "利用可能な聖書翻訳とスタディモジュールは CrossWire Bible Society および eBible.org リポジトリから提供されており、それぞれの著作権者に帰属します。モジュールは各モジュールの設定メタデータで指定されたパブリックドメイン、クリエイティブ・コモンズ、または自由利用ライセンスの下で配布されています。"
+
+msgid "Bible Study Application"
+msgstr "聖書研究アプリケーション"
+
+msgid "Read and study the Bible with SWORD modules"
+msgstr "SWORD モジュールで聖書を読み、研究する"
+
+msgid "Clean, distraction-free Bible study for GNOME"
+msgstr "GNOME 向けのシンプルで集中できる聖書研究"
+
+msgid "Jump to passage (e.g. Jn 3:16, Ps 23)..."
+msgstr "箇所へジャンプ (例: ヨハネ 3:16, 詩篇 23)..."
+
+msgid "Old Testament"
+msgstr "旧約聖書"
+
+msgid "Apocrypha / Deuterocanon"
+msgstr "外典 / 第二正典"
+
+msgid "New Testament"
+msgstr "新約聖書"
+
+msgid "Back to Books"
+msgstr "書名一覧に戻る"
+
+msgid "Select Chapter"
+msgstr "章を選択"
+
+msgid "Back to Chapters"
+msgstr "章一覧に戻る"
+
+msgid "Select Verse"
+msgstr "節を選択"
+
+msgid "{} - Select Chapter"
+msgstr "{} - 章を選択"
+
+msgid "{} {} - Select Verse"
+msgstr "{} {} - 節を選択"
+
+msgid "Bold (Ctrl+B)"
+msgstr "太字 (Ctrl+B)"
+
+msgid "Italic (Ctrl+I)"
+msgstr "斜体 (Ctrl+I)"
+
+msgid "Underline (Ctrl+U)"
+msgstr "下線 (Ctrl+U)"
+
+msgid "Strikethrough (Ctrl+Shift+X)"
+msgstr "取り消し線 (Ctrl+Shift+X)"
+
+msgid "Small Text (Ctrl+Shift+< / Ctrl+[)"
+msgstr "小文字 (Ctrl+Shift+< / Ctrl+[)"
+
+msgid "Large Text (Ctrl+Shift+> / Ctrl+])"
+msgstr "大文字 (Ctrl+Shift+> / Ctrl+])"
+
+msgid "All Notes in Chapter"
+msgstr "この章のすべてのノート"
+
+msgid "All Notes in Book"
+msgstr "この書のすべてのノート"
+
+msgid "All Study Notes..."
+msgstr "すべてのスタディノート..."
+
+msgid "Study Notes for {} {}"
+msgstr "{} {} のスタディノート"
+
+msgid "There are no study notes for this chapter"
+msgstr "この章にはスタディノートがありません"
+
+msgid "Select a verse to write a note"
+msgstr "ノートを書くには節を選択してください"
+
+msgid "There are no study notes for this book"
+msgstr "この書にはスタディノートがありません"
+
+msgid "By Book"
+msgstr "書別"
+
+msgid "Books"
+msgstr "書名"
+
+msgid "Chapters"
+msgstr "章"
+
+msgid "Select a Book & Chapter"
+msgstr "書と章を選択"
+
+msgid "Choose a book on the left, then select a chapter to view its study notes."
+msgstr "左側で書を選択し、章を選択してスタディノートを表示します。"
+
+msgid "By Date"
+msgstr "日付順"
+
+msgid "Search"
+msgstr "検索"
+
+msgid "Search study notes or verse references (e.g. faith, Matthew 5, grace)..."
+msgstr "スタディノートや聖句参照を検索 (例: 信仰, マタイ 5, 恵み)..."
+
+msgid "Canonical"
+msgstr "聖書順"
+
+msgid "Order results by Bible book, chapter, and verse"
+msgstr "聖書の書・章・節の順序で結果を並べ替え"
+
+msgid "Order results by date (click again to reverse chronological order)"
+msgstr "日付順で結果を並べ替え（もう一度クリックすると逆順）"
+
+msgid "No Matching Study Notes"
+msgstr "一致するスタディノートがありません"
+
+msgid "Try searching for different words or verse references."
+msgstr "別の単語や聖句参照で検索してみてください。"
+
+msgid "No Study Notes Yet"
+msgstr "スタディノートはまだありません"
+
+msgid "Select a verse in the reader to write your first study note."
+msgstr "リーダーで節を選択して最初のスタディノートを書きましょう。"
+
+msgid "Select a Book"
+msgstr "書を選択"
+
+msgid "Choose a book on the left to view chapters with study notes."
+msgstr "左側で書を選択すると、スタディノートがある章が表示されます。"
+
+msgid "{} Chapters"
+msgstr "{} 章"
+
+msgid "Select a Chapter in {}"
+msgstr "{} の章を選択"
+
+msgid "Choose a chapter from the middle column to view its study notes."
+msgstr "中央の列から章を選択してスタディノートを表示します。"
+
+msgid "Chapter {}"
+msgstr "第 {} 章"
+
+msgid "Your study notes will appear here organized by date."
+msgstr "スタディノートが日付順に整理されてここに表示されます。"
+
+msgid "1 note"
+msgstr "1 件のノート"
+
+msgid "{} notes"
+msgstr "{} 件のノート"
+
+msgid "Jan"
+msgstr "1月"
+
+msgid "Feb"
+msgstr "2月"
+
+msgid "Mar"
+msgstr "3月"
+
+msgid "Apr"
+msgstr "4月"
+
+msgid "Jun"
+msgstr "6月"
+
+msgid "Jul"
+msgstr "7月"
+
+msgid "Aug"
+msgstr "8月"
+
+msgid "Sep"
+msgstr "9月"
+
+msgid "Oct"
+msgstr "10月"
+
+msgid "Nov"
+msgstr "11月"
+
+msgid "Dec"
+msgstr "12月"
+
+msgid "Search Scripture"
+msgstr "聖書を検索"
+
+msgid "Type a word or phrase (e.g. light, beginning, love)..."
+msgstr "単語やフレーズを入力 (例: 光, 初め, 愛)..."
+
+msgid "All Books"
+msgstr "すべての書"
+
+msgid "Filter by Bible book"
+msgstr "聖書の書で絞り込む"
+
+msgid "Search across the entire Bible"
+msgstr "聖書全体を検索"
+
+msgid "Sort by Bible book and verse order"
+msgstr "聖書の書と節の順序で並べ替え"
+
+msgid "Relevance"
+msgstr "関連度順"
+
+msgid "Sort by best match first"
+msgstr "最も一致するものを先頭に並べ替え"
+
+msgid "Search the Bible"
+msgstr "聖書を検索"
+
+msgid "Enter keywords above to search across scripture passages."
+msgstr "上にキーワードを入力して聖書箇所を検索します。"
+
+msgid "Searching scripture…"
+msgstr "聖書を検索中…"
+
+msgid "Show 20 more"
+msgstr "さらに 20 件表示"
+
+msgid "Loading more results…"
+msgstr "さらに結果を読み込み中…"
+
+msgid "No Verses Found"
+msgstr "聖句が見つかりません"
+
+msgid "Try different search terms or check spelling."
+msgstr "別の検索語を試すか、スペルを確認してください。"
+
+msgid "Loading {}…"
+msgstr "{} を読み込み中…"
+
+msgid "Searching for “{}” in {}…"
+msgstr "{} で「{}」を検索中…"
+
+msgid "Searching for “{}”…"
+msgstr "「{}」を検索中…"
+
+msgid "1 verse found"
+msgstr "1 節見つかりました"
+
+msgid "{} verses found"
+msgstr "{} 節見つかりました"
+
+msgid "Related word forms"
+msgstr "関連する語形"
+
+msgid "Similar spellings"
+msgstr "類似したスペル"
+
+msgid "Module Manager"
+msgstr "モジュールマネージャー"
+
+msgid "Installed"
+msgstr "インストール済み"
+
+msgid "Installed Bible Translations"
+msgstr "インストール済みの聖書翻訳"
+
+msgid "Modules currently available on your local system (~/.sword, /usr/share/sword)"
+msgstr "ローカルシステムで現在利用可能なモジュール (~/.sword, /usr/share/sword)"
+
+msgid "Download"
+msgstr "ダウンロード"
+
+msgid "Language"
+msgstr "言語"
+
+msgid "Filter available Bible translations by language"
+msgstr "利用可能な聖書翻訳を言語で絞り込む"
+
+msgid "Search available Bible translations..."
+msgstr "利用可能な聖書翻訳を検索..."
+
+msgid "Available Bible Translations"
+msgstr "利用可能な聖書翻訳"
+
+msgid "Free open-source Bible modules ready to download and install"
+msgstr "ダウンロードしてインストールできる無料のオープンソース聖書モジュール"
+
+msgid "Repositories"
+msgstr "リポジトリ"
+
+msgid "Select SWORD Repository"
+msgstr "SWORD リポジトリを選択"
+
+msgid "Choose which remote repository to browse in the Download tab (default: All Repositories)"
+msgstr "ダウンロードタブで参照するリモートリポジトリを選択（デフォルト: すべてのリポジトリ）"
+
+msgid "All Repositories"
+msgstr "すべてのリポジトリ"
+
+msgid "Search and browse modules across all legal SWORD repositories"
+msgstr "すべての正規 SWORD リポジトリからモジュールを検索・参照"
+
+msgid "{} (v{}) • Language: {}"
+msgstr "{} (v{}) • 言語: {}"
+
+msgid "Uninstall module"
+msgstr "モジュールをアンインストール"
+
+msgid "At least one Bible translation must remain installed"
+msgstr "少なくとも 1 つの聖書翻訳をインストールしたままにする必要があります"
+
+msgid "Bible Translation"
+msgstr "聖書翻訳"
+
+msgid "{} • {} [Repo: {}]"
+msgstr "{} • {} [リポジトリ: {}]"
+
+msgid "Install"
+msgstr "インストール"
+
+msgid "Connecting…"
+msgstr "接続中…"
+
+msgid "Extracting…"
+msgstr "展開中…"
+
+msgid "Processing…"
+msgstr "処理中…"
+
+msgid "Failed - Retry"
+msgstr "失敗 - 再試行"
+
+msgid "Download failed: {}"
+msgstr "ダウンロード失敗: {}"
+
+msgid "Navigation"
+msgstr "ナビゲーション"
+
+msgid "Jump to Passage"
+msgstr "箇所へジャンプ"
+
+msgid "Next Chapter"
+msgstr "次の章"
+
+msgid "Previous Chapter"
+msgstr "前の章"
+
+msgid "View & Panels"
+msgstr "表示とパネル"
+
+msgid "Toggle Library Sidebar"
+msgstr "ライブラリサイドバーの切り替え"
+
+msgid "Toggle Study Notes"
+msgstr "スタディノートの切り替え"
+
+msgid "Bookmark Current Passage"
+msgstr "現在の箇所をブックマーク"
+
+msgid "Increase Font Size"
+msgstr "フォントサイズを拡大"
+
+msgid "Decrease Font Size"
+msgstr "フォントサイズを縮小"
+
+msgid "Study Notes Editor"
+msgstr "スタディノートエディター"
+
+msgid "Bold"
+msgstr "太字"
+
+msgid "Italic"
+msgstr "斜体"
+
+msgid "Underline"
+msgstr "下線"
+
+msgid "Strikethrough"
+msgstr "取り消し線"
+
+msgid "Large Text"
+msgstr "大文字"
+
+msgid "Small Text"
+msgstr "小文字"
+
+msgid "General"
+msgstr "一般"
+
+msgid "Manage Modules"
+msgstr "モジュール管理"
+
+msgid "Quit Application"
+msgstr "アプリケーションを終了"
+
+msgid "Beginning of Genesis"
+msgstr "創世記の最初"
+
+msgid "End of Revelation"
+msgstr "黙示録の最後"
+
+msgid "View Chapter Study Notes"
+msgstr "章のスタディノートを表示"
+
+msgid "Book Not Available in Translation"
+msgstr "この翻訳には含まれていない書です"
+
+msgid "The book <strong>{}</strong> is not included in <strong>{}</strong>."
+msgstr "<strong>{}</strong> は <strong>{}</strong> に含まれていません。"
+
+msgid "This translation does not contain {}. In linked view, select another translation for this pane or unlink panes to read a different book."
+msgstr "この翻訳には {} が含まれていません。連動表示では、このペインに別の翻訳を選択するか、ペインの連動を解除して別の書をお読みください。"
+
+msgid "Passage Unavailable"
+msgstr "箇所を読み込めません"
+
+msgid "Could not load <strong>{} {}</strong> in translation <strong>{}</strong>."
+msgstr "翻訳 <strong>{}</strong> で <strong>{} {}</strong> を読み込めませんでした。"
+
+msgid "This translation is either not installed or does not contain text for this book and chapter. Please select another translation or install a complete module from the Module Manager."
+msgstr "この翻訳がインストールされていないか、この書と章の本文が含まれていません。別の翻訳を選択するか、モジュールマネージャーから完全なモジュールをインストールしてください。"
+

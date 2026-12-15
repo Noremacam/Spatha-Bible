@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/io/github/noremacam/Spatha">
+    <file compressed="true">style.css</file>
+    <file compressed="true">verse-of-the-day.json</file>
+    <file compressed="true" preprocess="xml-stripblanks">ui/window.ui</file>
+    <file compressed="true" preprocess="xml-stripblanks">ui/passage_picker.ui</file>
+    <file compressed="true" preprocess="xml-stripblanks">ui/study_panel.ui</file>
+    <file compressed="true" preprocess="xml-stripblanks">ui/search_dialog.ui</file>
+    <file compressed="true" preprocess="xml-stripblanks">ui/notes_manager_dialog.ui</file>
+    <file compressed="true" preprocess="xml-stripblanks">ui/module_manager.ui</file>
+    <file compressed="true" preprocess="xml-stripblanks">ui/shortcuts.ui</file>
+    <file compressed="true">reader/template.html</file>
+    <file compressed="true">reader/commentary_template.html</file>
+    <file>fonts/AtkinsonHyperlegible/AtkinsonHyperlegible-Regular.woff2</file>
+    <file>fonts/AtkinsonHyperlegible/AtkinsonHyperlegible-Bold.woff2</file>
+    <file>fonts/AtkinsonHyperlegible/AtkinsonHyperlegible-Italic.woff2</file>
+    <file>fonts/AtkinsonHyperlegible/AtkinsonHyperlegible-BoldItalic.woff2</file>
+    <file compressed="true">fonts/AtkinsonHyperlegible/OFL.txt</file>
+    <file compressed="true">fonts/OpenDyslexic-OFL.txt</file>
+    <file>icons/scalable/apps/io.github.noremacam.Spatha.svg</file>
+    <file>icons/scalable/actions/spatha-history-back-symbolic.svg</file>
+    <file>icons/scalable/actions/spatha-history-forward-symbolic.svg</file>
+  </gresource>
+</gresources>

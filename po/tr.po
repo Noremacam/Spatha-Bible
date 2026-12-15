@@ -1,0 +1,713 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: spatha 0.1.0\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Spatha Bible"
+msgstr "Spatha İncil"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "Kenar Çubuğunu Değiştir (F9)"
+
+msgid "Select Bible Translation"
+msgstr "İncil Çevirisi Seç"
+
+msgid "Previous Chapter (Alt+Left)"
+msgstr "Önceki Bölüm (Alt+Sol)"
+
+msgid "Select Scripture Passage (Ctrl+J)"
+msgstr "Kutsal Kitap Pasajı Seç (Ctrl+J)"
+
+msgid "Next Chapter (Alt+Right)"
+msgstr "Sonraki Bölüm (Alt+Sağ)"
+
+msgid "Bookmark Current Passage (Ctrl+D)"
+msgstr "Mevcut Pasaja Yer İşareti Ekle (Ctrl+D)"
+
+msgid "Main Menu"
+msgstr "Ana Menü"
+
+msgid "Decrease Font Size (Ctrl+-)"
+msgstr "Yazı Tipi Boyutunu Küçült (Ctrl+-)"
+
+msgid "Increase Font Size (Ctrl++)"
+msgstr "Yazı Tipi Boyutunu Büyüt (Ctrl++)"
+
+msgid "Toggle Split View"
+msgstr "Bölünmüş Görünümü Değiştir"
+
+msgid "Search Scripture (Ctrl+F)"
+msgstr "Kutsal Kitap'ta Ara (Ctrl+F)"
+
+msgid "Bookmarks"
+msgstr "Yer İşaretleri"
+
+msgid "Color"
+msgstr "Renk"
+
+msgid "Sort bookmarks by color"
+msgstr "Yer işaretlerini renge göre sırala"
+
+msgid "Date ↓"
+msgstr "Tarih ↓"
+
+msgid "Date ↑"
+msgstr "Tarih ↑"
+
+msgid "Sort bookmarks by date (click again to reverse chronological order)"
+msgstr "Yer işaretlerini tarihe göre sırala (kronolojik sırayı tersine çevirmek için tekrar tıklayın)"
+
+msgid "Study Notes"
+msgstr "Çalışma Notları"
+
+msgid "Select Left Pane Translation"
+msgstr "Sol Bölme Çevirisini Seç"
+
+msgid "Decrease Left Pane Font Size"
+msgstr "Sol Bölme Yazı Tipi Boyutunu Küçült"
+
+msgid "Increase Left Pane Font Size"
+msgstr "Sol Bölme Yazı Tipi Boyutunu Büyüt"
+
+msgid "Previous Chapter (Left Pane)"
+msgstr "Önceki Bölüm (Sol Bölme)"
+
+msgid "Select Passage (Left Pane)"
+msgstr "Pasaj Seç (Sol Bölme)"
+
+msgid "Next Chapter (Left Pane)"
+msgstr "Sonraki Bölüm (Sol Bölme)"
+
+msgid "Bookmark Left Pane Passage"
+msgstr "Sol Bölme Pasajına Yer İşareti Ekle"
+
+msgid "Welcome to Spatha Bible"
+msgstr "Spatha İncil'e Hoş Geldiniz"
+
+msgid "Select a Bible module and passage to begin reading."
+msgstr "Okumaya başlamak için bir İncil modülü ve pasaj seçin."
+
+msgid "Select Right Pane Translation"
+msgstr "Sağ Bölme Çevirisini Seç"
+
+msgid "Decrease Right Pane Font Size"
+msgstr "Sağ Bölme Yazı Tipi Boyutunu Küçült"
+
+msgid "Increase Right Pane Font Size"
+msgstr "Sağ Bölme Yazı Tipi Boyutunu Büyüt"
+
+msgid "Link Panes (Synchronize Passages & Verses)"
+msgstr "Bölmeleri Bağla (Pasajları ve Ayetleri Senkronize Et)"
+
+msgid "Previous Chapter (Right Pane)"
+msgstr "Önceki Bölüm (Sağ Bölme)"
+
+msgid "Select Passage (Right Pane)"
+msgstr "Pasaj Seç (Sağ Bölme)"
+
+msgid "Next Chapter (Right Pane)"
+msgstr "Sonraki Bölüm (Sağ Bölme)"
+
+msgid "Bookmark Right Pane Passage"
+msgstr "Sağ Bölme Pasajına Yer İşareti Ekle"
+
+msgid "Copy Verse"
+msgstr "Ayeti Kopyala"
+
+msgid "Bookmark {}"
+msgstr "{} Yer İşareti Ekle"
+
+msgid "Study Notes for {}"
+msgstr "{} İçin Çalışma Notları"
+
+msgid "Bookmark Color"
+msgstr "Yer İşareti Rengi"
+
+msgid "Remove Bookmark"
+msgstr "Yer İşaretini Kaldır"
+
+msgid "Copied {} ({}) to clipboard"
+msgstr "{} ({}) panoya kopyalandı"
+
+msgid "Bookmarked {} ({})"
+msgstr "{} ({}) yer işaretlerine eklendi"
+
+msgid "Removed bookmark for {}"
+msgstr "{} için yer işareti kaldırıldı"
+
+msgid "Indexing search database for {}…"
+msgstr "{} için arama veritabanı dizinleniyor…"
+
+msgid "\"{}\" installed and ready to read"
+msgstr "\"{}\" kuruldu ve okumaya hazır"
+
+msgid "\"{}\" uninstalled. Switched to {}"
+msgstr "\"{}\" kaldırıldı. {} çevirisine geçildi"
+
+msgid "\"{}\" uninstalled"
+msgstr "\"{}\" kaldırıldı"
+
+msgid "Bookmarked {}"
+msgstr "{} yer işaretlerine eklendi"
+
+msgid "System Default"
+msgstr "Sistem Varsayılanı"
+
+msgid "Noto Serif (Serif)"
+msgstr "Noto Serif (Serif)"
+
+msgid "Liberation Serif (Classic)"
+msgstr "Liberation Serif (Klasik)"
+
+msgid "Inter (Sans-Serif)"
+msgstr "Inter (Sans-Serif)"
+
+msgid "Atkinson Hyperlegible (Sans-Serif)"
+msgstr "Atkinson Hyperlegible (Sans-Serif)"
+
+msgid "OpenDyslexic (Dyslexia Friendly)"
+msgstr "OpenDyslexic (Disleksi Dostu)"
+
+msgid "Font"
+msgstr "Yazı Tipi"
+
+msgid "Manage Modules…"
+msgstr "Modülleri Yönet…"
+
+msgid "Tools"
+msgstr "Araçlar"
+
+msgid "Keyboard Shortcuts"
+msgstr "Klavye Kısayolları"
+
+msgid "About Spatha Bible"
+msgstr "Spatha İncil Hakkında"
+
+msgid "Light Mode"
+msgstr "Açık Mod"
+
+msgid "Dark Mode"
+msgstr "Koyu Mod"
+
+msgid "AMOLED Mode (Pitch Black)"
+msgstr "AMOLED Modu (Tam Siyah)"
+
+msgid "Translation changed to {}"
+msgstr "Çeviri {} olarak değiştirildi"
+
+msgid "Right pane translation changed to {}"
+msgstr "Sağ bölme çevirisi {} olarak değiştirildi"
+
+msgid "Search database ready for {}"
+msgstr "{} için arama veritabanı hazır"
+
+msgid "The book of {} is not available in {}"
+msgstr "{} kitabı {} içinde mevcut değil"
+
+msgid "Passage {} {} unavailable in {}"
+msgstr "{} {} pasajı {} içinde mevcut değil"
+
+msgid "Download More Translations…"
+msgstr "Daha Fazla Çeviri İndir…"
+
+msgid "Select Translation: {}"
+msgstr "Çeviri Seç: {}"
+
+msgid "Left Pane Translation: {}"
+msgstr "Sol Bölme Çevirisi: {}"
+
+msgid "Right Pane Translation: {}"
+msgstr "Sağ Bölme Çevirisi: {}"
+
+msgid "Yellow"
+msgstr "Sarı"
+
+msgid "Cyan"
+msgstr "Camgöbeği"
+
+msgid "Purple"
+msgstr "Mor"
+
+msgid "Red"
+msgstr "Kırmızı"
+
+msgid "Green"
+msgstr "Yeşil"
+
+msgid "Change bookmark color ({})"
+msgstr "Yer işareti rengini değiştir ({})"
+
+msgid "Delete bookmark"
+msgstr "Yer işaretini sil"
+
+msgid "No Bookmarks Yet"
+msgstr "Henüz Yer İşareti Yok"
+
+msgid "Use Ctrl+D to bookmark scripture"
+msgstr "Kutsal Kitap'a yer işareti eklemek için Ctrl+D kullanın"
+
+msgid "January"
+msgstr "Ocak"
+
+msgid "February"
+msgstr "Şubat"
+
+msgid "March"
+msgstr "Mart"
+
+msgid "April"
+msgstr "Nisan"
+
+msgid "May"
+msgstr "Mayıs"
+
+msgid "June"
+msgstr "Haziran"
+
+msgid "July"
+msgstr "Temmuz"
+
+msgid "August"
+msgstr "Ağustos"
+
+msgid "September"
+msgstr "Eylül"
+
+msgid "October"
+msgstr "Ekim"
+
+msgid "November"
+msgstr "Kasım"
+
+msgid "December"
+msgstr "Aralık"
+
+msgid "Unknown Date"
+msgstr "Bilinmeyen Tarih"
+
+msgid "A clean, distraction-free Bible study application for GNOME."
+msgstr "GNOME için sade, dikkat dağıtmayan bir İncil çalışma uygulaması."
+
+msgid "Translations and Modules"
+msgstr "Çeviriler ve Modüller"
+
+msgid "Available Bible translations and study modules are sourced from the CrossWire Bible Society and eBible.org repositories and remain the property of their respective copyright holders. Modules are distributed under their respective Public Domain, Creative Commons, or Free-Use licenses as specified in each module's configuration metadata."
+msgstr "Mevcut İncil çevirileri ve çalışma modülleri CrossWire Bible Society ve eBible.org depolarından sağlanmaktadır ve ilgili telif hakkı sahiplerinin mülkiyetindedir. Modüller, her modülün yapılandırma meta verilerinde belirtilen Kamu Malı, Creative Commons veya Serbest Kullanım lisansları altında dağıtılmaktadır."
+
+msgid "Bible Study Application"
+msgstr "İncil Çalışma Uygulaması"
+
+msgid "Read and study the Bible with SWORD modules"
+msgstr "SWORD modülleriyle İncil'i okuyun ve çalışın"
+
+msgid "Clean, distraction-free Bible study for GNOME"
+msgstr "GNOME için sade, dikkat dağıtmayan İncil çalışması"
+
+msgid "Jump to passage (e.g. Jn 3:16, Ps 23)..."
+msgstr "Pasaja git (örn. Yu 3:16, Mez 23)..."
+
+msgid "Old Testament"
+msgstr "Eski Antlaşma"
+
+msgid "Apocrypha / Deuterocanon"
+msgstr "Apokrif / Deuterokanonik"
+
+msgid "New Testament"
+msgstr "Yeni Antlaşma"
+
+msgid "Back to Books"
+msgstr "Kitaplara Dön"
+
+msgid "Select Chapter"
+msgstr "Bölüm Seç"
+
+msgid "Back to Chapters"
+msgstr "Bölümlere Dön"
+
+msgid "Select Verse"
+msgstr "Ayet Seç"
+
+msgid "{} - Select Chapter"
+msgstr "{} - Bölüm Seç"
+
+msgid "{} {} - Select Verse"
+msgstr "{} {} - Ayet Seç"
+
+msgid "Bold (Ctrl+B)"
+msgstr "Kalın (Ctrl+B)"
+
+msgid "Italic (Ctrl+I)"
+msgstr "İtalik (Ctrl+I)"
+
+msgid "Underline (Ctrl+U)"
+msgstr "Altı Çizili (Ctrl+U)"
+
+msgid "Strikethrough (Ctrl+Shift+X)"
+msgstr "Üstü Çizili (Ctrl+Shift+X)"
+
+msgid "Small Text (Ctrl+Shift+< / Ctrl+[)"
+msgstr "Küçük Metin (Ctrl+Shift+< / Ctrl+[)"
+
+msgid "Large Text (Ctrl+Shift+> / Ctrl+])"
+msgstr "Büyük Metin (Ctrl+Shift+> / Ctrl+])"
+
+msgid "All Notes in Chapter"
+msgstr "Bölümdeki Tüm Notlar"
+
+msgid "All Notes in Book"
+msgstr "Kitaptaki Tüm Notlar"
+
+msgid "All Study Notes..."
+msgstr "Tüm Çalışma Notları..."
+
+msgid "Study Notes for {} {}"
+msgstr "{} {} İçin Çalışma Notları"
+
+msgid "There are no study notes for this chapter"
+msgstr "Bu bölüm için çalışma notu yok"
+
+msgid "Select a verse to write a note"
+msgstr "Not yazmak için bir ayet seçin"
+
+msgid "There are no study notes for this book"
+msgstr "Bu kitap için çalışma notu yok"
+
+msgid "By Book"
+msgstr "Kitaba Göre"
+
+msgid "Books"
+msgstr "Kitaplar"
+
+msgid "Chapters"
+msgstr "Bölümler"
+
+msgid "Select a Book & Chapter"
+msgstr "Bir Kitap ve Bölüm Seçin"
+
+msgid "Choose a book on the left, then select a chapter to view its study notes."
+msgstr "Soldan bir kitap seçin, ardından çalışma notlarını görüntülemek için bir bölüm seçin."
+
+msgid "By Date"
+msgstr "Tarihe Göre"
+
+msgid "Search"
+msgstr "Ara"
+
+msgid "Search study notes or verse references (e.g. faith, Matthew 5, grace)..."
+msgstr "Çalışma notlarını veya ayet referanslarını arayın (örn. iman, Matta 5, lütuf)..."
+
+msgid "Canonical"
+msgstr "Kanonik"
+
+msgid "Order results by Bible book, chapter, and verse"
+msgstr "Sonuçları İncil kitabı, bölüm ve ayet sırasına göre sırala"
+
+msgid "Order results by date (click again to reverse chronological order)"
+msgstr "Sonuçları tarihe göre sırala (kronolojik sırayı tersine çevirmek için tekrar tıklayın)"
+
+msgid "No Matching Study Notes"
+msgstr "Eşleşen Çalışma Notu Yok"
+
+msgid "Try searching for different words or verse references."
+msgstr "Farklı kelimeler veya ayet referansları aramayı deneyin."
+
+msgid "No Study Notes Yet"
+msgstr "Henüz Çalışma Notu Yok"
+
+msgid "Select a verse in the reader to write your first study note."
+msgstr "İlk çalışma notunuzu yazmak için okuyucuda bir ayet seçin."
+
+msgid "Select a Book"
+msgstr "Bir Kitap Seçin"
+
+msgid "Choose a book on the left to view chapters with study notes."
+msgstr "Çalışma notları olan bölümleri görmek için soldan bir kitap seçin."
+
+msgid "{} Chapters"
+msgstr "{} Bölüm"
+
+msgid "Select a Chapter in {}"
+msgstr "{} İçinde Bir Bölüm Seçin"
+
+msgid "Choose a chapter from the middle column to view its study notes."
+msgstr "Çalışma notlarını görmek için orta sütundan bir bölüm seçin."
+
+msgid "Chapter {}"
+msgstr "Bölüm {}"
+
+msgid "Your study notes will appear here organized by date."
+msgstr "Çalışma notlarınız burada tarihe göre düzenlenmiş olarak görünecektir."
+
+msgid "1 note"
+msgstr "1 not"
+
+msgid "{} notes"
+msgstr "{} not"
+
+msgid "Jan"
+msgstr "Oca"
+
+msgid "Feb"
+msgstr "Şub"
+
+msgid "Mar"
+msgstr "Mar"
+
+msgid "Apr"
+msgstr "Nis"
+
+msgid "Jun"
+msgstr "Haz"
+
+msgid "Jul"
+msgstr "Tem"
+
+msgid "Aug"
+msgstr "Ağu"
+
+msgid "Sep"
+msgstr "Eyl"
+
+msgid "Oct"
+msgstr "Eki"
+
+msgid "Nov"
+msgstr "Kas"
+
+msgid "Dec"
+msgstr "Ara"
+
+msgid "Search Scripture"
+msgstr "Kutsal Kitap'ta Ara"
+
+msgid "Type a word or phrase (e.g. light, beginning, love)..."
+msgstr "Bir kelime veya ifade yazın (örn. ışık, başlangıç, sevgi)..."
+
+msgid "All Books"
+msgstr "Tüm Kitaplar"
+
+msgid "Filter by Bible book"
+msgstr "İncil kitabına göre filtrele"
+
+msgid "Search across the entire Bible"
+msgstr "Tüm İncil'de ara"
+
+msgid "Sort by Bible book and verse order"
+msgstr "İncil kitabı ve ayet sırasına göre sırala"
+
+msgid "Relevance"
+msgstr "İlgi Düzeyi"
+
+msgid "Sort by best match first"
+msgstr "Önce en iyi eşleşmeye göre sırala"
+
+msgid "Search the Bible"
+msgstr "İncil'de Ara"
+
+msgid "Enter keywords above to search across scripture passages."
+msgstr "Kutsal Kitap pasajlarında arama yapmak için yukarıya anahtar kelimeler girin."
+
+msgid "Searching scripture…"
+msgstr "Kutsal Kitap aranıyor…"
+
+msgid "Show 20 more"
+msgstr "20 tane daha göster"
+
+msgid "Loading more results…"
+msgstr "Daha fazla sonuç yükleniyor…"
+
+msgid "No Verses Found"
+msgstr "Ayet Bulunamadı"
+
+msgid "Try different search terms or check spelling."
+msgstr "Farklı arama terimleri deneyin veya yazımı kontrol edin."
+
+msgid "Loading {}…"
+msgstr "{} yükleniyor…"
+
+msgid "Searching for “{}” in {}…"
+msgstr "{} içinde “{}” aranıyor…"
+
+msgid "Searching for “{}”…"
+msgstr "“{}” aranıyor…"
+
+msgid "1 verse found"
+msgstr "1 ayet bulundu"
+
+msgid "{} verses found"
+msgstr "{} ayet bulundu"
+
+msgid "Related word forms"
+msgstr "İlgili kelime biçimleri"
+
+msgid "Similar spellings"
+msgstr "Benzer yazımlar"
+
+msgid "Module Manager"
+msgstr "Modül Yöneticisi"
+
+msgid "Installed"
+msgstr "Kurulu"
+
+msgid "Installed Bible Translations"
+msgstr "Kurulu İncil Çevirileri"
+
+msgid "Modules currently available on your local system (~/.sword, /usr/share/sword)"
+msgstr "Yerel sisteminizde mevcut olan modüller (~/.sword, /usr/share/sword)"
+
+msgid "Download"
+msgstr "İndir"
+
+msgid "Language"
+msgstr "Dil"
+
+msgid "Filter available Bible translations by language"
+msgstr "Mevcut İncil çevirilerini dile göre filtrele"
+
+msgid "Search available Bible translations..."
+msgstr "Mevcut İncil çevirilerini ara..."
+
+msgid "Available Bible Translations"
+msgstr "Mevcut İncil Çevirileri"
+
+msgid "Free open-source Bible modules ready to download and install"
+msgstr "İndirilmeye ve kurulmaya hazır ücretsiz açık kaynaklı İncil modülleri"
+
+msgid "Repositories"
+msgstr "Depolar"
+
+msgid "Select SWORD Repository"
+msgstr "SWORD Deposu Seç"
+
+msgid "Choose which remote repository to browse in the Download tab (default: All Repositories)"
+msgstr "İndir sekmesinde hangi uzak depoya göz atılacağını seçin (varsayılan: Tüm Depolar)"
+
+msgid "All Repositories"
+msgstr "Tüm Depolar"
+
+msgid "Search and browse modules across all legal SWORD repositories"
+msgstr "Tüm yasal SWORD depolarındaki modülleri arayın ve göz atın"
+
+msgid "{} (v{}) • Language: {}"
+msgstr "{} (v{}) • Dil: {}"
+
+msgid "Uninstall module"
+msgstr "Modülü kaldır"
+
+msgid "At least one Bible translation must remain installed"
+msgstr "En az bir İncil çevirisi kurulu kalmalıdır"
+
+msgid "Bible Translation"
+msgstr "İncil Çevirisi"
+
+msgid "{} • {} [Repo: {}]"
+msgstr "{} • {} [Depo: {}]"
+
+msgid "Install"
+msgstr "Kur"
+
+msgid "Connecting…"
+msgstr "Bağlanıyor…"
+
+msgid "Extracting…"
+msgstr "Çıkarılıyor…"
+
+msgid "Processing…"
+msgstr "İşleniyor…"
+
+msgid "Failed - Retry"
+msgstr "Başarısız - Yeniden Dene"
+
+msgid "Download failed: {}"
+msgstr "İndirme başarısız: {}"
+
+msgid "Navigation"
+msgstr "Gezinme"
+
+msgid "Jump to Passage"
+msgstr "Pasaja Git"
+
+msgid "Next Chapter"
+msgstr "Sonraki Bölüm"
+
+msgid "Previous Chapter"
+msgstr "Önceki Bölüm"
+
+msgid "View & Panels"
+msgstr "Görünüm ve Paneller"
+
+msgid "Toggle Library Sidebar"
+msgstr "Kitaplık Kenar Çubuğunu Değiştir"
+
+msgid "Toggle Study Notes"
+msgstr "Çalışma Notlarını Değiştir"
+
+msgid "Bookmark Current Passage"
+msgstr "Mevcut Pasaja Yer İşareti Ekle"
+
+msgid "Increase Font Size"
+msgstr "Yazı Tipi Boyutunu Büyüt"
+
+msgid "Decrease Font Size"
+msgstr "Yazı Tipi Boyutunu Küçült"
+
+msgid "Study Notes Editor"
+msgstr "Çalışma Notları Düzenleyicisi"
+
+msgid "Bold"
+msgstr "Kalın"
+
+msgid "Italic"
+msgstr "İtalik"
+
+msgid "Underline"
+msgstr "Altı Çizili"
+
+msgid "Strikethrough"
+msgstr "Üstü Çizili"
+
+msgid "Large Text"
+msgstr "Büyük Metin"
+
+msgid "Small Text"
+msgstr "Küçük Metin"
+
+msgid "General"
+msgstr "Genel"
+
+msgid "Manage Modules"
+msgstr "Modülleri Yönet"
+
+msgid "Quit Application"
+msgstr "Uygulamadan Çık"
+
+msgid "Beginning of Genesis"
+msgstr "Yaratılış'ın Başlangıcı"
+
+msgid "End of Revelation"
+msgstr "Vahiy'in Sonu"
+
+msgid "View Chapter Study Notes"
+msgstr "Bölüm Çalışma Notlarını Görüntüle"
+
+msgid "Book Not Available in Translation"
+msgstr "Kitap Bu Çeviride Mevcut Değil"
+
+msgid "The book <strong>{}</strong> is not included in <strong>{}</strong>."
+msgstr "<strong>{}</strong> kitabı <strong>{}</strong> içinde yer almıyor."
+
+msgid "This translation does not contain {}. In linked view, select another translation for this pane or unlink panes to read a different book."
+msgstr "Bu çeviri {} kitabını içermiyor. Bağlı görünümde bu bölme için başka bir çeviri seçin veya farklı bir kitap okumak için bölmelerin bağlantısını kaldırın."
+
+msgid "Passage Unavailable"
+msgstr "Pasaj Mevcut Değil"
+
+msgid "Could not load <strong>{} {}</strong> in translation <strong>{}</strong>."
+msgstr "<strong>{}</strong> çevirisinde <strong>{} {}</strong> yüklenemedi."
+
+msgid "This translation is either not installed or does not contain text for this book and chapter. Please select another translation or install a complete module from the Module Manager."
+msgstr "Bu çeviri ya kurulu değil ya da bu kitap ve bölüm için metin içermiyor. Lütfen başka bir çeviri seçin veya Modül Yöneticisinden eksiksiz bir modül kurun."
+

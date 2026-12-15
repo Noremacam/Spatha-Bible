@@ -1,0 +1,1488 @@
+//! Remote SWORD repository access (CrossWire): catalog fetching, module
+//! package download with progress reporting, and extraction.
+
+use gio::prelude::*;
+use soup::prelude::*;
+use std::collections::BTreeSet;
+use std::io::Read;
+use std::path::{Path, PathBuf};
+
+use super::module::ModuleType;
+
+pub const CROSSWIRE_NAME: &str = "CrossWire";
+pub const CROSSWIRE_BASE: &str = "https://crosswire.org/ftpmirror/pub/sword";
+
+#[derive(Debug, Clone)]
+pub struct RepositorySource {
+    pub id: &'static str,
+    pub name: &'static str,
+    pub subtitle: &'static str,
+    pub catalog_url: &'static str,
+    pub package_base_url: &'static str,
+}
+
+impl RepositorySource {
+    pub fn package_url_for(&self, module_name: &str) -> String {
+        format!("{}/{}.zip", self.package_base_url.trim_end_matches('/'), module_name)
+    }
+}
+
+pub const REPOSITORY_SOURCES: &[RepositorySource] = &[
+    RepositorySource {
+        id: "crosswire",
+        name: CROSSWIRE_NAME,
+        subtitle: "crosswire.org/ftpmirror/pub/sword/raw (Main Repository)",
+        catalog_url: "https://crosswire.org/ftpmirror/pub/sword/raw/mods.d.tar.gz",
+        package_base_url: "https://crosswire.org/ftpmirror/pub/sword/packages/rawzip",
+    },
+    RepositorySource {
+        id: "lockman",
+        name: "Lockman Foundation",
+        subtitle: "crosswire.org/ftpmirror/pub/sword/lockmanraw (NASB, NASB 1995, LBLA, NBLA)",
+        catalog_url: "https://crosswire.org/ftpmirror/pub/sword/lockmanraw/mods.d.tar.gz",
+        package_base_url: "https://crosswire.org/ftpmirror/pub/sword/lockmanraw/packages",
+    },
+    RepositorySource {
+        id: "ebible",
+        name: "eBible.org",
+        subtitle: "ebible.org/sword (1,500+ Global Translations)",
+        catalog_url: "https://ebible.org/sword/mods.d.tar.gz",
+        package_base_url: "https://ebible.org/sword/zip",
+    },
+    RepositorySource {
+        id: "bible_org",
+        name: "Bible.org",
+        subtitle: "crosswire.org/ftpmirror/pub/bible.org/sword (NET Bible & Study Notes)",
+        catalog_url: "https://crosswire.org/ftpmirror/pub/bible.org/sword/mods.d.tar.gz",
+        package_base_url: "https://crosswire.org/ftpmirror/pub/bible.org/sword/packages",
+    },
+    RepositorySource {
+        id: "wycliffe",
+        name: "CrossWire Wycliffe",
+        subtitle: "crosswire.org/ftpmirror/pub/sword/wyclifferaw (Wycliffe Translations)",
+        catalog_url: "https://crosswire.org/ftpmirror/pub/sword/wyclifferaw/mods.d.tar.gz",
+        package_base_url: "https://crosswire.org/ftpmirror/pub/sword/wycliffepackages/rawzip",
+    },
+    RepositorySource {
+        id: "dbg",
+        name: "German Bible Society (DBG)",
+        subtitle: "crosswire.org/ftpmirror/pub/sword/dbgraw (Scholarly & German Texts)",
+        catalog_url: "https://crosswire.org/ftpmirror/pub/sword/dbgraw/mods.d.tar.gz",
+        package_base_url: "https://crosswire.org/ftpmirror/pub/sword/dbgraw/packages",
+    },
+    RepositorySource {
+        id: "crosswire_beta",
+        name: "CrossWire Beta",
+        subtitle: "crosswire.org/ftpmirror/pub/sword/betaraw (Pre-Release & Testing Modules)",
+        catalog_url: "https://crosswire.org/ftpmirror/pub/sword/betaraw/mods.d.tar.gz",
+        package_base_url: "https://crosswire.org/ftpmirror/pub/sword/betapackages/rawzip",
+    },
+    RepositorySource {
+        id: "ibt",
+        name: "Institute for Bible Translation (IBT)",
+        subtitle: "ibt.org.ru/sword (Languages of Eastern Europe & Central Asia)",
+        catalog_url: "https://ibt.org.ru/sword/mods.d.tar.gz",
+        package_base_url: "https://ibt.org.ru/sword/packages/rawzip",
+    },
+];
+
+pub fn find_repository_source(repo_name_or_id: &str) -> Option<&'static RepositorySource> {
+    REPOSITORY_SOURCES.iter().find(|r| {
+        r.id.eq_ignore_ascii_case(repo_name_or_id) || r.name.eq_ignore_ascii_case(repo_name_or_id)
+    })
+}
+
+#[derive(Debug, Clone)]
+pub struct RemoteModule {
+    pub name: String,
+    pub description: String,
+    pub module_type: ModuleType,
+    pub language: String,
+    pub version: String,
+    pub install_size: Option<u64>,
+    pub repository: String,
+    pub is_locked: bool,
+    pub unlock_info: Option<String>,
+}
+
+impl RemoteModule {
+    pub fn package_url(&self) -> String {
+        if let Some(source) = find_repository_source(&self.repository) {
+            source.package_url_for(&self.name)
+        } else {
+            format!("{}/packages/rawzip/{}.zip", CROSSWIRE_BASE, self.name)
+        }
+    }
+}
+
+/// Maps a SWORD `ModDrv` value to our module category.
+pub fn module_type_from_driver(driver: &str) -> Option<ModuleType> {
+    match driver {
+        "RawText" | "zText" | "RawText4" | "zText4" => Some(ModuleType::Bible),
+        "RawCom" | "zCom" | "RawCom4" | "zCom4" | "HREFCom" | "RawFiles" => Some(ModuleType::Commentary),
+        "RawLD" | "zLD" | "RawLD4" => Some(ModuleType::LexiconDict),
+        "RawGenBook" | "GenBook" => Some(ModuleType::GenBook),
+        _ => None,
+    }
+}
+
+pub const MAX_PACKAGE_DOWNLOAD_SIZE: u64 = 100 * 1024 * 1024; // 100 MB max .zip download
+pub const MAX_CATALOG_DOWNLOAD_SIZE: u64 = 15 * 1024 * 1024; // 15 MB max catalog archive download
+pub const MAX_ZIP_ENTRIES: usize = 500;
+pub const MAX_SINGLE_FILE_SIZE: u64 = 50 * 1024 * 1024; // 50 MB
+pub const MAX_TOTAL_UNCOMPRESSED_SIZE: u64 = 150 * 1024 * 1024; // 150 MB
+
+pub const MAX_CATALOG_ENTRIES: usize = 3_000;
+pub const MAX_CONF_ENTRY_SIZE: u64 = 256 * 1024; // 256 KB max for a single .conf
+pub const MAX_CATALOG_UNCOMPRESSED_TOTAL: u64 = 25 * 1024 * 1024; // 25 MB max total
+
+/// Strict whitelist of permissible file extensions in SWORD module packages.
+const ALLOWED_SWORD_EXTENSIONS: &[&str] = &[
+    // SWORD module config, versification & annotations
+    "conf", "v11", "ver", "ann",
+    // Compressed verse/commentary triplets: book (bz*), chapter (cz*), verse (vz*)
+    "bzs", "bzv", "bzz",
+    "czs", "czv", "czz",
+    "vzs", "vzv", "vzz",
+    // Raw verse/commentary/lexicon/genbook storage & index files
+    "dat", "idx", "nt", "ot", "vss", "swd", "bdt", "zdt", "zdx",
+    // Documentation, markup & bundled commentary assets
+    "txt", "md", "css", "xml", "osis", "thml", "imp", "htm", "html", "xhtml",
+    "png", "jpg", "jpeg", "gif", "webp", "bmp", "ico",
+];
+
+/// Validates that a relative file path inside a SWORD package archive has either a
+/// permitted SWORD extension or an allowed extensionless SWORD data/doc filename.
+fn is_allowed_sword_package_entry(rel: &Path) -> bool {
+    match rel.extension().and_then(|e| e.to_str()) {
+        Some(ext) => {
+            let ext_lower = ext.to_ascii_lowercase();
+            ALLOWED_SWORD_EXTENSIONS.contains(&ext_lower.as_str())
+        }
+        None => {
+            let name_lower = rel
+                .file_name()
+                .and_then(|n| n.to_str())
+                .unwrap_or("")
+                .to_ascii_lowercase();
+            matches!(
+                name_lower.as_str(),
+                "ot" | "nt"
+                    | "append"
+                    | "readme"
+                    | "install"
+                    | "license"
+                    | "copying"
+                    | "authors"
+                    | "changelog"
+            ) || (!name_lower.is_empty() && name_lower.bytes().all(|b| b.is_ascii_digit()))
+        }
+    }
+}
+
+/// Validates that a SWORD module name contains only safe ASCII characters
+/// and cannot be used for path traversal, control injection, or filesystem escapes.
+pub fn is_valid_sword_module_name(name: &str) -> bool {
+    let trimmed = name.trim();
+    if trimmed.is_empty() || trimmed.len() > 64 {
+        return false;
+    }
+    let first = trimmed.chars().next().unwrap();
+    if !first.is_ascii_alphanumeric() {
+        return false;
+    }
+    trimmed.chars().all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-' || c == '.')
+        && !trimmed.contains("..")
+}
+
+/// Sanitizes plain text from external repositories, stripping control characters and limiting length.
+fn sanitize_metadata_text(text: &str, max_len: usize) -> String {
+    let cleaned: String = text
+        .chars()
+        .filter(|&c| c == ' ' || (!c.is_control() && c != '\0'))
+        .take(max_len)
+        .collect();
+    cleaned.trim().to_string()
+}
+
+/// Parses a SWORD `.conf` file into `(section_name, Vec<(key, value)>)`,
+/// stripping UTF-8 BOMs and joining trailing `\` line continuations.
+pub(crate) fn parse_conf_entries(content: &str) -> (String, Vec<(String, String)>) {
+    let mut section_name = String::new();
+    let mut entries: Vec<(String, String)> = Vec::new();
+    let mut lines = content.lines().peekable();
+
+    while let Some(raw_line) = lines.next() {
+        let mut line = raw_line.trim().trim_start_matches('\u{FEFF}').to_string();
+        if line.is_empty() || line.starts_with('#') {
+            continue;
+        }
+        while line.ends_with('\\') {
+            line.pop();
+            if let Some(next_raw) = lines.next() {
+                let next_trimmed = next_raw.trim();
+                if !line.ends_with(' ') && !line.is_empty() && !next_trimmed.is_empty() {
+                    line.push(' ');
+                }
+                line.push_str(next_trimmed);
+            } else {
+                break;
+            }
+        }
+
+        if section_name.is_empty() && line.starts_with('[') && line.ends_with(']') {
+            section_name = line[1..line.len() - 1].trim().to_string();
+        } else if let Some((k, v)) = line.split_once('=') {
+            entries.push((k.trim().to_string(), v.trim().to_string()));
+        }
+    }
+
+    (section_name, entries)
+}
+
+/// Extracts unlock instructions / purchase link from `UnlockInfo`, `UnlockURL`, or an explicit
+/// `**** ... LOCKED/UNLOCK ... ****` header banner inside `About` when `is_encrypted` is true.
+/// General `About` descriptions/endorsements (which may contain unrelated links) are never returned.
+pub(crate) fn extract_unlock_info(
+    unlock_info: Option<&str>,
+    unlock_url: Option<&str>,
+    about: Option<&str>,
+    is_encrypted: bool,
+) -> Option<String> {
+    let candidate = unlock_info
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .map(str::to_string)
+        .or_else(|| {
+            unlock_url
+                .map(str::trim)
+                .filter(|s| !s.is_empty())
+                .map(str::to_string)
+        })
+        .or_else(|| {
+            if !is_encrypted {
+                return None;
+            }
+            let raw_about = about.map(str::trim).filter(|s| !s.is_empty())?;
+            let after_open = raw_about.strip_prefix("****")?;
+            let trimmed_open = after_open.trim_start_matches('*');
+            let close_idx = trimmed_open.find("****")?;
+            let banner = trimmed_open[..close_idx].trim();
+            let upper = banner.to_ascii_uppercase();
+            if banner.is_empty() || !(upper.contains("UNLOCK") || upper.contains("LOCKED")) {
+                return None;
+            }
+            Some(banner.to_string())
+        })?;
+
+    let sanitized = sanitize_metadata_text(&candidate, 512);
+    if sanitized.is_empty() {
+        None
+    } else {
+        Some(sanitized)
+    }
+}
+
+/// Parses a SWORD `.conf` file body into a catalog entry with strict field validation.
+#[cfg(test)]
+pub fn parse_remote_conf(content: &str) -> Option<RemoteModule> {
+    parse_remote_conf_for_repo(content, CROSSWIRE_NAME)
+}
+
+/// Parses a SWORD `.conf` file body into a catalog entry tagged with the given `repo_name`.
+pub fn parse_remote_conf_for_repo(content: &str, repo_name: &str) -> Option<RemoteModule> {
+    let (name, entries) = parse_conf_entries(content);
+    let mut description = String::new();
+    let mut driver = String::new();
+    let mut lang = String::from("en");
+    let mut version = String::from("1.0");
+    let mut install_size = None;
+    let mut has_cipher_key = false;
+    let mut cipher_key = String::new();
+    let mut unlock_info_raw: Option<String> = None;
+    let mut unlock_url_raw: Option<String> = None;
+    let mut about_raw: Option<String> = None;
+
+    for (k, v) in entries {
+        let v = v.trim();
+        match k.to_ascii_lowercase().as_str() {
+            "description" => description = sanitize_metadata_text(v, 300),
+            "moddrv" => driver = sanitize_metadata_text(v, 32),
+            "lang" => lang = sanitize_metadata_text(v, 16),
+            "version" => version = sanitize_metadata_text(v, 32),
+            "installsize" => install_size = v.parse::<u64>().ok().filter(|&s| s <= MAX_PACKAGE_DOWNLOAD_SIZE * 2),
+            "cipherkey" => {
+                has_cipher_key = true;
+                cipher_key = v.to_string();
+            }
+            "unlockinfo" => unlock_info_raw = Some(v.to_string()),
+            "unlockurl" => unlock_url_raw = Some(v.to_string()),
+            "about" => about_raw = Some(v.to_string()),
+            _ => {}
+        }
+    }
+
+    if !is_valid_sword_module_name(&name) {
+        return None;
+    }
+
+    let is_locked = has_cipher_key && cipher_key.trim().is_empty();
+    let unlock_info = extract_unlock_info(
+        unlock_info_raw.as_deref(),
+        unlock_url_raw.as_deref(),
+        about_raw.as_deref(),
+        is_locked,
+    );
+
+    Some(RemoteModule {
+        name,
+        description,
+        module_type: module_type_from_driver(&driver)?,
+        language: if lang.is_empty() { "en".to_string() } else { lang },
+        version: if version.is_empty() { "1.0".to_string() } else { version },
+        install_size,
+        repository: repo_name.to_string(),
+        is_locked,
+        unlock_info,
+    })
+}
+
+/// Parses the repository's `mods.d.tar.gz` catalog with bounds checking to resist decompression bombs.
+#[cfg(test)]
+pub fn parse_catalog_tar_gz(bytes: &[u8]) -> Result<Vec<RemoteModule>, String> {
+    parse_catalog_tar_gz_for_repo(bytes, CROSSWIRE_NAME)
+}
+
+/// Parses a repository's `mods.d.tar.gz` catalog and tags each entry with `repo_name`.
+pub fn parse_catalog_tar_gz_for_repo(bytes: &[u8], repo_name: &str) -> Result<Vec<RemoteModule>, String> {
+    if bytes.len() as u64 > MAX_CATALOG_DOWNLOAD_SIZE {
+        return Err("Catalog archive exceeds maximum download size limit".to_string());
+    }
+
+    let gz = flate2::read::GzDecoder::new(bytes);
+    let mut archive = tar::Archive::new(gz);
+    let mut modules = Vec::new();
+    let mut total_uncompressed: u64 = 0;
+    let mut entry_count: usize = 0;
+
+    let entries = archive.entries().map_err(|e| format!("Invalid catalog archive: {}", e))?;
+    for entry in entries {
+        entry_count += 1;
+        if entry_count > MAX_CATALOG_ENTRIES {
+            return Err("Catalog archive exceeds maximum entry count limit".to_string());
+        }
+
+        let mut entry = entry.map_err(|e| format!("Invalid catalog entry: {}", e))?;
+
+        // Reject non-regular files (symlinks, hardlinks, devices)
+        if !entry.header().entry_type().is_file() {
+            continue;
+        }
+
+        let size = entry.header().size().unwrap_or(0);
+        if size > MAX_CONF_ENTRY_SIZE {
+            continue; // Skip abnormally large .conf files
+        }
+
+        let path = match entry.path() {
+            Ok(p) => p.to_path_buf(),
+            Err(_) => continue,
+        };
+
+        // Path validation: must be mods.d/*.conf without directory traversal
+        let path_str = path.to_string_lossy();
+        if path_str.contains("..") || path_str.contains('\0') {
+            continue;
+        }
+        let is_conf = path.starts_with("mods.d")
+            && path.extension().map_or(false, |ext| ext.eq_ignore_ascii_case("conf"));
+        if !is_conf {
+            continue;
+        }
+
+        let mut raw = Vec::new();
+        if std::io::Read::take(&mut entry, MAX_CONF_ENTRY_SIZE + 1).read_to_end(&mut raw).is_err() {
+            continue;
+        }
+        if raw.len() as u64 > MAX_CONF_ENTRY_SIZE {
+            continue;
+        }
+
+        total_uncompressed += raw.len() as u64;
+        if total_uncompressed > MAX_CATALOG_UNCOMPRESSED_TOTAL {
+            return Err("Catalog archive uncompressed size exceeds security threshold".to_string());
+        }
+
+        let content = super::bible_db::decode_sword_bytes(&raw);
+        if let Some(m) = parse_remote_conf_for_repo(&content, repo_name) {
+            modules.push(m);
+        }
+    }
+
+    modules.sort_by(|a, b| a.name.to_lowercase().cmp(&b.name.to_lowercase()));
+    Ok(modules)
+}
+
+/// Merges curated placeholder modules with the official remote server catalog.
+/// Any curated module that does not actually exist on the server is discarded at runtime,
+/// while modules that do exist retain curated priority with official server metadata.
+pub fn merge_remote_catalog(
+    curated: Vec<RemoteModule>,
+    server_mods: Vec<RemoteModule>,
+) -> Vec<RemoteModule> {
+    let mut server_map: std::collections::HashMap<String, RemoteModule> = std::collections::HashMap::new();
+    for m in server_mods {
+        let key = m.name.to_ascii_lowercase();
+        server_map.entry(key).or_insert(m);
+    }
+
+    let mut combined: Vec<RemoteModule> = Vec::new();
+    for c in curated {
+        let key = c.name.to_ascii_lowercase();
+        if let Some(server_mod) = server_map.remove(&key) {
+            combined.push(server_mod);
+        }
+    }
+
+    let mut remaining: Vec<RemoteModule> = server_map.into_values().collect();
+    remaining.sort_by(|a, b| a.name.to_ascii_lowercase().cmp(&b.name.to_ascii_lowercase()));
+    combined.extend(remaining);
+
+    combined
+}
+
+/// Extracts a SWORD module package (.zip) into a SWORD data directory with sandboxing:
+/// - Rejects zip bombs (limits entry count, individual file size, and total uncompressed bytes).
+/// - Rejects path traversal (Zip Slip: rejects `..`, absolute paths, symlinks, and files outside mods.d/ or modules/).
+/// - Rejects prohibited file types and executable permissions.
+/// - Unpacks into a temporary staging folder and only commits files atomically upon complete verification.
+pub fn extract_module_zip(bytes: &[u8], dest: &Path) -> Result<Option<PathBuf>, String> {
+    if bytes.len() as u64 > MAX_PACKAGE_DOWNLOAD_SIZE {
+        return Err(format!(
+            "Security violation: Package size ({} bytes) exceeds limit ({} MB)",
+            bytes.len(),
+            MAX_PACKAGE_DOWNLOAD_SIZE / (1024 * 1024)
+        ));
+    }
+
+    let reader = std::io::Cursor::new(bytes);
+    let mut archive = zip::ZipArchive::new(reader).map_err(|e| format!("Invalid module package: {}", e))?;
+
+    if archive.len() > MAX_ZIP_ENTRIES {
+        return Err(format!(
+            "Security violation: Package contains too many entries ({} > {})",
+            archive.len(),
+            MAX_ZIP_ENTRIES
+        ));
+    }
+
+    // Create a staging directory to prevent leaving partial or malicious files on error
+    let staging_id = format!(".staging-spatha-{}", std::process::id());
+    let staging_dir = dest.join(&staging_id);
+    let _ = std::fs::remove_dir_all(&staging_dir);
+    std::fs::create_dir_all(&staging_dir).map_err(|e| e.to_string())?;
+
+    let mut total_uncompressed: u64 = 0;
+    let mut extracted_relative_files: Vec<PathBuf> = Vec::new();
+    let mut conf_rel_path: Option<PathBuf> = None;
+
+    let extraction_result = (|| -> Result<(), String> {
+        for i in 0..archive.len() {
+            let mut file = archive.by_index(i).map_err(|e| format!("Corrupt module package: {}", e))?;
+
+            // 1. Path traversal check (Zip Slip)
+            let Some(rel) = file.enclosed_name().map(|p| p.to_path_buf()) else {
+                return Err(format!("Security violation: Invalid or unsafe path in package: {:?}", file.name()));
+            };
+
+            // 2. Strict directory sandboxing: only mods.d and modules trees are allowed
+            if !rel.starts_with("mods.d") && !rel.starts_with("modules") {
+                return Err(format!("Security violation: Package contains unauthorized path outside mods.d/modules: {:?}", rel));
+            }
+
+            for component in rel.components() {
+                match component {
+                    std::path::Component::Normal(s) => {
+                        let s_str = s.to_string_lossy();
+                        if s_str.contains("..") || s_str.contains('\0') {
+                            return Err(format!("Security violation: Suspicious path component {:?}", s));
+                        }
+                    }
+                    _ => return Err(format!("Security violation: Non-normal path component in {:?}", rel)),
+                }
+            }
+
+            // 3. Reject symbolic links
+            if let Some(mode) = file.unix_mode() {
+                // S_IFLNK is 0o120000
+                if (mode & 0o170000) == 0o120000 {
+                    return Err(format!("Security violation: Symbolic link forbidden in package: {:?}", rel));
+                }
+            }
+
+            // Skip directory entries (we create parents as needed for files).
+            // Note: In standard zip archives, directory entries have permission 0755,
+            // so we skip directory entries before checking file permissions and extensions.
+            if file.is_dir() {
+                continue;
+            }
+
+            // Reject executable permissions on regular files
+            if let Some(mode) = file.unix_mode() {
+                if mode & 0o111 != 0 {
+                    return Err(format!("Security violation: Executable permissions forbidden in package: {:?}", rel));
+                }
+            }
+
+            // 4. File extension / extensionless SWORD filename whitelist check
+            if !is_allowed_sword_package_entry(&rel) {
+                let ext = rel.extension().and_then(|e| e.to_str()).unwrap_or("");
+                return Err(format!(
+                    "Security violation: Prohibited file extension '.{}' in package: {:?}",
+                    ext, rel
+                ));
+            }
+
+            // 5. Pre-check declared uncompressed size against single file limit
+            let declared_size = file.size();
+            if declared_size > MAX_SINGLE_FILE_SIZE {
+                return Err(format!("Security violation: File {:?} exceeds max single file limit ({} bytes)", rel, declared_size));
+            }
+
+            let staging_out = staging_dir.join(&rel);
+            if let Some(parent) = staging_out.parent() {
+                std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
+            }
+
+            let mut out = std::fs::File::create(&staging_out).map_err(|e| e.to_string())?;
+
+            // 6. Decompression bomb protection: bounded stream copy
+            let mut take_reader = std::io::Read::take(&mut file, MAX_SINGLE_FILE_SIZE + 1);
+            let copied = std::io::copy(&mut take_reader, &mut out).map_err(|e| e.to_string())?;
+
+            if copied > MAX_SINGLE_FILE_SIZE {
+                return Err(format!("Security violation: Decompression bomb detected in {:?}", rel));
+            }
+
+            total_uncompressed += copied;
+            if total_uncompressed > MAX_TOTAL_UNCOMPRESSED_SIZE {
+                return Err(format!(
+                    "Security violation: Cumulative package size exceeded limit ({} MB)",
+                    MAX_TOTAL_UNCOMPRESSED_SIZE / (1024 * 1024)
+                ));
+            }
+
+            if rel.extension().map_or(false, |e| e.eq_ignore_ascii_case("conf")) {
+                conf_rel_path = Some(rel.clone());
+            }
+            extracted_relative_files.push(rel);
+        }
+        Ok(())
+    })();
+
+    if let Err(e) = extraction_result {
+        let _ = std::fs::remove_dir_all(&staging_dir);
+        return Err(e);
+    }
+
+    // Move validated files from staging to dest atomically
+    for rel in extracted_relative_files {
+        let staged_file = staging_dir.join(&rel);
+        let final_dest = dest.join(&rel);
+        if let Some(parent) = final_dest.parent() {
+            let _ = std::fs::create_dir_all(parent);
+        }
+        if let Err(e) = std::fs::rename(&staged_file, &final_dest) {
+            // Fallback to copy if cross-device rename fails
+            if std::fs::copy(&staged_file, &final_dest).is_err() {
+                let _ = std::fs::remove_dir_all(&staging_dir);
+                return Err(format!("Failed to install module file {:?}: {}", rel, e));
+            }
+        }
+    }
+
+    let _ = std::fs::remove_dir_all(&staging_dir);
+    Ok(conf_rel_path.map(|r| dest.join(r)))
+}
+
+/// Validates repository URLs to enforce HTTPS and trusted hosts.
+pub fn validate_download_url(url: &str) -> Result<String, String> {
+    if !url.starts_with("https://") {
+        return Err(format!("Security violation: Only HTTPS URLs are permitted (got '{}')", url));
+    }
+
+    let uri = glib::Uri::parse(url, glib::UriFlags::NONE)
+        .map_err(|e| format!("Invalid URL '{}': {}", url, e))?;
+    let host = uri
+        .host()
+        .map(|h| h.to_ascii_lowercase())
+        .ok_or_else(|| format!("Security violation: URL '{}' has no host", url))?;
+    let is_trusted_host = host == "crosswire.org"
+        || host.ends_with(".crosswire.org")
+        || host == "ebible.org"
+        || host.ends_with(".ebible.org")
+        || host == "ibt.org.ru"
+        || host.ends_with(".ibt.org.ru");
+
+    if !is_trusted_host {
+        return Err(format!("Security violation: Untrusted repository host '{}'", host));
+    }
+
+    Ok(host)
+}
+
+/// Downloads a URL with libsoup, reporting `(received, total)` progress.
+/// Enforces HTTPS, trusted host allowlisting, and strict byte limits to defend against DoS and MitM attacks.
+pub async fn download_bytes<F: Fn(u64, Option<u64>)>(url: &str, on_progress: F) -> Result<Vec<u8>, String> {
+    // 1. Strict protocol and host allowlist validation
+    let _host = validate_download_url(url)?;
+
+    let session = soup::Session::new();
+    session.set_user_agent(concat!("Spatha/", env!("CARGO_PKG_VERSION")));
+
+    let msg = soup::Message::new("GET", url).map_err(|e| format!("Invalid URL {}: {}", url, e))?;
+    let stream = session
+        .send_future(&msg, glib::Priority::DEFAULT)
+        .await
+        .map_err(|e| format!("Network error: {}", e))?;
+
+    let status = msg.status();
+    if status != soup::Status::Ok {
+        return Err(format!("Server returned HTTP {:?} for {}", status, url));
+    }
+
+    let total = msg
+        .response_headers()
+        .map(|h| h.content_length())
+        .filter(|&len| len > 0)
+        .map(|len| len as u64);
+
+    // 3. Content-Length check against maximum download size
+    if let Some(declared_total) = total {
+        if declared_total > MAX_PACKAGE_DOWNLOAD_SIZE {
+            return Err(format!(
+                "Security violation: Content-Length {} exceeds maximum limit ({} MB)",
+                declared_total,
+                MAX_PACKAGE_DOWNLOAD_SIZE / (1024 * 1024)
+            ));
+        }
+    }
+
+    // 4. Safe buffer pre-allocation (clamp to 10 MB max initial capacity)
+    let initial_cap = total.unwrap_or(0).min(10 * 1024 * 1024) as usize;
+    let mut buf: Vec<u8> = Vec::with_capacity(initial_cap);
+    on_progress(0, total);
+
+    // 5. Streaming limit check
+    loop {
+        let chunk = stream
+            .read_bytes_future(64 * 1024, glib::Priority::DEFAULT)
+            .await
+            .map_err(|e| format!("Download interrupted: {}", e))?;
+        if chunk.is_empty() {
+            break;
+        }
+
+        if buf.len() as u64 + chunk.len() as u64 > MAX_PACKAGE_DOWNLOAD_SIZE {
+            return Err(format!(
+                "Security violation: Download exceeded maximum permitted size of {} MB",
+                MAX_PACKAGE_DOWNLOAD_SIZE / (1024 * 1024)
+            ));
+        }
+
+        buf.extend_from_slice(&chunk);
+        on_progress(buf.len() as u64, total);
+    }
+    let _ = stream.close_future(glib::Priority::DEFAULT).await;
+    Ok(buf)
+}
+
+/// The user's preferred language as a SWORD/ISO language code (e.g. "en", "es", "pt").
+pub fn user_language_code() -> String {
+    for name in glib::language_names() {
+        let name = name.as_str();
+        if name == "C" || name == "POSIX" || name.starts_with("C.") {
+            continue;
+        }
+        let code: String = name
+            .split(|c| c == '_' || c == '.' || c == '@')
+            .next()
+            .unwrap_or("")
+            .to_string();
+        if !code.is_empty() {
+            return code;
+        }
+    }
+    "en".to_string()
+}
+
+/// Human-readable name for SWORD language codes (supports ISO 639-1 2-letter and ISO 639-3 3-letter codes).
+pub fn language_display_name(code: &str) -> String {
+    if is_language_divider(code) {
+        return LANGUAGE_DIVIDER_LABEL.to_string();
+    }
+    let base_raw = code.split(|c| c == '-' || c == '_').next().unwrap_or(code);
+    let base_lower = base_raw.to_ascii_lowercase();
+    let base = base_lower.as_str();
+
+    // Custom display names for biblical/ancient languages and cleaner labels
+    let custom_name = match base {
+        "cu" | "chu" => Some("Church Slavonic"),
+        "el" | "ell" => Some("Greek (Modern)"),
+        "enm" => Some("Middle English"),
+        "gd" | "gla" => Some("Scottish Gaelic"),
+        "got" => Some("Gothic"),
+        "grc" => Some("Greek (Ancient)"),
+        "hbo" => Some("Hebrew (Ancient)"),
+        "he" | "heb" => Some("Hebrew"),
+        "ht" | "hat" => Some("Haitian Creole"),
+        "mi" | "mri" => Some("Māori"),
+        "nb" | "nob" => Some("Norwegian Bokmål"),
+        "nn" | "nno" => Some("Norwegian Nynorsk"),
+        "pes" | "prs" => Some("Persian"),
+        "sml" => Some("Central Sama"),
+        "syr" | "syc" => Some("Syriac"),
+        "zhs" => Some("Chinese (Simplified)"),
+        "zht" => Some("Chinese (Traditional)"),
+        _ => None,
+    };
+
+    let resolved_name = custom_name.or_else(|| {
+        if base.len() == 2 {
+            isolang::Language::from_639_1(base).map(|l| l.to_name())
+        } else if base.len() == 3 {
+            isolang::Language::from_639_3(base).map(|l| l.to_name())
+        } else {
+            None
+        }
+    });
+
+    match resolved_name {
+        Some(name) if !name.is_empty() => {
+            if base_raw != code {
+                format!("{} ({})", name, code)
+            } else {
+                name.to_string()
+            }
+        }
+        _ => code.to_string(),
+    }
+}
+
+/// Special sentinel code used to represent a visual divider row in the language dropdown.
+pub const LANGUAGE_DIVIDER_CODE: &str = "---";
+
+/// Visual divider label rendered in the language selector dropdown.
+pub const LANGUAGE_DIVIDER_LABEL: &str = "────────────────────";
+
+/// The 20 most widely spoken / major world languages (by ISO 639-1 / 639-3 base code).
+pub const TOP_USER_LANGUAGES: &[&str] = &[
+    "en",  // English
+    "zh",  // Chinese
+    "zhs", // Chinese (Simplified)
+    "zht", // Chinese (Traditional)
+    "hi",  // Hindi
+    "es",  // Spanish
+    "fr",  // French
+    "ar",  // Arabic
+    "bn",  // Bengali
+    "pt",  // Portuguese
+    "ru",  // Russian
+    "ur",  // Urdu
+    "id",  // Indonesian
+    "de",  // German
+    "ja",  // Japanese
+    "sw",  // Swahili
+    "mr",  // Marathi
+    "te",  // Telugu
+    "tr",  // Turkish
+    "ta",  // Tamil
+    "vi",  // Vietnamese
+    "ko",  // Korean
+];
+
+/// Whether a language code is the visual divider sentinel.
+pub fn is_language_divider(code: &str) -> bool {
+    code == LANGUAGE_DIVIDER_CODE
+}
+
+/// Whether a language code belongs to the top 20 user languages tier.
+pub fn is_top_user_language(code: &str) -> bool {
+    let base = code.split(|c| c == '-' || c == '_').next().unwrap_or(code);
+    TOP_USER_LANGUAGES
+        .iter()
+        .any(|top| top.eq_ignore_ascii_case(base) || top.eq_ignore_ascii_case(code))
+}
+
+/// Distinct language codes present in a catalog for Bibles and commentaries,
+/// grouped into:
+/// 1. System language (at the top)
+/// 2. Divider (`LANGUAGE_DIVIDER_CODE`)
+/// 3. Top 20 user languages (in alphabetical order by display name)
+/// 4. Divider (`LANGUAGE_DIVIDER_CODE`)
+/// 5. Remaining languages (in alphabetical order by display name)
+pub fn catalog_languages(modules: &[RemoteModule]) -> Vec<String> {
+    catalog_languages_with_priority(modules, &user_language_code())
+}
+
+/// Distinct language codes present in a catalog, organized into three tiers separated by
+/// `LANGUAGE_DIVIDER_CODE`:
+/// 1. `priority_lang` (exact match first, followed by any regional variants of `priority_lang`)
+/// 2. Top 20 user languages in alphabetical order
+/// 3. All remaining languages in alphabetical order
+pub fn catalog_languages_with_priority(modules: &[RemoteModule], priority_lang: &str) -> Vec<String> {
+    let set: BTreeSet<String> = modules
+        .iter()
+        .filter(|m| matches!(m.module_type, ModuleType::Bible | ModuleType::Commentary))
+        .map(|m| m.language.clone())
+        .collect();
+    let priority_base = priority_lang
+        .split(|c| c == '-' || c == '_')
+        .next()
+        .unwrap_or(priority_lang);
+
+    let mut system_tier: Vec<String> = Vec::new();
+    let mut top_20_tier: Vec<String> = Vec::new();
+    let mut rest_tier: Vec<String> = Vec::new();
+
+    for lang in set {
+        let base = lang.split(|c| c == '-' || c == '_').next().unwrap_or(&lang);
+        if lang.eq_ignore_ascii_case(priority_lang)
+            || lang.eq_ignore_ascii_case(priority_base)
+            || base.eq_ignore_ascii_case(priority_base)
+        {
+            system_tier.push(lang);
+        } else if is_top_user_language(&lang) {
+            top_20_tier.push(lang);
+        } else {
+            rest_tier.push(lang);
+        }
+    }
+
+    let alpha_cmp = |a: &String, b: &String| {
+        language_display_name(a)
+            .to_lowercase()
+            .cmp(&language_display_name(b).to_lowercase())
+    };
+
+    system_tier.sort_by(|a, b| {
+        let a_exact = a.eq_ignore_ascii_case(priority_lang) || a.eq_ignore_ascii_case(priority_base);
+        let b_exact = b.eq_ignore_ascii_case(priority_lang) || b.eq_ignore_ascii_case(priority_base);
+        if a_exact != b_exact {
+            return b_exact.cmp(&a_exact);
+        }
+        alpha_cmp(a, b)
+    });
+    top_20_tier.sort_by(alpha_cmp);
+    rest_tier.sort_by(alpha_cmp);
+
+    let mut result: Vec<String> = Vec::new();
+    if !system_tier.is_empty() {
+        result.extend(system_tier);
+    }
+    if !top_20_tier.is_empty() {
+        if !result.is_empty() {
+            result.push(LANGUAGE_DIVIDER_CODE.to_string());
+        }
+        result.extend(top_20_tier);
+    }
+    if !rest_tier.is_empty() {
+        if !result.is_empty() {
+            result.push(LANGUAGE_DIVIDER_CODE.to_string());
+        }
+        result.extend(rest_tier);
+    }
+
+    result
+}
+
+/// Whether a module language matches the selected language code.
+/// Regional variants (e.g. "en-GB") are listed as separate languages.
+pub fn language_matches(module_lang: &str, selected: &str) -> bool {
+    module_lang.eq_ignore_ascii_case(selected)
+}
+
+/// Normalizes a SWORD module language code into a standard BCP 47 language tag
+/// suitable for HTML `lang` attributes (e.g. resolving `zhs` -> `zh-Hans`, `zht` -> `zh-Hant`
+/// for accurate CJK Han unification glyph selection).
+pub fn normalize_bcp47_lang(code: &str) -> String {
+    let trimmed = code.trim().replace('_', "-");
+    if trimmed.is_empty() {
+        return "en".to_string();
+    }
+    let lower = trimmed.to_ascii_lowercase();
+    match lower.as_str() {
+        "zhs" | "zh-cn" | "zh-sg" | "zh-hans" | "cmn-hans" => "zh-Hans".to_string(),
+        "zht" | "zh-tw" | "zh-hk" | "zh-mo" | "zh-hant" | "cmn-hant" => "zh-Hant".to_string(),
+        "zh" | "cmn" => "zh-Hans".to_string(),
+        "jpn" => "ja".to_string(),
+        "kor" => "ko".to_string(),
+        "hbo" | "heb" => "he".to_string(),
+        "ara" | "arb" => "ar".to_string(),
+        "urd" => "ur".to_string(),
+        "fas" | "pes" | "prs" => "fa".to_string(),
+        "syr" | "syc" => "syr".to_string(),
+        _ => trimmed,
+    }
+}
+
+/// Whether a SWORD language code uses a Right-to-Left (RTL) script.
+pub fn is_rtl_language(code: &str) -> bool {
+    let base = code
+        .trim()
+        .split(|c| c == '-' || c == '_')
+        .next()
+        .unwrap_or(code)
+        .to_ascii_lowercase();
+    matches!(
+        base.as_str(),
+        "ar" | "ara"
+            | "arb"
+            | "ary"
+            | "arz"
+            | "arc"
+            | "ckb"
+            | "dv"
+            | "div"
+            | "fa"
+            | "fas"
+            | "pes"
+            | "prs"
+            | "glk"
+            | "he"
+            | "heb"
+            | "hbo"
+            | "iw"
+            | "ks"
+            | "kas"
+            | "ku"
+            | "kur"
+            | "mzn"
+            | "nqo"
+            | "pnb"
+            | "ps"
+            | "pus"
+            | "pbt"
+            | "pbu"
+            | "sd"
+            | "snd"
+            | "syr"
+            | "syc"
+            | "ug"
+            | "uig"
+            | "ur"
+            | "urd"
+            | "yi"
+            | "yid"
+    )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const SAMPLE_CONF: &str = "[KJV]\nDataPath=./modules/texts/ztext/kjv/\nModDrv=zText\nLang=en\nVersion=3.1\nInstallSize=4500000\nDescription=King James Version (1769)\n";
+
+    #[test]
+    fn test_parse_remote_conf() {
+        let m = parse_remote_conf(SAMPLE_CONF).expect("conf should parse");
+        assert_eq!(m.name, "KJV");
+        assert_eq!(m.module_type, ModuleType::Bible);
+        assert_eq!(m.language, "en");
+        assert_eq!(m.install_size, Some(4_500_000));
+        assert!(m.package_url().ends_with("/packages/rawzip/KJV.zip"));
+    }
+
+    #[test]
+    fn test_lockman_and_ebible_package_urls() {
+        let nasb_conf = "[NASB]\nModDrv=zText\nLang=en\nVersion=2.0\nDescription=New American Standard Bible - NASB 2020\n";
+        let nasb = parse_remote_conf_for_repo(nasb_conf, "Lockman Foundation").expect("NASB conf should parse");
+        assert_eq!(
+            nasb.package_url(),
+            "https://crosswire.org/ftpmirror/pub/sword/lockmanraw/packages/NASB.zip"
+        );
+
+        let ebible = parse_remote_conf_for_repo(SAMPLE_CONF, "eBible.org").expect("eBible conf should parse");
+        assert_eq!(ebible.package_url(), "https://ebible.org/sword/zip/KJV.zip");
+    }
+
+    #[test]
+    fn test_system_language_pinned_to_top() {
+        let mods = vec![
+            RemoteModule {
+                name: "GerBoLut".to_string(),
+                description: "Luther".to_string(),
+                module_type: ModuleType::Bible,
+                language: "de".to_string(),
+                version: "1.0".to_string(),
+                install_size: None,
+                repository: "CrossWire".to_string(),
+                is_locked: false,
+                unlock_info: None,
+            },
+            RemoteModule {
+                name: "AraSVD".to_string(),
+                description: "Arabic".to_string(),
+                module_type: ModuleType::Bible,
+                language: "ar".to_string(),
+                version: "1.0".to_string(),
+                install_size: None,
+                repository: "CrossWire".to_string(),
+                is_locked: false,
+                unlock_info: None,
+            },
+            RemoteModule {
+                name: "KJV".to_string(),
+                description: "KJV".to_string(),
+                module_type: ModuleType::Bible,
+                language: "en".to_string(),
+                version: "1.0".to_string(),
+                install_size: None,
+                repository: "CrossWire".to_string(),
+                is_locked: false,
+                unlock_info: None,
+            },
+            RemoteModule {
+                name: "SweFolk".to_string(),
+                description: "Swedish".to_string(),
+                module_type: ModuleType::Bible,
+                language: "sv".to_string(),
+                version: "1.0".to_string(),
+                install_size: None,
+                repository: "CrossWire".to_string(),
+                is_locked: false,
+                unlock_info: None,
+            },
+            RemoteModule {
+                name: "CebPinadayag".to_string(),
+                description: "Cebuano".to_string(),
+                module_type: ModuleType::Bible,
+                language: "ceb".to_string(),
+                version: "1.0".to_string(),
+                install_size: None,
+                repository: "CrossWire".to_string(),
+                is_locked: false,
+                unlock_info: None,
+            },
+        ];
+
+        let langs = catalog_languages_with_priority(&mods, "en");
+        assert_eq!(
+            langs,
+            vec![
+                "en".to_string(),
+                LANGUAGE_DIVIDER_CODE.to_string(),
+                "ar".to_string(),
+                "de".to_string(),
+                LANGUAGE_DIVIDER_CODE.to_string(),
+                "ceb".to_string(),
+                "sv".to_string(),
+            ]
+        );
+    }
+
+    #[test]
+    fn test_unknown_driver_is_skipped() {
+        assert!(parse_remote_conf("[X]\nModDrv=Mystery\n").is_none());
+    }
+
+    #[test]
+    fn test_catalog_roundtrip() {
+        let mut tar_bytes = Vec::new();
+        {
+            let mut builder = tar::Builder::new(&mut tar_bytes);
+            let mut header = tar::Header::new_gnu();
+            header.set_size(SAMPLE_CONF.len() as u64);
+            header.set_mode(0o644);
+            header.set_cksum();
+            builder
+                .append_data(&mut header, "mods.d/kjv.conf", SAMPLE_CONF.as_bytes())
+                .unwrap();
+            builder.finish().unwrap();
+        }
+        let mut gz = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::default());
+        std::io::Write::write_all(&mut gz, &tar_bytes).unwrap();
+        let bytes = gz.finish().unwrap();
+
+        let modules = parse_catalog_tar_gz(&bytes).unwrap();
+        assert_eq!(modules.len(), 1);
+        assert_eq!(modules[0].name, "KJV");
+        assert_eq!(catalog_languages(&modules), vec!["en".to_string()]);
+    }
+
+    #[test]
+    fn test_language_names() {
+        assert_eq!(language_display_name("es"), "Spanish");
+        assert_eq!(language_display_name("en-GB"), "English (en-GB)");
+        assert_eq!(language_display_name("ceb"), "Cebuano");
+        assert_eq!(language_display_name("ace"), "Achinese");
+        assert_eq!(language_display_name("grc"), "Greek (Ancient)");
+        assert_eq!(language_display_name("hbo"), "Hebrew (Ancient)");
+        assert_eq!(language_display_name("xyz"), "xyz");
+    }
+
+    #[test]
+    fn test_bcp47_and_rtl_language_helpers() {
+        assert_eq!(normalize_bcp47_lang("zhs"), "zh-Hans");
+        assert_eq!(normalize_bcp47_lang("zh_CN"), "zh-Hans");
+        assert_eq!(normalize_bcp47_lang("zht"), "zh-Hant");
+        assert_eq!(normalize_bcp47_lang("zh-TW"), "zh-Hant");
+        assert_eq!(normalize_bcp47_lang("ja"), "ja");
+        assert_eq!(normalize_bcp47_lang("ko"), "ko");
+
+        assert!(is_rtl_language("ar"));
+        assert!(is_rtl_language("ur"));
+        assert!(is_rtl_language("he"));
+        assert!(is_rtl_language("hbo"));
+        assert!(is_rtl_language("fa"));
+        assert!(!is_rtl_language("en"));
+        assert!(!is_rtl_language("zh"));
+        assert!(!is_rtl_language("hi"));
+    }
+
+    #[test]
+    fn test_merge_remote_catalog_discards_missing_placeholders() {
+        let curated = vec![
+            RemoteModule {
+                name: "WEB".to_string(), // Does not exist on server
+                description: "World English Bible".to_string(),
+                module_type: ModuleType::Bible,
+                language: "en".to_string(),
+                version: "1.0".to_string(),
+                install_size: None,
+                repository: "CrossWire".to_string(),
+                is_locked: false,
+                unlock_info: None,
+            },
+            RemoteModule {
+                name: "KJV".to_string(), // Exists on server
+                description: "King James Version Curated".to_string(),
+                module_type: ModuleType::Bible,
+                language: "en".to_string(),
+                version: "1.0".to_string(),
+                install_size: None,
+                repository: "CrossWire".to_string(),
+                is_locked: false,
+                unlock_info: None,
+            },
+        ];
+
+        let server_mods = vec![
+            RemoteModule {
+                name: "KJV".to_string(),
+                description: "King James Version Official Server".to_string(),
+                module_type: ModuleType::Bible,
+                language: "en".to_string(),
+                version: "2.10".to_string(),
+                install_size: Some(5_000_000),
+                repository: "CrossWire".to_string(),
+                is_locked: false,
+                unlock_info: None,
+            },
+            RemoteModule {
+                name: "ASV".to_string(),
+                description: "American Standard Version Official Server".to_string(),
+                module_type: ModuleType::Bible,
+                language: "en".to_string(),
+                version: "1.4".to_string(),
+                install_size: Some(4_000_000),
+                repository: "CrossWire".to_string(),
+                is_locked: false,
+                unlock_info: None,
+            },
+        ];
+
+        let merged = merge_remote_catalog(curated, server_mods);
+
+        // WEB must be completely removed because it does not exist on the server
+        assert!(!merged.iter().any(|m| m.name == "WEB"));
+        // KJV should be first (curated order) with the server's official metadata
+        assert_eq!(merged[0].name, "KJV");
+        assert_eq!(merged[0].version, "2.10");
+        assert_eq!(merged[0].description, "King James Version Official Server");
+        // ASV should follow from the server catalog
+        assert_eq!(merged[1].name, "ASV");
+        assert_eq!(merged.len(), 2);
+    }
+
+    #[test]
+    fn test_module_name_validation() {
+        assert!(is_valid_sword_module_name("KJV"));
+        assert!(is_valid_sword_module_name("NETtext"));
+        assert!(is_valid_sword_module_name("ESV_2001"));
+        assert!(is_valid_sword_module_name("Bible-Mod.1"));
+
+        assert!(!is_valid_sword_module_name(""));
+        assert!(!is_valid_sword_module_name("   "));
+        assert!(!is_valid_sword_module_name("../escape"));
+        assert!(!is_valid_sword_module_name(".."));
+        assert!(!is_valid_sword_module_name("/etc/passwd"));
+        assert!(!is_valid_sword_module_name("mod/sub"));
+        assert!(!is_valid_sword_module_name("mod\\sub"));
+        assert!(!is_valid_sword_module_name("-kjv"));
+        assert!(!is_valid_sword_module_name(".kjv"));
+        assert!(!is_valid_sword_module_name("KJV\0evil"));
+        assert!(!is_valid_sword_module_name(&"A".repeat(65)));
+    }
+
+    #[test]
+    fn test_extract_module_zip_slip_rejection() {
+        use std::io::Write;
+        let temp_dir = std::env::temp_dir().join(format!("spatha-sec-test-{}", std::process::id()));
+        let _ = std::fs::create_dir_all(&temp_dir);
+
+        let mut zip_buf = Vec::new();
+        {
+            let mut writer = zip::ZipWriter::new(std::io::Cursor::new(&mut zip_buf));
+            let options = zip::write::SimpleFileOptions::default();
+            writer.start_file("../outside.txt", options).unwrap();
+            writer.write_all(b"malicious content").unwrap();
+            writer.finish().unwrap();
+        }
+
+        let res = extract_module_zip(&zip_buf, &temp_dir);
+        assert!(res.is_err(), "Zip Slip with .. must be rejected");
+        assert!(res.unwrap_err().contains("Security violation"));
+        assert!(!temp_dir.parent().unwrap().join("outside.txt").exists());
+
+        let _ = std::fs::remove_dir_all(&temp_dir);
+    }
+
+    #[test]
+    fn test_extract_module_zip_disallowed_extension() {
+        use std::io::Write;
+        let temp_dir = std::env::temp_dir().join(format!("spatha-sec-ext-{}", std::process::id()));
+        let _ = std::fs::create_dir_all(&temp_dir);
+
+        let mut zip_buf = Vec::new();
+        {
+            let mut writer = zip::ZipWriter::new(std::io::Cursor::new(&mut zip_buf));
+            let options = zip::write::SimpleFileOptions::default();
+            writer.start_file("modules/texts/ztext/kjv/payload.sh", options).unwrap();
+            writer.write_all(b"#!/bin/sh\necho evil").unwrap();
+            writer.finish().unwrap();
+        }
+
+        let res = extract_module_zip(&zip_buf, &temp_dir);
+        assert!(res.is_err(), "Executables or unauthorized file types must be rejected");
+        assert!(res.unwrap_err().contains("Security violation"));
+
+        let _ = std::fs::remove_dir_all(&temp_dir);
+    }
+
+    #[test]
+    fn test_extract_module_zip_commentary_formats() {
+        use std::io::Write;
+        let temp_dir = std::env::temp_dir().join(format!("spatha-com-ext-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&temp_dir);
+        let _ = std::fs::create_dir_all(&temp_dir);
+
+        let mut zip_buf = Vec::new();
+        {
+            let mut writer = zip::ZipWriter::new(std::io::Cursor::new(&mut zip_buf));
+            let opts = zip::write::SimpleFileOptions::default().unix_permissions(0o644);
+            writer.start_file("mods.d/mhc.conf", opts).unwrap();
+            writer.write_all(b"[MHC]\nDataPath=./modules/comments/zcom/mhc/\nModDrv=zCom\n").unwrap();
+            // zCom chapter-compressed triplet (.czs/.czv/.czz) and verse-compressed (.vzs/.vzv/.vzz)
+            writer.start_file("modules/comments/zcom/mhc/ot.czs", opts).unwrap();
+            writer.write_all(b"czs").unwrap();
+            writer.start_file("modules/comments/zcom/mhc/ot.czv", opts).unwrap();
+            writer.write_all(b"czv").unwrap();
+            writer.start_file("modules/comments/zcom/mhc/ot.czz", opts).unwrap();
+            writer.write_all(b"czz").unwrap();
+            writer.start_file("modules/comments/zcom/mhc/nt.vzs", opts).unwrap();
+            writer.write_all(b"vzs").unwrap();
+            writer.start_file("modules/comments/zcom/mhc/nt.vzv", opts).unwrap();
+            writer.write_all(b"vzv").unwrap();
+            writer.start_file("modules/comments/zcom/mhc/nt.vzz", opts).unwrap();
+            writer.write_all(b"vzz").unwrap();
+            // RawCom extensionless ot / nt data files + .vss index + commentary assets
+            writer.start_file("modules/comments/rawcom/tsk/ot", opts).unwrap();
+            writer.write_all(b"rawot").unwrap();
+            writer.start_file("modules/comments/rawcom/tsk/nt", opts).unwrap();
+            writer.write_all(b"rawnt").unwrap();
+            writer.start_file("modules/comments/rawcom/tsk/ot.vss", opts).unwrap();
+            writer.write_all(b"vss").unwrap();
+            writer.start_file("modules/comments/zcom/mhc/README", opts).unwrap();
+            writer.write_all(b"readme").unwrap();
+            writer.start_file("modules/comments/zcom/mhc/style.css", opts).unwrap();
+            writer.write_all(b"body{}").unwrap();
+            writer.start_file("modules/comments/zcom/mhc/map.png", opts).unwrap();
+            writer.write_all(b"png").unwrap();
+            writer.finish().unwrap();
+        }
+
+        let res = extract_module_zip(&zip_buf, &temp_dir);
+        assert!(res.is_ok(), "Commentary zCom/RawCom files must extract cleanly: {:?}", res);
+        assert!(temp_dir.join("modules/comments/zcom/mhc/ot.czs").exists());
+        assert!(temp_dir.join("modules/comments/rawcom/tsk/ot").exists());
+        assert!(temp_dir.join("modules/comments/rawcom/tsk/nt").exists());
+
+        // Arbitrary extensionless binary name must still be rejected
+        let mut bad_zip = Vec::new();
+        {
+            let mut writer = zip::ZipWriter::new(std::io::Cursor::new(&mut bad_zip));
+            let opts = zip::write::SimpleFileOptions::default().unix_permissions(0o644);
+            writer.start_file("modules/comments/zcom/mhc/evilbin", opts).unwrap();
+            writer.write_all(b"\x7fELF").unwrap();
+            writer.finish().unwrap();
+        }
+        let bad_res = extract_module_zip(&bad_zip, &temp_dir);
+        assert!(bad_res.is_err(), "Unknown extensionless files must still be rejected");
+
+        let _ = std::fs::remove_dir_all(&temp_dir);
+    }
+
+    #[test]
+    fn test_extract_module_zip_executable_bit_rejection() {
+        use std::io::Write;
+        let temp_dir = std::env::temp_dir().join(format!("spatha-sec-perm-{}", std::process::id()));
+        let _ = std::fs::create_dir_all(&temp_dir);
+
+        let mut zip_buf = Vec::new();
+        {
+            let mut writer = zip::ZipWriter::new(std::io::Cursor::new(&mut zip_buf));
+            let options = zip::write::SimpleFileOptions::default().unix_permissions(0o755);
+            writer.start_file("mods.d/kjv.conf", options).unwrap();
+            writer.write_all(SAMPLE_CONF.as_bytes()).unwrap();
+            writer.finish().unwrap();
+        }
+
+        let res = extract_module_zip(&zip_buf, &temp_dir);
+        assert!(res.is_err(), "Files with executable bit set must be rejected");
+        assert!(res.unwrap_err().to_lowercase().contains("executable permissions"));
+
+        let _ = std::fs::remove_dir_all(&temp_dir);
+    }
+
+    #[test]
+    fn test_extract_module_zip_allows_directories_with_standard_permissions() {
+        use std::io::Write;
+        let temp_dir = std::env::temp_dir().join(format!("spatha-sec-dir-{}", std::process::id()));
+        let _ = std::fs::create_dir_all(&temp_dir);
+
+        let mut zip_buf = Vec::new();
+        {
+            let mut writer = zip::ZipWriter::new(std::io::Cursor::new(&mut zip_buf));
+            // Add directory entry with 0755 permissions (standard in ZIP archives like NASB)
+            let dir_opts = zip::write::SimpleFileOptions::default().unix_permissions(0o40755);
+            writer.add_directory("modules/texts/ztext/nasb/", dir_opts).unwrap();
+
+            // Add conf file with standard non-executable permissions (0644)
+            let file_opts = zip::write::SimpleFileOptions::default().unix_permissions(0o644);
+            writer.start_file("mods.d/nasb.conf", file_opts).unwrap();
+            writer.write_all(SAMPLE_CONF.as_bytes()).unwrap();
+
+            // Add module data file
+            writer.start_file("modules/texts/ztext/nasb/ot.bzs", file_opts).unwrap();
+            writer.write_all(b"dummy block data").unwrap();
+
+            writer.finish().unwrap();
+        }
+
+        let res = extract_module_zip(&zip_buf, &temp_dir);
+        assert!(res.is_ok(), "Packages with standard directory permissions must succeed: {:?}", res);
+        let conf_path = res.unwrap();
+        assert!(conf_path.is_some());
+        assert!(temp_dir.join("mods.d/nasb.conf").exists());
+        assert!(temp_dir.join("modules/texts/ztext/nasb/ot.bzs").exists());
+
+        let _ = std::fs::remove_dir_all(&temp_dir);
+    }
+
+    #[test]
+    fn test_parse_remote_conf_locked_prekeyed_and_unlocked() {
+        let locked_conf = "\
+[NET]
+ModDrv=zText
+Lang=en
+CipherKey=
+UnlockInfo=Please visit <a href=\"https://store.bible.org/store/product/108\">Bible.org</a>
+Description=New English Translation
+";
+        let net = parse_remote_conf_for_repo(locked_conf, "Bible.org").expect("NET conf should parse");
+        assert!(net.is_locked);
+        assert!(net
+            .unlock_info
+            .as_deref()
+            .unwrap()
+            .contains("https://store.bible.org/store/product/108"));
+
+        let locked_com_conf = "\
+[NETnotes]
+ModDrv=zCom
+Lang=en
+CipherKey=
+UnlockInfo=Buy at https://store.bible.org/store/product/108
+Description=NET Bible Notes
+";
+        let netnotes = parse_remote_conf_for_repo(locked_com_conf, "Bible.org").expect("NETnotes should parse");
+        assert_eq!(netnotes.module_type, ModuleType::Commentary);
+        assert!(netnotes.is_locked);
+        assert!(netnotes.unlock_info.is_some());
+
+        let prekeyed_conf = "\
+[SpaRV1909]
+ModDrv=zText
+Lang=es
+CipherKey=SpaRV1909
+Description=Reina-Valera 1909
+";
+        let sparv = parse_remote_conf(prekeyed_conf).expect("SpaRV1909 should parse");
+        assert!(!sparv.is_locked);
+        assert_eq!(sparv.unlock_info, None);
+
+        let free_conf = "[KJV]\nModDrv=zText\nLang=en\nDescription=KJV\n";
+        let kjv = parse_remote_conf(free_conf).expect("KJV should parse");
+        assert!(!kjv.is_locked);
+        assert_eq!(kjv.unlock_info, None);
+
+        // Long About= with endorsements + http:// links must NOT become UnlockInfo
+        let netnotes_inner = "\
+[NETnotes]
+ModDrv=zCom
+Lang=en
+CipherKey=
+Description=NET Bible Footnotes
+About=The NET Bible contains over 63,000 notes. See endorsements at http://www.bible.org/endorsements and http://www.bible.org/copyright
+";
+        let netnotes_no_ui =
+            parse_remote_conf_for_repo(netnotes_inner, "Bible.org").expect("NETnotes parses");
+        assert!(netnotes_no_ui.is_locked);
+        assert_eq!(netnotes_no_ui.unlock_info, None);
+
+        // Explicit **** ... LOCKED/UNLOCK ... **** banner in About= is still extracted
+        let gerhfa_conf = "\
+[GerHfa2002]
+ModDrv=zText
+Lang=de
+CipherKey=
+Description=Hoffnung fuer alle
+About=********************\\par * THIS MODULE IS LOCKED. TO UNLOCK VISIT:\\par * http://crosswire.org/sword/modules/registration/gerhfa2002.jsp\\par ********************\\par General description
+";
+        let gerhfa = parse_remote_conf(gerhfa_conf).expect("GerHfa2002 parses");
+        assert!(gerhfa.is_locked);
+        let hfa_ui = gerhfa.unlock_info.expect("GerHfa2002 banner extracted");
+        assert!(hfa_ui.contains("gerhfa2002.jsp"));
+        assert!(!hfa_ui.contains("General description"));
+    }
+
+    #[test]
+    fn test_download_security_validation() {
+        // Plain HTTP rejected
+        let http_res = validate_download_url("http://crosswire.org/test.zip");
+        assert!(http_res.is_err());
+        assert!(http_res.unwrap_err().contains("Only HTTPS URLs are permitted"));
+
+        // Untrusted domain rejected
+        let evil_res = validate_download_url("https://evil-crosswire.attacker.com/test.zip");
+        assert!(evil_res.is_err());
+        assert!(evil_res.unwrap_err().contains("Untrusted repository host"));
+
+        // Valid hosts accepted
+        assert!(validate_download_url("https://crosswire.org/ftpmirror/pub/sword/raw/mods.d.tar.gz").is_ok());
+        assert!(validate_download_url("https://sub.crosswire.org/test.zip").is_ok());
+        assert!(validate_download_url("https://ebible.org/test.zip").is_ok());
+        assert!(validate_download_url("https://ibt.org.ru/test.zip").is_ok());
+    }
+}

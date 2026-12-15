@@ -1,0 +1,64 @@
+# Builds the x86_64 Flatpak bundle on GitHub's x86_64 runners and uploads
+# it as a workflow artifact downloadable from the run's summary page.
+name: Flatpak
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  flatpak:
+    name: Flatpak (x86_64)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free runner disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/share/boost
+          df -h
+
+      - name: Install Flatpak build tools
+        run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          sudo apt-get update -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=3
+          sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_SUSPEND=1 NEEDRESTART_MODE=l \
+            apt-get install -y -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=3 \
+            flatpak flatpak-builder appstream appstream-compose ostree
+          flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+          if [ -d "$HOME/.local/share/flatpak/repo" ]; then
+            ostree --repo="$HOME/.local/share/flatpak/repo" config set core.min-free-space-percent 0
+          fi
+
+      - name: Build x86_64 Flatpak bundle
+        run: |
+          ostree --repo=repo init --mode=archive
+          ostree --repo=repo config set core.min-free-space-percent 0
+          flatpak-builder \
+            --user \
+            --disable-rofiles-fuse \
+            --install-deps-from=flathub \
+            --repo=repo \
+            --force-clean \
+            --default-branch=master \
+            --arch=x86_64 \
+            flatpak_app \
+            build-aux/io.github.noremacam.Spatha.json
+          flatpak build-bundle \
+            repo \
+            io.github.noremacam.Spatha-x86_64.flatpak \
+            --runtime-repo=https://flathub.org/repo/flathub.flatpakrepo \
+            --arch=x86_64 \
+            io.github.noremacam.Spatha \
+            master
+          appstreamcli validate --no-net --explain flatpak_app/export/share/metainfo/io.github.noremacam.Spatha.metainfo.xml
+          ls -lh io.github.noremacam.Spatha-x86_64.flatpak
+
+      - name: Upload Flatpak bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: io.github.noremacam.Spatha-x86_64.flatpak
+          path: io.github.noremacam.Spatha-x86_64.flatpak

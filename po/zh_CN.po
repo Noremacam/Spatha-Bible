@@ -1,0 +1,713 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: spatha 0.1.0\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Spatha Bible"
+msgstr "Spatha 圣经"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "切换侧边栏 (F9)"
+
+msgid "Select Bible Translation"
+msgstr "选择圣经译本"
+
+msgid "Previous Chapter (Alt+Left)"
+msgstr "上一章 (Alt+左箭头)"
+
+msgid "Select Scripture Passage (Ctrl+J)"
+msgstr "选择圣经经文 (Ctrl+J)"
+
+msgid "Next Chapter (Alt+Right)"
+msgstr "下一章 (Alt+右箭头)"
+
+msgid "Bookmark Current Passage (Ctrl+D)"
+msgstr "为当前经文添加书签 (Ctrl+D)"
+
+msgid "Main Menu"
+msgstr "主菜单"
+
+msgid "Decrease Font Size (Ctrl+-)"
+msgstr "缩小字体 (Ctrl+-)"
+
+msgid "Increase Font Size (Ctrl++)"
+msgstr "放大字体 (Ctrl++)"
+
+msgid "Toggle Split View"
+msgstr "切换分屏视图"
+
+msgid "Search Scripture (Ctrl+F)"
+msgstr "搜索圣经 (Ctrl+F)"
+
+msgid "Bookmarks"
+msgstr "书签"
+
+msgid "Color"
+msgstr "颜色"
+
+msgid "Sort bookmarks by color"
+msgstr "按颜色排序书签"
+
+msgid "Date ↓"
+msgstr "日期 ↓"
+
+msgid "Date ↑"
+msgstr "日期 ↑"
+
+msgid "Sort bookmarks by date (click again to reverse chronological order)"
+msgstr "按日期排序书签（再次点击以反转时间顺序）"
+
+msgid "Study Notes"
+msgstr "研经笔记"
+
+msgid "Select Left Pane Translation"
+msgstr "选择左窗格译本"
+
+msgid "Decrease Left Pane Font Size"
+msgstr "缩小左窗格字体"
+
+msgid "Increase Left Pane Font Size"
+msgstr "放大左窗格字体"
+
+msgid "Previous Chapter (Left Pane)"
+msgstr "上一章（左窗格）"
+
+msgid "Select Passage (Left Pane)"
+msgstr "选择经文（左窗格）"
+
+msgid "Next Chapter (Left Pane)"
+msgstr "下一章（左窗格）"
+
+msgid "Bookmark Left Pane Passage"
+msgstr "为左窗格经文添加书签"
+
+msgid "Welcome to Spatha Bible"
+msgstr "欢迎使用 Spatha 圣经"
+
+msgid "Select a Bible module and passage to begin reading."
+msgstr "选择一个圣经模块和经文以开始阅读。"
+
+msgid "Select Right Pane Translation"
+msgstr "选择右窗格译本"
+
+msgid "Decrease Right Pane Font Size"
+msgstr "缩小右窗格字体"
+
+msgid "Increase Right Pane Font Size"
+msgstr "放大右窗格字体"
+
+msgid "Link Panes (Synchronize Passages & Verses)"
+msgstr "联动窗格（同步经文与节）"
+
+msgid "Previous Chapter (Right Pane)"
+msgstr "上一章（右窗格）"
+
+msgid "Select Passage (Right Pane)"
+msgstr "选择经文（右窗格）"
+
+msgid "Next Chapter (Right Pane)"
+msgstr "下一章（右窗格）"
+
+msgid "Bookmark Right Pane Passage"
+msgstr "为右窗格经文添加书签"
+
+msgid "Copy Verse"
+msgstr "复制经文"
+
+msgid "Bookmark {}"
+msgstr "添加书签 {}"
+
+msgid "Study Notes for {}"
+msgstr "{} 的研经笔记"
+
+msgid "Bookmark Color"
+msgstr "书签颜色"
+
+msgid "Remove Bookmark"
+msgstr "移除书签"
+
+msgid "Copied {} ({}) to clipboard"
+msgstr "已将 {} ({}) 复制到剪贴板"
+
+msgid "Bookmarked {} ({})"
+msgstr "已添加书签 {} ({})"
+
+msgid "Removed bookmark for {}"
+msgstr "已移除 {} 的书签"
+
+msgid "Indexing search database for {}…"
+msgstr "正在为 {} 建立搜索数据库索引…"
+
+msgid "\"{}\" installed and ready to read"
+msgstr "“{}”已安装并可阅读"
+
+msgid "\"{}\" uninstalled. Switched to {}"
+msgstr "“{}”已卸载。已切换到 {}"
+
+msgid "\"{}\" uninstalled"
+msgstr "“{}”已卸载"
+
+msgid "Bookmarked {}"
+msgstr "已添加书签 {}"
+
+msgid "System Default"
+msgstr "系统默认"
+
+msgid "Noto Serif (Serif)"
+msgstr "Noto Serif（衬线）"
+
+msgid "Liberation Serif (Classic)"
+msgstr "Liberation Serif（经典）"
+
+msgid "Inter (Sans-Serif)"
+msgstr "Inter（无衬线）"
+
+msgid "Atkinson Hyperlegible (Sans-Serif)"
+msgstr "Atkinson Hyperlegible（高易读无衬线）"
+
+msgid "OpenDyslexic (Dyslexia Friendly)"
+msgstr "OpenDyslexic（阅读障碍友好）"
+
+msgid "Font"
+msgstr "字体"
+
+msgid "Manage Modules…"
+msgstr "管理模块…"
+
+msgid "Tools"
+msgstr "工具"
+
+msgid "Keyboard Shortcuts"
+msgstr "键盘快捷键"
+
+msgid "About Spatha Bible"
+msgstr "关于 Spatha 圣经"
+
+msgid "Light Mode"
+msgstr "浅色模式"
+
+msgid "Dark Mode"
+msgstr "深色模式"
+
+msgid "AMOLED Mode (Pitch Black)"
+msgstr "AMOLED 模式（纯黑）"
+
+msgid "Translation changed to {}"
+msgstr "译本已更改为 {}"
+
+msgid "Right pane translation changed to {}"
+msgstr "右窗格译本已更改为 {}"
+
+msgid "Search database ready for {}"
+msgstr "{} 的搜索数据库已就绪"
+
+msgid "The book of {} is not available in {}"
+msgstr "{} 在 {} 中不可用"
+
+msgid "Passage {} {} unavailable in {}"
+msgstr "经文 {} {} 在 {} 中不可用"
+
+msgid "Download More Translations…"
+msgstr "下载更多译本…"
+
+msgid "Select Translation: {}"
+msgstr "选择译本：{}"
+
+msgid "Left Pane Translation: {}"
+msgstr "左窗格译本：{}"
+
+msgid "Right Pane Translation: {}"
+msgstr "右窗格译本：{}"
+
+msgid "Yellow"
+msgstr "黄色"
+
+msgid "Cyan"
+msgstr "青色"
+
+msgid "Purple"
+msgstr "紫色"
+
+msgid "Red"
+msgstr "红色"
+
+msgid "Green"
+msgstr "绿色"
+
+msgid "Change bookmark color ({})"
+msgstr "更改书签颜色 ({})"
+
+msgid "Delete bookmark"
+msgstr "删除书签"
+
+msgid "No Bookmarks Yet"
+msgstr "暂无书签"
+
+msgid "Use Ctrl+D to bookmark scripture"
+msgstr "使用 Ctrl+D 为经文添加书签"
+
+msgid "January"
+msgstr "一月"
+
+msgid "February"
+msgstr "二月"
+
+msgid "March"
+msgstr "三月"
+
+msgid "April"
+msgstr "四月"
+
+msgid "May"
+msgstr "五月"
+
+msgid "June"
+msgstr "六月"
+
+msgid "July"
+msgstr "七月"
+
+msgid "August"
+msgstr "八月"
+
+msgid "September"
+msgstr "九月"
+
+msgid "October"
+msgstr "十月"
+
+msgid "November"
+msgstr "十一月"
+
+msgid "December"
+msgstr "十二月"
+
+msgid "Unknown Date"
+msgstr "未知日期"
+
+msgid "A clean, distraction-free Bible study application for GNOME."
+msgstr "专为 GNOME 打造的简洁、无干扰圣经研读应用。"
+
+msgid "Translations and Modules"
+msgstr "译本与模块"
+
+msgid "Available Bible translations and study modules are sourced from the CrossWire Bible Society and eBible.org repositories and remain the property of their respective copyright holders. Modules are distributed under their respective Public Domain, Creative Commons, or Free-Use licenses as specified in each module's configuration metadata."
+msgstr "可用的圣经译本和研经模块源自 CrossWire Bible Society 和 eBible.org 存储库，归其各自版权所有者所有。模块根据每个模块配置元数据中指定的公有领域、知识共享 (Creative Commons) 或自由使用许可进行分发。"
+
+msgid "Bible Study Application"
+msgstr "圣经研读应用"
+
+msgid "Read and study the Bible with SWORD modules"
+msgstr "使用 SWORD 模块阅读和研习圣经"
+
+msgid "Clean, distraction-free Bible study for GNOME"
+msgstr "专为 GNOME 打造的简洁、无干扰圣经研读工具"
+
+msgid "Jump to passage (e.g. Jn 3:16, Ps 23)..."
+msgstr "跳转到经文（如：约 3:16、诗 23）..."
+
+msgid "Old Testament"
+msgstr "旧约"
+
+msgid "Apocrypha / Deuterocanon"
+msgstr "次经 / 旁经"
+
+msgid "New Testament"
+msgstr "新约"
+
+msgid "Back to Books"
+msgstr "返回书卷"
+
+msgid "Select Chapter"
+msgstr "选择章"
+
+msgid "Back to Chapters"
+msgstr "返回章"
+
+msgid "Select Verse"
+msgstr "选择节"
+
+msgid "{} - Select Chapter"
+msgstr "{} - 选择章"
+
+msgid "{} {} - Select Verse"
+msgstr "{} {} - 选择节"
+
+msgid "Bold (Ctrl+B)"
+msgstr "粗体 (Ctrl+B)"
+
+msgid "Italic (Ctrl+I)"
+msgstr "斜体 (Ctrl+I)"
+
+msgid "Underline (Ctrl+U)"
+msgstr "下划线 (Ctrl+U)"
+
+msgid "Strikethrough (Ctrl+Shift+X)"
+msgstr "删除线 (Ctrl+Shift+X)"
+
+msgid "Small Text (Ctrl+Shift+< / Ctrl+[)"
+msgstr "小号文本 (Ctrl+Shift+< / Ctrl+[)"
+
+msgid "Large Text (Ctrl+Shift+> / Ctrl+])"
+msgstr "大号文本 (Ctrl+Shift+> / Ctrl+])"
+
+msgid "All Notes in Chapter"
+msgstr "本章所有笔记"
+
+msgid "All Notes in Book"
+msgstr "本书所有笔记"
+
+msgid "All Study Notes..."
+msgstr "所有研经笔记..."
+
+msgid "Study Notes for {} {}"
+msgstr "{} {} 的研经笔记"
+
+msgid "There are no study notes for this chapter"
+msgstr "本章暂无研经笔记"
+
+msgid "Select a verse to write a note"
+msgstr "选择一节经文以编写笔记"
+
+msgid "There are no study notes for this book"
+msgstr "本书暂无研经笔记"
+
+msgid "By Book"
+msgstr "按书卷"
+
+msgid "Books"
+msgstr "书卷"
+
+msgid "Chapters"
+msgstr "章"
+
+msgid "Select a Book & Chapter"
+msgstr "选择书卷与章"
+
+msgid "Choose a book on the left, then select a chapter to view its study notes."
+msgstr "在左侧选择书卷，然后选择章以查看其研经笔记。"
+
+msgid "By Date"
+msgstr "按日期"
+
+msgid "Search"
+msgstr "搜索"
+
+msgid "Search study notes or verse references (e.g. faith, Matthew 5, grace)..."
+msgstr "搜索研经笔记或经文引用（如：信心、太 5、恩典）..."
+
+msgid "Canonical"
+msgstr "正典顺序"
+
+msgid "Order results by Bible book, chapter, and verse"
+msgstr "按圣经书卷、章、节顺序排列结果"
+
+msgid "Order results by date (click again to reverse chronological order)"
+msgstr "按日期排列结果（再次点击以反转时间顺序）"
+
+msgid "No Matching Study Notes"
+msgstr "未找到匹配的研经笔记"
+
+msgid "Try searching for different words or verse references."
+msgstr "请尝试搜索其他词语或经文引用。"
+
+msgid "No Study Notes Yet"
+msgstr "暂无研经笔记"
+
+msgid "Select a verse in the reader to write your first study note."
+msgstr "在阅读器中选择一节经文以编写您的第一条研经笔记。"
+
+msgid "Select a Book"
+msgstr "选择书卷"
+
+msgid "Choose a book on the left to view chapters with study notes."
+msgstr "在左侧选择书卷以查看带有研经笔记的章。"
+
+msgid "{} Chapters"
+msgstr "{} 章"
+
+msgid "Select a Chapter in {}"
+msgstr "在 {} 中选择章"
+
+msgid "Choose a chapter from the middle column to view its study notes."
+msgstr "从中间列选择一章以查看其研经笔记。"
+
+msgid "Chapter {}"
+msgstr "第 {} 章"
+
+msgid "Your study notes will appear here organized by date."
+msgstr "您的研经笔记将按日期整理显示在此处。"
+
+msgid "1 note"
+msgstr "1 条笔记"
+
+msgid "{} notes"
+msgstr "{} 条笔记"
+
+msgid "Jan"
+msgstr "1月"
+
+msgid "Feb"
+msgstr "2月"
+
+msgid "Mar"
+msgstr "3月"
+
+msgid "Apr"
+msgstr "4月"
+
+msgid "Jun"
+msgstr "6月"
+
+msgid "Jul"
+msgstr "7月"
+
+msgid "Aug"
+msgstr "8月"
+
+msgid "Sep"
+msgstr "9月"
+
+msgid "Oct"
+msgstr "10月"
+
+msgid "Nov"
+msgstr "11月"
+
+msgid "Dec"
+msgstr "12月"
+
+msgid "Search Scripture"
+msgstr "搜索圣经"
+
+msgid "Type a word or phrase (e.g. light, beginning, love)..."
+msgstr "输入词语或短语（如：光、起初、爱）..."
+
+msgid "All Books"
+msgstr "所有书卷"
+
+msgid "Filter by Bible book"
+msgstr "按圣经书卷筛选"
+
+msgid "Search across the entire Bible"
+msgstr "搜索整本圣经"
+
+msgid "Sort by Bible book and verse order"
+msgstr "按圣经书卷和节顺序排序"
+
+msgid "Relevance"
+msgstr "相关度"
+
+msgid "Sort by best match first"
+msgstr "按最佳匹配优先排序"
+
+msgid "Search the Bible"
+msgstr "搜索圣经"
+
+msgid "Enter keywords above to search across scripture passages."
+msgstr "在上方输入关键词以搜索圣经经文。"
+
+msgid "Searching scripture…"
+msgstr "正在搜索圣经…"
+
+msgid "Show 20 more"
+msgstr "再显示 20 条"
+
+msgid "Loading more results…"
+msgstr "正在加载更多结果…"
+
+msgid "No Verses Found"
+msgstr "未找到经文"
+
+msgid "Try different search terms or check spelling."
+msgstr "请尝试其他搜索词或检查拼写。"
+
+msgid "Loading {}…"
+msgstr "正在加载 {}…"
+
+msgid "Searching for “{}” in {}…"
+msgstr "正在 {} 中搜索“{}”…"
+
+msgid "Searching for “{}”…"
+msgstr "正在搜索“{}”…"
+
+msgid "1 verse found"
+msgstr "找到 1 节经文"
+
+msgid "{} verses found"
+msgstr "找到 {} 节经文"
+
+msgid "Related word forms"
+msgstr "相关词形"
+
+msgid "Similar spellings"
+msgstr "相近拼写"
+
+msgid "Module Manager"
+msgstr "模块管理器"
+
+msgid "Installed"
+msgstr "已安装"
+
+msgid "Installed Bible Translations"
+msgstr "已安装的圣经译本"
+
+msgid "Modules currently available on your local system (~/.sword, /usr/share/sword)"
+msgstr "您本地系统上当前可用的模块 (~/.sword, /usr/share/sword)"
+
+msgid "Download"
+msgstr "下载"
+
+msgid "Language"
+msgstr "语言"
+
+msgid "Filter available Bible translations by language"
+msgstr "按语言筛选可用的圣经译本"
+
+msgid "Search available Bible translations..."
+msgstr "搜索可用的圣经译本..."
+
+msgid "Available Bible Translations"
+msgstr "可用的圣经译本"
+
+msgid "Free open-source Bible modules ready to download and install"
+msgstr "可供下载和安装的免费开源圣经模块"
+
+msgid "Repositories"
+msgstr "存储库"
+
+msgid "Select SWORD Repository"
+msgstr "选择 SWORD 存储库"
+
+msgid "Choose which remote repository to browse in the Download tab (default: All Repositories)"
+msgstr "选择要在“下载”标签页中浏览的远程存储库（默认：所有存储库）"
+
+msgid "All Repositories"
+msgstr "所有存储库"
+
+msgid "Search and browse modules across all legal SWORD repositories"
+msgstr "在所有合法的 SWORD 存储库中搜索和浏览模块"
+
+msgid "{} (v{}) • Language: {}"
+msgstr "{} (v{}) • 语言：{}"
+
+msgid "Uninstall module"
+msgstr "卸载模块"
+
+msgid "At least one Bible translation must remain installed"
+msgstr "必须至少保留安装一个圣经译本"
+
+msgid "Bible Translation"
+msgstr "圣经译本"
+
+msgid "{} • {} [Repo: {}]"
+msgstr "{} • {} [存储库：{}]"
+
+msgid "Install"
+msgstr "安装"
+
+msgid "Connecting…"
+msgstr "正在连接…"
+
+msgid "Extracting…"
+msgstr "正在解压…"
+
+msgid "Processing…"
+msgstr "正在处理…"
+
+msgid "Failed - Retry"
+msgstr "失败 - 重试"
+
+msgid "Download failed: {}"
+msgstr "下载失败：{}"
+
+msgid "Navigation"
+msgstr "导航"
+
+msgid "Jump to Passage"
+msgstr "跳转到经文"
+
+msgid "Next Chapter"
+msgstr "下一章"
+
+msgid "Previous Chapter"
+msgstr "上一章"
+
+msgid "View & Panels"
+msgstr "视图与面板"
+
+msgid "Toggle Library Sidebar"
+msgstr "切换书库侧边栏"
+
+msgid "Toggle Study Notes"
+msgstr "切换研经笔记"
+
+msgid "Bookmark Current Passage"
+msgstr "为当前经文添加书签"
+
+msgid "Increase Font Size"
+msgstr "放大字体"
+
+msgid "Decrease Font Size"
+msgstr "缩小字体"
+
+msgid "Study Notes Editor"
+msgstr "研经笔记编辑器"
+
+msgid "Bold"
+msgstr "粗体"
+
+msgid "Italic"
+msgstr "斜体"
+
+msgid "Underline"
+msgstr "下划线"
+
+msgid "Strikethrough"
+msgstr "删除线"
+
+msgid "Large Text"
+msgstr "大号文本"
+
+msgid "Small Text"
+msgstr "小号文本"
+
+msgid "General"
+msgstr "常规"
+
+msgid "Manage Modules"
+msgstr "管理模块"
+
+msgid "Quit Application"
+msgstr "退出应用"
+
+msgid "Beginning of Genesis"
+msgstr "创世记开头"
+
+msgid "End of Revelation"
+msgstr "启示录末尾"
+
+msgid "View Chapter Study Notes"
+msgstr "查看本章研经笔记"
+
+msgid "Book Not Available in Translation"
+msgstr "该译本不包含此书卷"
+
+msgid "The book <strong>{}</strong> is not included in <strong>{}</strong>."
+msgstr "<strong>{}</strong> 未包含在 <strong>{}</strong> 中。"
+
+msgid "This translation does not contain {}. In linked view, select another translation for this pane or unlink panes to read a different book."
+msgstr "此译本不包含 {}。在联动视图中，请为此窗格选择其他译本，或取消窗格联动以阅读其他书卷。"
+
+msgid "Passage Unavailable"
+msgstr "经文不可用"
+
+msgid "Could not load <strong>{} {}</strong> in translation <strong>{}</strong>."
+msgstr "无法在译本 <strong>{}</strong> 中加载 <strong>{} {}</strong>。"
+
+msgid "This translation is either not installed or does not contain text for this book and chapter. Please select another translation or install a complete module from the Module Manager."
+msgstr "此译本未安装或不包含该书卷和章节的经文。请选择其他译本或从模块管理器安装完整模块。"
+

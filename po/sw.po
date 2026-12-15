@@ -1,0 +1,713 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: spatha 0.1.0\n"
+"Language: sw\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Spatha Bible"
+msgstr "Biblia ya Spatha"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "Geuza Upau wa Pembeni (F9)"
+
+msgid "Select Bible Translation"
+msgstr "Chagua Tafsiri ya Biblia"
+
+msgid "Previous Chapter (Alt+Left)"
+msgstr "Sura Iliyopita (Alt+Kushoto)"
+
+msgid "Select Scripture Passage (Ctrl+J)"
+msgstr "Chagua Kifungu cha Maandiko (Ctrl+J)"
+
+msgid "Next Chapter (Alt+Right)"
+msgstr "Sura Inayofuata (Alt+Kulia)"
+
+msgid "Bookmark Current Passage (Ctrl+D)"
+msgstr "Weka Alamisho Kifungu cha Sasa (Ctrl+D)"
+
+msgid "Main Menu"
+msgstr "Menyu Kuu"
+
+msgid "Decrease Font Size (Ctrl+-)"
+msgstr "Punguza Ukubwa wa Fonti (Ctrl+-)"
+
+msgid "Increase Font Size (Ctrl++)"
+msgstr "Ongeza Ukubwa wa Fonti (Ctrl++)"
+
+msgid "Toggle Split View"
+msgstr "Geuza Mwonekano uliogawanywa"
+
+msgid "Search Scripture (Ctrl+F)"
+msgstr "Tafuta Maandiko (Ctrl+F)"
+
+msgid "Bookmarks"
+msgstr "Alamisho"
+
+msgid "Color"
+msgstr "Rangi"
+
+msgid "Sort bookmarks by color"
+msgstr "Panga alamisho kwa rangi"
+
+msgid "Date ↓"
+msgstr "Tarehe ↓"
+
+msgid "Date ↑"
+msgstr "Tarehe ↑"
+
+msgid "Sort bookmarks by date (click again to reverse chronological order)"
+msgstr "Panga alamisho kwa tarehe (bofya tena ili kubadilisha mpangilio wa wakati)"
+
+msgid "Study Notes"
+msgstr "Maelezo ya Mafunzo"
+
+msgid "Select Left Pane Translation"
+msgstr "Chagua Tafsiri ya Dirisha la Kushoto"
+
+msgid "Decrease Left Pane Font Size"
+msgstr "Punguza Ukubwa wa Fonti wa Dirisha la Kushoto"
+
+msgid "Increase Left Pane Font Size"
+msgstr "Ongeza Ukubwa wa Fonti wa Dirisha la Kushoto"
+
+msgid "Previous Chapter (Left Pane)"
+msgstr "Sura Iliyopita (Dirisha la Kushoto)"
+
+msgid "Select Passage (Left Pane)"
+msgstr "Chagua Kifungu (Dirisha la Kushoto)"
+
+msgid "Next Chapter (Left Pane)"
+msgstr "Sura Inayofuata (Dirisha la Kushoto)"
+
+msgid "Bookmark Left Pane Passage"
+msgstr "Weka Alamisho Kifungu cha Dirisha la Kushoto"
+
+msgid "Welcome to Spatha Bible"
+msgstr "Karibu kwenye Biblia ya Spatha"
+
+msgid "Select a Bible module and passage to begin reading."
+msgstr "Chagua moduli ya Biblia na kifungu ili kuanza kusoma."
+
+msgid "Select Right Pane Translation"
+msgstr "Chagua Tafsiri ya Dirisha la Kulia"
+
+msgid "Decrease Right Pane Font Size"
+msgstr "Punguza Ukubwa wa Fonti wa Dirisha la Kulia"
+
+msgid "Increase Right Pane Font Size"
+msgstr "Ongeza Ukubwa wa Fonti wa Dirisha la Kulia"
+
+msgid "Link Panes (Synchronize Passages & Verses)"
+msgstr "Unganisha Madirisha (Sawazisha Vifungu na Mistari)"
+
+msgid "Previous Chapter (Right Pane)"
+msgstr "Sura Iliyopita (Dirisha la Kulia)"
+
+msgid "Select Passage (Right Pane)"
+msgstr "Chagua Kifungu (Dirisha la Kulia)"
+
+msgid "Next Chapter (Right Pane)"
+msgstr "Sura Inayofuata (Dirisha la Kulia)"
+
+msgid "Bookmark Right Pane Passage"
+msgstr "Weka Alamisho Kifungu cha Dirisha la Kulia"
+
+msgid "Copy Verse"
+msgstr "Nakili Mstari"
+
+msgid "Bookmark {}"
+msgstr "Weka Alamisho {}"
+
+msgid "Study Notes for {}"
+msgstr "Maelezo ya Mafunzo kwa {}"
+
+msgid "Bookmark Color"
+msgstr "Rangi ya Alamisho"
+
+msgid "Remove Bookmark"
+msgstr "Ondoa Alamisho"
+
+msgid "Copied {} ({}) to clipboard"
+msgstr "Imenakili {} ({}) kwenye ubao wa kunakili"
+
+msgid "Bookmarked {} ({})"
+msgstr "Imeweka alamisho {} ({})"
+
+msgid "Removed bookmark for {}"
+msgstr "Imeondoa alamisho kwa {}"
+
+msgid "Indexing search database for {}…"
+msgstr "Inatengeneza faharasa ya hifadhidata ya utafutaji kwa {}…"
+
+msgid "\"{}\" installed and ready to read"
+msgstr "\"{}\" imesakinishwa na iko tayari kusomwa"
+
+msgid "\"{}\" uninstalled. Switched to {}"
+msgstr "\"{}\" imeondolewa. Imebadilishwa kwenda {}"
+
+msgid "\"{}\" uninstalled"
+msgstr "\"{}\" imeondolewa"
+
+msgid "Bookmarked {}"
+msgstr "Imeweka alamisho {}"
+
+msgid "System Default"
+msgstr "Chaguomsingi la Mfumo"
+
+msgid "Noto Serif (Serif)"
+msgstr "Noto Serif (Serif)"
+
+msgid "Liberation Serif (Classic)"
+msgstr "Liberation Serif (Kawaida)"
+
+msgid "Inter (Sans-Serif)"
+msgstr "Inter (Sans-Serif)"
+
+msgid "Atkinson Hyperlegible (Sans-Serif)"
+msgstr "Atkinson Hyperlegible (Sans-Serif)"
+
+msgid "OpenDyslexic (Dyslexia Friendly)"
+msgstr "OpenDyslexic (Rafiki kwa Dyslexia)"
+
+msgid "Font"
+msgstr "Fonti"
+
+msgid "Manage Modules…"
+msgstr "Dhibiti Moduli…"
+
+msgid "Tools"
+msgstr "Zana"
+
+msgid "Keyboard Shortcuts"
+msgstr "Njia za Mkato za Kibodi"
+
+msgid "About Spatha Bible"
+msgstr "Kuhusu Biblia ya Spatha"
+
+msgid "Light Mode"
+msgstr "Hali ya Mwanga"
+
+msgid "Dark Mode"
+msgstr "Hali ya Giza"
+
+msgid "AMOLED Mode (Pitch Black)"
+msgstr "Hali ya AMOLED (Nyeusi Kabisa)"
+
+msgid "Translation changed to {}"
+msgstr "Tafsiri imebadilishwa kuwa {}"
+
+msgid "Right pane translation changed to {}"
+msgstr "Tafsiri ya dirisha la kulia imebadilishwa kuwa {}"
+
+msgid "Search database ready for {}"
+msgstr "Hifadhidata ya utafutaji iko tayari kwa {}"
+
+msgid "The book of {} is not available in {}"
+msgstr "Kitabu cha {} hakipatikani katika {}"
+
+msgid "Passage {} {} unavailable in {}"
+msgstr "Kifungu {} {} hakipatikani katika {}"
+
+msgid "Download More Translations…"
+msgstr "Pakua Tafsiri Zaidi…"
+
+msgid "Select Translation: {}"
+msgstr "Chagua Tafsiri: {}"
+
+msgid "Left Pane Translation: {}"
+msgstr "Tafsiri ya Dirisha la Kushoto: {}"
+
+msgid "Right Pane Translation: {}"
+msgstr "Tafsiri ya Dirisha la Kulia: {}"
+
+msgid "Yellow"
+msgstr "Njano"
+
+msgid "Cyan"
+msgstr "Samawati"
+
+msgid "Purple"
+msgstr "Zambarau"
+
+msgid "Red"
+msgstr "Nyekundu"
+
+msgid "Green"
+msgstr "Kijani"
+
+msgid "Change bookmark color ({})"
+msgstr "Badilisha rangi ya alamisho ({})"
+
+msgid "Delete bookmark"
+msgstr "Futa alamisho"
+
+msgid "No Bookmarks Yet"
+msgstr "Bado Hakuna Alamisho"
+
+msgid "Use Ctrl+D to bookmark scripture"
+msgstr "Tumia Ctrl+D kuweka alamisho maandiko"
+
+msgid "January"
+msgstr "Januari"
+
+msgid "February"
+msgstr "Februari"
+
+msgid "March"
+msgstr "Machi"
+
+msgid "April"
+msgstr "Aprili"
+
+msgid "May"
+msgstr "Mei"
+
+msgid "June"
+msgstr "Juni"
+
+msgid "July"
+msgstr "Julai"
+
+msgid "August"
+msgstr "Agosti"
+
+msgid "September"
+msgstr "Septemba"
+
+msgid "October"
+msgstr "Oktoba"
+
+msgid "November"
+msgstr "Novemba"
+
+msgid "December"
+msgstr "Desemba"
+
+msgid "Unknown Date"
+msgstr "Tarehe Isiyojulikana"
+
+msgid "A clean, distraction-free Bible study application for GNOME."
+msgstr "Programu safi na isiyo na usumbufu ya kujifunza Biblia kwa GNOME."
+
+msgid "Translations and Modules"
+msgstr "Tafsiri na Moduli"
+
+msgid "Available Bible translations and study modules are sourced from the CrossWire Bible Society and eBible.org repositories and remain the property of their respective copyright holders. Modules are distributed under their respective Public Domain, Creative Commons, or Free-Use licenses as specified in each module's configuration metadata."
+msgstr "Tafsiri za Biblia na moduli za mafunzo zinazopatikana zinatoka kwenye hazina za CrossWire Bible Society na eBible.org na zinabaki kuwa mali ya wenye hakimiliki husika. Moduli zinasambazwa chini ya leseni za Umma, Creative Commons, au Matumizi Huru kama ilivyobainishwa katika metadata ya usanidi wa kila moduli."
+
+msgid "Bible Study Application"
+msgstr "Programu ya Mafunzo ya Biblia"
+
+msgid "Read and study the Bible with SWORD modules"
+msgstr "Soma na ujifunze Biblia ukitumia moduli za SWORD"
+
+msgid "Clean, distraction-free Bible study for GNOME"
+msgstr "Mafunzo ya Biblia safi na yasiyo na usumbufu kwa GNOME"
+
+msgid "Jump to passage (e.g. Jn 3:16, Ps 23)..."
+msgstr "Ruka hadi kwenye kifungu (mf. Yoh 3:16, Zab 23)..."
+
+msgid "Old Testament"
+msgstr "Agano la Kale"
+
+msgid "Apocrypha / Deuterocanon"
+msgstr "Apokrifa / Deuterokanoni"
+
+msgid "New Testament"
+msgstr "Agano Jipya"
+
+msgid "Back to Books"
+msgstr "Rudi kwenye Vitabu"
+
+msgid "Select Chapter"
+msgstr "Chagua Sura"
+
+msgid "Back to Chapters"
+msgstr "Rudi kwenye Sura"
+
+msgid "Select Verse"
+msgstr "Chagua Mstari"
+
+msgid "{} - Select Chapter"
+msgstr "{} - Chagua Sura"
+
+msgid "{} {} - Select Verse"
+msgstr "{} {} - Chagua Mstari"
+
+msgid "Bold (Ctrl+B)"
+msgstr "Herufi Nzito (Ctrl+B)"
+
+msgid "Italic (Ctrl+I)"
+msgstr "Italiki (Ctrl+I)"
+
+msgid "Underline (Ctrl+U)"
+msgstr "Pigia Mstari (Ctrl+U)"
+
+msgid "Strikethrough (Ctrl+Shift+X)"
+msgstr "Kata Mstari (Ctrl+Shift+X)"
+
+msgid "Small Text (Ctrl+Shift+< / Ctrl+[)"
+msgstr "Maandishi Madogo (Ctrl+Shift+< / Ctrl+[)"
+
+msgid "Large Text (Ctrl+Shift+> / Ctrl+])"
+msgstr "Maandishi Makubwa (Ctrl+Shift+> / Ctrl+])"
+
+msgid "All Notes in Chapter"
+msgstr "Maelezo Yote katika Sura"
+
+msgid "All Notes in Book"
+msgstr "Maelezo Yote katika Kitabu"
+
+msgid "All Study Notes..."
+msgstr "Maelezo Yote ya Mafunzo..."
+
+msgid "Study Notes for {} {}"
+msgstr "Maelezo ya Mafunzo kwa {} {}"
+
+msgid "There are no study notes for this chapter"
+msgstr "Hakuna maelezo ya mafunzo kwa sura hii"
+
+msgid "Select a verse to write a note"
+msgstr "Chagua mstari ili kuandika maelezo"
+
+msgid "There are no study notes for this book"
+msgstr "Hakuna maelezo ya mafunzo kwa kitabu hiki"
+
+msgid "By Book"
+msgstr "Kwa Kitabu"
+
+msgid "Books"
+msgstr "Vitabu"
+
+msgid "Chapters"
+msgstr "Sura"
+
+msgid "Select a Book & Chapter"
+msgstr "Chagua Kitabu na Sura"
+
+msgid "Choose a book on the left, then select a chapter to view its study notes."
+msgstr "Chagua kitabu upande wa kushoto, kisha chagua sura ili kuona maelezo yake ya mafunzo."
+
+msgid "By Date"
+msgstr "Kwa Tarehe"
+
+msgid "Search"
+msgstr "Tafuta"
+
+msgid "Search study notes or verse references (e.g. faith, Matthew 5, grace)..."
+msgstr "Tafuta maelezo ya mafunzo au marejeleo ya mistari (mf. imani, Mathayo 5, neema)..."
+
+msgid "Canonical"
+msgstr "Kikanoni"
+
+msgid "Order results by Bible book, chapter, and verse"
+msgstr "Panga matokeo kwa mpangilio wa kitabu, sura na mstari wa Biblia"
+
+msgid "Order results by date (click again to reverse chronological order)"
+msgstr "Panga matokeo kwa tarehe (bofya tena ili kubadilisha mpangilio wa wakati)"
+
+msgid "No Matching Study Notes"
+msgstr "Hakuna Maelezo ya Mafunzo Yanayolingana"
+
+msgid "Try searching for different words or verse references."
+msgstr "Jaribu kutafuta maneno tofauti au marejeleo ya mistari."
+
+msgid "No Study Notes Yet"
+msgstr "Bado Hakuna Maelezo ya Mafunzo"
+
+msgid "Select a verse in the reader to write your first study note."
+msgstr "Chagua mstari kwenye kisomaji ili kuandika maelezo yako ya kwanza ya mafunzo."
+
+msgid "Select a Book"
+msgstr "Chagua Kitabu"
+
+msgid "Choose a book on the left to view chapters with study notes."
+msgstr "Chagua kitabu upande wa kushoto ili kuona sura zilizo na maelezo ya mafunzo."
+
+msgid "{} Chapters"
+msgstr "Sura {}"
+
+msgid "Select a Chapter in {}"
+msgstr "Chagua Sura katika {}"
+
+msgid "Choose a chapter from the middle column to view its study notes."
+msgstr "Chagua sura kutoka safu ya kati ili kuona maelezo yake ya mafunzo."
+
+msgid "Chapter {}"
+msgstr "Sura ya {}"
+
+msgid "Your study notes will appear here organized by date."
+msgstr "Maelezo yako ya mafunzo yataonekana hapa yakipangwa kwa tarehe."
+
+msgid "1 note"
+msgstr "maelezo 1"
+
+msgid "{} notes"
+msgstr "maelezo {}"
+
+msgid "Jan"
+msgstr "Jan"
+
+msgid "Feb"
+msgstr "Feb"
+
+msgid "Mar"
+msgstr "Mac"
+
+msgid "Apr"
+msgstr "Apr"
+
+msgid "Jun"
+msgstr "Jun"
+
+msgid "Jul"
+msgstr "Jul"
+
+msgid "Aug"
+msgstr "Ago"
+
+msgid "Sep"
+msgstr "Sep"
+
+msgid "Oct"
+msgstr "Okt"
+
+msgid "Nov"
+msgstr "Nov"
+
+msgid "Dec"
+msgstr "Des"
+
+msgid "Search Scripture"
+msgstr "Tafuta Maandiko"
+
+msgid "Type a word or phrase (e.g. light, beginning, love)..."
+msgstr "Andika neno au kifungu cha maneno (mf. nuru, mwanzo, upendo)..."
+
+msgid "All Books"
+msgstr "Vitabu Vyote"
+
+msgid "Filter by Bible book"
+msgstr "Chuja kwa kitabu cha Biblia"
+
+msgid "Search across the entire Bible"
+msgstr "Tafuta katika Biblia nzima"
+
+msgid "Sort by Bible book and verse order"
+msgstr "Panga kwa mpangilio wa kitabu na mstari wa Biblia"
+
+msgid "Relevance"
+msgstr "Umuhimu"
+
+msgid "Sort by best match first"
+msgstr "Panga kwa yanayolingana vyema zaidi kwanza"
+
+msgid "Search the Bible"
+msgstr "Tafuta kwenye Biblia"
+
+msgid "Enter keywords above to search across scripture passages."
+msgstr "Weka maneno muhimu hapo juu ili kutafuta katika vifungu vya maandiko."
+
+msgid "Searching scripture…"
+msgstr "Inatafuta maandiko…"
+
+msgid "Show 20 more"
+msgstr "Onyesha 20 zaidi"
+
+msgid "Loading more results…"
+msgstr "Inapakia matokeo zaidi…"
+
+msgid "No Verses Found"
+msgstr "Hakuna Mistari Iliyopatikana"
+
+msgid "Try different search terms or check spelling."
+msgstr "Jaribu maneno tofauti ya utafutaji au angalia tahajia."
+
+msgid "Loading {}…"
+msgstr "Inapakia {}…"
+
+msgid "Searching for “{}” in {}…"
+msgstr "Inatafuta “{}” katika {}…"
+
+msgid "Searching for “{}”…"
+msgstr "Inatafuta “{}”…"
+
+msgid "1 verse found"
+msgstr "Mstari 1 umepatikana"
+
+msgid "{} verses found"
+msgstr "Mistari {} imepatikana"
+
+msgid "Related word forms"
+msgstr "Maumbo ya maneno yanayohusiana"
+
+msgid "Similar spellings"
+msgstr "Tahajia zinazofanana"
+
+msgid "Module Manager"
+msgstr "Kidhibiti cha Moduli"
+
+msgid "Installed"
+msgstr "Zilizosakinishwa"
+
+msgid "Installed Bible Translations"
+msgstr "Tafsiri za Biblia Zilizosakinishwa"
+
+msgid "Modules currently available on your local system (~/.sword, /usr/share/sword)"
+msgstr "Moduli zinazopatikana sasa kwenye mfumo wako (~/.sword, /usr/share/sword)"
+
+msgid "Download"
+msgstr "Pakua"
+
+msgid "Language"
+msgstr "Lugha"
+
+msgid "Filter available Bible translations by language"
+msgstr "Chuja tafsiri za Biblia zinazopatikana kwa lugha"
+
+msgid "Search available Bible translations..."
+msgstr "Tafuta tafsiri za Biblia zinazopatikana..."
+
+msgid "Available Bible Translations"
+msgstr "Tafsiri za Biblia Zinazopatikana"
+
+msgid "Free open-source Bible modules ready to download and install"
+msgstr "Moduli za Biblia za chanzo huria bila malipo ziko tayari kupakuliwa na kusakinishwa"
+
+msgid "Repositories"
+msgstr "Hazina"
+
+msgid "Select SWORD Repository"
+msgstr "Chagua Hazina ya SWORD"
+
+msgid "Choose which remote repository to browse in the Download tab (default: All Repositories)"
+msgstr "Chagua hazina ya mbali ya kuvinjari kwenye kichupo cha Pakua (chaguomsingi: Hazina Zote)"
+
+msgid "All Repositories"
+msgstr "Hazina Zote"
+
+msgid "Search and browse modules across all legal SWORD repositories"
+msgstr "Tafuta na uvinjari moduli katika hazina zote halali za SWORD"
+
+msgid "{} (v{}) • Language: {}"
+msgstr "{} (v{}) • Lugha: {}"
+
+msgid "Uninstall module"
+msgstr "Ondoa moduli"
+
+msgid "At least one Bible translation must remain installed"
+msgstr "Angalau tafsiri moja ya Biblia lazima ibaki imesakinishwa"
+
+msgid "Bible Translation"
+msgstr "Tafsiri ya Biblia"
+
+msgid "{} • {} [Repo: {}]"
+msgstr "{} • {} [Hazina: {}]"
+
+msgid "Install"
+msgstr "Sakinisha"
+
+msgid "Connecting…"
+msgstr "Inaunganisha…"
+
+msgid "Extracting…"
+msgstr "Inatoa…"
+
+msgid "Processing…"
+msgstr "Inachakata…"
+
+msgid "Failed - Retry"
+msgstr "Imeshindwa - Jaribu Tena"
+
+msgid "Download failed: {}"
+msgstr "Upakuaji umeshindwa: {}"
+
+msgid "Navigation"
+msgstr "Urambazaji"
+
+msgid "Jump to Passage"
+msgstr "Ruka hadi kwenye Kifungu"
+
+msgid "Next Chapter"
+msgstr "Sura Inayofuata"
+
+msgid "Previous Chapter"
+msgstr "Sura Iliyopita"
+
+msgid "View & Panels"
+msgstr "Mwonekano na Paneli"
+
+msgid "Toggle Library Sidebar"
+msgstr "Geuza Upau wa Pembeni wa Maktaba"
+
+msgid "Toggle Study Notes"
+msgstr "Geuza Maelezo ya Mafunzo"
+
+msgid "Bookmark Current Passage"
+msgstr "Weka Alamisho Kifungu cha Sasa"
+
+msgid "Increase Font Size"
+msgstr "Ongeza Ukubwa wa Fonti"
+
+msgid "Decrease Font Size"
+msgstr "Punguza Ukubwa wa Fonti"
+
+msgid "Study Notes Editor"
+msgstr "Kihariri cha Maelezo ya Mafunzo"
+
+msgid "Bold"
+msgstr "Herufi Nzito"
+
+msgid "Italic"
+msgstr "Italiki"
+
+msgid "Underline"
+msgstr "Pigia Mstari"
+
+msgid "Strikethrough"
+msgstr "Kata Mstari"
+
+msgid "Large Text"
+msgstr "Maandishi Makubwa"
+
+msgid "Small Text"
+msgstr "Maandishi Madogo"
+
+msgid "General"
+msgstr "Jumla"
+
+msgid "Manage Modules"
+msgstr "Dhibiti Moduli"
+
+msgid "Quit Application"
+msgstr "Funga Programu"
+
+msgid "Beginning of Genesis"
+msgstr "Mwanzo wa Kitabu cha Mwanzo"
+
+msgid "End of Revelation"
+msgstr "Mwisho wa Kitabu cha Ufunuo"
+
+msgid "View Chapter Study Notes"
+msgstr "Tazama Maelezo ya Mafunzo ya Sura"
+
+msgid "Book Not Available in Translation"
+msgstr "Kitabu Hakipatikani katika Tafsiri Hii"
+
+msgid "The book <strong>{}</strong> is not included in <strong>{}</strong>."
+msgstr "Kitabu cha <strong>{}</strong> hakijajumuishwa katika <strong>{}</strong>."
+
+msgid "This translation does not contain {}. In linked view, select another translation for this pane or unlink panes to read a different book."
+msgstr "Tafsiri hii haina {}. Katika mwonekano uliounganishwa, chagua tafsiri nyingine kwa dirisha hili au tenganisha madirisha ili kusoma kitabu tofauti."
+
+msgid "Passage Unavailable"
+msgstr "Kifungu Hakipatikani"
+
+msgid "Could not load <strong>{} {}</strong> in translation <strong>{}</strong>."
+msgstr "Imeshindwa kupakia <strong>{} {}</strong> katika tafsiri ya <strong>{}</strong>."
+
+msgid "This translation is either not installed or does not contain text for this book and chapter. Please select another translation or install a complete module from the Module Manager."
+msgstr "Tafsiri hii haijasakinishwa au haina maandishi ya kitabu na sura hii. Tafadhali chagua tafsiri nyingine au sakinisha moduli kamili kutoka kwenye Kidhibiti cha Moduli."
+

@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    name: Build, Test & Validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CARGO_TERM_COLOR: always
+      GSETTINGS_BACKEND: memory
+      GSK_RENDERER: cairo
+      WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS: "1"
+      WEBKIT_DISABLE_COMPOSITING_MODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build and validation dependencies
+        run: |
+          sudo apt-get update -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=3
+          sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_SUSPEND=1 NEEDRESTART_MODE=l \
+            apt-get install -y -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=3 \
+            pkg-config \
+            libglib2.0-dev \
+            libglib2.0-dev-bin \
+            libgtk-4-dev \
+            libadwaita-1-dev \
+            libwebkitgtk-6.0-dev \
+            libsoup-3.0-dev \
+            meson \
+            ninja-build \
+            gettext \
+            appstream \
+            desktop-file-utils \
+            adwaita-icon-theme \
+            fonts-liberation \
+            xvfb \
+            xauth \
+            dbus-x11
+          rustup component add clippy
+          rustc --version
+          cargo --version
+          cargo clippy --version
+
+      - name: Configure and validate Meson build and metadata
+        run: |
+          meson setup _build -Dprofile=development
+          meson compile -C _build
+          meson test -C _build --print-errorlogs
+          rm -rf _build
+
+      - name: Run Clippy
+        run: cargo clippy --all-targets
+
+      - name: Run unit tests
+        run: |
+          glib-compile-schemas --strict data/
+          xvfb-run -a dbus-run-session -- cargo test

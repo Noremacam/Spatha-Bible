@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>@app_id@</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-2.0-or-later</project_license>
+  <name>Spatha Bible</name>
+  <summary>Clean, focused Bible reading and study for GNOME</summary>
+  <description>
+    <p>
+      Spatha Bible is an open-source Bible study application for GNOME built with GTK4 and Libadwaita. Its goal is to be a clean, focused space for reading and studying Scripture, with distraction-free typography, side-by-side multi-translation split views, fast passage navigation and search, personal study notes, color-coded bookmarks, and adaptive Light, Dark, and AMOLED themes across desktop and mobile screens.
+    </p>
+    <p>
+      Built with native SWORD module support, Spatha works offline out of the box with a bundled King James Version module and supports Bible translations and commentaries in the SWORD format. Its integrated module manager makes it easy to browse and fetch additional modules directly from remote repositories like CrossWire, eBible.org, Lockman Foundation, Bible.org, and the Institute for Bible Translation (IBT).
+    </p>
+  </description>
+  <launchable type="desktop-id">@app_id@.desktop</launchable>
+  <url type="homepage">https://github.com/Noremacam/Spatha-Bible</url>
+  <url type="bugtracker">https://github.com/Noremacam/Spatha-Bible/issues</url>
+  <url type="vcs-browser">https://github.com/Noremacam/Spatha-Bible</url>
+  <developer id="io.github.noremacam">
+    <name>Cameron VanNatta</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <branding>
+    <color type="primary" scheme_preference="light">#3584e4</color>
+    <color type="primary" scheme_preference="dark">#1c71d8</color>
+  </branding>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Side-by-side dual-translation split view in Light mode, including right-to-left script support</caption>
+      <image>https://raw.githubusercontent.com/Noremacam/Spatha-Bible/main/data/screenshots/split-view-light.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>AMOLED dark theme with red-letter scripture formatting and synchronized commentary sidebar</caption>
+      <image>https://raw.githubusercontent.com/Noremacam/Spatha-Bible/main/data/screenshots/amoled-commentary.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Verse of the Day dialog with customizable accent color over the scripture reader</caption>
+      <image>https://raw.githubusercontent.com/Noremacam/Spatha-Bible/main/data/screenshots/verse-of-the-day.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Multi-repository Module Manager for browsing and installing SWORD Bibles and commentaries</caption>
+      <image>https://raw.githubusercontent.com/Noremacam/Spatha-Bible/main/data/screenshots/module-manager.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Preferences dialog with accent color swatches, red-letter text, and reading options</caption>
+      <image>https://raw.githubusercontent.com/Noremacam/Spatha-Bible/main/data/screenshots/preferences.png</image>
+    </screenshot>
+  </screenshots>
+  <releases>
+    <release version="0.1.0" date="2026-12-15">
+      <description>
+        <p>Initial release of Spatha Bible built on Rust, GTK4, Libadwaita, and GNOME 50.</p>
+      </description>
+    </release>
+  </releases>
+</component>

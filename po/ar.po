@@ -1,0 +1,713 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: spatha 0.1.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Spatha Bible"
+msgstr "الكتاب المقدس Spatha"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "تبديل الشريط الجانبي (F9)"
+
+msgid "Select Bible Translation"
+msgstr "اختر ترجمة الكتاب المقدس"
+
+msgid "Previous Chapter (Alt+Left)"
+msgstr "الأصحاح السابق (Alt+يسار)"
+
+msgid "Select Scripture Passage (Ctrl+J)"
+msgstr "اختر مقطع الكتاب المقدس (Ctrl+J)"
+
+msgid "Next Chapter (Alt+Right)"
+msgstr "الأصحاح التالي (Alt+يمين)"
+
+msgid "Bookmark Current Passage (Ctrl+D)"
+msgstr "إضافة إشارة مرجعية للمقطع الحالي (Ctrl+D)"
+
+msgid "Main Menu"
+msgstr "القائمة الرئيسية"
+
+msgid "Decrease Font Size (Ctrl+-)"
+msgstr "تصغير حجم الخط (Ctrl+-)"
+
+msgid "Increase Font Size (Ctrl++)"
+msgstr "تكبير حجم الخط (Ctrl++)"
+
+msgid "Toggle Split View"
+msgstr "تبديل العرض المقسم"
+
+msgid "Search Scripture (Ctrl+F)"
+msgstr "البحث في الكتاب المقدس (Ctrl+F)"
+
+msgid "Bookmarks"
+msgstr "الإشارات المرجعية"
+
+msgid "Color"
+msgstr "اللون"
+
+msgid "Sort bookmarks by color"
+msgstr "فرز الإشارات المرجعية حسب اللون"
+
+msgid "Date ↓"
+msgstr "التاريخ ↓"
+
+msgid "Date ↑"
+msgstr "التاريخ ↑"
+
+msgid "Sort bookmarks by date (click again to reverse chronological order)"
+msgstr "فرز الإشارات المرجعية حسب التاريخ (انقر مرة أخرى لعكس الترتيب الزمني)"
+
+msgid "Study Notes"
+msgstr "ملاحظات الدراسة"
+
+msgid "Select Left Pane Translation"
+msgstr "اختر ترجمة الجزء الأيسر"
+
+msgid "Decrease Left Pane Font Size"
+msgstr "تصغير حجم خط الجزء الأيسر"
+
+msgid "Increase Left Pane Font Size"
+msgstr "تكبير حجم خط الجزء الأيسر"
+
+msgid "Previous Chapter (Left Pane)"
+msgstr "الأصحاح السابق (الجزء الأيسر)"
+
+msgid "Select Passage (Left Pane)"
+msgstr "اختر مقطعاً (الجزء الأيسر)"
+
+msgid "Next Chapter (Left Pane)"
+msgstr "الأصحاح التالي (الجزء الأيسر)"
+
+msgid "Bookmark Left Pane Passage"
+msgstr "إضافة إشارة مرجعية لمقطع الجزء الأيسر"
+
+msgid "Welcome to Spatha Bible"
+msgstr "مرحباً بك في الكتاب المقدس Spatha"
+
+msgid "Select a Bible module and passage to begin reading."
+msgstr "اختر وحدة الكتاب المقدس ومقطعاً لبدء القراءة."
+
+msgid "Select Right Pane Translation"
+msgstr "اختر ترجمة الجزء الأيمن"
+
+msgid "Decrease Right Pane Font Size"
+msgstr "تصغير حجم خط الجزء الأيمن"
+
+msgid "Increase Right Pane Font Size"
+msgstr "تكبير حجم خط الجزء الأيمن"
+
+msgid "Link Panes (Synchronize Passages & Verses)"
+msgstr "ربط الأجزاء (مزامنة المقاطع والآيات)"
+
+msgid "Previous Chapter (Right Pane)"
+msgstr "الأصحاح السابق (الجزء الأيمن)"
+
+msgid "Select Passage (Right Pane)"
+msgstr "اختر مقطعاً (الجزء الأيمن)"
+
+msgid "Next Chapter (Right Pane)"
+msgstr "الأصحاح التالي (الجزء الأيمن)"
+
+msgid "Bookmark Right Pane Passage"
+msgstr "إضافة إشارة مرجعية لمقطع الجزء الأيمن"
+
+msgid "Copy Verse"
+msgstr "نسخ الآية"
+
+msgid "Bookmark {}"
+msgstr "إضافة إشارة مرجعية لـ {}"
+
+msgid "Study Notes for {}"
+msgstr "ملاحظات الدراسة لـ {}"
+
+msgid "Bookmark Color"
+msgstr "لون الإشارة المرجعية"
+
+msgid "Remove Bookmark"
+msgstr "إزالة الإشارة المرجعية"
+
+msgid "Copied {} ({}) to clipboard"
+msgstr "تم نسخ {} ({}) إلى الحافظة"
+
+msgid "Bookmarked {} ({})"
+msgstr "تمت إضافة إشارة مرجعية لـ {} ({})"
+
+msgid "Removed bookmark for {}"
+msgstr "تمت إزالة الإشارة المرجعية لـ {}"
+
+msgid "Indexing search database for {}…"
+msgstr "جارٍ فهرسة قاعدة بيانات البحث لـ {}…"
+
+msgid "\"{}\" installed and ready to read"
+msgstr "تم تثبيت \"{}\" وهو جاهز للقراءة"
+
+msgid "\"{}\" uninstalled. Switched to {}"
+msgstr "تمت إزالة \"{}\". تم التبديل إلى {}"
+
+msgid "\"{}\" uninstalled"
+msgstr "تمت إزالة \"{}\""
+
+msgid "Bookmarked {}"
+msgstr "تمت إضافة إشارة مرجعية لـ {}"
+
+msgid "System Default"
+msgstr "افتراضي النظام"
+
+msgid "Noto Serif (Serif)"
+msgstr "Noto Serif (مذيل)"
+
+msgid "Liberation Serif (Classic)"
+msgstr "Liberation Serif (كلاسيكي)"
+
+msgid "Inter (Sans-Serif)"
+msgstr "Inter (غير مذيل)"
+
+msgid "Atkinson Hyperlegible (Sans-Serif)"
+msgstr "Atkinson Hyperlegible (واضح غير مذيل)"
+
+msgid "OpenDyslexic (Dyslexia Friendly)"
+msgstr "OpenDyslexic (مناسب لعسر القراءة)"
+
+msgid "Font"
+msgstr "الخط"
+
+msgid "Manage Modules…"
+msgstr "إدارة الوحدات…"
+
+msgid "Tools"
+msgstr "الأدوات"
+
+msgid "Keyboard Shortcuts"
+msgstr "اختصارات لوحة المفاتيح"
+
+msgid "About Spatha Bible"
+msgstr "حول الكتاب المقدس Spatha"
+
+msgid "Light Mode"
+msgstr "الوضع الفاتح"
+
+msgid "Dark Mode"
+msgstr "الوضع الداكن"
+
+msgid "AMOLED Mode (Pitch Black)"
+msgstr "وضع AMOLED (أسود قاتم)"
+
+msgid "Translation changed to {}"
+msgstr "تم تغيير الترجمة إلى {}"
+
+msgid "Right pane translation changed to {}"
+msgstr "تم تغيير ترجمة الجزء الأيمن إلى {}"
+
+msgid "Search database ready for {}"
+msgstr "قاعدة بيانات البحث جاهزة لـ {}"
+
+msgid "The book of {} is not available in {}"
+msgstr "سفر {} غير متوفر في {}"
+
+msgid "Passage {} {} unavailable in {}"
+msgstr "المقطع {} {} غير متوفر في {}"
+
+msgid "Download More Translations…"
+msgstr "تنزيل المزيد من الترجمات…"
+
+msgid "Select Translation: {}"
+msgstr "اختر الترجمة: {}"
+
+msgid "Left Pane Translation: {}"
+msgstr "ترجمة الجزء الأيسر: {}"
+
+msgid "Right Pane Translation: {}"
+msgstr "ترجمة الجزء الأيمن: {}"
+
+msgid "Yellow"
+msgstr "أصفر"
+
+msgid "Cyan"
+msgstr "سماوي"
+
+msgid "Purple"
+msgstr "أرجواني"
+
+msgid "Red"
+msgstr "أحمر"
+
+msgid "Green"
+msgstr "أخضر"
+
+msgid "Change bookmark color ({})"
+msgstr "تغيير لون الإشارة المرجعية ({})"
+
+msgid "Delete bookmark"
+msgstr "حذف الإشارة المرجعية"
+
+msgid "No Bookmarks Yet"
+msgstr "لا توجد إشارات مرجعية بعد"
+
+msgid "Use Ctrl+D to bookmark scripture"
+msgstr "استخدم Ctrl+D لإضافة إشارة مرجعية للكتاب المقدس"
+
+msgid "January"
+msgstr "يناير"
+
+msgid "February"
+msgstr "فبراير"
+
+msgid "March"
+msgstr "مارس"
+
+msgid "April"
+msgstr "أبريل"
+
+msgid "May"
+msgstr "مايو"
+
+msgid "June"
+msgstr "يونيو"
+
+msgid "July"
+msgstr "يوليو"
+
+msgid "August"
+msgstr "أغسطس"
+
+msgid "September"
+msgstr "سبتمبر"
+
+msgid "October"
+msgstr "أكتوبر"
+
+msgid "November"
+msgstr "نوفمبر"
+
+msgid "December"
+msgstr "ديسمبر"
+
+msgid "Unknown Date"
+msgstr "تاريخ غير معروف"
+
+msgid "A clean, distraction-free Bible study application for GNOME."
+msgstr "تطبيق نظيف وخالٍ من المشتتات لدراسة الكتاب المقدس لبيئة جنوم."
+
+msgid "Translations and Modules"
+msgstr "الترجمات والوحدات"
+
+msgid "Available Bible translations and study modules are sourced from the CrossWire Bible Society and eBible.org repositories and remain the property of their respective copyright holders. Modules are distributed under their respective Public Domain, Creative Commons, or Free-Use licenses as specified in each module's configuration metadata."
+msgstr "يتم توفير ترجمات الكتاب المقدس ووحدات الدراسة المتاحة من مستودعات CrossWire Bible Society و eBible.org وتظل ملكاً لأصحاب حقوق الطبع والنشر المعنيين. يتم توزيع الوحدات بموجب تراخيص الملكية العامة أو المشاع الإبداعي (Creative Commons) أو الاستخدام الحر كما هو محدد في البيانات الوصفية لكل وحدة."
+
+msgid "Bible Study Application"
+msgstr "تطبيق دراسة الكتاب المقدس"
+
+msgid "Read and study the Bible with SWORD modules"
+msgstr "اقرأ وادرس الكتاب المقدس باستخدام وحدات SWORD"
+
+msgid "Clean, distraction-free Bible study for GNOME"
+msgstr "دراسة الكتاب المقدس بدون مشتتات لبيئة جنوم"
+
+msgid "Jump to passage (e.g. Jn 3:16, Ps 23)..."
+msgstr "انتقل إلى مقطع (مثال: يو 3:16، مز 23)..."
+
+msgid "Old Testament"
+msgstr "العهد القديم"
+
+msgid "Apocrypha / Deuterocanon"
+msgstr "الأبوكريفا / الأسفار القانونية الثانية"
+
+msgid "New Testament"
+msgstr "العهد الجديد"
+
+msgid "Back to Books"
+msgstr "العودة إلى الأسفار"
+
+msgid "Select Chapter"
+msgstr "اختر الأصحاح"
+
+msgid "Back to Chapters"
+msgstr "العودة إلى الأصحاحات"
+
+msgid "Select Verse"
+msgstr "اختر الآية"
+
+msgid "{} - Select Chapter"
+msgstr "{} - اختر الأصحاح"
+
+msgid "{} {} - Select Verse"
+msgstr "{} {} - اختر الآية"
+
+msgid "Bold (Ctrl+B)"
+msgstr "عريض (Ctrl+B)"
+
+msgid "Italic (Ctrl+I)"
+msgstr "مائل (Ctrl+I)"
+
+msgid "Underline (Ctrl+U)"
+msgstr "تسطير (Ctrl+U)"
+
+msgid "Strikethrough (Ctrl+Shift+X)"
+msgstr "يتوسطه خط (Ctrl+Shift+X)"
+
+msgid "Small Text (Ctrl+Shift+< / Ctrl+[)"
+msgstr "نص صغير (Ctrl+Shift+< / Ctrl+[)"
+
+msgid "Large Text (Ctrl+Shift+> / Ctrl+])"
+msgstr "نص كبير (Ctrl+Shift+> / Ctrl+])"
+
+msgid "All Notes in Chapter"
+msgstr "جميع الملاحظات في الأصحاح"
+
+msgid "All Notes in Book"
+msgstr "جميع الملاحظات في السفر"
+
+msgid "All Study Notes..."
+msgstr "جميع ملاحظات الدراسة..."
+
+msgid "Study Notes for {} {}"
+msgstr "ملاحظات الدراسة لـ {} {}"
+
+msgid "There are no study notes for this chapter"
+msgstr "لا توجد ملاحظات دراسة لهذا الأصحاح"
+
+msgid "Select a verse to write a note"
+msgstr "اختر آية لكتابة ملاحظة"
+
+msgid "There are no study notes for this book"
+msgstr "لا توجد ملاحظات دراسة لهذا السفر"
+
+msgid "By Book"
+msgstr "حسب السفر"
+
+msgid "Books"
+msgstr "الأسفار"
+
+msgid "Chapters"
+msgstr "الأصحاحات"
+
+msgid "Select a Book & Chapter"
+msgstr "اختر سفراً وأصحاحاً"
+
+msgid "Choose a book on the left, then select a chapter to view its study notes."
+msgstr "اختر سفراً على اليسار، ثم اختر أصحاحاً لعرض ملاحظات الدراسة الخاصة به."
+
+msgid "By Date"
+msgstr "حسب التاريخ"
+
+msgid "Search"
+msgstr "بحث"
+
+msgid "Search study notes or verse references (e.g. faith, Matthew 5, grace)..."
+msgstr "ابحث في ملاحظات الدراسة أو شواهد الآيات (مثال: إيمان، متى 5، نعمة)..."
+
+msgid "Canonical"
+msgstr "قانوني"
+
+msgid "Order results by Bible book, chapter, and verse"
+msgstr "ترتيب النتائج حسب سفر الكتاب المقدس والأصحاح والآية"
+
+msgid "Order results by date (click again to reverse chronological order)"
+msgstr "ترتيب النتائج حسب التاريخ (انقر مرة أخرى لعكس الترتيب الزمني)"
+
+msgid "No Matching Study Notes"
+msgstr "لا توجد ملاحظات دراسة مطابقة"
+
+msgid "Try searching for different words or verse references."
+msgstr "جرب البحث عن كلمات أو شواهد آيات مختلفة."
+
+msgid "No Study Notes Yet"
+msgstr "لا توجد ملاحظات دراسة بعد"
+
+msgid "Select a verse in the reader to write your first study note."
+msgstr "اختر آية في القارئ لكتابة أول ملاحظة دراسة لك."
+
+msgid "Select a Book"
+msgstr "اختر سفراً"
+
+msgid "Choose a book on the left to view chapters with study notes."
+msgstr "اختر سفراً على اليسار لعرض الأصحاحات التي تحتوي على ملاحظات دراسة."
+
+msgid "{} Chapters"
+msgstr "{} أصحاح"
+
+msgid "Select a Chapter in {}"
+msgstr "اختر أصحاحاً في {}"
+
+msgid "Choose a chapter from the middle column to view its study notes."
+msgstr "اختر أصحاحاً من العمود الأوسط لعرض ملاحظات الدراسة الخاصة به."
+
+msgid "Chapter {}"
+msgstr "الأصحاح {}"
+
+msgid "Your study notes will appear here organized by date."
+msgstr "ستظهر ملاحظات الدراسة الخاصة بك هنا مرتبة حسب التاريخ."
+
+msgid "1 note"
+msgstr "ملاحظة واحدة"
+
+msgid "{} notes"
+msgstr "{} ملاحظات"
+
+msgid "Jan"
+msgstr "ينا"
+
+msgid "Feb"
+msgstr "فبر"
+
+msgid "Mar"
+msgstr "مار"
+
+msgid "Apr"
+msgstr "أبر"
+
+msgid "Jun"
+msgstr "يون"
+
+msgid "Jul"
+msgstr "يول"
+
+msgid "Aug"
+msgstr "أغس"
+
+msgid "Sep"
+msgstr "سبت"
+
+msgid "Oct"
+msgstr "أكت"
+
+msgid "Nov"
+msgstr "نوف"
+
+msgid "Dec"
+msgstr "ديس"
+
+msgid "Search Scripture"
+msgstr "البحث في الكتاب المقدس"
+
+msgid "Type a word or phrase (e.g. light, beginning, love)..."
+msgstr "اكتب كلمة أو عبارة (مثال: نور، البدء، محبة)..."
+
+msgid "All Books"
+msgstr "جميع الأسفار"
+
+msgid "Filter by Bible book"
+msgstr "تصفية حسب سفر الكتاب المقدس"
+
+msgid "Search across the entire Bible"
+msgstr "البحث في الكتاب المقدس بأكمله"
+
+msgid "Sort by Bible book and verse order"
+msgstr "فرز حسب ترتيب سفر وآيات الكتاب المقدس"
+
+msgid "Relevance"
+msgstr "الصلة"
+
+msgid "Sort by best match first"
+msgstr "فرز حسب أفضل تطابق أولاً"
+
+msgid "Search the Bible"
+msgstr "البحث في الكتاب المقدس"
+
+msgid "Enter keywords above to search across scripture passages."
+msgstr "أدخل كلمات مفتاحية أعلاه للبحث في مقاطع الكتاب المقدس."
+
+msgid "Searching scripture…"
+msgstr "جارٍ البحث في الكتاب المقدس…"
+
+msgid "Show 20 more"
+msgstr "عرض 20 أخرى"
+
+msgid "Loading more results…"
+msgstr "جارٍ تحميل المزيد من النتائج…"
+
+msgid "No Verses Found"
+msgstr "لم يتم العثور على آيات"
+
+msgid "Try different search terms or check spelling."
+msgstr "جرب مصطلحات بحث مختلفة أو تحقق من الإملاء."
+
+msgid "Loading {}…"
+msgstr "جارٍ تحميل {}…"
+
+msgid "Searching for “{}” in {}…"
+msgstr "جارٍ البحث عن “{}” في {}…"
+
+msgid "Searching for “{}”…"
+msgstr "جارٍ البحث عن “{}”…"
+
+msgid "1 verse found"
+msgstr "تم العثور على آية واحدة"
+
+msgid "{} verses found"
+msgstr "تم العثور على {} آيات"
+
+msgid "Related word forms"
+msgstr "صيغ الكلمات ذات الصلة"
+
+msgid "Similar spellings"
+msgstr "تهجئات مشابهة"
+
+msgid "Module Manager"
+msgstr "مدير الوحدات"
+
+msgid "Installed"
+msgstr "المثبتة"
+
+msgid "Installed Bible Translations"
+msgstr "ترجمات الكتاب المقدس المثبتة"
+
+msgid "Modules currently available on your local system (~/.sword, /usr/share/sword)"
+msgstr "الوحدات المتاحة حالياً على نظامك المحلي (~/.sword, /usr/share/sword)"
+
+msgid "Download"
+msgstr "تنزيل"
+
+msgid "Language"
+msgstr "اللغة"
+
+msgid "Filter available Bible translations by language"
+msgstr "تصفية ترجمات الكتاب المقدس المتاحة حسب اللغة"
+
+msgid "Search available Bible translations..."
+msgstr "البحث في ترجمات الكتاب المقدس المتاحة..."
+
+msgid "Available Bible Translations"
+msgstr "ترجمات الكتاب المقدس المتاحة"
+
+msgid "Free open-source Bible modules ready to download and install"
+msgstr "وحدات الكتاب المقدس المجانية ومفتوحة المصدر جاهزة للتنزيل والتثبيت"
+
+msgid "Repositories"
+msgstr "المستودعات"
+
+msgid "Select SWORD Repository"
+msgstr "اختر مستودع SWORD"
+
+msgid "Choose which remote repository to browse in the Download tab (default: All Repositories)"
+msgstr "اختر المستودع البعيد لتصفحه في علامة تبويب التنزيل (الافتراضي: جميع المستودعات)"
+
+msgid "All Repositories"
+msgstr "جميع المستودعات"
+
+msgid "Search and browse modules across all legal SWORD repositories"
+msgstr "البحث وتصفح الوحدات عبر جميع مستودعات SWORD القانونية"
+
+msgid "{} (v{}) • Language: {}"
+msgstr "{} (v{}) • اللغة: {}"
+
+msgid "Uninstall module"
+msgstr "إلغاء تثبيت الوحدة"
+
+msgid "At least one Bible translation must remain installed"
+msgstr "يجب أن تظل ترجمة واحدة على الأقل للكتاب المقدس مثبتة"
+
+msgid "Bible Translation"
+msgstr "ترجمة الكتاب المقدس"
+
+msgid "{} • {} [Repo: {}]"
+msgstr "{} • {} [المستودع: {}]"
+
+msgid "Install"
+msgstr "تثبيت"
+
+msgid "Connecting…"
+msgstr "جارٍ الاتصال…"
+
+msgid "Extracting…"
+msgstr "جارٍ الاستخراج…"
+
+msgid "Processing…"
+msgstr "جارٍ المعالجة…"
+
+msgid "Failed - Retry"
+msgstr "فشل - إعادة المحاولة"
+
+msgid "Download failed: {}"
+msgstr "فشل التنزيل: {}"
+
+msgid "Navigation"
+msgstr "التنقل"
+
+msgid "Jump to Passage"
+msgstr "الانتقال إلى مقطع"
+
+msgid "Next Chapter"
+msgstr "الأصحاح التالي"
+
+msgid "Previous Chapter"
+msgstr "الأصحاح السابق"
+
+msgid "View & Panels"
+msgstr "العرض واللوحات"
+
+msgid "Toggle Library Sidebar"
+msgstr "تبديل الشريط الجانبي للمكتبة"
+
+msgid "Toggle Study Notes"
+msgstr "تبديل ملاحظات الدراسة"
+
+msgid "Bookmark Current Passage"
+msgstr "إضافة إشارة مرجعية للمقطع الحالي"
+
+msgid "Increase Font Size"
+msgstr "تكبير حجم الخط"
+
+msgid "Decrease Font Size"
+msgstr "تصغير حجم الخط"
+
+msgid "Study Notes Editor"
+msgstr "محرر ملاحظات الدراسة"
+
+msgid "Bold"
+msgstr "عريض"
+
+msgid "Italic"
+msgstr "مائل"
+
+msgid "Underline"
+msgstr "تسطير"
+
+msgid "Strikethrough"
+msgstr "يتوسطه خط"
+
+msgid "Large Text"
+msgstr "نص كبير"
+
+msgid "Small Text"
+msgstr "نص صغير"
+
+msgid "General"
+msgstr "عام"
+
+msgid "Manage Modules"
+msgstr "إدارة الوحدات"
+
+msgid "Quit Application"
+msgstr "إنهاء التطبيق"
+
+msgid "Beginning of Genesis"
+msgstr "بداية سفر التكوين"
+
+msgid "End of Revelation"
+msgstr "نهاية سفر الرؤيا"
+
+msgid "View Chapter Study Notes"
+msgstr "عرض ملاحظات دراسة الأصحاح"
+
+msgid "Book Not Available in Translation"
+msgstr "السفر غير متوفر في هذه الترجمة"
+
+msgid "The book <strong>{}</strong> is not included in <strong>{}</strong>."
+msgstr "سفر <strong>{}</strong> غير مدرج في <strong>{}</strong>."
+
+msgid "This translation does not contain {}. In linked view, select another translation for this pane or unlink panes to read a different book."
+msgstr "لا تحتوي هذه الترجمة على {}. في العرض المرتبط، اختر ترجمة أخرى لهذا الجزء أو فك ارتباط الأجزاء لقراءة سفر مختلف."
+
+msgid "Passage Unavailable"
+msgstr "المقطع غير متوفر"
+
+msgid "Could not load <strong>{} {}</strong> in translation <strong>{}</strong>."
+msgstr "تعذر تحميل <strong>{} {}</strong> في الترجمة <strong>{}</strong>."
+
+msgid "This translation is either not installed or does not contain text for this book and chapter. Please select another translation or install a complete module from the Module Manager."
+msgstr "هذه الترجمة إما غير مثبتة أو لا تحتوي على نص لهذا السفر والأصحاح. يرجى اختيار ترجمة أخرى أو تثبيت وحدة كاملة من مدير الوحدات."
+

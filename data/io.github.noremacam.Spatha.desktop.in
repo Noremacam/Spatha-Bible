@@ -1,0 +1,15 @@
+[Desktop Entry]
+Name=Spatha Bible
+Comment=Read, study, and research the Bible
+Type=Application
+Exec=spatha
+Icon=@app_id@
+Terminal=false
+Categories=GNOME;GTK;Education;Literature;X-Religion;
+StartupNotify=true
+MimeType=x-scheme-handler/sword;
+Actions=NewWindow;
+
+[Desktop Action NewWindow]
+Name=New Window
+Exec=spatha --new-window

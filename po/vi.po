@@ -1,0 +1,713 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: spatha 0.1.0\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Spatha Bible"
+msgstr "Kinh Thánh Spatha"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "Bật/Tắt Thanh bên (F9)"
+
+msgid "Select Bible Translation"
+msgstr "Chọn Bản dịch Kinh Thánh"
+
+msgid "Previous Chapter (Alt+Left)"
+msgstr "Chương Trước (Alt+Trái)"
+
+msgid "Select Scripture Passage (Ctrl+J)"
+msgstr "Chọn Phân đoạn Kinh Thánh (Ctrl+J)"
+
+msgid "Next Chapter (Alt+Right)"
+msgstr "Chương Tiếp theo (Alt+Phải)"
+
+msgid "Bookmark Current Passage (Ctrl+D)"
+msgstr "Đánh dấu Phân đoạn Hiện tại (Ctrl+D)"
+
+msgid "Main Menu"
+msgstr "Menu Chính"
+
+msgid "Decrease Font Size (Ctrl+-)"
+msgstr "Giảm Cỡ chữ (Ctrl+-)"
+
+msgid "Increase Font Size (Ctrl++)"
+msgstr "Tăng Cỡ chữ (Ctrl++)"
+
+msgid "Toggle Split View"
+msgstr "Bật/Tắt Chế độ Chia đôi"
+
+msgid "Search Scripture (Ctrl+F)"
+msgstr "Tìm kiếm Kinh Thánh (Ctrl+F)"
+
+msgid "Bookmarks"
+msgstr "Dấu trang"
+
+msgid "Color"
+msgstr "Màu sắc"
+
+msgid "Sort bookmarks by color"
+msgstr "Sắp xếp dấu trang theo màu sắc"
+
+msgid "Date ↓"
+msgstr "Ngày ↓"
+
+msgid "Date ↑"
+msgstr "Ngày ↑"
+
+msgid "Sort bookmarks by date (click again to reverse chronological order)"
+msgstr "Sắp xếp dấu trang theo ngày (nhấp lại để đảo ngược thứ tự thời gian)"
+
+msgid "Study Notes"
+msgstr "Ghi chú Nghiên cứu"
+
+msgid "Select Left Pane Translation"
+msgstr "Chọn Bản dịch Khung Trái"
+
+msgid "Decrease Left Pane Font Size"
+msgstr "Giảm Cỡ chữ Khung Trái"
+
+msgid "Increase Left Pane Font Size"
+msgstr "Tăng Cỡ chữ Khung Trái"
+
+msgid "Previous Chapter (Left Pane)"
+msgstr "Chương Trước (Khung Trái)"
+
+msgid "Select Passage (Left Pane)"
+msgstr "Chọn Phân đoạn (Khung Trái)"
+
+msgid "Next Chapter (Left Pane)"
+msgstr "Chương Tiếp theo (Khung Trái)"
+
+msgid "Bookmark Left Pane Passage"
+msgstr "Đánh dấu Phân đoạn Khung Trái"
+
+msgid "Welcome to Spatha Bible"
+msgstr "Chào mừng đến với Kinh Thánh Spatha"
+
+msgid "Select a Bible module and passage to begin reading."
+msgstr "Chọn một mô-đun Kinh Thánh và phân đoạn để bắt đầu đọc."
+
+msgid "Select Right Pane Translation"
+msgstr "Chọn Bản dịch Khung Phải"
+
+msgid "Decrease Right Pane Font Size"
+msgstr "Giảm Cỡ chữ Khung Phải"
+
+msgid "Increase Right Pane Font Size"
+msgstr "Tăng Cỡ chữ Khung Phải"
+
+msgid "Link Panes (Synchronize Passages & Verses)"
+msgstr "Liên kết Khung (Đồng bộ Phân đoạn & Câu)"
+
+msgid "Previous Chapter (Right Pane)"
+msgstr "Chương Trước (Khung Phải)"
+
+msgid "Select Passage (Right Pane)"
+msgstr "Chọn Phân đoạn (Khung Phải)"
+
+msgid "Next Chapter (Right Pane)"
+msgstr "Chương Tiếp theo (Khung Phải)"
+
+msgid "Bookmark Right Pane Passage"
+msgstr "Đánh dấu Phân đoạn Khung Phải"
+
+msgid "Copy Verse"
+msgstr "Sao chép Câu"
+
+msgid "Bookmark {}"
+msgstr "Đánh dấu {}"
+
+msgid "Study Notes for {}"
+msgstr "Ghi chú Nghiên cứu cho {}"
+
+msgid "Bookmark Color"
+msgstr "Màu Dấu trang"
+
+msgid "Remove Bookmark"
+msgstr "Xóa Dấu trang"
+
+msgid "Copied {} ({}) to clipboard"
+msgstr "Đã sao chép {} ({}) vào bộ nhớ tạm"
+
+msgid "Bookmarked {} ({})"
+msgstr "Đã đánh dấu {} ({})"
+
+msgid "Removed bookmark for {}"
+msgstr "Đã xóa dấu trang cho {}"
+
+msgid "Indexing search database for {}…"
+msgstr "Đang lập chỉ mục cơ sở dữ liệu tìm kiếm cho {}…"
+
+msgid "\"{}\" installed and ready to read"
+msgstr "Đã cài đặt \"{}\" và sẵn sàng để đọc"
+
+msgid "\"{}\" uninstalled. Switched to {}"
+msgstr "Đã gỡ cài đặt \"{}\". Đã chuyển sang {}"
+
+msgid "\"{}\" uninstalled"
+msgstr "Đã gỡ cài đặt \"{}\""
+
+msgid "Bookmarked {}"
+msgstr "Đã đánh dấu {}"
+
+msgid "System Default"
+msgstr "Mặc định Hệ thống"
+
+msgid "Noto Serif (Serif)"
+msgstr "Noto Serif (Có chân)"
+
+msgid "Liberation Serif (Classic)"
+msgstr "Liberation Serif (Cổ điển)"
+
+msgid "Inter (Sans-Serif)"
+msgstr "Inter (Không chân)"
+
+msgid "Atkinson Hyperlegible (Sans-Serif)"
+msgstr "Atkinson Hyperlegible (Không chân)"
+
+msgid "OpenDyslexic (Dyslexia Friendly)"
+msgstr "OpenDyslexic (Hỗ trợ chứng khó đọc)"
+
+msgid "Font"
+msgstr "Phông chữ"
+
+msgid "Manage Modules…"
+msgstr "Quản lý Mô-đun…"
+
+msgid "Tools"
+msgstr "Công cụ"
+
+msgid "Keyboard Shortcuts"
+msgstr "Phím tắt"
+
+msgid "About Spatha Bible"
+msgstr "Giới thiệu về Kinh Thánh Spatha"
+
+msgid "Light Mode"
+msgstr "Chế độ Sáng"
+
+msgid "Dark Mode"
+msgstr "Chế độ Tối"
+
+msgid "AMOLED Mode (Pitch Black)"
+msgstr "Chế độ AMOLED (Đen Tuyệt đối)"
+
+msgid "Translation changed to {}"
+msgstr "Đã đổi bản dịch sang {}"
+
+msgid "Right pane translation changed to {}"
+msgstr "Đã đổi bản dịch khung phải sang {}"
+
+msgid "Search database ready for {}"
+msgstr "Cơ sở dữ liệu tìm kiếm đã sẵn sàng cho {}"
+
+msgid "The book of {} is not available in {}"
+msgstr "Sách {} không có trong {}"
+
+msgid "Passage {} {} unavailable in {}"
+msgstr "Phân đoạn {} {} không có trong {}"
+
+msgid "Download More Translations…"
+msgstr "Tải thêm Bản dịch…"
+
+msgid "Select Translation: {}"
+msgstr "Chọn Bản dịch: {}"
+
+msgid "Left Pane Translation: {}"
+msgstr "Bản dịch Khung Trái: {}"
+
+msgid "Right Pane Translation: {}"
+msgstr "Bản dịch Khung Phải: {}"
+
+msgid "Yellow"
+msgstr "Vàng"
+
+msgid "Cyan"
+msgstr "Lục lam"
+
+msgid "Purple"
+msgstr "Tím"
+
+msgid "Red"
+msgstr "Đỏ"
+
+msgid "Green"
+msgstr "Xanh lá"
+
+msgid "Change bookmark color ({})"
+msgstr "Đổi màu dấu trang ({})"
+
+msgid "Delete bookmark"
+msgstr "Xóa dấu trang"
+
+msgid "No Bookmarks Yet"
+msgstr "Chưa có Dấu trang"
+
+msgid "Use Ctrl+D to bookmark scripture"
+msgstr "Dùng Ctrl+D để đánh dấu Kinh Thánh"
+
+msgid "January"
+msgstr "Tháng Một"
+
+msgid "February"
+msgstr "Tháng Hai"
+
+msgid "March"
+msgstr "Tháng Ba"
+
+msgid "April"
+msgstr "Tháng Tư"
+
+msgid "May"
+msgstr "Tháng Năm"
+
+msgid "June"
+msgstr "Tháng Sáu"
+
+msgid "July"
+msgstr "Tháng Bảy"
+
+msgid "August"
+msgstr "Tháng Tám"
+
+msgid "September"
+msgstr "Tháng Chín"
+
+msgid "October"
+msgstr "Tháng Mười"
+
+msgid "November"
+msgstr "Tháng Mười Một"
+
+msgid "December"
+msgstr "Tháng Mười Hai"
+
+msgid "Unknown Date"
+msgstr "Không rõ Ngày"
+
+msgid "A clean, distraction-free Bible study application for GNOME."
+msgstr "Ứng dụng nghiên cứu Kinh Thánh gọn gàng, không gây xao nhãng dành cho GNOME."
+
+msgid "Translations and Modules"
+msgstr "Bản dịch và Mô-đun"
+
+msgid "Available Bible translations and study modules are sourced from the CrossWire Bible Society and eBible.org repositories and remain the property of their respective copyright holders. Modules are distributed under their respective Public Domain, Creative Commons, or Free-Use licenses as specified in each module's configuration metadata."
+msgstr "Các bản dịch Kinh Thánh và mô-đun nghiên cứu hiện có được lấy từ kho lưu trữ của CrossWire Bible Society và eBible.org, đồng thời thuộc quyền sở hữu của các chủ bản quyền tương ứng. Các mô-đun được phân phối theo giấy phép Phạm vi Công cộng, Creative Commons hoặc Sử dụng Tự do như được chỉ định trong siêu dữ liệu cấu hình của từng mô-đun."
+
+msgid "Bible Study Application"
+msgstr "Ứng dụng Nghiên cứu Kinh Thánh"
+
+msgid "Read and study the Bible with SWORD modules"
+msgstr "Đọc và nghiên cứu Kinh Thánh với các mô-đun SWORD"
+
+msgid "Clean, distraction-free Bible study for GNOME"
+msgstr "Nghiên cứu Kinh Thánh gọn gàng, không gây xao nhãng cho GNOME"
+
+msgid "Jump to passage (e.g. Jn 3:16, Ps 23)..."
+msgstr "Chuyển đến phân đoạn (vd: Giăng 3:16, Thi 23)..."
+
+msgid "Old Testament"
+msgstr "Cựu Ước"
+
+msgid "Apocrypha / Deuterocanon"
+msgstr "ứ Kinh / Đệ Nhị Quy Điển"
+
+msgid "New Testament"
+msgstr "Tân Ước"
+
+msgid "Back to Books"
+msgstr "Quay lại Sách"
+
+msgid "Select Chapter"
+msgstr "Chọn Chương"
+
+msgid "Back to Chapters"
+msgstr "Quay lại Chương"
+
+msgid "Select Verse"
+msgstr "Chọn Câu"
+
+msgid "{} - Select Chapter"
+msgstr "{} - Chọn Chương"
+
+msgid "{} {} - Select Verse"
+msgstr "{} {} - Chọn Câu"
+
+msgid "Bold (Ctrl+B)"
+msgstr "Đậm (Ctrl+B)"
+
+msgid "Italic (Ctrl+I)"
+msgstr "Nghiêng (Ctrl+I)"
+
+msgid "Underline (Ctrl+U)"
+msgstr "Gạch chân (Ctrl+U)"
+
+msgid "Strikethrough (Ctrl+Shift+X)"
+msgstr "Gạch ngang (Ctrl+Shift+X)"
+
+msgid "Small Text (Ctrl+Shift+< / Ctrl+[)"
+msgstr "Chữ Nhỏ (Ctrl+Shift+< / Ctrl+[)"
+
+msgid "Large Text (Ctrl+Shift+> / Ctrl+])"
+msgstr "Chữ Lớn (Ctrl+Shift+> / Ctrl+])"
+
+msgid "All Notes in Chapter"
+msgstr "Tất cả Ghi chú trong Chương"
+
+msgid "All Notes in Book"
+msgstr "Tất cả Ghi chú trong Sách"
+
+msgid "All Study Notes..."
+msgstr "Tất cả Ghi chú Nghiên cứu..."
+
+msgid "Study Notes for {} {}"
+msgstr "Ghi chú Nghiên cứu cho {} {}"
+
+msgid "There are no study notes for this chapter"
+msgstr "Không có ghi chú nghiên cứu cho chương này"
+
+msgid "Select a verse to write a note"
+msgstr "Chọn một câu để viết ghi chú"
+
+msgid "There are no study notes for this book"
+msgstr "Không có ghi chú nghiên cứu cho sách này"
+
+msgid "By Book"
+msgstr "Theo Sách"
+
+msgid "Books"
+msgstr "Sách"
+
+msgid "Chapters"
+msgstr "Chương"
+
+msgid "Select a Book & Chapter"
+msgstr "Chọn Sách & Chương"
+
+msgid "Choose a book on the left, then select a chapter to view its study notes."
+msgstr "Chọn một sách ở bên trái, sau đó chọn một chương để xem ghi chú nghiên cứu."
+
+msgid "By Date"
+msgstr "Theo Ngày"
+
+msgid "Search"
+msgstr "Tìm kiếm"
+
+msgid "Search study notes or verse references (e.g. faith, Matthew 5, grace)..."
+msgstr "Tìm ghi chú nghiên cứu hoặc tham chiếu câu (vd: đức tin, Ma-thi-ơ 5, ân điển)..."
+
+msgid "Canonical"
+msgstr "Quy điển"
+
+msgid "Order results by Bible book, chapter, and verse"
+msgstr "Sắp xếp kết quả theo thứ tự sách, chương và câu Kinh Thánh"
+
+msgid "Order results by date (click again to reverse chronological order)"
+msgstr "Sắp xếp kết quả theo ngày (nhấp lại để đảo ngược thứ tự thời gian)"
+
+msgid "No Matching Study Notes"
+msgstr "Không có Ghi chú Nghiên cứu Phù hợp"
+
+msgid "Try searching for different words or verse references."
+msgstr "Hãy thử tìm kiếm các từ hoặc tham chiếu câu khác."
+
+msgid "No Study Notes Yet"
+msgstr "Chưa có Ghi chú Nghiên cứu"
+
+msgid "Select a verse in the reader to write your first study note."
+msgstr "Chọn một câu trong trình đọc để viết ghi chú nghiên cứu đầu tiên của bạn."
+
+msgid "Select a Book"
+msgstr "Chọn một Sách"
+
+msgid "Choose a book on the left to view chapters with study notes."
+msgstr "Chọn một sách ở bên trái để xem các chương có ghi chú nghiên cứu."
+
+msgid "{} Chapters"
+msgstr "{} Chương"
+
+msgid "Select a Chapter in {}"
+msgstr "Chọn một Chương trong {}"
+
+msgid "Choose a chapter from the middle column to view its study notes."
+msgstr "Chọn một chương từ cột giữa để xem ghi chú nghiên cứu."
+
+msgid "Chapter {}"
+msgstr "Chương {}"
+
+msgid "Your study notes will appear here organized by date."
+msgstr "Ghi chú nghiên cứu của bạn sẽ xuất hiện ở đây được sắp xếp theo ngày."
+
+msgid "1 note"
+msgstr "1 ghi chú"
+
+msgid "{} notes"
+msgstr "{} ghi chú"
+
+msgid "Jan"
+msgstr "Thg 1"
+
+msgid "Feb"
+msgstr "Thg 2"
+
+msgid "Mar"
+msgstr "Thg 3"
+
+msgid "Apr"
+msgstr "Thg 4"
+
+msgid "Jun"
+msgstr "Thg 6"
+
+msgid "Jul"
+msgstr "Thg 7"
+
+msgid "Aug"
+msgstr "Thg 8"
+
+msgid "Sep"
+msgstr "Thg 9"
+
+msgid "Oct"
+msgstr "Thg 10"
+
+msgid "Nov"
+msgstr "Thg 11"
+
+msgid "Dec"
+msgstr "Thg 12"
+
+msgid "Search Scripture"
+msgstr "Tìm kiếm Kinh Thánh"
+
+msgid "Type a word or phrase (e.g. light, beginning, love)..."
+msgstr "Nhập một từ hoặc cụm từ (vd: sự sáng, ban đầu, tình yêu)..."
+
+msgid "All Books"
+msgstr "Tất cả Sách"
+
+msgid "Filter by Bible book"
+msgstr "Lọc theo sách Kinh Thánh"
+
+msgid "Search across the entire Bible"
+msgstr "Tìm kiếm trên toàn bộ Kinh Thánh"
+
+msgid "Sort by Bible book and verse order"
+msgstr "Sắp xếp theo thứ tự sách và câu Kinh Thánh"
+
+msgid "Relevance"
+msgstr "Độ liên quan"
+
+msgid "Sort by best match first"
+msgstr "Sắp xếp theo kết quả khớp nhất trước"
+
+msgid "Search the Bible"
+msgstr "Tìm trong Kinh Thánh"
+
+msgid "Enter keywords above to search across scripture passages."
+msgstr "Nhập từ khóa ở trên để tìm kiếm trong các phân đoạn Kinh Thánh."
+
+msgid "Searching scripture…"
+msgstr "Đang tìm kiếm Kinh Thánh…"
+
+msgid "Show 20 more"
+msgstr "Hiển thị thêm 20 kết quả"
+
+msgid "Loading more results…"
+msgstr "Đang tải thêm kết quả…"
+
+msgid "No Verses Found"
+msgstr "Không Tìm Thấy Câu Nào"
+
+msgid "Try different search terms or check spelling."
+msgstr "Hãy thử từ khóa khác hoặc kiểm tra chính tả."
+
+msgid "Loading {}…"
+msgstr "Đang tải {}…"
+
+msgid "Searching for “{}” in {}…"
+msgstr "Đang tìm “{}” trong {}…"
+
+msgid "Searching for “{}”…"
+msgstr "Đang tìm “{}”…"
+
+msgid "1 verse found"
+msgstr "Tìm thấy 1 câu"
+
+msgid "{} verses found"
+msgstr "Tìm thấy {} câu"
+
+msgid "Related word forms"
+msgstr "Các dạng từ liên quan"
+
+msgid "Similar spellings"
+msgstr "Cách viết tương tự"
+
+msgid "Module Manager"
+msgstr "Trình quản lý Mô-đun"
+
+msgid "Installed"
+msgstr "Đã cài đặt"
+
+msgid "Installed Bible Translations"
+msgstr "Bản dịch Kinh Thánh Đã cài đặt"
+
+msgid "Modules currently available on your local system (~/.sword, /usr/share/sword)"
+msgstr "Các mô-đun hiện có trên hệ thống cục bộ của bạn (~/.sword, /usr/share/sword)"
+
+msgid "Download"
+msgstr "Tải xuống"
+
+msgid "Language"
+msgstr "Ngôn ngữ"
+
+msgid "Filter available Bible translations by language"
+msgstr "Lọc các bản dịch Kinh Thánh hiện có theo ngôn ngữ"
+
+msgid "Search available Bible translations..."
+msgstr "Tìm bản dịch Kinh Thánh hiện có..."
+
+msgid "Available Bible Translations"
+msgstr "Bản dịch Kinh Thánh Hiện có"
+
+msgid "Free open-source Bible modules ready to download and install"
+msgstr "Các mô-đun Kinh Thánh mã nguồn mở miễn phí sẵn sàng để tải xuống và cài đặt"
+
+msgid "Repositories"
+msgstr "Kho lưu trữ"
+
+msgid "Select SWORD Repository"
+msgstr "Chọn Kho lưu trữ SWORD"
+
+msgid "Choose which remote repository to browse in the Download tab (default: All Repositories)"
+msgstr "Chọn kho lưu trữ từ xa để duyệt trong tab Tải xuống (mặc định: Tất cả Kho lưu trữ)"
+
+msgid "All Repositories"
+msgstr "Tất cả Kho lưu trữ"
+
+msgid "Search and browse modules across all legal SWORD repositories"
+msgstr "Tìm kiếm và duyệt các mô-đun trên tất cả các kho lưu trữ SWORD hợp pháp"
+
+msgid "{} (v{}) • Language: {}"
+msgstr "{} (v{}) • Ngôn ngữ: {}"
+
+msgid "Uninstall module"
+msgstr "Gỡ cài đặt mô-đun"
+
+msgid "At least one Bible translation must remain installed"
+msgstr "Phải giữ lại ít nhất một bản dịch Kinh Thánh đã cài đặt"
+
+msgid "Bible Translation"
+msgstr "Bản dịch Kinh Thánh"
+
+msgid "{} • {} [Repo: {}]"
+msgstr "{} • {} [Kho: {}]"
+
+msgid "Install"
+msgstr "Cài đặt"
+
+msgid "Connecting…"
+msgstr "Đang kết nối…"
+
+msgid "Extracting…"
+msgstr "Đang giải nén…"
+
+msgid "Processing…"
+msgstr "Đang xử lý…"
+
+msgid "Failed - Retry"
+msgstr "Thất bại - Thử lại"
+
+msgid "Download failed: {}"
+msgstr "Tải xuống thất bại: {}"
+
+msgid "Navigation"
+msgstr "Điều hướng"
+
+msgid "Jump to Passage"
+msgstr "Chuyển đến Phân đoạn"
+
+msgid "Next Chapter"
+msgstr "Chương Tiếp theo"
+
+msgid "Previous Chapter"
+msgstr "Chương Trước"
+
+msgid "View & Panels"
+msgstr "Chế độ xem & Bảng"
+
+msgid "Toggle Library Sidebar"
+msgstr "Bật/Tắt Thanh bên Thư viện"
+
+msgid "Toggle Study Notes"
+msgstr "Bật/Tắt Ghi chú Nghiên cứu"
+
+msgid "Bookmark Current Passage"
+msgstr "Đánh dấu Phân đoạn Hiện tại"
+
+msgid "Increase Font Size"
+msgstr "Tăng Cỡ chữ"
+
+msgid "Decrease Font Size"
+msgstr "Giảm Cỡ chữ"
+
+msgid "Study Notes Editor"
+msgstr "Trình sửa Ghi chú Nghiên cứu"
+
+msgid "Bold"
+msgstr "Đậm"
+
+msgid "Italic"
+msgstr "Nghiêng"
+
+msgid "Underline"
+msgstr "Gạch chân"
+
+msgid "Strikethrough"
+msgstr "Gạch ngang"
+
+msgid "Large Text"
+msgstr "Chữ Lớn"
+
+msgid "Small Text"
+msgstr "Chữ Nhỏ"
+
+msgid "General"
+msgstr "Chung"
+
+msgid "Manage Modules"
+msgstr "Quản lý Mô-đun"
+
+msgid "Quit Application"
+msgstr "Thoát Ứng dụng"
+
+msgid "Beginning of Genesis"
+msgstr "Đầu sách Sáng Thế Ký"
+
+msgid "End of Revelation"
+msgstr "Cuối sách Khải Huyền"
+
+msgid "View Chapter Study Notes"
+msgstr "Xem Ghi chú Nghiên cứu Chương"
+
+msgid "Book Not Available in Translation"
+msgstr "Sách Không Có Sẵn Trong Bản Dịch"
+
+msgid "The book <strong>{}</strong> is not included in <strong>{}</strong>."
+msgstr "Sách <strong>{}</strong> không có trong <strong>{}</strong>."
+
+msgid "This translation does not contain {}. In linked view, select another translation for this pane or unlink panes to read a different book."
+msgstr "Bản dịch này không chứa {}. Trong chế độ liên kết, hãy chọn bản dịch khác cho khung này hoặc hủy liên kết khung để đọc sách khác."
+
+msgid "Passage Unavailable"
+msgstr "Phân Đoạn Không Khả Dụng"
+
+msgid "Could not load <strong>{} {}</strong> in translation <strong>{}</strong>."
+msgstr "Không thể tải <strong>{} {}</strong> trong bản dịch <strong>{}</strong>."
+
+msgid "This translation is either not installed or does not contain text for this book and chapter. Please select another translation or install a complete module from the Module Manager."
+msgstr "Bản dịch này chưa được cài đặt hoặc không chứa văn bản cho sách và chương này. Vui lòng chọn bản dịch khác hoặc cài đặt mô-đun đầy đủ từ Trình quản lý Mô-đun."
+

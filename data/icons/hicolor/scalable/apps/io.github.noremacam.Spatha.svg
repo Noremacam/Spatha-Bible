@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="0" y1="11" x2="0" y2="1013">
+      <stop offset="0" stop-color="#0098ff"/>
+      <stop offset="0.03" stop-color="#028eff"/>
+      <stop offset="0.14" stop-color="#0179fe"/>
+      <stop offset="0.24" stop-color="#0160f8"/>
+      <stop offset="0.5" stop-color="#0042dd"/>
+      <stop offset="0.69" stop-color="#012fc7"/>
+      <stop offset="0.84" stop-color="#0027bd"/>
+      <stop offset="0.94" stop-color="#0019ae"/>
+      <stop offset="1" stop-color="#0015aa"/>
+    </linearGradient>
+    <linearGradient id="backPage" gradientUnits="userSpaceOnUse" x1="95" y1="0" x2="432" y2="0">
+      <stop offset="0" stop-color="#d6f1ff"/>
+      <stop offset="0.6" stop-color="#b9e3fd"/>
+      <stop offset="1" stop-color="#94cffb"/>
+    </linearGradient>
+    <linearGradient id="frontPage" gradientUnits="userSpaceOnUse" x1="153" y1="0" x2="432" y2="0">
+      <stop offset="0" stop-color="#f7faff"/>
+      <stop offset="0.45" stop-color="#ffffff"/>
+      <stop offset="0.8" stop-color="#eef4fd"/>
+      <stop offset="1" stop-color="#c3daf8"/>
+    </linearGradient>
+    <linearGradient id="wave" gradientUnits="userSpaceOnUse" x1="153" y1="0" x2="432" y2="0">
+      <stop offset="0" stop-color="#94cefd"/>
+      <stop offset="0.5" stop-color="#86c5fc"/>
+      <stop offset="1" stop-color="#5aa6f5"/>
+    </linearGradient>
+    <linearGradient id="bladeShade" gradientUnits="userSpaceOnUse" x1="459" y1="0" x2="512" y2="0">
+      <stop offset="0" stop-color="#d3ddf3"/>
+      <stop offset="0.85" stop-color="#eef2fb"/>
+      <stop offset="1" stop-color="#dfe6f6"/>
+    </linearGradient>
+    <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="80" x2="0" y2="340">
+      <stop offset="0" stop-color="#ffe02a"/>
+      <stop offset="1" stop-color="#ffc400"/>
+    </linearGradient>
+    <linearGradient id="guardGold" gradientUnits="userSpaceOnUse" x1="0" y1="258" x2="0" y2="335">
+      <stop offset="0" stop-color="#ffe23a"/>
+      <stop offset="0.12" stop-color="#ffd410"/>
+      <stop offset="1" stop-color="#ffc300"/>
+    </linearGradient>
+    <radialGradient id="bookShadow" gradientUnits="userSpaceOnUse" cx="512" cy="790" r="460" gradientTransform="matrix(1 0 0 0.3 0 553)">
+      <stop offset="0" stop-color="#000a6e" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#000a6e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hiltShadow" gradientUnits="userSpaceOnUse" cx="512" cy="300" r="210" gradientTransform="matrix(1 0 0 0.45 0 165)">
+      <stop offset="0" stop-color="#001080" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#001080" stop-opacity="0"/>
+    </radialGradient>
+    <path id="guard" d="M512,261 C440,261 372,270 352,285 C338,296 340,318 352,332 C362,343 382,344 392,332 C400,322 408,316 425,316 L512,315 L599,316 C616,316 624,322 632,332 C642,344 662,343 672,332 C684,318 686,296 672,285 C652,270 584,261 512,261 Z"/>
+    <clipPath id="guardClip"><use href="#guard"/></clipPath>
+    <clipPath id="gripClip"><path d="M483,186 L541,186 L549,266 L475,266 Z"/></clipPath>
+    <g id="halfBook">
+      <!-- back page: L-shaped strip along the outer edge and bottom -->
+      <path fill="url(#backPage)" d="M102,404 Q102,394 112,391 L138,384 L129,727 C210,673 330,673 432,754 L432,782 C330,700 160,743 106,787 Q95,794 95,780 Z"/>
+      <!-- front page -->
+      <path fill="url(#frontPage)" d="M166,336 C220,318 330,325 432,400 L432,727 C330,645 220,650 153,692 Z"/>
+      <!-- tinted lower edge of the front page -->
+      <path fill="url(#wave)" d="M155,634 C215,580 340,580 432,684 L432,727 C330,645 220,650 153,692 Z"/>
+    </g>
+  </defs>
+
+  <!-- background -->
+  <rect x="11" y="11" width="1002" height="1002" rx="232" fill="url(#bg)"/>
+
+  <!-- soft shadows (gradients rather than blur filters, for renderer compatibility) -->
+  <ellipse cx="512" cy="790" rx="470" ry="150" fill="url(#bookShadow)"/>
+  <ellipse cx="512" cy="300" rx="215" ry="100" fill="url(#hiltShadow)"/>
+
+  <!-- open book (left half, then mirrored right half) -->
+  <use href="#halfBook"/>
+  <use href="#halfBook" transform="matrix(-1 0 0 1 1024 0)"/>
+
+  <!-- blade -->
+  <path fill="#fdfdff" d="M512,300 L565,300 L565,793 L512,897 Z"/>
+  <path fill="url(#bladeShade)" d="M459,300 L512,300 L512,897 L459,793 Z"/>
+
+  <!-- grip -->
+  <g clip-path="url(#gripClip)">
+    <rect x="470" y="180" width="42" height="90" fill="#ffbf00"/>
+    <rect x="512" y="180" width="42" height="90" fill="#f88400"/>
+    <circle cx="512" cy="150" r="56" fill="#e06a00" opacity="0.55"/>
+  </g>
+
+  <!-- pommel -->
+  <circle cx="512" cy="137" r="56" fill="#f79800"/>
+  <circle cx="508" cy="132" r="52" fill="url(#gold)"/>
+  <path d="M466,122 A46,46 0 0 1 540,98" fill="none" stroke="#fff27a" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- crossguard: orange underside, gold face -->
+  <use href="#guard" fill="#ee7a00"/>
+  <g clip-path="url(#guardClip)">
+    <use href="#guard" fill="url(#guardGold)" transform="translate(0,-10)"/>
+  </g>
+  <path d="M368,283 C400,270 450,266 512,266 C574,266 624,270 656,283" fill="none" stroke="#fff07a" stroke-width="5" stroke-linecap="round" opacity="0.75"/>
+</svg>

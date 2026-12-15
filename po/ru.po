@@ -1,0 +1,713 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: spatha 0.1.0\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Spatha Bible"
+msgstr "Библия Spatha"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "Боковая панель (F9)"
+
+msgid "Select Bible Translation"
+msgstr "Выбрать перевод Библии"
+
+msgid "Previous Chapter (Alt+Left)"
+msgstr "Предыдущая глава (Alt+Влево)"
+
+msgid "Select Scripture Passage (Ctrl+J)"
+msgstr "Выбрать отрывок Писания (Ctrl+J)"
+
+msgid "Next Chapter (Alt+Right)"
+msgstr "Следующая глава (Alt+Вправо)"
+
+msgid "Bookmark Current Passage (Ctrl+D)"
+msgstr "Добавить закладку (Ctrl+D)"
+
+msgid "Main Menu"
+msgstr "Главное меню"
+
+msgid "Decrease Font Size (Ctrl+-)"
+msgstr "Уменьшить размер шрифта (Ctrl+-)"
+
+msgid "Increase Font Size (Ctrl++)"
+msgstr "Увеличить размер шрифта (Ctrl++)"
+
+msgid "Toggle Split View"
+msgstr "Разделенный вид"
+
+msgid "Search Scripture (Ctrl+F)"
+msgstr "Поиск по Писанию (Ctrl+F)"
+
+msgid "Bookmarks"
+msgstr "Закладки"
+
+msgid "Color"
+msgstr "Цвет"
+
+msgid "Sort bookmarks by color"
+msgstr "Сортировать закладки по цвету"
+
+msgid "Date ↓"
+msgstr "Дата ↓"
+
+msgid "Date ↑"
+msgstr "Дата ↑"
+
+msgid "Sort bookmarks by date (click again to reverse chronological order)"
+msgstr "Сортировать закладки по дате (нажмите ещё раз для смены порядка)"
+
+msgid "Study Notes"
+msgstr "Заметки"
+
+msgid "Select Left Pane Translation"
+msgstr "Выбрать перевод для левой панели"
+
+msgid "Decrease Left Pane Font Size"
+msgstr "Уменьшить шрифт левой панели"
+
+msgid "Increase Left Pane Font Size"
+msgstr "Увеличить шрифт левой панели"
+
+msgid "Previous Chapter (Left Pane)"
+msgstr "Предыдущая глава (левая панель)"
+
+msgid "Select Passage (Left Pane)"
+msgstr "Выбрать отрывок (левая панель)"
+
+msgid "Next Chapter (Left Pane)"
+msgstr "Следующая глава (левая панель)"
+
+msgid "Bookmark Left Pane Passage"
+msgstr "Добавить закладку (левая панель)"
+
+msgid "Welcome to Spatha Bible"
+msgstr "Добро пожаловать в Библию Spatha"
+
+msgid "Select a Bible module and passage to begin reading."
+msgstr "Выберите модуль Библии и отрывок, чтобы начать чтение."
+
+msgid "Select Right Pane Translation"
+msgstr "Выбрать перевод для правой панели"
+
+msgid "Decrease Right Pane Font Size"
+msgstr "Уменьшить шрифт правой панели"
+
+msgid "Increase Right Pane Font Size"
+msgstr "Увеличить шрифт правой панели"
+
+msgid "Link Panes (Synchronize Passages & Verses)"
+msgstr "Связать панели (синхронизировать главы и стихи)"
+
+msgid "Previous Chapter (Right Pane)"
+msgstr "Предыдущая глава (правая панель)"
+
+msgid "Select Passage (Right Pane)"
+msgstr "Выбрать отрывок (правая панель)"
+
+msgid "Next Chapter (Right Pane)"
+msgstr "Следующая глава (правая панель)"
+
+msgid "Bookmark Right Pane Passage"
+msgstr "Добавить закладку (правая панель)"
+
+msgid "Copy Verse"
+msgstr "Копировать стих"
+
+msgid "Bookmark {}"
+msgstr "В закладки {}"
+
+msgid "Study Notes for {}"
+msgstr "Заметки к {}"
+
+msgid "Bookmark Color"
+msgstr "Цвет закладки"
+
+msgid "Remove Bookmark"
+msgstr "Удалить закладку"
+
+msgid "Copied {} ({}) to clipboard"
+msgstr "Скопировано {} ({}) в буфер обмена"
+
+msgid "Bookmarked {} ({})"
+msgstr "Добавлена закладка {} ({})"
+
+msgid "Removed bookmark for {}"
+msgstr "Удалена закладка для {}"
+
+msgid "Indexing search database for {}…"
+msgstr "Индексация базы поиска для {}…"
+
+msgid "\"{}\" installed and ready to read"
+msgstr "«{}» установлен и готов к чтению"
+
+msgid "\"{}\" uninstalled. Switched to {}"
+msgstr "«{}» удалён. Переключено на {}"
+
+msgid "\"{}\" uninstalled"
+msgstr "«{}» удалён"
+
+msgid "Bookmarked {}"
+msgstr "Добавлена закладка {}"
+
+msgid "System Default"
+msgstr "Системный по умолчанию"
+
+msgid "Noto Serif (Serif)"
+msgstr "Noto Serif (С засечками)"
+
+msgid "Liberation Serif (Classic)"
+msgstr "Liberation Serif (Классический)"
+
+msgid "Inter (Sans-Serif)"
+msgstr "Inter (Без засечек)"
+
+msgid "Atkinson Hyperlegible (Sans-Serif)"
+msgstr "Atkinson Hyperlegible (Без засечек)"
+
+msgid "OpenDyslexic (Dyslexia Friendly)"
+msgstr "OpenDyslexic (Для дислексии)"
+
+msgid "Font"
+msgstr "Шрифт"
+
+msgid "Manage Modules…"
+msgstr "Управление модулями…"
+
+msgid "Tools"
+msgstr "Инструменты"
+
+msgid "Keyboard Shortcuts"
+msgstr "Комбинации клавиш"
+
+msgid "About Spatha Bible"
+msgstr "О программе Библия Spatha"
+
+msgid "Light Mode"
+msgstr "Светлый режим"
+
+msgid "Dark Mode"
+msgstr "Тёмный режим"
+
+msgid "AMOLED Mode (Pitch Black)"
+msgstr "Режим AMOLED (Чёрный)"
+
+msgid "Translation changed to {}"
+msgstr "Перевод изменён на {}"
+
+msgid "Right pane translation changed to {}"
+msgstr "Перевод правой панели изменён на {}"
+
+msgid "Search database ready for {}"
+msgstr "База поиска готова для {}"
+
+msgid "The book of {} is not available in {}"
+msgstr "Книга {} недоступна в {}"
+
+msgid "Passage {} {} unavailable in {}"
+msgstr "Отрывок {} {} недоступен в {}"
+
+msgid "Download More Translations…"
+msgstr "Скачать другие переводы…"
+
+msgid "Select Translation: {}"
+msgstr "Выбрать перевод: {}"
+
+msgid "Left Pane Translation: {}"
+msgstr "Перевод левой панели: {}"
+
+msgid "Right Pane Translation: {}"
+msgstr "Перевод правой панели: {}"
+
+msgid "Yellow"
+msgstr "Жёлтый"
+
+msgid "Cyan"
+msgstr "Голубой"
+
+msgid "Purple"
+msgstr "Фиолетовый"
+
+msgid "Red"
+msgstr "Красный"
+
+msgid "Green"
+msgstr "Зелёный"
+
+msgid "Change bookmark color ({})"
+msgstr "Изменить цвет закладки ({})"
+
+msgid "Delete bookmark"
+msgstr "Удалить закладку"
+
+msgid "No Bookmarks Yet"
+msgstr "Закладок пока нет"
+
+msgid "Use Ctrl+D to bookmark scripture"
+msgstr "Нажмите Ctrl+D, чтобы добавить закладку"
+
+msgid "January"
+msgstr "Январь"
+
+msgid "February"
+msgstr "Февраль"
+
+msgid "March"
+msgstr "Март"
+
+msgid "April"
+msgstr "Апрель"
+
+msgid "May"
+msgstr "Май"
+
+msgid "June"
+msgstr "Июнь"
+
+msgid "July"
+msgstr "Июль"
+
+msgid "August"
+msgstr "Август"
+
+msgid "September"
+msgstr "Сентябрь"
+
+msgid "October"
+msgstr "Октябрь"
+
+msgid "November"
+msgstr "Ноябрь"
+
+msgid "December"
+msgstr "Декабрь"
+
+msgid "Unknown Date"
+msgstr "Неизвестная дата"
+
+msgid "A clean, distraction-free Bible study application for GNOME."
+msgstr "Минималистичное приложение для изучения Библии в среде GNOME."
+
+msgid "Translations and Modules"
+msgstr "Переводы и модули"
+
+msgid "Available Bible translations and study modules are sourced from the CrossWire Bible Society and eBible.org repositories and remain the property of their respective copyright holders. Modules are distributed under their respective Public Domain, Creative Commons, or Free-Use licenses as specified in each module's configuration metadata."
+msgstr "Доступные переводы Библии и учебные модули получены из репозиториев CrossWire Bible Society и eBible.org и остаются собственностью соответствующих правообладателей. Модули распространяются на условиях общественного достояния, Creative Commons или свободного использования."
+
+msgid "Bible Study Application"
+msgstr "Приложение для изучения Библии"
+
+msgid "Read and study the Bible with SWORD modules"
+msgstr "Чтение и изучение Библии с модулями SWORD"
+
+msgid "Clean, distraction-free Bible study for GNOME"
+msgstr "Удобное изучение Библии без отвлекающих факторов для GNOME"
+
+msgid "Jump to passage (e.g. Jn 3:16, Ps 23)..."
+msgstr "Перейти к отрывку (напр. Ин 3:16, Пс 23)..."
+
+msgid "Old Testament"
+msgstr "Ветхий Завет"
+
+msgid "Apocrypha / Deuterocanon"
+msgstr "Апокрифы / Неканонические книги"
+
+msgid "New Testament"
+msgstr "Новый Завет"
+
+msgid "Back to Books"
+msgstr "Назад к книгам"
+
+msgid "Select Chapter"
+msgstr "Выбрать главу"
+
+msgid "Back to Chapters"
+msgstr "Назад к главам"
+
+msgid "Select Verse"
+msgstr "Выбрать стих"
+
+msgid "{} - Select Chapter"
+msgstr "{} - Выбрать главу"
+
+msgid "{} {} - Select Verse"
+msgstr "{} {} - Выбрать стих"
+
+msgid "Bold (Ctrl+B)"
+msgstr "Полужирный (Ctrl+B)"
+
+msgid "Italic (Ctrl+I)"
+msgstr "Курсив (Ctrl+I)"
+
+msgid "Underline (Ctrl+U)"
+msgstr "Подчёркнутый (Ctrl+U)"
+
+msgid "Strikethrough (Ctrl+Shift+X)"
+msgstr "Зачёркнутый (Ctrl+Shift+X)"
+
+msgid "Small Text (Ctrl+Shift+< / Ctrl+[)"
+msgstr "Мелкий текст (Ctrl+Shift+< / Ctrl+[)"
+
+msgid "Large Text (Ctrl+Shift+> / Ctrl+])"
+msgstr "Крупный текст (Ctrl+Shift+> / Ctrl+])"
+
+msgid "All Notes in Chapter"
+msgstr "Все заметки к главе"
+
+msgid "All Notes in Book"
+msgstr "Все заметки к книге"
+
+msgid "All Study Notes..."
+msgstr "Все учебные заметки..."
+
+msgid "Study Notes for {} {}"
+msgstr "Заметки к {} {}"
+
+msgid "There are no study notes for this chapter"
+msgstr "Для этой главы нет учебных заметок"
+
+msgid "Select a verse to write a note"
+msgstr "Выберите стих, чтобы написать заметку"
+
+msgid "There are no study notes for this book"
+msgstr "Для этой книги нет учебных заметок"
+
+msgid "By Book"
+msgstr "По книгам"
+
+msgid "Books"
+msgstr "Книги"
+
+msgid "Chapters"
+msgstr "Главы"
+
+msgid "Select a Book & Chapter"
+msgstr "Выберите книгу и главу"
+
+msgid "Choose a book on the left, then select a chapter to view its study notes."
+msgstr "Выберите книгу слева, а затем главу для просмотра заметок."
+
+msgid "By Date"
+msgstr "По дате"
+
+msgid "Search"
+msgstr "Поиск"
+
+msgid "Search study notes or verse references (e.g. faith, Matthew 5, grace)..."
+msgstr "Поиск заметок или ссылок (напр. вера, Матфея 5, благодать)..."
+
+msgid "Canonical"
+msgstr "Канонический"
+
+msgid "Order results by Bible book, chapter, and verse"
+msgstr "Сортировать результаты по книге, главе и стиху"
+
+msgid "Order results by date (click again to reverse chronological order)"
+msgstr "Сортировать результаты по дате (нажмите ещё раз для смены порядка)"
+
+msgid "No Matching Study Notes"
+msgstr "Совпадающих заметок не найдено"
+
+msgid "Try searching for different words or verse references."
+msgstr "Попробуйте другие ключевые слова или ссылки."
+
+msgid "No Study Notes Yet"
+msgstr "Учебных заметок пока нет"
+
+msgid "Select a verse in the reader to write your first study note."
+msgstr "Выберите стих в окне чтения, чтобы создать первую заметку."
+
+msgid "Select a Book"
+msgstr "Выберите книгу"
+
+msgid "Choose a book on the left to view chapters with study notes."
+msgstr "Выберите книгу слева для просмотра глав с заметками."
+
+msgid "{} Chapters"
+msgstr "Главы {}"
+
+msgid "Select a Chapter in {}"
+msgstr "Выберите главу в {}"
+
+msgid "Choose a chapter from the middle column to view its study notes."
+msgstr "Выберите главу в среднем столбце для просмотра заметок."
+
+msgid "Chapter {}"
+msgstr "Глава {}"
+
+msgid "Your study notes will appear here organized by date."
+msgstr "Ваши заметки появятся здесь, упорядоченные по дате."
+
+msgid "1 note"
+msgstr "1 заметка"
+
+msgid "{} notes"
+msgstr "{} заметок"
+
+msgid "Jan"
+msgstr "Янв"
+
+msgid "Feb"
+msgstr "Фев"
+
+msgid "Mar"
+msgstr "Мар"
+
+msgid "Apr"
+msgstr "Апр"
+
+msgid "Jun"
+msgstr "Июн"
+
+msgid "Jul"
+msgstr "Июл"
+
+msgid "Aug"
+msgstr "Авг"
+
+msgid "Sep"
+msgstr "Сен"
+
+msgid "Oct"
+msgstr "Окт"
+
+msgid "Nov"
+msgstr "Ноя"
+
+msgid "Dec"
+msgstr "Дек"
+
+msgid "Search Scripture"
+msgstr "Поиск по Писанию"
+
+msgid "Type a word or phrase (e.g. light, beginning, love)..."
+msgstr "Введите слово или фразу (напр. свет, начало, любовь)..."
+
+msgid "All Books"
+msgstr "Все книги"
+
+msgid "Filter by Bible book"
+msgstr "Фильтр по книге Библии"
+
+msgid "Search across the entire Bible"
+msgstr "Искать по всей Библии"
+
+msgid "Sort by Bible book and verse order"
+msgstr "Сортировать по порядку книг и стихов"
+
+msgid "Relevance"
+msgstr "Релевантность"
+
+msgid "Sort by best match first"
+msgstr "Сортировать по лучшему совпадению"
+
+msgid "Search the Bible"
+msgstr "Поиск по Библии"
+
+msgid "Enter keywords above to search across scripture passages."
+msgstr "Введите ключевые слова выше для поиска по библейским текстам."
+
+msgid "Searching scripture…"
+msgstr "Поиск по Писанию…"
+
+msgid "Show 20 more"
+msgstr "Показать ещё 20"
+
+msgid "Loading more results…"
+msgstr "Загрузка результатов…"
+
+msgid "No Verses Found"
+msgstr "Стихи не найдены"
+
+msgid "Try different search terms or check spelling."
+msgstr "Попробуйте другие поисковые запросы или проверьте правописание."
+
+msgid "Loading {}…"
+msgstr "Загрузка {}…"
+
+msgid "Searching for “{}” in {}…"
+msgstr "Поиск «{}» в {}…"
+
+msgid "Searching for “{}”…"
+msgstr "Поиск «{}»…"
+
+msgid "1 verse found"
+msgstr "Найден 1 стих"
+
+msgid "{} verses found"
+msgstr "Найдено стихов: {}"
+
+msgid "Related word forms"
+msgstr "Родственные словоформы"
+
+msgid "Similar spellings"
+msgstr "Похожие написания"
+
+msgid "Module Manager"
+msgstr "Менеджер модулей"
+
+msgid "Installed"
+msgstr "Установленные"
+
+msgid "Installed Bible Translations"
+msgstr "Установленные переводы Библии"
+
+msgid "Modules currently available on your local system (~/.sword, /usr/share/sword)"
+msgstr "Модули, доступные на вашем компьютере (~/.sword, /usr/share/sword)"
+
+msgid "Download"
+msgstr "Скачать"
+
+msgid "Language"
+msgstr "Язык"
+
+msgid "Filter available Bible translations by language"
+msgstr "Фильтровать доступные переводы Библии по языку"
+
+msgid "Search available Bible translations..."
+msgstr "Поиск доступных переводов Библии..."
+
+msgid "Available Bible Translations"
+msgstr "Доступные переводы Библии"
+
+msgid "Free open-source Bible modules ready to download and install"
+msgstr "Бесплатные открытые модули Библии для загрузки и установки"
+
+msgid "Repositories"
+msgstr "Репозитории"
+
+msgid "Select SWORD Repository"
+msgstr "Выбрать репозиторий SWORD"
+
+msgid "Choose which remote repository to browse in the Download tab (default: All Repositories)"
+msgstr "Выберите удалённый репозиторий для просмотра на вкладке «Скачать» (по умолчанию: Все репозитории)"
+
+msgid "All Repositories"
+msgstr "Все репозитории"
+
+msgid "Search and browse modules across all legal SWORD repositories"
+msgstr "Поиск и просмотр модулей во всех официальных репозиториях SWORD"
+
+msgid "{} (v{}) • Language: {}"
+msgstr "{} (v{}) • Язык: {}"
+
+msgid "Uninstall module"
+msgstr "Удалить модуль"
+
+msgid "At least one Bible translation must remain installed"
+msgstr "Должен оставаться установленным хотя бы один перевод Библии"
+
+msgid "Bible Translation"
+msgstr "Перевод Библии"
+
+msgid "{} • {} [Repo: {}]"
+msgstr "{} • {} [Репо: {}]"
+
+msgid "Install"
+msgstr "Установить"
+
+msgid "Connecting…"
+msgstr "Подключение…"
+
+msgid "Extracting…"
+msgstr "Распаковка…"
+
+msgid "Processing…"
+msgstr "Обработка…"
+
+msgid "Failed - Retry"
+msgstr "Ошибка - Повторить"
+
+msgid "Download failed: {}"
+msgstr "Ошибка загрузки: {}"
+
+msgid "Navigation"
+msgstr "Навигация"
+
+msgid "Jump to Passage"
+msgstr "Перейти к отрывку"
+
+msgid "Next Chapter"
+msgstr "Следующая глава"
+
+msgid "Previous Chapter"
+msgstr "Предыдущая глава"
+
+msgid "View & Panels"
+msgstr "Вид и панели"
+
+msgid "Toggle Library Sidebar"
+msgstr "Переключить боковую панель"
+
+msgid "Toggle Study Notes"
+msgstr "Переключить панель заметок"
+
+msgid "Bookmark Current Passage"
+msgstr "Добавить текущий отрывок в закладки"
+
+msgid "Increase Font Size"
+msgstr "Увеличить размер шрифта"
+
+msgid "Decrease Font Size"
+msgstr "Уменьшить размер шрифта"
+
+msgid "Study Notes Editor"
+msgstr "Редактор заметок"
+
+msgid "Bold"
+msgstr "Полужирный"
+
+msgid "Italic"
+msgstr "Курсив"
+
+msgid "Underline"
+msgstr "Подчёркнутый"
+
+msgid "Strikethrough"
+msgstr "Зачёркнутый"
+
+msgid "Large Text"
+msgstr "Крупный текст"
+
+msgid "Small Text"
+msgstr "Мелкий текст"
+
+msgid "General"
+msgstr "Общие"
+
+msgid "Manage Modules"
+msgstr "Управление модулями"
+
+msgid "Quit Application"
+msgstr "Выйти из приложения"
+
+msgid "Beginning of Genesis"
+msgstr "Начало книги Бытие"
+
+msgid "End of Revelation"
+msgstr "Конец книги Откровение"
+
+msgid "View Chapter Study Notes"
+msgstr "Просмотреть заметки к главе"
+
+msgid "Book Not Available in Translation"
+msgstr "Книга недоступна в этом переводе"
+
+msgid "The book <strong>{}</strong> is not included in <strong>{}</strong>."
+msgstr "Книга <strong>{}</strong> не включена в модуль <strong>{}</strong>."
+
+msgid "This translation does not contain {}. In linked view, select another translation for this pane or unlink panes to read a different book."
+msgstr "Этот перевод не содержит книгу {}. В связанном режиме выберите другой перевод или отвяжите панели."
+
+msgid "Passage Unavailable"
+msgstr "Отрывок недоступен"
+
+msgid "Could not load <strong>{} {}</strong> in translation <strong>{}</strong>."
+msgstr "Не удалось загрузить <strong>{} {}</strong> в переводе <strong>{}</strong>."
+
+msgid "This translation is either not installed or does not contain text for this book and chapter. Please select another translation or install a complete module from the Module Manager."
+msgstr "Этот перевод не установлен или не содержит текста для данной книги и главы. Выберите другой перевод или установите полный модуль через Менеджер модулей."
+

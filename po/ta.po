@@ -1,0 +1,713 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: spatha 0.1.0\n"
+"Language: ta\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Spatha Bible"
+msgstr "Spatha வேதாகமம்"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "பக்கப்பட்டியை நிலைமாற்று (F9)"
+
+msgid "Select Bible Translation"
+msgstr "வேதாகம மொழிபெயர்ப்பைத் தேர்ந்தெடுக்கவும்"
+
+msgid "Previous Chapter (Alt+Left)"
+msgstr "முந்தைய அதிகாரம் (Alt+இடது)"
+
+msgid "Select Scripture Passage (Ctrl+J)"
+msgstr "வேதாகமப் பகுதியைத் தேர்ந்தெடுக்கவும் (Ctrl+J)"
+
+msgid "Next Chapter (Alt+Right)"
+msgstr "அடுத்த அதிகாரம் (Alt+வலது)"
+
+msgid "Bookmark Current Passage (Ctrl+D)"
+msgstr "தற்போதைய பகுதியை புத்தகக்குறியிடு (Ctrl+D)"
+
+msgid "Main Menu"
+msgstr "முதன்மை மெனு"
+
+msgid "Decrease Font Size (Ctrl+-)"
+msgstr "எழுத்துரு அளவைக் குறை (Ctrl+-)"
+
+msgid "Increase Font Size (Ctrl++)"
+msgstr "எழுத்துரு அளவை அதிகரி (Ctrl++)"
+
+msgid "Toggle Split View"
+msgstr "பிரிப்புக் காட்சியை நிலைமாற்று"
+
+msgid "Search Scripture (Ctrl+F)"
+msgstr "வேதாகமத்தைத் தேடு (Ctrl+F)"
+
+msgid "Bookmarks"
+msgstr "புத்தகக்குறிகள்"
+
+msgid "Color"
+msgstr "நிறம்"
+
+msgid "Sort bookmarks by color"
+msgstr "புத்தகக்குறிகளை நிறத்தின்படி வரிசைப்படுத்து"
+
+msgid "Date ↓"
+msgstr "தேதி ↓"
+
+msgid "Date ↑"
+msgstr "தேதி ↑"
+
+msgid "Sort bookmarks by date (click again to reverse chronological order)"
+msgstr "புத்தகக்குறிகளை தேதியின்படி வரிசைப்படுத்து (காலவரிசையை மாற்ற மீண்டும் சொடுக்கவும்)"
+
+msgid "Study Notes"
+msgstr "ஆய்வுக் குறிப்புகள்"
+
+msgid "Select Left Pane Translation"
+msgstr "இடது பலக மொழிபெயர்ப்பைத் தேர்ந்தெடுக்கவும்"
+
+msgid "Decrease Left Pane Font Size"
+msgstr "இடது பலக எழுத்துரு அளவைக் குறை"
+
+msgid "Increase Left Pane Font Size"
+msgstr "இடது பலக எழுத்துரு அளவை அதிகரி"
+
+msgid "Previous Chapter (Left Pane)"
+msgstr "முந்தைய அதிகாரம் (இடது பலகம்)"
+
+msgid "Select Passage (Left Pane)"
+msgstr "பகுதியைத் தேர்ந்தெடுக்கவும் (இடது பலகம்)"
+
+msgid "Next Chapter (Left Pane)"
+msgstr "அடுத்த அதிகாரம் (இடது பலகம்)"
+
+msgid "Bookmark Left Pane Passage"
+msgstr "இடது பலகப் பகுதியை புத்தகக்குறியிடு"
+
+msgid "Welcome to Spatha Bible"
+msgstr "Spatha வேதாகமத்திற்கு நல்வரவு"
+
+msgid "Select a Bible module and passage to begin reading."
+msgstr "வாசிக்கத் தொடங்க ஒரு வேதாகம தொகுதியையும் பகுதியையும் தேர்ந்தெடுக்கவும்."
+
+msgid "Select Right Pane Translation"
+msgstr "வலது பலக மொழிபெயர்ப்பைத் தேர்ந்தெடுக்கவும்"
+
+msgid "Decrease Right Pane Font Size"
+msgstr "வலது பலக எழுத்துரு அளவைக் குறை"
+
+msgid "Increase Right Pane Font Size"
+msgstr "வலது பலக எழுத்துரு அளவை அதிகரி"
+
+msgid "Link Panes (Synchronize Passages & Verses)"
+msgstr "பலகங்களை இணை (பகுதிகள் & வசனங்களை ஒத்திசை)"
+
+msgid "Previous Chapter (Right Pane)"
+msgstr "முந்தைய அதிகாரம் (வலது பலகம்)"
+
+msgid "Select Passage (Right Pane)"
+msgstr "பகுதியைத் தேர்ந்தெடுக்கவும் (வலது பலகம்)"
+
+msgid "Next Chapter (Right Pane)"
+msgstr "அடுத்த அதிகாரம் (வலது பலகம்)"
+
+msgid "Bookmark Right Pane Passage"
+msgstr "வலது பலகப் பகுதியை புத்தகக்குறியிடு"
+
+msgid "Copy Verse"
+msgstr "வசனத்தை நகலெடு"
+
+msgid "Bookmark {}"
+msgstr "{} ஐ புத்தகக்குறியிடு"
+
+msgid "Study Notes for {}"
+msgstr "{} க்கான ஆய்வுக் குறிப்புகள்"
+
+msgid "Bookmark Color"
+msgstr "புத்தகக்குறி நிறம்"
+
+msgid "Remove Bookmark"
+msgstr "புத்தகக்குறியை அகற்று"
+
+msgid "Copied {} ({}) to clipboard"
+msgstr "{} ({}) இடைநிலைப்லகைக்கு நகலெடுக்கப்பட்டது"
+
+msgid "Bookmarked {} ({})"
+msgstr "{} ({}) புத்தகக்குறியிடப்பட்டது"
+
+msgid "Removed bookmark for {}"
+msgstr "{} க்கான புத்தகக்குறி அகற்றப்பட்டது"
+
+msgid "Indexing search database for {}…"
+msgstr "{} க்கான தேடல் தரவுத்தளம் வரிசைப்படுத்தப்படுகிறது…"
+
+msgid "\"{}\" installed and ready to read"
+msgstr "\"{}\" நிறுவப்பட்டு வாசிக்கத் தயாராக உள்ளது"
+
+msgid "\"{}\" uninstalled. Switched to {}"
+msgstr "\"{}\" நிறுவல் நீக்கப்பட்டது. {} க்கு மாற்றப்பட்டது"
+
+msgid "\"{}\" uninstalled"
+msgstr "\"{}\" நிறுவல் நீக்கப்பட்டது"
+
+msgid "Bookmarked {}"
+msgstr "{} புத்தகக்குறியிடப்பட்டது"
+
+msgid "System Default"
+msgstr "கணினி இயல்புநிலை"
+
+msgid "Noto Serif (Serif)"
+msgstr "Noto Serif (செரிஃப்)"
+
+msgid "Liberation Serif (Classic)"
+msgstr "Liberation Serif (கிளாசிக்)"
+
+msgid "Inter (Sans-Serif)"
+msgstr "Inter (சான்ஸ்-செரிஃப்)"
+
+msgid "Atkinson Hyperlegible (Sans-Serif)"
+msgstr "Atkinson Hyperlegible (தெளிவான சான்ஸ்-செரிஃப்)"
+
+msgid "OpenDyslexic (Dyslexia Friendly)"
+msgstr "OpenDyslexic (டிஸ்லெக்சியா நட்பு)"
+
+msgid "Font"
+msgstr "எழுத்துரு"
+
+msgid "Manage Modules…"
+msgstr "தொகுதிகளை நிர்வகி…"
+
+msgid "Tools"
+msgstr "கருவிகள்"
+
+msgid "Keyboard Shortcuts"
+msgstr "விசைப்பலகை குறுக்குவழிகள்"
+
+msgid "About Spatha Bible"
+msgstr "Spatha வேதாகமம் பற்றி"
+
+msgid "Light Mode"
+msgstr "வெளிச்ச முறை"
+
+msgid "Dark Mode"
+msgstr "இருள் முறை"
+
+msgid "AMOLED Mode (Pitch Black)"
+msgstr "AMOLED முறை (முழு கருப்பு)"
+
+msgid "Translation changed to {}"
+msgstr "மொழிபெயர்ப்பு {} ஆக மாற்றப்பட்டது"
+
+msgid "Right pane translation changed to {}"
+msgstr "வலது பலக மொழிபெயர்ப்பு {} ஆக மாற்றப்பட்டது"
+
+msgid "Search database ready for {}"
+msgstr "{} க்கான தேடல் தரவுத்தளம் தயார்"
+
+msgid "The book of {} is not available in {}"
+msgstr "{} புத்தகம் {} இல் கிடைக்கவில்லை"
+
+msgid "Passage {} {} unavailable in {}"
+msgstr "பகுதி {} {} மொழிபெயர்ப்பு {} இல் கிடைக்கவில்லை"
+
+msgid "Download More Translations…"
+msgstr "மேலும் மொழிபெயர்ப்புகளைப் பதிவிறக்கு…"
+
+msgid "Select Translation: {}"
+msgstr "மொழிபெயர்ப்பைத் தேர்ந்தெடுக்கவும்: {}"
+
+msgid "Left Pane Translation: {}"
+msgstr "இடது பலக மொழிபெயர்ப்பு: {}"
+
+msgid "Right Pane Translation: {}"
+msgstr "வலது பலக மொழிபெயர்ப்பு: {}"
+
+msgid "Yellow"
+msgstr "மஞ்சள்"
+
+msgid "Cyan"
+msgstr "சியான்"
+
+msgid "Purple"
+msgstr "ஊதா"
+
+msgid "Red"
+msgstr "சிவப்பு"
+
+msgid "Green"
+msgstr "பச்சை"
+
+msgid "Change bookmark color ({})"
+msgstr "புத்தகக்குறி நிறத்தை மாற்று ({})"
+
+msgid "Delete bookmark"
+msgstr "புத்தகக்குறியை நீக்கு"
+
+msgid "No Bookmarks Yet"
+msgstr "இன்னும் புத்தகக்குறிகள் இல்லை"
+
+msgid "Use Ctrl+D to bookmark scripture"
+msgstr "வேதாகமத்தை புத்தகக்குறியிட Ctrl+D ஐப் பயன்படுத்தவும்"
+
+msgid "January"
+msgstr "ஜனவரி"
+
+msgid "February"
+msgstr "பிப்ரவரி"
+
+msgid "March"
+msgstr "மார்ச்"
+
+msgid "April"
+msgstr "ஏப்ரல்"
+
+msgid "May"
+msgstr "மே"
+
+msgid "June"
+msgstr "ஜூன்"
+
+msgid "July"
+msgstr "ஜூலை"
+
+msgid "August"
+msgstr "ஆகஸ்ட்"
+
+msgid "September"
+msgstr "செப்டம்பர்"
+
+msgid "October"
+msgstr "அக்டோபர்"
+
+msgid "November"
+msgstr "நவம்பர்"
+
+msgid "December"
+msgstr "டிசம்பர்"
+
+msgid "Unknown Date"
+msgstr "தெரியாத தேதி"
+
+msgid "A clean, distraction-free Bible study application for GNOME."
+msgstr "GNOME க்கான தூய்மையான, கவனச்சிதறல் இல்லாத வேதாகம ஆய்வுப் பயன்பாடு."
+
+msgid "Translations and Modules"
+msgstr "மொழிபெயர்ப்புகள் மற்றும் தொகுதிகள்"
+
+msgid "Available Bible translations and study modules are sourced from the CrossWire Bible Society and eBible.org repositories and remain the property of their respective copyright holders. Modules are distributed under their respective Public Domain, Creative Commons, or Free-Use licenses as specified in each module's configuration metadata."
+msgstr "கிடைக்கும் வேதாகம மொழிபெயர்ப்புகள் மற்றும் ஆய்வுத் தொகுதிகள் CrossWire Bible Society மற்றும் eBible.org களஞ்சியங்களிலிருந்து பெறப்பட்டவை மற்றும் அந்தந்த பதிப்புரிமைதாரர்களின் சொத்தாகும். ஒவ்வொரு தொகுதியின் கட்டமைப்பு தரவுகளில் குறிப்பிடப்பட்டுள்ளபடி பொது களம் (Public Domain), கிரியேட்டிவ் காமன்ஸ் (Creative Commons) அல்லது கட்டற்ற பயன்பாட்டு உரிமங்களின் கீழ் தொகுதிகள் விநியோகிக்கப்படுகின்றன."
+
+msgid "Bible Study Application"
+msgstr "வேதாகம ஆய்வுப் பயன்பாடு"
+
+msgid "Read and study the Bible with SWORD modules"
+msgstr "SWORD தொகுதிகளுடன் வேதாகமத்தை வாசித்து ஆராயுங்கள்"
+
+msgid "Clean, distraction-free Bible study for GNOME"
+msgstr "GNOME க்கான தூய்மையான, கவனச்சிதறல் இல்லாத வேதாகம ஆய்வு"
+
+msgid "Jump to passage (e.g. Jn 3:16, Ps 23)..."
+msgstr "பகுதிக்குச் செல் (எ.கா. யோவான் 3:16, சங் 23)..."
+
+msgid "Old Testament"
+msgstr "பழைய ஏற்பாடு"
+
+msgid "Apocrypha / Deuterocanon"
+msgstr "தள்ளுபடி ஆகமங்கள் / இணைத் திருமுறை"
+
+msgid "New Testament"
+msgstr "புதிய ஏற்பாடு"
+
+msgid "Back to Books"
+msgstr "புத்தகங்களுக்குத் திரும்பு"
+
+msgid "Select Chapter"
+msgstr "அதிகாரத்தைத் தேர்ந்தெடுக்கவும்"
+
+msgid "Back to Chapters"
+msgstr "அதிகாரங்களுக்குத் திரும்பு"
+
+msgid "Select Verse"
+msgstr "வசனத்தைத் தேர்ந்தெடுக்கவும்"
+
+msgid "{} - Select Chapter"
+msgstr "{} - அதிகாரத்தைத் தேர்ந்தெடுக்கவும்"
+
+msgid "{} {} - Select Verse"
+msgstr "{} {} - வசனத்தைத் தேர்ந்தெடுக்கவும்"
+
+msgid "Bold (Ctrl+B)"
+msgstr "தடிமன் (Ctrl+B)"
+
+msgid "Italic (Ctrl+I)"
+msgstr "சாய்வு (Ctrl+I)"
+
+msgid "Underline (Ctrl+U)"
+msgstr "அடிக்கோடு (Ctrl+U)"
+
+msgid "Strikethrough (Ctrl+Shift+X)"
+msgstr "நடுக்கோடு (Ctrl+Shift+X)"
+
+msgid "Small Text (Ctrl+Shift+< / Ctrl+[)"
+msgstr "சிறிய உரை (Ctrl+Shift+< / Ctrl+[)"
+
+msgid "Large Text (Ctrl+Shift+> / Ctrl+])"
+msgstr "பெரிய உரை (Ctrl+Shift+> / Ctrl+])"
+
+msgid "All Notes in Chapter"
+msgstr "அதிகாரத்திலுள்ள அனைத்து குறிப்புகள்"
+
+msgid "All Notes in Book"
+msgstr "புத்தகத்திலுள்ள அனைத்து குறிப்புகள்"
+
+msgid "All Study Notes..."
+msgstr "அனைத்து ஆய்வுக் குறிப்புகள்..."
+
+msgid "Study Notes for {} {}"
+msgstr "{} {} க்கான ஆய்வுக் குறிப்புகள்"
+
+msgid "There are no study notes for this chapter"
+msgstr "இந்த அதிகாரத்திற்கு ஆய்வுக் குறிப்புகள் எதுவும் இல்லை"
+
+msgid "Select a verse to write a note"
+msgstr "குறிப்பு எழுத ஒரு வசனத்தைத் தேர்ந்தெடுக்கவும்"
+
+msgid "There are no study notes for this book"
+msgstr "இந்தப் புத்தகத்திற்கு ஆய்வுக் குறிப்புகள் எதுவும் இல்லை"
+
+msgid "By Book"
+msgstr "புத்தகத்தின்படி"
+
+msgid "Books"
+msgstr "புத்தகங்கள்"
+
+msgid "Chapters"
+msgstr "அதிகாரங்கள்"
+
+msgid "Select a Book & Chapter"
+msgstr "புத்தகம் & அதிகாரத்தைத் தேர்ந்தெடுக்கவும்"
+
+msgid "Choose a book on the left, then select a chapter to view its study notes."
+msgstr "இடதுபுறத்தில் ஒரு புத்தகத்தைத் தேர்ந்தெடுத்து, அதன் ஆய்வுக் குறிப்புகளைக் காண ஒரு அதிகாரத்தைத் தேர்ந்தெடுக்கவும்."
+
+msgid "By Date"
+msgstr "தேதியின்படி"
+
+msgid "Search"
+msgstr "தேடு"
+
+msgid "Search study notes or verse references (e.g. faith, Matthew 5, grace)..."
+msgstr "ஆய்வுக் குறிப்புகள் அல்லது வசனக் குறிப்புகளைத் தேடு (எ.கா. விசுவாசம், மத்தேயு 5, கிருபை)..."
+
+msgid "Canonical"
+msgstr "திருமுறை வரிசை"
+
+msgid "Order results by Bible book, chapter, and verse"
+msgstr "வேதாகமப் புத்தகம், அதிகாரம் மற்றும் வசன வரிசையில் முடிவுகளை வரிசைப்படுத்து"
+
+msgid "Order results by date (click again to reverse chronological order)"
+msgstr "தேதியின்படி முடிவுகளை வரிசைப்படுத்து (காலவரிசையை மாற்ற மீண்டும் சொடுக்கவும்)"
+
+msgid "No Matching Study Notes"
+msgstr "பொருந்தும் ஆய்வுக் குறிப்புகள் எதுவும் இல்லை"
+
+msgid "Try searching for different words or verse references."
+msgstr "வேறு வார்த்தைகள் அல்லது வசனக் குறிப்புகளைத் தேடிப் பார்க்கவும்."
+
+msgid "No Study Notes Yet"
+msgstr "இன்னும் ஆய்வுக் குறிப்புகள் இல்லை"
+
+msgid "Select a verse in the reader to write your first study note."
+msgstr "உங்கள் முதல் ஆய்வுக் குறிப்பை எழுத வாசிப்பானில் ஒரு வசனத்தைத் தேர்ந்தெடுக்கவும்."
+
+msgid "Select a Book"
+msgstr "ஒரு புத்தகத்தைத் தேர்ந்தெடுக்கவும்"
+
+msgid "Choose a book on the left to view chapters with study notes."
+msgstr "ஆய்வுக் குறிப்புகள் உள்ள அதிகாரங்களைக் காண இடதுபுறத்தில் ஒரு புத்தகத்தைத் தேர்ந்தெடுக்கவும்."
+
+msgid "{} Chapters"
+msgstr "{} அதிகாரங்கள்"
+
+msgid "Select a Chapter in {}"
+msgstr "{} இல் ஒரு அதிகாரத்தைத் தேர்ந்தெடுக்கவும்"
+
+msgid "Choose a chapter from the middle column to view its study notes."
+msgstr "ஆய்வுக் குறிப்புகளைக் காண நடு வரிசையிலிருந்து ஒரு அதிகாரத்தைத் தேர்ந்தெடுக்கவும்."
+
+msgid "Chapter {}"
+msgstr "அதிகாரம் {}"
+
+msgid "Your study notes will appear here organized by date."
+msgstr "உங்கள் ஆய்வுக் குறிப்புகள் தேதியின்படி வரிசைப்படுத்தப்பட்டு இங்கே தோன்றும்."
+
+msgid "1 note"
+msgstr "1 குறிப்பு"
+
+msgid "{} notes"
+msgstr "{} குறிப்புகள்"
+
+msgid "Jan"
+msgstr "ஜன"
+
+msgid "Feb"
+msgstr "பிப்"
+
+msgid "Mar"
+msgstr "மார்"
+
+msgid "Apr"
+msgstr "ஏப்"
+
+msgid "Jun"
+msgstr "ஜூன்"
+
+msgid "Jul"
+msgstr "ஜூலை"
+
+msgid "Aug"
+msgstr "ஆக"
+
+msgid "Sep"
+msgstr "செப்"
+
+msgid "Oct"
+msgstr "அக்"
+
+msgid "Nov"
+msgstr "நவ"
+
+msgid "Dec"
+msgstr "டிச"
+
+msgid "Search Scripture"
+msgstr "வேதாகமத்தைத் தேடு"
+
+msgid "Type a word or phrase (e.g. light, beginning, love)..."
+msgstr "ஒரு சொல் அல்லது சொற்றொடரைத் தட்டச்சு செய்க (எ.கா. வெளிச்சம், ஆதி, அன்பு)..."
+
+msgid "All Books"
+msgstr "அனைத்து புத்தகங்கள்"
+
+msgid "Filter by Bible book"
+msgstr "வேதாகமப் புத்தகத்தின்படி வடிகட்டு"
+
+msgid "Search across the entire Bible"
+msgstr "முழு வேதாகமத்திலும் தேடு"
+
+msgid "Sort by Bible book and verse order"
+msgstr "வேதாகமப் புத்தகம் மற்றும் வசன வரிசையில் வரிசைப்படுத்து"
+
+msgid "Relevance"
+msgstr "பொருத்தம்"
+
+msgid "Sort by best match first"
+msgstr "சிறந்த பொருத்தத்தின்படி முதலில் வரிசைப்படுத்து"
+
+msgid "Search the Bible"
+msgstr "வேதாகமத்தைத் தேடு"
+
+msgid "Enter keywords above to search across scripture passages."
+msgstr "வேதாகமப் பகுதிகளில் தேட மேலே முக்கிய வார்த்தைகளை உள்ளிடவும்."
+
+msgid "Searching scripture…"
+msgstr "வேதாகமத்தைத் தேடுகிறது…"
+
+msgid "Show 20 more"
+msgstr "மேலும் 20 காண்பி"
+
+msgid "Loading more results…"
+msgstr "மேலும் முடிவுகளை ஏற்றுகிறது…"
+
+msgid "No Verses Found"
+msgstr "வசனங்கள் எதுவும் கிடைக்கவில்லை"
+
+msgid "Try different search terms or check spelling."
+msgstr "வேறு தேடல் சொற்களை முயற்சிக்கவும் அல்லது எழுத்துப்பிழையைச் சரிபார்க்கவும்."
+
+msgid "Loading {}…"
+msgstr "{} ஏற்றப்படுகிறது…"
+
+msgid "Searching for “{}” in {}…"
+msgstr "{} இல் “{}” க்காகத் தேடுகிறது…"
+
+msgid "Searching for “{}”…"
+msgstr "“{}” க்காகத் தேடுகிறது…"
+
+msgid "1 verse found"
+msgstr "1 வசனம் கிடைத்தது"
+
+msgid "{} verses found"
+msgstr "{} வசனங்கள் கிடைத்தன"
+
+msgid "Related word forms"
+msgstr "தொடர்புடைய சொல் வடிவங்கள்"
+
+msgid "Similar spellings"
+msgstr "ஒத்த எழுத்துக்கூட்டல்கள்"
+
+msgid "Module Manager"
+msgstr "தொகுதி மேலாளர்"
+
+msgid "Installed"
+msgstr "நிறுவப்பட்டவை"
+
+msgid "Installed Bible Translations"
+msgstr "நிறுவப்பட்ட வேதாகம மொழிபெயர்ப்புகள்"
+
+msgid "Modules currently available on your local system (~/.sword, /usr/share/sword)"
+msgstr "உங்கள் கணினியில் தற்போது கிடைக்கும் தொகுதிகள் (~/.sword, /usr/share/sword)"
+
+msgid "Download"
+msgstr "பதிவிறக்கு"
+
+msgid "Language"
+msgstr "மொழி"
+
+msgid "Filter available Bible translations by language"
+msgstr "கிடைக்கும் வேதாகம மொழிபெயர்ப்புகளை மொழியின்படி வடிகட்டு"
+
+msgid "Search available Bible translations..."
+msgstr "கிடைக்கும் வேதாகம மொழிபெயர்ப்புகளைத் தேடு..."
+
+msgid "Available Bible Translations"
+msgstr "கிடைக்கும் வேதாகம மொழிபெயர்ப்புகள்"
+
+msgid "Free open-source Bible modules ready to download and install"
+msgstr "பதிவிறக்கி நிறுவத் தயாராக உள்ள இலவச திறந்த மூல வேதாகமத் தொகுதிகள்"
+
+msgid "Repositories"
+msgstr "களஞ்சியங்கள்"
+
+msgid "Select SWORD Repository"
+msgstr "SWORD களஞ்சியத்தைத் தேர்ந்தெடுக்கவும்"
+
+msgid "Choose which remote repository to browse in the Download tab (default: All Repositories)"
+msgstr "பதிவிறக்கத் தாவலில் உலாவ வேண்டிய தொலைநிலைக் களஞ்சியத்தைத் தேர்ந்தெடுக்கவும் (இயல்புநிலை: அனைத்து களஞ்சியங்கள்)"
+
+msgid "All Repositories"
+msgstr "அனைத்து களஞ்சியங்கள்"
+
+msgid "Search and browse modules across all legal SWORD repositories"
+msgstr "அனைத்து சட்டப்பூர்வ SWORD களஞ்சியங்களிலும் தொகுதிகளைத் தேடி உலாவவும்"
+
+msgid "{} (v{}) • Language: {}"
+msgstr "{} (v{}) • மொழி: {}"
+
+msgid "Uninstall module"
+msgstr "தொகுதியை நிறுவல் நீக்கு"
+
+msgid "At least one Bible translation must remain installed"
+msgstr "குறைந்தது ஒரு வேதாகம மொழிபெயர்ப்பாவது நிறுவப்பட்டிருக்க வேண்டும்"
+
+msgid "Bible Translation"
+msgstr "வேதாகம மொழிபெயர்ப்பு"
+
+msgid "{} • {} [Repo: {}]"
+msgstr "{} • {} [களஞ்சியம்: {}]"
+
+msgid "Install"
+msgstr "நிறுவு"
+
+msgid "Connecting…"
+msgstr "இணைக்கிறது…"
+
+msgid "Extracting…"
+msgstr "பிரித்தெடுக்கிறது…"
+
+msgid "Processing…"
+msgstr "செயலாக்குகிறது…"
+
+msgid "Failed - Retry"
+msgstr "தோல்வி - மீண்டும் முயற்சி"
+
+msgid "Download failed: {}"
+msgstr "பதிவிறக்கம் தோல்வியடைந்தது: {}"
+
+msgid "Navigation"
+msgstr "வழிசெலுத்தல்"
+
+msgid "Jump to Passage"
+msgstr "பகுதிக்குச் செல்"
+
+msgid "Next Chapter"
+msgstr "அடுத்த அதிகாரம்"
+
+msgid "Previous Chapter"
+msgstr "முந்தைய அதிகாரம்"
+
+msgid "View & Panels"
+msgstr "காட்சி & பலகைகள்"
+
+msgid "Toggle Library Sidebar"
+msgstr "நூலகப் பக்கப்பட்டியை நிலைமாற்று"
+
+msgid "Toggle Study Notes"
+msgstr "ஆய்வுக் குறிப்புகளை நிலைமாற்று"
+
+msgid "Bookmark Current Passage"
+msgstr "தற்போதைய பகுதியை புத்தகக்குறியிடு"
+
+msgid "Increase Font Size"
+msgstr "எழுத்துரு அளவை அதிகரி"
+
+msgid "Decrease Font Size"
+msgstr "எழுத்துரு அளவைக் குறை"
+
+msgid "Study Notes Editor"
+msgstr "ஆய்வுக் குறிப்புகள் திருத்தி"
+
+msgid "Bold"
+msgstr "தடிமன்"
+
+msgid "Italic"
+msgstr "சாய்வு"
+
+msgid "Underline"
+msgstr "அடிக்கோடு"
+
+msgid "Strikethrough"
+msgstr "நடுக்கோடு"
+
+msgid "Large Text"
+msgstr "பெரிய உரை"
+
+msgid "Small Text"
+msgstr "சிறிய உரை"
+
+msgid "General"
+msgstr "பொது"
+
+msgid "Manage Modules"
+msgstr "தொகுதிகளை நிர்வகி"
+
+msgid "Quit Application"
+msgstr "பயன்பாட்டிலிருந்து வெளியேறு"
+
+msgid "Beginning of Genesis"
+msgstr "ஆதியாகமத்தின் தொடக்கம்"
+
+msgid "End of Revelation"
+msgstr "வெளிப்படுத்தின விசேஷத்தின் முடிவு"
+
+msgid "View Chapter Study Notes"
+msgstr "அதிகார ஆய்வுக் குறிப்புகளைக் காண்க"
+
+msgid "Book Not Available in Translation"
+msgstr "இந்த மொழிபெயர்ப்பில் புத்தகம் இல்லை"
+
+msgid "The book <strong>{}</strong> is not included in <strong>{}</strong>."
+msgstr "<strong>{}</strong> புத்தகம் <strong>{}</strong> இல் சேர்க்கப்படவில்லை."
+
+msgid "This translation does not contain {}. In linked view, select another translation for this pane or unlink panes to read a different book."
+msgstr "இந்த மொழிபெயர்ப்பில் {} இல்லை. இணைக்கப்பட்ட காட்சியில், இந்தப் பலகத்திற்கு வேறொரு மொழிபெயர்ப்பைத் தேர்ந்தெடுக்கவும் அல்லது வேறொரு புத்தகத்தை வாசிக்க பலகங்களின் இணைப்பை நீக்கவும்."
+
+msgid "Passage Unavailable"
+msgstr "பகுதி கிடைக்கவில்லை"
+
+msgid "Could not load <strong>{} {}</strong> in translation <strong>{}</strong>."
+msgstr "<strong>{}</strong> மொழிபெயர்ப்பில் <strong>{} {}</strong> ஐ ஏற்ற முடியவில்லை."
+
+msgid "This translation is either not installed or does not contain text for this book and chapter. Please select another translation or install a complete module from the Module Manager."
+msgstr "இந்த மொழிபெயர்ப்பு நிறுவப்படவில்லை அல்லது இந்தப் புத்தகம் மற்றும் அதிகாரத்திற்கான உரை இதில் இல்லை. தயவுசெய்து வேறொரு மொழிபெயர்ப்பைத் தேர்ந்தெடுக்கவும் அல்லது தொகுதி மேலாளரிலிருந்து முழுமையான தொகுதியை நிறுவவும்."
+

@@ -1,0 +1,713 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: spatha 0.1.0\n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Spatha Bible"
+msgstr "Alkitab Spatha"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "Alihkan Bilah Sisi (F9)"
+
+msgid "Select Bible Translation"
+msgstr "Pilih Terjemahan Alkitab"
+
+msgid "Previous Chapter (Alt+Left)"
+msgstr "Pasal Sebelumnya (Alt+Kiri)"
+
+msgid "Select Scripture Passage (Ctrl+J)"
+msgstr "Pilih Bagian Alkitab (Ctrl+J)"
+
+msgid "Next Chapter (Alt+Right)"
+msgstr "Pasal Berikutnya (Alt+Kanan)"
+
+msgid "Bookmark Current Passage (Ctrl+D)"
+msgstr "Tandai Bagian Saat Ini (Ctrl+D)"
+
+msgid "Main Menu"
+msgstr "Menu Utama"
+
+msgid "Decrease Font Size (Ctrl+-)"
+msgstr "Perkecil Ukuran Huruf (Ctrl+-)"
+
+msgid "Increase Font Size (Ctrl++)"
+msgstr "Perbesar Ukuran Huruf (Ctrl++)"
+
+msgid "Toggle Split View"
+msgstr "Alihkan Tampilan Terpisah"
+
+msgid "Search Scripture (Ctrl+F)"
+msgstr "Cari Ayat (Ctrl+F)"
+
+msgid "Bookmarks"
+msgstr "Penanda"
+
+msgid "Color"
+msgstr "Warna"
+
+msgid "Sort bookmarks by color"
+msgstr "Urutkan penanda berdasarkan warna"
+
+msgid "Date ↓"
+msgstr "Tanggal ↓"
+
+msgid "Date ↑"
+msgstr "Tanggal ↑"
+
+msgid "Sort bookmarks by date (click again to reverse chronological order)"
+msgstr "Urutkan penanda berdasarkan tanggal (klik lagi untuk membalik urutan kronologis)"
+
+msgid "Study Notes"
+msgstr "Catatan Studi"
+
+msgid "Select Left Pane Translation"
+msgstr "Pilih Terjemahan Panel Kiri"
+
+msgid "Decrease Left Pane Font Size"
+msgstr "Perkecil Ukuran Huruf Panel Kiri"
+
+msgid "Increase Left Pane Font Size"
+msgstr "Perbesar Ukuran Huruf Panel Kiri"
+
+msgid "Previous Chapter (Left Pane)"
+msgstr "Pasal Sebelumnya (Panel Kiri)"
+
+msgid "Select Passage (Left Pane)"
+msgstr "Pilih Bagian (Panel Kiri)"
+
+msgid "Next Chapter (Left Pane)"
+msgstr "Pasal Berikutnya (Panel Kiri)"
+
+msgid "Bookmark Left Pane Passage"
+msgstr "Tandai Bagian Panel Kiri"
+
+msgid "Welcome to Spatha Bible"
+msgstr "Selamat Datang di Alkitab Spatha"
+
+msgid "Select a Bible module and passage to begin reading."
+msgstr "Pilih modul Alkitab dan bagian untuk mulai membaca."
+
+msgid "Select Right Pane Translation"
+msgstr "Pilih Terjemahan Panel Kanan"
+
+msgid "Decrease Right Pane Font Size"
+msgstr "Perkecil Ukuran Huruf Panel Kanan"
+
+msgid "Increase Right Pane Font Size"
+msgstr "Perbesar Ukuran Huruf Panel Kanan"
+
+msgid "Link Panes (Synchronize Passages & Verses)"
+msgstr "Tautkan Panel (Sinkronkan Bagian & Ayat)"
+
+msgid "Previous Chapter (Right Pane)"
+msgstr "Pasal Sebelumnya (Panel Kanan)"
+
+msgid "Select Passage (Right Pane)"
+msgstr "Pilih Bagian (Panel Kanan)"
+
+msgid "Next Chapter (Right Pane)"
+msgstr "Pasal Berikutnya (Panel Kanan)"
+
+msgid "Bookmark Right Pane Passage"
+msgstr "Tandai Bagian Panel Kanan"
+
+msgid "Copy Verse"
+msgstr "Salin Ayat"
+
+msgid "Bookmark {}"
+msgstr "Tandai {}"
+
+msgid "Study Notes for {}"
+msgstr "Catatan Studi untuk {}"
+
+msgid "Bookmark Color"
+msgstr "Warna Penanda"
+
+msgid "Remove Bookmark"
+msgstr "Hapus Penanda"
+
+msgid "Copied {} ({}) to clipboard"
+msgstr "Menyalin {} ({}) ke papan klip"
+
+msgid "Bookmarked {} ({})"
+msgstr "Menandai {} ({})"
+
+msgid "Removed bookmark for {}"
+msgstr "Menghapus penanda untuk {}"
+
+msgid "Indexing search database for {}…"
+msgstr "Mengindeks basis data pencarian untuk {}…"
+
+msgid "\"{}\" installed and ready to read"
+msgstr "\"{}\" terpasang dan siap dibaca"
+
+msgid "\"{}\" uninstalled. Switched to {}"
+msgstr "\"{}\" dihapus. Beralih ke {}"
+
+msgid "\"{}\" uninstalled"
+msgstr "\"{}\" dihapus"
+
+msgid "Bookmarked {}"
+msgstr "Menandai {}"
+
+msgid "System Default"
+msgstr "awaan Sistem"
+
+msgid "Noto Serif (Serif)"
+msgstr "Noto Serif (Serif)"
+
+msgid "Liberation Serif (Classic)"
+msgstr "Liberation Serif (Klasik)"
+
+msgid "Inter (Sans-Serif)"
+msgstr "Inter (Sans-Serif)"
+
+msgid "Atkinson Hyperlegible (Sans-Serif)"
+msgstr "Atkinson Hyperlegible (Sans-Serif)"
+
+msgid "OpenDyslexic (Dyslexia Friendly)"
+msgstr "OpenDyslexic (Ramah Disleksia)"
+
+msgid "Font"
+msgstr "Huruf"
+
+msgid "Manage Modules…"
+msgstr "Kelola Modul…"
+
+msgid "Tools"
+msgstr "Alat"
+
+msgid "Keyboard Shortcuts"
+msgstr "Pintasan Papan Ketik"
+
+msgid "About Spatha Bible"
+msgstr "Tentang Alkitab Spatha"
+
+msgid "Light Mode"
+msgstr "Mode Terang"
+
+msgid "Dark Mode"
+msgstr "Mode Gelap"
+
+msgid "AMOLED Mode (Pitch Black)"
+msgstr "Mode AMOLED (Hitam Pekat)"
+
+msgid "Translation changed to {}"
+msgstr "Terjemahan diubah ke {}"
+
+msgid "Right pane translation changed to {}"
+msgstr "Terjemahan panel kanan diubah ke {}"
+
+msgid "Search database ready for {}"
+msgstr "Basis data pencarian siap untuk {}"
+
+msgid "The book of {} is not available in {}"
+msgstr "Kitab {} tidak tersedia dalam {}"
+
+msgid "Passage {} {} unavailable in {}"
+msgstr "Bagian {} {} tidak tersedia dalam {}"
+
+msgid "Download More Translations…"
+msgstr "Unduh Lebih Banyak Terjemahan…"
+
+msgid "Select Translation: {}"
+msgstr "Pilih Terjemahan: {}"
+
+msgid "Left Pane Translation: {}"
+msgstr "Terjemahan Panel Kiri: {}"
+
+msgid "Right Pane Translation: {}"
+msgstr "Terjemahan Panel Kanan: {}"
+
+msgid "Yellow"
+msgstr "Kuning"
+
+msgid "Cyan"
+msgstr "Sian"
+
+msgid "Purple"
+msgstr "Ungu"
+
+msgid "Red"
+msgstr "Merah"
+
+msgid "Green"
+msgstr "Hijau"
+
+msgid "Change bookmark color ({})"
+msgstr "Ubah warna penanda ({})"
+
+msgid "Delete bookmark"
+msgstr "Hapus penanda"
+
+msgid "No Bookmarks Yet"
+msgstr "Belum Ada Penanda"
+
+msgid "Use Ctrl+D to bookmark scripture"
+msgstr "Gunakan Ctrl+D untuk menandai ayat"
+
+msgid "January"
+msgstr "Januari"
+
+msgid "February"
+msgstr "Februari"
+
+msgid "March"
+msgstr "Maret"
+
+msgid "April"
+msgstr "April"
+
+msgid "May"
+msgstr "Mei"
+
+msgid "June"
+msgstr "Juni"
+
+msgid "July"
+msgstr "Juli"
+
+msgid "August"
+msgstr "Agustus"
+
+msgid "September"
+msgstr "September"
+
+msgid "October"
+msgstr "Oktober"
+
+msgid "November"
+msgstr "November"
+
+msgid "December"
+msgstr "Desember"
+
+msgid "Unknown Date"
+msgstr "Tanggal Tidak Diketahui"
+
+msgid "A clean, distraction-free Bible study application for GNOME."
+msgstr "Aplikasi studi Alkitab yang bersih dan bebas gangguan untuk GNOME."
+
+msgid "Translations and Modules"
+msgstr "Terjemahan dan Modul"
+
+msgid "Available Bible translations and study modules are sourced from the CrossWire Bible Society and eBible.org repositories and remain the property of their respective copyright holders. Modules are distributed under their respective Public Domain, Creative Commons, or Free-Use licenses as specified in each module's configuration metadata."
+msgstr "Terjemahan Alkitab dan modul studi yang tersedia bersumber dari repositori CrossWire Bible Society dan eBible.org serta tetap menjadi milik pemegang hak cipta masing-masing. Modul didistribusikan di bawah lisensi Domain Publik, Creative Commons, atau Penggunaan Bebas sebagaimana ditentukan dalam metadata konfigurasi setiap modul."
+
+msgid "Bible Study Application"
+msgstr "Aplikasi Studi Alkitab"
+
+msgid "Read and study the Bible with SWORD modules"
+msgstr "Baca dan pelajari Alkitab dengan modul SWORD"
+
+msgid "Clean, distraction-free Bible study for GNOME"
+msgstr "Studi Alkitab yang bersih dan bebas gangguan untuk GNOME"
+
+msgid "Jump to passage (e.g. Jn 3:16, Ps 23)..."
+msgstr "Lompat ke bagian (mis. Yoh 3:16, Mzm 23)..."
+
+msgid "Old Testament"
+msgstr "Perjanjian Lama"
+
+msgid "Apocrypha / Deuterocanon"
+msgstr "Apokrifa / Deuterokanonika"
+
+msgid "New Testament"
+msgstr "Perjanjian Baru"
+
+msgid "Back to Books"
+msgstr "Kembali ke Kitab"
+
+msgid "Select Chapter"
+msgstr "Pilih Pasal"
+
+msgid "Back to Chapters"
+msgstr "Kembali ke Pasal"
+
+msgid "Select Verse"
+msgstr "Pilih Ayat"
+
+msgid "{} - Select Chapter"
+msgstr "{} - Pilih Pasal"
+
+msgid "{} {} - Select Verse"
+msgstr "{} {} - Pilih Ayat"
+
+msgid "Bold (Ctrl+B)"
+msgstr "Tebal (Ctrl+B)"
+
+msgid "Italic (Ctrl+I)"
+msgstr "Miring (Ctrl+I)"
+
+msgid "Underline (Ctrl+U)"
+msgstr "Garis Bawah (Ctrl+U)"
+
+msgid "Strikethrough (Ctrl+Shift+X)"
+msgstr "Coret (Ctrl+Shift+X)"
+
+msgid "Small Text (Ctrl+Shift+< / Ctrl+[)"
+msgstr "Teks Kecil (Ctrl+Shift+< / Ctrl+[)"
+
+msgid "Large Text (Ctrl+Shift+> / Ctrl+])"
+msgstr "Teks Besar (Ctrl+Shift+> / Ctrl+])"
+
+msgid "All Notes in Chapter"
+msgstr "Semua Catatan dalam Pasal"
+
+msgid "All Notes in Book"
+msgstr "Semua Catatan dalam Kitab"
+
+msgid "All Study Notes..."
+msgstr "Semua Catatan Studi..."
+
+msgid "Study Notes for {} {}"
+msgstr "Catatan Studi untuk {} {}"
+
+msgid "There are no study notes for this chapter"
+msgstr "Tidak ada catatan studi untuk pasal ini"
+
+msgid "Select a verse to write a note"
+msgstr "Pilih sebuah ayat untuk menulis catatan"
+
+msgid "There are no study notes for this book"
+msgstr "Tidak ada catatan studi untuk kitab ini"
+
+msgid "By Book"
+msgstr "Berdasarkan Kitab"
+
+msgid "Books"
+msgstr "Kitab"
+
+msgid "Chapters"
+msgstr "Pasal"
+
+msgid "Select a Book & Chapter"
+msgstr "Pilih Kitab & Pasal"
+
+msgid "Choose a book on the left, then select a chapter to view its study notes."
+msgstr "Pilih kitab di sebelah kiri, lalu pilih pasal untuk melihat catatan studinya."
+
+msgid "By Date"
+msgstr "Berdasarkan Tanggal"
+
+msgid "Search"
+msgstr "Cari"
+
+msgid "Search study notes or verse references (e.g. faith, Matthew 5, grace)..."
+msgstr "Cari catatan studi atau referensi ayat (mis. iman, Matius 5, kasih karunia)..."
+
+msgid "Canonical"
+msgstr "Kanonik"
+
+msgid "Order results by Bible book, chapter, and verse"
+msgstr "Urutkan hasil berdasarkan kitab, pasal, dan ayat Alkitab"
+
+msgid "Order results by date (click again to reverse chronological order)"
+msgstr "Urutkan hasil berdasarkan tanggal (klik lagi untuk membalik urutan kronologis)"
+
+msgid "No Matching Study Notes"
+msgstr "Tidak Ada Catatan Studi yang Cocok"
+
+msgid "Try searching for different words or verse references."
+msgstr "Coba cari kata atau referensi ayat yang berbeda."
+
+msgid "No Study Notes Yet"
+msgstr "Belum Ada Catatan Studi"
+
+msgid "Select a verse in the reader to write your first study note."
+msgstr "Pilih sebuah ayat di pembaca untuk menulis catatan studi pertama Anda."
+
+msgid "Select a Book"
+msgstr "Pilih Kitab"
+
+msgid "Choose a book on the left to view chapters with study notes."
+msgstr "Pilih kitab di sebelah kiri untuk melihat pasal dengan catatan studi."
+
+msgid "{} Chapters"
+msgstr "{} Pasal"
+
+msgid "Select a Chapter in {}"
+msgstr "Pilih Pasal di {}"
+
+msgid "Choose a chapter from the middle column to view its study notes."
+msgstr "Pilih pasal dari kolom tengah untuk melihat catatan studinya."
+
+msgid "Chapter {}"
+msgstr "Pasal {}"
+
+msgid "Your study notes will appear here organized by date."
+msgstr "Catatan studi Anda akan muncul di sini diurutkan berdasarkan tanggal."
+
+msgid "1 note"
+msgstr "1 catatan"
+
+msgid "{} notes"
+msgstr "{} catatan"
+
+msgid "Jan"
+msgstr "Jan"
+
+msgid "Feb"
+msgstr "Feb"
+
+msgid "Mar"
+msgstr "Mar"
+
+msgid "Apr"
+msgstr "Apr"
+
+msgid "Jun"
+msgstr "Jun"
+
+msgid "Jul"
+msgstr "Jul"
+
+msgid "Aug"
+msgstr "Agu"
+
+msgid "Sep"
+msgstr "Sep"
+
+msgid "Oct"
+msgstr "Okt"
+
+msgid "Nov"
+msgstr "Nov"
+
+msgid "Dec"
+msgstr "Des"
+
+msgid "Search Scripture"
+msgstr "Cari Ayat"
+
+msgid "Type a word or phrase (e.g. light, beginning, love)..."
+msgstr "Ketik kata atau frasa (mis. terang, mulanya, kasih)..."
+
+msgid "All Books"
+msgstr "Semua Kitab"
+
+msgid "Filter by Bible book"
+msgstr "Saring berdasarkan kitab Alkitab"
+
+msgid "Search across the entire Bible"
+msgstr "Cari di seluruh Alkitab"
+
+msgid "Sort by Bible book and verse order"
+msgstr "Urutkan berdasarkan urutan kitab dan ayat Alkitab"
+
+msgid "Relevance"
+msgstr "Relevansi"
+
+msgid "Sort by best match first"
+msgstr "Urutkan berdasarkan kecocokan terbaik terlebih dahulu"
+
+msgid "Search the Bible"
+msgstr "Cari di Alkitab"
+
+msgid "Enter keywords above to search across scripture passages."
+msgstr "Masukkan kata kunci di atas untuk mencari di seluruh bagian Alkitab."
+
+msgid "Searching scripture…"
+msgstr "Mencari ayat…"
+
+msgid "Show 20 more"
+msgstr "Tampilkan 20 lagi"
+
+msgid "Loading more results…"
+msgstr "Memuat lebih banyak hasil…"
+
+msgid "No Verses Found"
+msgstr "Ayat Tidak Ditemukan"
+
+msgid "Try different search terms or check spelling."
+msgstr "Coba kata kunci pencarian lain atau periksa ejaan."
+
+msgid "Loading {}…"
+msgstr "Memuat {}…"
+
+msgid "Searching for “{}” in {}…"
+msgstr "Mencari “{}” di {}…"
+
+msgid "Searching for “{}”…"
+msgstr "Mencari “{}”…"
+
+msgid "1 verse found"
+msgstr "1 ayat ditemukan"
+
+msgid "{} verses found"
+msgstr "{} ayat ditemukan"
+
+msgid "Related word forms"
+msgstr "Bentuk kata terkait"
+
+msgid "Similar spellings"
+msgstr "Ejaan serupa"
+
+msgid "Module Manager"
+msgstr "Manajer Modul"
+
+msgid "Installed"
+msgstr "Terpasang"
+
+msgid "Installed Bible Translations"
+msgstr "Terjemahan Alkitab Terpasang"
+
+msgid "Modules currently available on your local system (~/.sword, /usr/share/sword)"
+msgstr "Modul yang saat ini tersedia di sistem lokal Anda (~/.sword, /usr/share/sword)"
+
+msgid "Download"
+msgstr "Unduh"
+
+msgid "Language"
+msgstr "Bahasa"
+
+msgid "Filter available Bible translations by language"
+msgstr "Saring terjemahan Alkitab yang tersedia berdasarkan bahasa"
+
+msgid "Search available Bible translations..."
+msgstr "Cari terjemahan Alkitab yang tersedia..."
+
+msgid "Available Bible Translations"
+msgstr "Terjemahan Alkitab Tersedia"
+
+msgid "Free open-source Bible modules ready to download and install"
+msgstr "Modul Alkitab sumber terbuka gratis yang siap diunduh dan dipasang"
+
+msgid "Repositories"
+msgstr "Repositori"
+
+msgid "Select SWORD Repository"
+msgstr "Pilih Repositori SWORD"
+
+msgid "Choose which remote repository to browse in the Download tab (default: All Repositories)"
+msgstr "Pilih repositori jarak jauh yang akan dijelajahi di tab Unduh (bawaan: Semua Repositori)"
+
+msgid "All Repositories"
+msgstr "Semua Repositori"
+
+msgid "Search and browse modules across all legal SWORD repositories"
+msgstr "Cari dan jelajahi modul di semua repositori SWORD resmi"
+
+msgid "{} (v{}) • Language: {}"
+msgstr "{} (v{}) • Bahasa: {}"
+
+msgid "Uninstall module"
+msgstr "Hapus modul"
+
+msgid "At least one Bible translation must remain installed"
+msgstr "Setidaknya satu terjemahan Alkitab harus tetap terpasang"
+
+msgid "Bible Translation"
+msgstr "Terjemahan Alkitab"
+
+msgid "{} • {} [Repo: {}]"
+msgstr "{} • {} [Repo: {}]"
+
+msgid "Install"
+msgstr "Pasang"
+
+msgid "Connecting…"
+msgstr "Menghubungkan…"
+
+msgid "Extracting…"
+msgstr "Mengekstrak…"
+
+msgid "Processing…"
+msgstr "Memproses…"
+
+msgid "Failed - Retry"
+msgstr "Gagal - Coba Lagi"
+
+msgid "Download failed: {}"
+msgstr "Unduhan gagal: {}"
+
+msgid "Navigation"
+msgstr "Navigasi"
+
+msgid "Jump to Passage"
+msgstr "Lompat ke Bagian"
+
+msgid "Next Chapter"
+msgstr "Pasal Berikutnya"
+
+msgid "Previous Chapter"
+msgstr "Pasal Sebelumnya"
+
+msgid "View & Panels"
+msgstr "Tampilan & Panel"
+
+msgid "Toggle Library Sidebar"
+msgstr "Alihkan Bilah Sisi Pustaka"
+
+msgid "Toggle Study Notes"
+msgstr "Alihkan Catatan Studi"
+
+msgid "Bookmark Current Passage"
+msgstr "Tandai Bagian Saat Ini"
+
+msgid "Increase Font Size"
+msgstr "Perbesar Ukuran Huruf"
+
+msgid "Decrease Font Size"
+msgstr "Perkecil Ukuran Huruf"
+
+msgid "Study Notes Editor"
+msgstr "Editor Catatan Studi"
+
+msgid "Bold"
+msgstr "Tebal"
+
+msgid "Italic"
+msgstr "Miring"
+
+msgid "Underline"
+msgstr "Garis Bawah"
+
+msgid "Strikethrough"
+msgstr "Coret"
+
+msgid "Large Text"
+msgstr "Teks Besar"
+
+msgid "Small Text"
+msgstr "Teks Kecil"
+
+msgid "General"
+msgstr "Umum"
+
+msgid "Manage Modules"
+msgstr "Kelola Modul"
+
+msgid "Quit Application"
+msgstr "Keluar dari Aplikasi"
+
+msgid "Beginning of Genesis"
+msgstr "Awal Kitab Kejadian"
+
+msgid "End of Revelation"
+msgstr "Akhir Kitab Wahyu"
+
+msgid "View Chapter Study Notes"
+msgstr "Lihat Catatan Studi Pasal"
+
+msgid "Book Not Available in Translation"
+msgstr "Kitab Tidak Tersedia dalam Terjemahan"
+
+msgid "The book <strong>{}</strong> is not included in <strong>{}</strong>."
+msgstr "Kitab <strong>{}</strong> tidak disertakan dalam <strong>{}</strong>."
+
+msgid "This translation does not contain {}. In linked view, select another translation for this pane or unlink panes to read a different book."
+msgstr "Terjemahan ini tidak berisi {}. Dalam tampilan tertaut, pilih terjemahan lain untuk panel ini atau lepaskan tautan panel untuk membaca kitab yang berbeda."
+
+msgid "Passage Unavailable"
+msgstr "Bagian Tidak Tersedia"
+
+msgid "Could not load <strong>{} {}</strong> in translation <strong>{}</strong>."
+msgstr "Tidak dapat memuat <strong>{} {}</strong> dalam terjemahan <strong>{}</strong>."
+
+msgid "This translation is either not installed or does not contain text for this book and chapter. Please select another translation or install a complete module from the Module Manager."
+msgstr "Terjemahan ini belum terpasang atau tidak berisi teks untuk kitab dan pasal ini. Silakan pilih terjemahan lain atau pasang modul lengkap dari Manajer Modul."
+

@@ -1,0 +1,608 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface domain="spatha">
+  <template class="SpathaWindow" parent="AdwApplicationWindow">
+    <property name="title" translatable="yes">Spatha Bible</property>
+    <property name="default-width">1080</property>
+    <property name="default-height">720</property>
+    <property name="width-request">700</property>
+    <property name="height-request">400</property>
+
+    <property name="content">
+      <object class="AdwToastOverlay" id="toast_overlay">
+        <property name="child">
+          <object class="AdwToolbarView">
+            <property name="top-bar-style">raised</property>
+            <child type="top">
+              <object class="AdwHeaderBar" id="header_bar">
+                <style>
+                  <class name="spatha-main-headerbar"/>
+                </style>
+                <!-- Left: Sidebar Toggle, History Back/Forward, & Single-View Translation Selector -->
+                <child type="start">
+                  <object class="GtkToggleButton" id="sidebar_toggle">
+                    <property name="icon-name">sidebar-show-symbolic</property>
+                    <property name="tooltip-text" translatable="yes">Toggle Sidebar (F9)</property>
+                    <property name="active">true</property>
+                  </object>
+                </child>
+
+                <child type="start">
+                  <object class="GtkBox" id="history_nav_box">
+                    <property name="orientation">horizontal</property>
+                    <property name="spacing">2</property>
+                    <property name="valign">center</property>
+                    <style>
+                      <class name="spatha-history-nav-box"/>
+                    </style>
+                    <child>
+                      <object class="GtkButton" id="history_back_button">
+                        <property name="icon-name">spatha-history-back-symbolic</property>
+                        <property name="sensitive">false</property>
+                        <property name="tooltip-text" translatable="yes">No Back History</property>
+                        <style>
+                          <class name="flat"/>
+                          <class name="spatha-history-btn"/>
+                        </style>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkButton" id="history_forward_button">
+                        <property name="icon-name">spatha-history-forward-symbolic</property>
+                        <property name="sensitive">false</property>
+                        <property name="tooltip-text" translatable="yes">No Forward History</property>
+                        <style>
+                          <class name="flat"/>
+                          <class name="spatha-history-btn"/>
+                        </style>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+
+                <child type="start">
+                  <object class="GtkMenuButton" id="header_bible_button">
+                    <property name="always-show-arrow">true</property>
+                    <property name="tooltip-text" translatable="yes">Select Bible Translation</property>
+                    <property name="child">
+                      <object class="AdwButtonContent" id="header_bible_button_content">
+                        <property name="icon-name">accessories-dictionary-symbolic</property>
+                        <property name="label">KJV</property>
+                      </object>
+                    </property>
+                  </object>
+                </child>
+
+                <!-- Center: Prev Chapter / Passage Jump / Next Chapter + Bookmark -->
+                <property name="title-widget">
+                  <object class="GtkBox" id="header_nav_box">
+                    <property name="orientation">horizontal</property>
+                    <property name="spacing">6</property>
+
+                    <child>
+                      <object class="GtkBox">
+                        <property name="orientation">horizontal</property>
+                        <style>
+                          <class name="linked"/>
+                        </style>
+
+                        <child>
+                          <object class="GtkButton" id="prev_chapter_button">
+                            <property name="icon-name">go-previous-symbolic</property>
+                            <property name="tooltip-text" translatable="yes">Previous Chapter (Alt+Left)</property>
+                          </object>
+                        </child>
+
+                        <child>
+                          <object class="GtkMenuButton" id="passage_button">
+                            <property name="label">John 1:1</property>
+                            <property name="tooltip-text" translatable="yes">Select Scripture Passage (Ctrl+J)</property>
+                            <style>
+                              <class name="spatha-passage-button"/>
+                            </style>
+                          </object>
+                        </child>
+
+                        <child>
+                          <object class="GtkButton" id="next_chapter_button">
+                            <property name="icon-name">go-next-symbolic</property>
+                            <property name="tooltip-text" translatable="yes">Next Chapter (Alt+Right)</property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+
+                    <child>
+                      <object class="GtkButton" id="bookmark_button">
+                        <property name="icon-name">bookmark-new-symbolic</property>
+                        <property name="tooltip-text" translatable="yes">Bookmark Current Passage (Ctrl+D)</property>
+                        <property name="valign">center</property>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+
+                <!-- Right Controls -->
+                <child type="end">
+                  <object class="GtkMenuButton" id="primary_menu_button">
+                    <property name="icon-name">open-menu-symbolic</property>
+                    <property name="tooltip-text" translatable="yes">Main Menu</property>
+                  </object>
+                </child>
+
+                <child type="end">
+                  <object class="GtkToggleButton" id="commentary_toggle">
+                    <property name="icon-name">sidebar-show-right-symbolic</property>
+                    <property name="tooltip-text" translatable="yes">Toggle Commentary Sidebar (Ctrl+Shift+C)</property>
+                  </object>
+                </child>
+
+                <child type="end">
+                  <object class="GtkToggleButton" id="split_reader_toggle">
+                    <property name="icon-name">view-dual-symbolic</property>
+                    <property name="tooltip-text" translatable="yes">Toggle Split View</property>
+                  </object>
+                </child>
+
+                <child type="end">
+                  <object class="GtkBox" id="header_font_box">
+                    <property name="valign">center</property>
+                    <style>
+                      <class name="linked"/>
+                    </style>
+                    <child>
+                      <object class="GtkButton" id="font_decrease_button">
+                        <property name="label">A−</property>
+                        <property name="tooltip-text" translatable="yes">Decrease Font Size (Ctrl+-)</property>
+                        <style>
+                          <class name="font-size-btn"/>
+                        </style>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkButton" id="font_increase_button">
+                        <property name="label">A+</property>
+                        <property name="tooltip-text" translatable="yes">Increase Font Size (Ctrl++)</property>
+                        <style>
+                          <class name="font-size-btn"/>
+                          <class name="font-increase-btn"/>
+                        </style>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+
+                <child type="end">
+                  <object class="GtkButton" id="search_button">
+                    <property name="icon-name">system-search-symbolic</property>
+                    <property name="tooltip-text" translatable="yes">Search Scripture (Ctrl+F)</property>
+                  </object>
+                </child>
+              </object>
+            </child>
+
+            <property name="content">
+              <object class="AdwOverlaySplitView" id="split_view">
+                <property name="show-sidebar">true</property>
+                <property name="min-sidebar-width">260</property>
+                <property name="max-sidebar-width">510</property>
+
+                <!-- Left Sidebar: Bookmarks & Study Notes Tabs -->
+                <property name="sidebar">
+                  <object class="GtkBox" id="sidebar_outer_box">
+                    <property name="orientation">horizontal</property>
+                    <property name="vexpand">true</property>
+                    <property name="hexpand">true</property>
+                    <style>
+                      <class name="spatha-sidebar"/>
+                    </style>
+                    <child>
+                      <object class="GtkBox">
+                        <property name="orientation">vertical</property>
+                        <property name="spacing">8</property>
+                        <property name="vexpand">true</property>
+                        <property name="hexpand">true</property>
+
+                    <child>
+                      <object class="AdwViewSwitcher" id="sidebar_switcher">
+                        <property name="stack">sidebar_stack</property>
+                        <property name="policy">wide</property>
+                        <property name="margin-top">12</property>
+                        <property name="margin-start">12</property>
+                        <property name="margin-end">12</property>
+                      </object>
+                    </child>
+
+                    <child>
+                      <object class="AdwViewStack" id="sidebar_stack">
+                        <property name="vexpand">true</property>
+                        <property name="hexpand">true</property>
+
+                        <!-- Tab 1: Bookmarks -->
+                        <child>
+                          <object class="AdwViewStackPage">
+                            <property name="name">bookmarks</property>
+                            <property name="title" translatable="yes">Bookmarks</property>
+                            <property name="icon-name">user-bookmarks-symbolic</property>
+                            <property name="child">
+                              <object class="GtkBox">
+                                <property name="orientation">vertical</property>
+                                <property name="vexpand">true</property>
+                                <property name="hexpand">true</property>
+                                <child>
+                                  <object class="GtkBox" id="bookmarks_sort_bar">
+                                    <property name="orientation">horizontal</property>
+                                    <property name="halign">center</property>
+                                    <property name="margin-top">4</property>
+                                    <property name="margin-bottom">4</property>
+                                    <style>
+                                      <class name="linked"/>
+                                      <class name="bookmarks-sort-bar"/>
+                                    </style>
+                                    <child>
+                                      <object class="GtkToggleButton" id="bookmarks_sort_color_btn">
+                                        <property name="label" translatable="yes">Color</property>
+                                        <property name="active">true</property>
+                                        <property name="tooltip-text" translatable="yes">Sort bookmarks by color</property>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkToggleButton" id="bookmarks_sort_date_btn">
+                                        <property name="label" translatable="yes">Date ↓</property>
+                                        <property name="tooltip-text" translatable="yes">Sort bookmarks by date (click again to reverse chronological order)</property>
+                                      </object>
+                                    </child>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="GtkScrolledWindow">
+                                    <property name="hscrollbar-policy">never</property>
+                                    <property name="vexpand">true</property>
+                                    <property name="child">
+                                      <object class="GtkBox" id="bookmarks_container">
+                                        <property name="orientation">vertical</property>
+                                        <property name="spacing">12</property>
+                                        <property name="margin-top">4</property>
+                                        <property name="margin-bottom">12</property>
+                                        <property name="margin-start">12</property>
+                                        <property name="margin-end">12</property>
+                                      </object>
+                                    </property>
+                                  </object>
+                                </child>
+                              </object>
+                            </property>
+                          </object>
+                        </child>
+
+                        <!-- Tab 2: Study Notes -->
+                        <child>
+                          <object class="AdwViewStackPage">
+                            <property name="name">notes</property>
+                            <property name="title" translatable="yes">Study Notes</property>
+                            <property name="icon-name">document-edit-symbolic</property>
+                            <property name="child">
+                              <object class="GtkBox" id="study_container">
+                                <property name="orientation">vertical</property>
+                                <property name="hexpand">true</property>
+                                <property name="vexpand">true</property>
+                              </object>
+                            </property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkSeparator" id="sidebar_resize_handle">
+                    <property name="orientation">vertical</property>
+                    <style>
+                      <class name="sidebar-resize-handle"/>
+                    </style>
+                  </object>
+                </child>
+              </object>
+            </property>
+
+                <!-- Main Reader Area + Right Commentary Sidebar -->
+                <property name="content">
+                  <object class="AdwOverlaySplitView" id="commentary_split_view">
+                    <property name="sidebar-position">end</property>
+                    <property name="show-sidebar">false</property>
+                    <property name="min-sidebar-width">280</property>
+                    <property name="max-sidebar-width">540</property>
+
+                    <!-- Right Sidebar: Commentary -->
+                    <property name="sidebar">
+                      <object class="GtkBox" id="commentary_sidebar_outer_box">
+                        <property name="orientation">horizontal</property>
+                        <property name="vexpand">true</property>
+                        <property name="hexpand">true</property>
+                        <style>
+                          <class name="spatha-sidebar"/>
+                        </style>
+                        <child>
+                          <object class="GtkSeparator" id="commentary_resize_handle">
+                            <property name="orientation">vertical</property>
+                            <style>
+                              <class name="commentary-resize-handle"/>
+                            </style>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkBox" id="commentary_sidebar_container">
+                            <property name="orientation">vertical</property>
+                            <property name="hexpand">true</property>
+                            <property name="vexpand">true</property>
+                          </object>
+                        </child>
+                      </object>
+                    </property>
+
+                    <!-- Main Reader Area (Single or Split Paned) -->
+                    <property name="content">
+                      <object class="GtkPaned" id="reader_paned">
+                    <property name="orientation">horizontal</property>
+                    <property name="wide-handle">true</property>
+                    <property name="shrink-start-child">true</property>
+                    <property name="shrink-end-child">true</property>
+                    <property name="resize-start-child">true</property>
+                    <property name="resize-end-child">true</property>
+                    <property name="hexpand">true</property>
+                    <property name="vexpand">true</property>
+
+                    <!-- Left / Primary Pane -->
+                    <property name="start-child">
+                      <object class="GtkBox" id="primary_pane_box">
+                        <property name="orientation">vertical</property>
+                        <property name="hexpand">true</property>
+                        <property name="vexpand">true</property>
+
+                        <!-- Per-Pane Action Bar (Primary) -->
+                        <child>
+                          <object class="GtkCenterBox" id="primary_pane_bar">
+                            <property name="visible">false</property>
+                            <style>
+                              <class name="reader-pane-bar"/>
+                            </style>
+
+                            <child type="start">
+                              <object class="GtkBox">
+                                <property name="orientation">horizontal</property>
+                                <property name="spacing">8</property>
+                                <child>
+                                  <object class="GtkMenuButton" id="primary_bible_button">
+                                    <property name="label">KJV</property>
+                                    <property name="always-show-arrow">true</property>
+                                    <property name="tooltip-text" translatable="yes">Select Left Pane Translation</property>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="GtkBox" id="primary_font_box">
+                                    <property name="valign">center</property>
+                                    <style>
+                                      <class name="linked"/>
+                                    </style>
+                                    <child>
+                                      <object class="GtkButton" id="primary_font_decrease_button">
+                                        <property name="label">A−</property>
+                                        <property name="tooltip-text" translatable="yes">Decrease Left Pane Font Size</property>
+                                        <style>
+                                          <class name="font-size-btn"/>
+                                        </style>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkButton" id="primary_font_increase_button">
+                                        <property name="label">A+</property>
+                                        <property name="tooltip-text" translatable="yes">Increase Left Pane Font Size</property>
+                                        <style>
+                                          <class name="font-size-btn"/>
+                                          <class name="font-increase-btn"/>
+                                        </style>
+                                      </object>
+                                    </child>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+
+                            <child type="center">
+                              <object class="GtkBox" id="primary_pane_nav_box">
+                                <property name="orientation">horizontal</property>
+                                <property name="spacing">6</property>
+                                <property name="margin-start">8</property>
+                                <property name="visible">false</property>
+
+                                <child>
+                                  <object class="GtkBox">
+                                    <property name="orientation">horizontal</property>
+                                    <style>
+                                      <class name="linked"/>
+                                    </style>
+                                    <child>
+                                      <object class="GtkButton" id="primary_prev_button">
+                                        <property name="icon-name">go-previous-symbolic</property>
+                                        <property name="tooltip-text" translatable="yes">Previous Chapter (Left Pane)</property>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkMenuButton" id="primary_passage_button">
+                                        <property name="label">John 1:1</property>
+                                        <property name="tooltip-text" translatable="yes">Select Passage (Left Pane)</property>
+                                        <style>
+                                          <class name="spatha-passage-button"/>
+                                        </style>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkButton" id="primary_next_button">
+                                        <property name="icon-name">go-next-symbolic</property>
+                                        <property name="tooltip-text" translatable="yes">Next Chapter (Left Pane)</property>
+                                      </object>
+                                    </child>
+                                  </object>
+                                </child>
+
+                                <child>
+                                  <object class="GtkButton" id="primary_bookmark_button">
+                                    <property name="icon-name">bookmark-new-symbolic</property>
+                                    <property name="tooltip-text" translatable="yes">Bookmark Left Pane Passage</property>
+                                    <property name="valign">center</property>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+
+                        <child>
+                          <object class="GtkBox" id="reader_container">
+                            <property name="orientation">vertical</property>
+                            <property name="hexpand">true</property>
+                            <property name="vexpand">true</property>
+                            <child>
+                              <object class="AdwStatusPage" id="placeholder_status">
+                                <property name="icon-name">accessories-dictionary-symbolic</property>
+                                <property name="title" translatable="yes">Welcome to Spatha Bible</property>
+                                <property name="description" translatable="yes">Select a Bible module and passage to begin reading.</property>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                      </object>
+                    </property>
+
+                    <!-- Right / Secondary Pane -->
+                    <property name="end-child">
+                      <object class="GtkBox" id="secondary_pane_box">
+                        <property name="orientation">vertical</property>
+                        <property name="hexpand">true</property>
+                        <property name="vexpand">true</property>
+                        <property name="visible">false</property>
+
+                        <!-- Per-Pane Action Bar (Secondary) -->
+                        <child>
+                          <object class="GtkCenterBox" id="secondary_pane_bar">
+                            <style>
+                              <class name="reader-pane-bar"/>
+                            </style>
+
+                            <child type="start">
+                              <object class="GtkBox">
+                                <property name="orientation">horizontal</property>
+                                <property name="spacing">8</property>
+                                <child>
+                                  <object class="GtkMenuButton" id="secondary_bible_button">
+                                    <property name="label">KJV</property>
+                                    <property name="always-show-arrow">true</property>
+                                    <property name="tooltip-text" translatable="yes">Select Right Pane Translation</property>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="GtkBox" id="secondary_font_box">
+                                    <property name="valign">center</property>
+                                    <style>
+                                      <class name="linked"/>
+                                    </style>
+                                    <child>
+                                      <object class="GtkButton" id="secondary_font_decrease_button">
+                                        <property name="label">A−</property>
+                                        <property name="tooltip-text" translatable="yes">Decrease Right Pane Font Size</property>
+                                        <style>
+                                          <class name="font-size-btn"/>
+                                        </style>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkButton" id="secondary_font_increase_button">
+                                        <property name="label">A+</property>
+                                        <property name="tooltip-text" translatable="yes">Increase Right Pane Font Size</property>
+                                        <style>
+                                          <class name="font-size-btn"/>
+                                          <class name="font-increase-btn"/>
+                                        </style>
+                                      </object>
+                                    </child>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="GtkToggleButton" id="link_panes_toggle">
+                                    <property name="icon-name">insert-link-symbolic</property>
+                                    <property name="tooltip-text" translatable="yes">Link Panes (Synchronize Passages &amp; Verses)</property>
+                                    <property name="active">true</property>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+
+                            <child type="center">
+                              <object class="GtkBox" id="secondary_pane_nav_box">
+                                <property name="orientation">horizontal</property>
+                                <property name="spacing">6</property>
+                                <property name="margin-start">8</property>
+                                <property name="visible">false</property>
+
+                                <child>
+                                  <object class="GtkBox">
+                                    <property name="orientation">horizontal</property>
+                                    <style>
+                                      <class name="linked"/>
+                                    </style>
+                                    <child>
+                                      <object class="GtkButton" id="secondary_prev_button">
+                                        <property name="icon-name">go-previous-symbolic</property>
+                                        <property name="tooltip-text" translatable="yes">Previous Chapter (Right Pane)</property>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkMenuButton" id="secondary_passage_button">
+                                        <property name="label">John 1:1</property>
+                                        <property name="tooltip-text" translatable="yes">Select Passage (Right Pane)</property>
+                                        <style>
+                                          <class name="spatha-passage-button"/>
+                                        </style>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkButton" id="secondary_next_button">
+                                        <property name="icon-name">go-next-symbolic</property>
+                                        <property name="tooltip-text" translatable="yes">Next Chapter (Right Pane)</property>
+                                      </object>
+                                    </child>
+                                  </object>
+                                </child>
+
+                                <child>
+                                  <object class="GtkButton" id="secondary_bookmark_button">
+                                    <property name="icon-name">bookmark-new-symbolic</property>
+                                    <property name="tooltip-text" translatable="yes">Bookmark Right Pane Passage</property>
+                                    <property name="valign">center</property>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+
+                        <child>
+                          <object class="GtkBox" id="secondary_reader_container">
+                            <property name="orientation">vertical</property>
+                            <property name="hexpand">true</property>
+                            <property name="vexpand">true</property>
+                          </object>
+                        </child>
+                      </object>
+                    </property>
+                  </object>
+                </property>
+                  </object>
+                </property>
+              </object>
+            </property>
+          </object>
+        </property>
+      </object>
+    </property>
+  </template>
+</interface>

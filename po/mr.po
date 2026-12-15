@@ -1,0 +1,713 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: spatha 0.1.0\n"
+"Language: mr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Spatha Bible"
+msgstr "Spatha बायबल"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "साइडबार टॉगल करा (F9)"
+
+msgid "Select Bible Translation"
+msgstr "बायबल भाषांतर निवडा"
+
+msgid "Previous Chapter (Alt+Left)"
+msgstr "मागील अध्याय (Alt+डावे)"
+
+msgid "Select Scripture Passage (Ctrl+J)"
+msgstr "पवित्र शास्त्रातील उतारा निवडा (Ctrl+J)"
+
+msgid "Next Chapter (Alt+Right)"
+msgstr "पुढील अध्याय (Alt+उजवे)"
+
+msgid "Bookmark Current Passage (Ctrl+D)"
+msgstr "सध्याचा उतारा बुकमार्क करा (Ctrl+D)"
+
+msgid "Main Menu"
+msgstr "मुख्य मेनू"
+
+msgid "Decrease Font Size (Ctrl+-)"
+msgstr "फॉन्ट आकार कमी करा (Ctrl+-)"
+
+msgid "Increase Font Size (Ctrl++)"
+msgstr "फॉन्ट आकार वाढवा (Ctrl++)"
+
+msgid "Toggle Split View"
+msgstr "स्प्लिट व्ह्यू टॉगल करा"
+
+msgid "Search Scripture (Ctrl+F)"
+msgstr "पवित्र शास्त्र शोधा (Ctrl+F)"
+
+msgid "Bookmarks"
+msgstr "बुकमार्क्स"
+
+msgid "Color"
+msgstr "रंग"
+
+msgid "Sort bookmarks by color"
+msgstr "रंगानुसार बुकमार्क क्रमवारी लावा"
+
+msgid "Date ↓"
+msgstr "तारीख ↓"
+
+msgid "Date ↑"
+msgstr "तारीख ↑"
+
+msgid "Sort bookmarks by date (click again to reverse chronological order)"
+msgstr "तारखेनुसार बुकमार्क क्रमवारी लावा (कालानुक्रम उलटण्यासाठी पुन्हा क्लिक करा)"
+
+msgid "Study Notes"
+msgstr "अभ्यास टिपा"
+
+msgid "Select Left Pane Translation"
+msgstr "डाव्या पटलाचे भाषांतर निवडा"
+
+msgid "Decrease Left Pane Font Size"
+msgstr "डाव्या पटलाचा फॉन्ट आकार कमी करा"
+
+msgid "Increase Left Pane Font Size"
+msgstr "डाव्या पटलाचा फॉन्ट आकार वाढवा"
+
+msgid "Previous Chapter (Left Pane)"
+msgstr "मागील अध्याय (डावे पटल)"
+
+msgid "Select Passage (Left Pane)"
+msgstr "उतारा निवडा (डावे पटल)"
+
+msgid "Next Chapter (Left Pane)"
+msgstr "पुढील अध्याय (डावे पटल)"
+
+msgid "Bookmark Left Pane Passage"
+msgstr "डाव्या पटलाचा उतारा बुकमार्क करा"
+
+msgid "Welcome to Spatha Bible"
+msgstr "Spatha बायबलमध्ये आपले स्वागत आहे"
+
+msgid "Select a Bible module and passage to begin reading."
+msgstr "वाचन सुरू करण्यासाठी बायबल मॉड्यूल आणि उतारा निवडा."
+
+msgid "Select Right Pane Translation"
+msgstr "उजव्या पटलाचे भाषांतर निवडा"
+
+msgid "Decrease Right Pane Font Size"
+msgstr "उजव्या पटलाचा फॉन्ट आकार कमी करा"
+
+msgid "Increase Right Pane Font Size"
+msgstr "उजव्या पटलाचा फॉन्ट आकार वाढवा"
+
+msgid "Link Panes (Synchronize Passages & Verses)"
+msgstr "पटल लिंक करा (उतारे आणि वचने सिंक्रोनाइझ करा)"
+
+msgid "Previous Chapter (Right Pane)"
+msgstr "मागील अध्याय (उजवे पटल)"
+
+msgid "Select Passage (Right Pane)"
+msgstr "उतारा निवडा (उजवे पटल)"
+
+msgid "Next Chapter (Right Pane)"
+msgstr "पुढील अध्याय (उजवे पटल)"
+
+msgid "Bookmark Right Pane Passage"
+msgstr "उजव्या पटलाचा उतारा बुकमार्क करा"
+
+msgid "Copy Verse"
+msgstr "वचन कॉपी करा"
+
+msgid "Bookmark {}"
+msgstr "{} बुकमार्क करा"
+
+msgid "Study Notes for {}"
+msgstr "{} साठी अभ्यास टिपा"
+
+msgid "Bookmark Color"
+msgstr "बुकमार्क रंग"
+
+msgid "Remove Bookmark"
+msgstr "बुकमार्क काढा"
+
+msgid "Copied {} ({}) to clipboard"
+msgstr "{} ({}) क्लिपबोर्डवर कॉपी केले"
+
+msgid "Bookmarked {} ({})"
+msgstr "{} ({}) बुकमार्क केले"
+
+msgid "Removed bookmark for {}"
+msgstr "{} साठी बुकमार्क काढले"
+
+msgid "Indexing search database for {}…"
+msgstr "{} साठी शोध डेटाबेस अनुक्रमित करत आहे…"
+
+msgid "\"{}\" installed and ready to read"
+msgstr "\"{}\" इन्स्टॉल केले आणि वाचण्यासाठी तयार आहे"
+
+msgid "\"{}\" uninstalled. Switched to {}"
+msgstr "\"{}\" अनइन्स्टॉल केले. {} वर स्विच केले"
+
+msgid "\"{}\" uninstalled"
+msgstr "\"{}\" अनइन्स्टॉल केले"
+
+msgid "Bookmarked {}"
+msgstr "{} बुकमार्क केले"
+
+msgid "System Default"
+msgstr "सिस्टम डिफॉल्ट"
+
+msgid "Noto Serif (Serif)"
+msgstr "Noto Serif (सेरिफ)"
+
+msgid "Liberation Serif (Classic)"
+msgstr "Liberation Serif (क्लासिक)"
+
+msgid "Inter (Sans-Serif)"
+msgstr "Inter (सॅन्स-सेरिफ)"
+
+msgid "Atkinson Hyperlegible (Sans-Serif)"
+msgstr "Atkinson Hyperlegible (सुवाच्य सॅन्स-सेरिफ)"
+
+msgid "OpenDyslexic (Dyslexia Friendly)"
+msgstr "OpenDyslexic (डिस्लेक्सिया अनुकूल)"
+
+msgid "Font"
+msgstr "फॉन्ट"
+
+msgid "Manage Modules…"
+msgstr "मॉड्यूल्स व्यवस्थापित करा…"
+
+msgid "Tools"
+msgstr "साधने"
+
+msgid "Keyboard Shortcuts"
+msgstr "कीबोर्ड शॉर्टकट"
+
+msgid "About Spatha Bible"
+msgstr "Spatha बायबल बद्दल"
+
+msgid "Light Mode"
+msgstr "लाईट मोड"
+
+msgid "Dark Mode"
+msgstr "डार्क मोड"
+
+msgid "AMOLED Mode (Pitch Black)"
+msgstr "AMOLED मोड (गडद काळा)"
+
+msgid "Translation changed to {}"
+msgstr "भाषांतर {} मध्ये बदलले"
+
+msgid "Right pane translation changed to {}"
+msgstr "उजव्या पटलाचे भाषांतर {} मध्ये बदलले"
+
+msgid "Search database ready for {}"
+msgstr "{} साठी शोध डेटाबेस तयार आहे"
+
+msgid "The book of {} is not available in {}"
+msgstr "{} चे पुस्तक {} मध्ये उपलब्ध नाही"
+
+msgid "Passage {} {} unavailable in {}"
+msgstr "उतारा {} {} भाषांतर {} मध्ये उपलब्ध नाही"
+
+msgid "Download More Translations…"
+msgstr "अधिक भाषांतरे डाउनलोड करा…"
+
+msgid "Select Translation: {}"
+msgstr "भाषांतर निवडा: {}"
+
+msgid "Left Pane Translation: {}"
+msgstr "डाव्या पटलाचे भाषांतर: {}"
+
+msgid "Right Pane Translation: {}"
+msgstr "उजव्या पटलाचे भाषांतर: {}"
+
+msgid "Yellow"
+msgstr "पिवळा"
+
+msgid "Cyan"
+msgstr "सियान"
+
+msgid "Purple"
+msgstr "जांभळा"
+
+msgid "Red"
+msgstr "लाल"
+
+msgid "Green"
+msgstr "हिरवा"
+
+msgid "Change bookmark color ({})"
+msgstr "बुकमार्क रंग बदला ({})"
+
+msgid "Delete bookmark"
+msgstr "बुकमार्क हटवा"
+
+msgid "No Bookmarks Yet"
+msgstr "अद्याप कोणतेही बुकमार्क नाहीत"
+
+msgid "Use Ctrl+D to bookmark scripture"
+msgstr "पवित्र शास्त्र बुकमार्क करण्यासाठी Ctrl+D वापरा"
+
+msgid "January"
+msgstr "जानेवारी"
+
+msgid "February"
+msgstr "फेब्रुवारी"
+
+msgid "March"
+msgstr "मार्च"
+
+msgid "April"
+msgstr "एप्रिल"
+
+msgid "May"
+msgstr "मे"
+
+msgid "June"
+msgstr "जून"
+
+msgid "July"
+msgstr "जुलै"
+
+msgid "August"
+msgstr "ऑगस्ट"
+
+msgid "September"
+msgstr "सप्टेंबर"
+
+msgid "October"
+msgstr "ऑक्टोबर"
+
+msgid "November"
+msgstr "नोव्हेंबर"
+
+msgid "December"
+msgstr "डिसेंबर"
+
+msgid "Unknown Date"
+msgstr "अज्ञात तारीख"
+
+msgid "A clean, distraction-free Bible study application for GNOME."
+msgstr "GNOME साठी एक स्वच्छ, व्यत्यय-मुक्त बायबल अभ्यास अनुप्रयोग."
+
+msgid "Translations and Modules"
+msgstr "भाषांतरे आणि मॉड्यूल्स"
+
+msgid "Available Bible translations and study modules are sourced from the CrossWire Bible Society and eBible.org repositories and remain the property of their respective copyright holders. Modules are distributed under their respective Public Domain, Creative Commons, or Free-Use licenses as specified in each module's configuration metadata."
+msgstr "उपलब्ध बायबल भाषांतरे आणि अभ्यास मॉड्यूल्स CrossWire Bible Society आणि eBible.org रिपॉझिटरीजमधून घेतले आहेत आणि त्यांच्या संबंधित कॉपीराइट धारकांची मालमत्ता आहेत. मॉड्यूल्स प्रत्येक मॉड्यूलच्या कॉन्फिगरेशन मेटाडेटामध्ये नमूद केल्यानुसार पब्लिक डोमेन, क्रिएटिव्ह कॉमन्स किंवा फ्री-यूज परवान्याअंतर्गत वितरित केले जातात."
+
+msgid "Bible Study Application"
+msgstr "बायबल अभ्यास अनुप्रयोग"
+
+msgid "Read and study the Bible with SWORD modules"
+msgstr "SWORD मॉड्यूल्ससह बायबल वाचा आणि अभ्यास करा"
+
+msgid "Clean, distraction-free Bible study for GNOME"
+msgstr "GNOME साठी स्वच्छ, व्यत्यय-मुक्त बायबल अभ्यास"
+
+msgid "Jump to passage (e.g. Jn 3:16, Ps 23)..."
+msgstr "उताऱ्यावर जा (उदा. योहान 3:16, स्तोत्र 23)..."
+
+msgid "Old Testament"
+msgstr "जुना करार"
+
+msgid "Apocrypha / Deuterocanon"
+msgstr "अपॉक्रिफा / ड्युटेरोकॅनन"
+
+msgid "New Testament"
+msgstr "नवा करार"
+
+msgid "Back to Books"
+msgstr "पुस्तकांवर परत जा"
+
+msgid "Select Chapter"
+msgstr "अध्याय निवडा"
+
+msgid "Back to Chapters"
+msgstr "अध्यायांवर परत जा"
+
+msgid "Select Verse"
+msgstr "वचन निवडा"
+
+msgid "{} - Select Chapter"
+msgstr "{} - अध्याय निवडा"
+
+msgid "{} {} - Select Verse"
+msgstr "{} {} - वचन निवडा"
+
+msgid "Bold (Ctrl+B)"
+msgstr "ठळक (Ctrl+B)"
+
+msgid "Italic (Ctrl+I)"
+msgstr "तिरकस (Ctrl+I)"
+
+msgid "Underline (Ctrl+U)"
+msgstr "अधोरेखित (Ctrl+U)"
+
+msgid "Strikethrough (Ctrl+Shift+X)"
+msgstr "स्ट्राइकथ्रू (Ctrl+Shift+X)"
+
+msgid "Small Text (Ctrl+Shift+< / Ctrl+[)"
+msgstr "लहान मजकूर (Ctrl+Shift+< / Ctrl+[)"
+
+msgid "Large Text (Ctrl+Shift+> / Ctrl+])"
+msgstr "मोठा मजकूर (Ctrl+Shift+> / Ctrl+])"
+
+msgid "All Notes in Chapter"
+msgstr "अध्यायातील सर्व टिपा"
+
+msgid "All Notes in Book"
+msgstr "पुस्तकातील सर्व टिपा"
+
+msgid "All Study Notes..."
+msgstr "सर्व अभ्यास टिपा..."
+
+msgid "Study Notes for {} {}"
+msgstr "{} {} साठी अभ्यास टिपा"
+
+msgid "There are no study notes for this chapter"
+msgstr "या अध्यायासाठी कोणत्याही अभ्यास टिपा नाहीत"
+
+msgid "Select a verse to write a note"
+msgstr "टीप लिहिण्यासाठी एक वचन निवडा"
+
+msgid "There are no study notes for this book"
+msgstr "या पुस्तकासाठी कोणत्याही अभ्यास टिपा नाहीत"
+
+msgid "By Book"
+msgstr "पुस्तकानुसार"
+
+msgid "Books"
+msgstr "पुस्तके"
+
+msgid "Chapters"
+msgstr "अध्याय"
+
+msgid "Select a Book & Chapter"
+msgstr "पुस्तक आणि अध्याय निवडा"
+
+msgid "Choose a book on the left, then select a chapter to view its study notes."
+msgstr "डावीकडे एक पुस्तक निवडा, नंतर त्याच्या अभ्यास टिपा पाहण्यासाठी अध्याय निवडा."
+
+msgid "By Date"
+msgstr "तारखेनुसार"
+
+msgid "Search"
+msgstr "शोधा"
+
+msgid "Search study notes or verse references (e.g. faith, Matthew 5, grace)..."
+msgstr "अभ्यास टिपा किंवा वचन संदर्भ शोधा (उदा. विश्वास, मत्तय 5, कृपा)..."
+
+msgid "Canonical"
+msgstr "कॅनॉनिकल"
+
+msgid "Order results by Bible book, chapter, and verse"
+msgstr "बायबल पुस्तक, अध्याय आणि वचनानुसार निकाल क्रमवारी लावा"
+
+msgid "Order results by date (click again to reverse chronological order)"
+msgstr "तारखेनुसार निकाल क्रमवारी लावा (कालानुक्रम उलटण्यासाठी पुन्हा क्लिक करा)"
+
+msgid "No Matching Study Notes"
+msgstr "कोणत्याही जुळणाऱ्या अभ्यास टिपा नाहीत"
+
+msgid "Try searching for different words or verse references."
+msgstr "वेगळे शब्द किंवा वचन संदर्भ शोधून पहा."
+
+msgid "No Study Notes Yet"
+msgstr "अद्याप कोणत्याही अभ्यास टिपा नाहीत"
+
+msgid "Select a verse in the reader to write your first study note."
+msgstr "तुमची पहिली अभ्यास टीप लिहिण्यासाठी वाचकामध्ये एक वचन निवडा."
+
+msgid "Select a Book"
+msgstr "एक पुस्तक निवडा"
+
+msgid "Choose a book on the left to view chapters with study notes."
+msgstr "अभ्यास टिपा असलेले अध्याय पाहण्यासाठी डावीकडे एक पुस्तक निवडा."
+
+msgid "{} Chapters"
+msgstr "{} अध्याय"
+
+msgid "Select a Chapter in {}"
+msgstr "{} मध्ये एक अध्याय निवडा"
+
+msgid "Choose a chapter from the middle column to view its study notes."
+msgstr "अभ्यास टिपा पाहण्यासाठी मधल्या स्तंभातून एक अध्याय निवडा."
+
+msgid "Chapter {}"
+msgstr "अध्याय {}"
+
+msgid "Your study notes will appear here organized by date."
+msgstr "तुमच्या अभ्यास टिपा येथे तारखेनुसार आयोजित केलेल्या दिसतील."
+
+msgid "1 note"
+msgstr "1 टीप"
+
+msgid "{} notes"
+msgstr "{} टिपा"
+
+msgid "Jan"
+msgstr "जाने"
+
+msgid "Feb"
+msgstr "फेब्रु"
+
+msgid "Mar"
+msgstr "मार्च"
+
+msgid "Apr"
+msgstr "एप्रि"
+
+msgid "Jun"
+msgstr "जून"
+
+msgid "Jul"
+msgstr "जुलै"
+
+msgid "Aug"
+msgstr "ऑग"
+
+msgid "Sep"
+msgstr "सप्टें"
+
+msgid "Oct"
+msgstr "ऑक्टो"
+
+msgid "Nov"
+msgstr "नोव्हें"
+
+msgid "Dec"
+msgstr "डिसें"
+
+msgid "Search Scripture"
+msgstr "पवित्र शास्त्र शोधा"
+
+msgid "Type a word or phrase (e.g. light, beginning, love)..."
+msgstr "एक शब्द किंवा वाक्प्रचार टाइप करा (उदा. प्रकाश, प्रारंभ, प्रेम)..."
+
+msgid "All Books"
+msgstr "सर्व पुस्तके"
+
+msgid "Filter by Bible book"
+msgstr "बायबल पुस्तकानुसार फिल्टर करा"
+
+msgid "Search across the entire Bible"
+msgstr "संपूर्ण बायबलमध्ये शोधा"
+
+msgid "Sort by Bible book and verse order"
+msgstr "बायबल पुस्तक आणि वचन क्रमानुसार क्रमवारी लावा"
+
+msgid "Relevance"
+msgstr "सुसंगतता"
+
+msgid "Sort by best match first"
+msgstr "सर्वोत्तम जुळणीनुसार प्रथम क्रमवारी लावा"
+
+msgid "Search the Bible"
+msgstr "बायबल शोधा"
+
+msgid "Enter keywords above to search across scripture passages."
+msgstr "पवित्र शास्त्रातील उताऱ्यांमध्ये शोधण्यासाठी वर कीवर्ड प्रविष्ट करा."
+
+msgid "Searching scripture…"
+msgstr "पवित्र शास्त्र शोधत आहे…"
+
+msgid "Show 20 more"
+msgstr "आणखी 20 दर्शवा"
+
+msgid "Loading more results…"
+msgstr "अधिक निकाल लोड करत आहे…"
+
+msgid "No Verses Found"
+msgstr "कोणतीही वचने आढळली नाहीत"
+
+msgid "Try different search terms or check spelling."
+msgstr "वेगळे शोध शब्द वापरून पहा किंवा स्पेलिंग तपासा."
+
+msgid "Loading {}…"
+msgstr "{} लोड करत आहे…"
+
+msgid "Searching for “{}” in {}…"
+msgstr "{} मध्ये “{}” शोधत आहे…"
+
+msgid "Searching for “{}”…"
+msgstr "“{}” शोधत आहे…"
+
+msgid "1 verse found"
+msgstr "1 वचन आढळले"
+
+msgid "{} verses found"
+msgstr "{} वचने आढळली"
+
+msgid "Related word forms"
+msgstr "संबंधित शब्द रूपे"
+
+msgid "Similar spellings"
+msgstr "समान स्पेलिंग"
+
+msgid "Module Manager"
+msgstr "मॉड्यूल व्यवस्थापक"
+
+msgid "Installed"
+msgstr "इन्स्टॉल केलेले"
+
+msgid "Installed Bible Translations"
+msgstr "इन्स्टॉल केलेली बायबल भाषांतरे"
+
+msgid "Modules currently available on your local system (~/.sword, /usr/share/sword)"
+msgstr "तुमच्या स्थानिक सिस्टमवर सध्या उपलब्ध असलेले मॉड्यूल्स (~/.sword, /usr/share/sword)"
+
+msgid "Download"
+msgstr "डाउनलोड"
+
+msgid "Language"
+msgstr "भाषा"
+
+msgid "Filter available Bible translations by language"
+msgstr "भाषेनुसार उपलब्ध बायबल भाषांतरे फिल्टर करा"
+
+msgid "Search available Bible translations..."
+msgstr "उपलब्ध बायबल भाषांतरे शोधा..."
+
+msgid "Available Bible Translations"
+msgstr "उपलब्ध बायबल भाषांतरे"
+
+msgid "Free open-source Bible modules ready to download and install"
+msgstr "डाउनलोड आणि इन्स्टॉल करण्यासाठी तयार मोफत ओपन-सोर्स बायबल मॉड्यूल्स"
+
+msgid "Repositories"
+msgstr "रिपॉझिटरीज"
+
+msgid "Select SWORD Repository"
+msgstr "SWORD रिपॉझिटरी निवडा"
+
+msgid "Choose which remote repository to browse in the Download tab (default: All Repositories)"
+msgstr "डाउनलोड टॅबमध्ये ब्राउझ करण्यासाठी रिमोट रिपॉझिटरी निवडा (डिफॉल्ट: सर्व रिपॉझिटरीज)"
+
+msgid "All Repositories"
+msgstr "सर्व रिपॉझिटरीज"
+
+msgid "Search and browse modules across all legal SWORD repositories"
+msgstr "सर्व कायदेशीर SWORD रिपॉझिटरीजमध्ये मॉड्यूल्स शोधा आणि ब्राउझ करा"
+
+msgid "{} (v{}) • Language: {}"
+msgstr "{} (v{}) • भाषा: {}"
+
+msgid "Uninstall module"
+msgstr "मॉड्यूल अनइन्स्टॉल करा"
+
+msgid "At least one Bible translation must remain installed"
+msgstr "किमान एक बायबल भाषांतर इन्स्टॉल राहिले पाहिजे"
+
+msgid "Bible Translation"
+msgstr "बायबल भाषांतर"
+
+msgid "{} • {} [Repo: {}]"
+msgstr "{} • {} [रिपो: {}]"
+
+msgid "Install"
+msgstr "इन्स्टॉल करा"
+
+msgid "Connecting…"
+msgstr "कनेक्ट करत आहे…"
+
+msgid "Extracting…"
+msgstr "काढत आहे…"
+
+msgid "Processing…"
+msgstr "प्रक्रिया करत आहे…"
+
+msgid "Failed - Retry"
+msgstr "अयशस्वी - पुन्हा प्रयत्न करा"
+
+msgid "Download failed: {}"
+msgstr "डाउनलोड अयशस्वी: {}"
+
+msgid "Navigation"
+msgstr "नेव्हिगेशन"
+
+msgid "Jump to Passage"
+msgstr "उताऱ्यावर जा"
+
+msgid "Next Chapter"
+msgstr "पुढील अध्याय"
+
+msgid "Previous Chapter"
+msgstr "मागील अध्याय"
+
+msgid "View & Panels"
+msgstr "दृश्य आणि पॅनेल्स"
+
+msgid "Toggle Library Sidebar"
+msgstr "लायब्ररी साइडबार टॉगल करा"
+
+msgid "Toggle Study Notes"
+msgstr "अभ्यास टिपा टॉगल करा"
+
+msgid "Bookmark Current Passage"
+msgstr "सध्याचा उतारा बुकमार्क करा"
+
+msgid "Increase Font Size"
+msgstr "फॉन्ट आकार वाढवा"
+
+msgid "Decrease Font Size"
+msgstr "फॉन्ट आकार कमी करा"
+
+msgid "Study Notes Editor"
+msgstr "अभ्यास टिपा संपादक"
+
+msgid "Bold"
+msgstr "ठळक"
+
+msgid "Italic"
+msgstr "तिरकस"
+
+msgid "Underline"
+msgstr "अधोरेखित"
+
+msgid "Strikethrough"
+msgstr "स्ट्राइकथ्रू"
+
+msgid "Large Text"
+msgstr "मोठा मजकूर"
+
+msgid "Small Text"
+msgstr "लहान मजकूर"
+
+msgid "General"
+msgstr "सामान्य"
+
+msgid "Manage Modules"
+msgstr "मॉड्यूल्स व्यवस्थापित करा"
+
+msgid "Quit Application"
+msgstr "अनुप्रयोगातून बाहेर पडा"
+
+msgid "Beginning of Genesis"
+msgstr "उत्पत्तीची सुरुवात"
+
+msgid "End of Revelation"
+msgstr "प्रकटीकरणाचा शेवट"
+
+msgid "View Chapter Study Notes"
+msgstr "अध्याय अभ्यास टिपा पहा"
+
+msgid "Book Not Available in Translation"
+msgstr "भाषांतरात पुस्तक उपलब्ध नाही"
+
+msgid "The book <strong>{}</strong> is not included in <strong>{}</strong>."
+msgstr "<strong>{}</strong> हे पुस्तक <strong>{}</strong> मध्ये समाविष्ट नाही."
+
+msgid "This translation does not contain {}. In linked view, select another translation for this pane or unlink panes to read a different book."
+msgstr "या भाषांतरात {} नाही. लिंक्ड दृश्यात, या पटलासाठी दुसरे भाषांतर निवडा किंवा वेगळे पुस्तक वाचण्यासाठी पटल अनलिंक करा."
+
+msgid "Passage Unavailable"
+msgstr "उतारा अनुपलब्ध"
+
+msgid "Could not load <strong>{} {}</strong> in translation <strong>{}</strong>."
+msgstr "<strong>{}</strong> भाषांतरात <strong>{} {}</strong> लोड करता आले नाही."
+
+msgid "This translation is either not installed or does not contain text for this book and chapter. Please select another translation or install a complete module from the Module Manager."
+msgstr "हे भाषांतर एकतर इन्स्टॉल केलेले नाही किंवा त्यात या पुस्तकाचा आणि अध्यायाचा मजकूर नाही. कृपया दुसरे भाषांतर निवडा किंवा मॉड्यूल व्यवस्थापकामधून पूर्ण मॉड्यूल इन्स्टॉल करा."
+

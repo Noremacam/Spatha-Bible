@@ -1,0 +1,713 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: spatha 0.1.0\n"
+"Language: te\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Spatha Bible"
+msgstr "Spatha బైబిల్"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "సైడ్‌బార్‌ని టోగుల్ చేయండి (F9)"
+
+msgid "Select Bible Translation"
+msgstr "బైబిల్ అనువాదాన్ని ఎంచుకోండి"
+
+msgid "Previous Chapter (Alt+Left)"
+msgstr "మునుపటి అధ్యాయం (Alt+ఎడమ)"
+
+msgid "Select Scripture Passage (Ctrl+J)"
+msgstr "లేఖన భాగాన్ని ఎంచుకోండి (Ctrl+J)"
+
+msgid "Next Chapter (Alt+Right)"
+msgstr "తదుపరి అధ్యాయం (Alt+కుడి)"
+
+msgid "Bookmark Current Passage (Ctrl+D)"
+msgstr "ప్రస్తుత భాగాన్ని బుక్‌మార్క్ చేయండి (Ctrl+D)"
+
+msgid "Main Menu"
+msgstr "ప్రధాన మెనూ"
+
+msgid "Decrease Font Size (Ctrl+-)"
+msgstr "ఫాంట్ పరిమాణాన్ని తగ్గించండి (Ctrl+-)"
+
+msgid "Increase Font Size (Ctrl++)"
+msgstr "ఫాంట్ పరిమాణాన్ని పెంచండి (Ctrl++)"
+
+msgid "Toggle Split View"
+msgstr "స్ప్లిట్ వ్యూని టోగుల్ చేయండి"
+
+msgid "Search Scripture (Ctrl+F)"
+msgstr "లేఖనాలను వెతకండి (Ctrl+F)"
+
+msgid "Bookmarks"
+msgstr "బుక్‌మార్క్‌లు"
+
+msgid "Color"
+msgstr "రంగు"
+
+msgid "Sort bookmarks by color"
+msgstr "రంగు ఆధారంగా బుక్‌మార్క్‌లను క్రమబద్ధీకరించండి"
+
+msgid "Date ↓"
+msgstr "తేదీ ↓"
+
+msgid "Date ↑"
+msgstr "తేదీ ↑"
+
+msgid "Sort bookmarks by date (click again to reverse chronological order)"
+msgstr "తేదీ ఆధారంగా బుక్‌మార్క్‌లను క్రమబద్ధీకరించండి (కాలక్రమాన్ని తిప్పికొట్టడానికి మళ్లీ క్లిక్ చేయండి)"
+
+msgid "Study Notes"
+msgstr "స్టడీ నోట్స్"
+
+msgid "Select Left Pane Translation"
+msgstr "ఎడమ పేన్ అనువాదాన్ని ఎంచుకోండి"
+
+msgid "Decrease Left Pane Font Size"
+msgstr "ఎడమ పేన్ ఫాంట్ పరిమాణాన్ని తగ్గించండి"
+
+msgid "Increase Left Pane Font Size"
+msgstr "ఎడమ పేన్ ఫాంట్ పరిమాణాన్ని పెంచండి"
+
+msgid "Previous Chapter (Left Pane)"
+msgstr "మునుపటి అధ్యాయం (ఎడమ పేన్)"
+
+msgid "Select Passage (Left Pane)"
+msgstr "భాగాన్ని ఎంచుకోండి (ఎడమ పేన్)"
+
+msgid "Next Chapter (Left Pane)"
+msgstr "తదుపరి అధ్యాయం (ఎడమ పేన్)"
+
+msgid "Bookmark Left Pane Passage"
+msgstr "ఎడమ పేన్ భాగాన్ని బుక్‌మార్క్ చేయండి"
+
+msgid "Welcome to Spatha Bible"
+msgstr "Spatha బైబిల్‌కు స్వాగతం"
+
+msgid "Select a Bible module and passage to begin reading."
+msgstr "చదవడం ప్రారంభించడానికి ఒక బైబిల్ మాడ్యూల్ మరియు భాగాన్ని ఎంచుకోండి."
+
+msgid "Select Right Pane Translation"
+msgstr "కుడి పేన్ అనువాదాన్ని ఎంచుకోండి"
+
+msgid "Decrease Right Pane Font Size"
+msgstr "కుడి పేన్ ఫాంట్ పరిమాణాన్ని తగ్గించండి"
+
+msgid "Increase Right Pane Font Size"
+msgstr "కుడి పేన్ ఫాంట్ పరిమాణాన్ని పెంచండి"
+
+msgid "Link Panes (Synchronize Passages & Verses)"
+msgstr "పేన్‌లను లింక్ చేయండి (భాగాలు & వచనాలను సింక్రొనైజ్ చేయండి)"
+
+msgid "Previous Chapter (Right Pane)"
+msgstr "మునుపటి అధ్యాయం (కుడి పేన్)"
+
+msgid "Select Passage (Right Pane)"
+msgstr "భాగాన్ని ఎంచుకోండి (కుడి పేన్)"
+
+msgid "Next Chapter (Right Pane)"
+msgstr "తదుపరి అధ్యాయం (కుడి పేన్)"
+
+msgid "Bookmark Right Pane Passage"
+msgstr "కుడి పేన్ భాగాన్ని బుక్‌మార్క్ చేయండి"
+
+msgid "Copy Verse"
+msgstr "వచనాన్ని కాపీ చేయండి"
+
+msgid "Bookmark {}"
+msgstr "{} బుక్‌మార్క్ చేయండి"
+
+msgid "Study Notes for {}"
+msgstr "{} కోసం స్టడీ నోట్స్"
+
+msgid "Bookmark Color"
+msgstr "బుక్‌మార్క్ రంగు"
+
+msgid "Remove Bookmark"
+msgstr "బుక్‌మార్క్‌ని తొలగించండి"
+
+msgid "Copied {} ({}) to clipboard"
+msgstr "{} ({}) క్లిప్‌బోర్డ్‌కు కాపీ చేయబడింది"
+
+msgid "Bookmarked {} ({})"
+msgstr "{} ({}) బుక్‌మార్క్ చేయబడింది"
+
+msgid "Removed bookmark for {}"
+msgstr "{} కోసం బుక్‌మార్క్ తొలగించబడింది"
+
+msgid "Indexing search database for {}…"
+msgstr "{} కోసం శోధన డేటాబేస్ ఇండెక్స్ చేయబడుతోంది…"
+
+msgid "\"{}\" installed and ready to read"
+msgstr "\"{}\" ఇన్‌స్టాల్ చేయబడింది మరియు చదవడానికి సిద్ధంగా ఉంది"
+
+msgid "\"{}\" uninstalled. Switched to {}"
+msgstr "\"{}\" అన్‌ఇన్‌స్టాల్ చేయబడింది. {}కి మార్చబడింది"
+
+msgid "\"{}\" uninstalled"
+msgstr "\"{}\" అన్‌ఇన్‌స్టాల్ చేయబడింది"
+
+msgid "Bookmarked {}"
+msgstr "{} బుక్‌మార్క్ చేయబడింది"
+
+msgid "System Default"
+msgstr "సిస్టమ్ డిఫాల్ట్"
+
+msgid "Noto Serif (Serif)"
+msgstr "Noto Serif (సెరిఫ్)"
+
+msgid "Liberation Serif (Classic)"
+msgstr "Liberation Serif (క్లాసిక్)"
+
+msgid "Inter (Sans-Serif)"
+msgstr "Inter (సాన్స్-సెరిఫ్)"
+
+msgid "Atkinson Hyperlegible (Sans-Serif)"
+msgstr "Atkinson Hyperlegible (సులభంగా చదవగల సాన్స్-సెరిఫ్)"
+
+msgid "OpenDyslexic (Dyslexia Friendly)"
+msgstr "OpenDyslexic (డిస్లెక్సియా అనుకూలమైనది)"
+
+msgid "Font"
+msgstr "ఫాంట్"
+
+msgid "Manage Modules…"
+msgstr "మాడ్యూల్స్ నిర్వహించండి…"
+
+msgid "Tools"
+msgstr "సాధనాలు"
+
+msgid "Keyboard Shortcuts"
+msgstr "కీబోర్డ్ షార్ట్‌కట్‌లు"
+
+msgid "About Spatha Bible"
+msgstr "Spatha బైబిల్ గురించి"
+
+msgid "Light Mode"
+msgstr "లైట్ మోడ్"
+
+msgid "Dark Mode"
+msgstr "డార్క్ మోడ్"
+
+msgid "AMOLED Mode (Pitch Black)"
+msgstr "AMOLED మోడ్ (పూర్తి నలుపు)"
+
+msgid "Translation changed to {}"
+msgstr "అనువాదం {}కి మార్చబడింది"
+
+msgid "Right pane translation changed to {}"
+msgstr "కుడి పేన్ అనువాదం {}కి మార్చబడింది"
+
+msgid "Search database ready for {}"
+msgstr "{} కోసం శోధన డేటాబేస్ సిద్ధంగా ఉంది"
+
+msgid "The book of {} is not available in {}"
+msgstr "{} పుస్తకం {}లో అందుబాటులో లేదు"
+
+msgid "Passage {} {} unavailable in {}"
+msgstr "భాగం {} {} అనువాదం {}లో అందుబాటులో లేదు"
+
+msgid "Download More Translations…"
+msgstr "మరిన్ని అనువాదాలను డౌన్‌లోడ్ చేయండి…"
+
+msgid "Select Translation: {}"
+msgstr "అనువాదాన్ని ఎంచుకోండి: {}"
+
+msgid "Left Pane Translation: {}"
+msgstr "ఎడమ పేన్ అనువాదం: {}"
+
+msgid "Right Pane Translation: {}"
+msgstr "కుడి పేన్ అనువాదం: {}"
+
+msgid "Yellow"
+msgstr "పసుపు"
+
+msgid "Cyan"
+msgstr "సియాన్"
+
+msgid "Purple"
+msgstr "ఊదా"
+
+msgid "Red"
+msgstr "ఎరుపు"
+
+msgid "Green"
+msgstr "ఆకుపచ్చ"
+
+msgid "Change bookmark color ({})"
+msgstr "బుక్‌మార్క్ రంగును మార్చండి ({})"
+
+msgid "Delete bookmark"
+msgstr "బుక్‌మార్క్‌ని తొలగించండి"
+
+msgid "No Bookmarks Yet"
+msgstr "ఇంకా బుక్‌మార్క్‌లు లేవు"
+
+msgid "Use Ctrl+D to bookmark scripture"
+msgstr "లేఖనాన్ని బుక్‌మార్క్ చేయడానికి Ctrl+D ఉపయోగించండి"
+
+msgid "January"
+msgstr "జనవరి"
+
+msgid "February"
+msgstr "ఫిబ్రవరి"
+
+msgid "March"
+msgstr "మార్చి"
+
+msgid "April"
+msgstr "ఏప్రిల్"
+
+msgid "May"
+msgstr "మే"
+
+msgid "June"
+msgstr "జూన్"
+
+msgid "July"
+msgstr "జూలై"
+
+msgid "August"
+msgstr "ఆగస్టు"
+
+msgid "September"
+msgstr "సెప్టెంబర్"
+
+msgid "October"
+msgstr "అక్టోబర్"
+
+msgid "November"
+msgstr "నవంబర్"
+
+msgid "December"
+msgstr "డిసెంబర్"
+
+msgid "Unknown Date"
+msgstr "తెలియని తేదీ"
+
+msgid "A clean, distraction-free Bible study application for GNOME."
+msgstr "GNOME కోసం రూపొందించిన స్వచ్ఛమైన, ఏకాగ్రతతో కూడిన బైబిల్ అధ్యయన అప్లికేషన్."
+
+msgid "Translations and Modules"
+msgstr "అనువాదాలు మరియు మాడ్యూల్స్"
+
+msgid "Available Bible translations and study modules are sourced from the CrossWire Bible Society and eBible.org repositories and remain the property of their respective copyright holders. Modules are distributed under their respective Public Domain, Creative Commons, or Free-Use licenses as specified in each module's configuration metadata."
+msgstr "అందుబాటులో ఉన్న బైబిల్ అనువాదాలు మరియు స్టడీ మాడ్యూల్స్ CrossWire Bible Society మరియు eBible.org రిపోజిటరీల నుండి సేకరించబడ్డాయి మరియు వాటి సంబంధిత కాపీరైట్ హోల్డర్ల ఆస్తిగా ఉంటాయి. ప్రతి మాడ్యూల్ కాన్ఫిగరేషన్ మెటాడేటాలో పేర్కొన్న విధంగా పబ్లిక్ డొమైన్, క్రియేటివ్ కామన్స్ లేదా ఫ్రీ-యూజ్ లైసెన్స్‌ల క్రింద మాడ్యూల్స్ పంపిణీ చేయబడతాయి."
+
+msgid "Bible Study Application"
+msgstr "బైబిల్ అధ్యయన అప్లికేషన్"
+
+msgid "Read and study the Bible with SWORD modules"
+msgstr "SWORD మాడ్యూల్స్‌తో బైబిల్ చదవండి మరియు అధ్యయనం చేయండి"
+
+msgid "Clean, distraction-free Bible study for GNOME"
+msgstr "GNOME కోసం స్వచ్ఛమైన, ఏకాగ్రతతో కూడిన బైబిల్ అధ్యయనం"
+
+msgid "Jump to passage (e.g. Jn 3:16, Ps 23)..."
+msgstr "భాగానికి వెళ్లండి (ఉదా. యోహాను 3:16, కీర్తన 23)..."
+
+msgid "Old Testament"
+msgstr "పాత నిబంధన"
+
+msgid "Apocrypha / Deuterocanon"
+msgstr "అపోక్రిఫా / డ్యూటెరోకానన్"
+
+msgid "New Testament"
+msgstr "కొత్త నిబంధన"
+
+msgid "Back to Books"
+msgstr "పుస్తకాలకు తిరిగి వెళ్లండి"
+
+msgid "Select Chapter"
+msgstr "అధ్యాయాన్ని ఎంచుకోండి"
+
+msgid "Back to Chapters"
+msgstr "అధ్యాయాలకు తిరిగి వెళ్లండి"
+
+msgid "Select Verse"
+msgstr "వచనాన్ని ఎంచుకోండి"
+
+msgid "{} - Select Chapter"
+msgstr "{} - అధ్యాయాన్ని ఎంచుకోండి"
+
+msgid "{} {} - Select Verse"
+msgstr "{} {} - వచనాన్ని ఎంచుకోండి"
+
+msgid "Bold (Ctrl+B)"
+msgstr "బోల్డ్ (Ctrl+B)"
+
+msgid "Italic (Ctrl+I)"
+msgstr "ఇటాలిక్ (Ctrl+I)"
+
+msgid "Underline (Ctrl+U)"
+msgstr "అండర్‌లైన్ (Ctrl+U)"
+
+msgid "Strikethrough (Ctrl+Shift+X)"
+msgstr "స్ట్రైక్‌త్రూ (Ctrl+Shift+X)"
+
+msgid "Small Text (Ctrl+Shift+< / Ctrl+[)"
+msgstr "చిన్న పాఠ్యం (Ctrl+Shift+< / Ctrl+[)"
+
+msgid "Large Text (Ctrl+Shift+> / Ctrl+])"
+msgstr "పెద్ద పాఠ్యం (Ctrl+Shift+> / Ctrl+])"
+
+msgid "All Notes in Chapter"
+msgstr "అధ్యాయంలోని అన్ని నోట్స్"
+
+msgid "All Notes in Book"
+msgstr "పుస్తకంలోని అన్ని నోట్స్"
+
+msgid "All Study Notes..."
+msgstr "అన్ని స్టడీ నోట్స్..."
+
+msgid "Study Notes for {} {}"
+msgstr "{} {} కోసం స్టడీ నోట్స్"
+
+msgid "There are no study notes for this chapter"
+msgstr "ఈ అధ్యాయానికి స్టడీ నోట్స్ లేవు"
+
+msgid "Select a verse to write a note"
+msgstr "నోట్ రాయడానికి ఒక వచనాన్ని ఎంచుకోండి"
+
+msgid "There are no study notes for this book"
+msgstr "ఈ పుస్తకానికి స్టడీ నోట్స్ లేవు"
+
+msgid "By Book"
+msgstr "పుస్తకం వారీగా"
+
+msgid "Books"
+msgstr "పుస్తకాలు"
+
+msgid "Chapters"
+msgstr "అధ్యాయాలు"
+
+msgid "Select a Book & Chapter"
+msgstr "ఒక పుస్తకం & అధ్యాయాన్ని ఎంచుకోండి"
+
+msgid "Choose a book on the left, then select a chapter to view its study notes."
+msgstr "ఎడమవైపు ఒక పుస్తకాన్ని ఎంచుకుని, ఆపై దాని స్టడీ నోట్స్ చూడటానికి ఒక అధ్యాయాన్ని ఎంచుకోండి."
+
+msgid "By Date"
+msgstr "తేదీ వారీగా"
+
+msgid "Search"
+msgstr "వెతకండి"
+
+msgid "Search study notes or verse references (e.g. faith, Matthew 5, grace)..."
+msgstr "స్టడీ నోట్స్ లేదా వచన రిఫరెన్సులను వెతకండి (ఉదా. విశ్వాసం, మత్తయి 5, కృప)..."
+
+msgid "Canonical"
+msgstr "కాననికల్"
+
+msgid "Order results by Bible book, chapter, and verse"
+msgstr "బైబిల్ పుస్తకం, అధ్యాయం మరియు వచన క్రమంలో ఫలితాలను అమర్చండి"
+
+msgid "Order results by date (click again to reverse chronological order)"
+msgstr "తేదీ ఆధారంగా ఫలితాలను అమర్చండి (కాలక్రమాన్ని తిప్పికొట్టడానికి మళ్లీ క్లిక్ చేయండి)"
+
+msgid "No Matching Study Notes"
+msgstr "సరిపోలిన స్టడీ నోట్స్ లేవు"
+
+msgid "Try searching for different words or verse references."
+msgstr "వేరే పదాలు లేదా వచన రిఫరెన్సులతో వెతకడానికి ప్రయత్నించండి."
+
+msgid "No Study Notes Yet"
+msgstr "ఇంకా స్టడీ నోట్స్ లేవు"
+
+msgid "Select a verse in the reader to write your first study note."
+msgstr "మీ మొదటి స్టడీ నోట్ రాయడానికి రీడర్‌లో ఒక వచనాన్ని ఎంచుకోండి."
+
+msgid "Select a Book"
+msgstr "ఒక పుస్తకాన్ని ఎంచుకోండి"
+
+msgid "Choose a book on the left to view chapters with study notes."
+msgstr "స్టడీ నోట్స్ ఉన్న అధ్యాయాలను చూడటానికి ఎడమవైపు ఒక పుస్తకాన్ని ఎంచుకోండి."
+
+msgid "{} Chapters"
+msgstr "{} అధ్యాయాలు"
+
+msgid "Select a Chapter in {}"
+msgstr "{}లో ఒక అధ్యాయాన్ని ఎంచుకోండి"
+
+msgid "Choose a chapter from the middle column to view its study notes."
+msgstr "స్టడీ నోట్స్ చూడటానికి మధ్య నిలువు వరుస నుండి ఒక అధ్యాయాన్ని ఎంచుకోండి."
+
+msgid "Chapter {}"
+msgstr "అధ్యాయం {}"
+
+msgid "Your study notes will appear here organized by date."
+msgstr "మీ స్టడీ నోట్స్ తేదీ వారీగా అమర్చబడి ఇక్కడ కనిపిస్తాయి."
+
+msgid "1 note"
+msgstr "1 నోట్"
+
+msgid "{} notes"
+msgstr "{} నోట్స్"
+
+msgid "Jan"
+msgstr "జన"
+
+msgid "Feb"
+msgstr "ఫిబ్ర"
+
+msgid "Mar"
+msgstr "మార్చి"
+
+msgid "Apr"
+msgstr "ఏప్రి"
+
+msgid "Jun"
+msgstr "జూన్"
+
+msgid "Jul"
+msgstr "జూలై"
+
+msgid "Aug"
+msgstr "ఆగ"
+
+msgid "Sep"
+msgstr "సెప్టెం"
+
+msgid "Oct"
+msgstr "అక్టో"
+
+msgid "Nov"
+msgstr "నవం"
+
+msgid "Dec"
+msgstr "డిసెం"
+
+msgid "Search Scripture"
+msgstr "లేఖనాలను వెతకండి"
+
+msgid "Type a word or phrase (e.g. light, beginning, love)..."
+msgstr "ఒక పదం లేదా పదబంధాన్ని టైప్ చేయండి (ఉదా. వెలుగు, ఆది, ప్రేమ)..."
+
+msgid "All Books"
+msgstr "అన్ని పుస్తకాలు"
+
+msgid "Filter by Bible book"
+msgstr "బైబిల్ పుస్తకం ఆధారంగా ఫిల్టర్ చేయండి"
+
+msgid "Search across the entire Bible"
+msgstr "మొత్తం బైబిల్‌లో వెతకండి"
+
+msgid "Sort by Bible book and verse order"
+msgstr "బైబిల్ పుస్తకం మరియు వచన క్రమంలో అమర్చండి"
+
+msgid "Relevance"
+msgstr "సంబంధితత"
+
+msgid "Sort by best match first"
+msgstr "ఉత్తమ సరిపోలిక ఆధారంగా প্রথমে అమర్చండి"
+
+msgid "Search the Bible"
+msgstr "బైబిల్ వెతకండి"
+
+msgid "Enter keywords above to search across scripture passages."
+msgstr "లేఖన भागाలలో వెతకడానికి పైన కీవర్డ్‌లను నమోదు చేయండి."
+
+msgid "Searching scripture…"
+msgstr "లేఖనాలను వెతుకుతోంది…"
+
+msgid "Show 20 more"
+msgstr "మరో 20 చూపించు"
+
+msgid "Loading more results…"
+msgstr "మరిన్ని ఫలితాలను లోడ్ చేస్తోంది…"
+
+msgid "No Verses Found"
+msgstr "వచనాలు కనుగొనబడలేదు"
+
+msgid "Try different search terms or check spelling."
+msgstr "వేరే శోధన పదాలను ప్రయత్నించండి లేదా స్పెల్లింగ్ తనిఖీ చేయండి."
+
+msgid "Loading {}…"
+msgstr "{} లోడ్ అవుతోంది…"
+
+msgid "Searching for “{}” in {}…"
+msgstr "{}లో “{}” కోసం వెతుకుతోంది…"
+
+msgid "Searching for “{}”…"
+msgstr "“{}” కోసం వెతుకుతోంది…"
+
+msgid "1 verse found"
+msgstr "1 వచనం కనుగొనబడింది"
+
+msgid "{} verses found"
+msgstr "{} వచనాలు కనుగొనబడ్డాయి"
+
+msgid "Related word forms"
+msgstr "సంబంధిత పద రూపాలు"
+
+msgid "Similar spellings"
+msgstr "సారూప్య స్పెల్లింగ్‌లు"
+
+msgid "Module Manager"
+msgstr "మాడ్యూల్ మేనేజర్"
+
+msgid "Installed"
+msgstr "ఇన్‌స్టాల్ చేయబడినవి"
+
+msgid "Installed Bible Translations"
+msgstr "ఇన్‌స్టాల్ చేయబడిన బైబిల్ అనువాదాలు"
+
+msgid "Modules currently available on your local system (~/.sword, /usr/share/sword)"
+msgstr "మీ లోకల్ సిస్టమ్‌లో ప్రస్తుతం అందుబాటులో ఉన్న మాడ్యూల్స్ (~/.sword, /usr/share/sword)"
+
+msgid "Download"
+msgstr "డౌన్‌లోడ్"
+
+msgid "Language"
+msgstr "భాష"
+
+msgid "Filter available Bible translations by language"
+msgstr "భాష ఆధారంగా అందుబాటులో ఉన్న బైబిల్ అనువాదాలను ఫిల్టర్ చేయండి"
+
+msgid "Search available Bible translations..."
+msgstr "అందుబాటులో ఉన్న బైబిల్ అనువాదాలను వెతకండి..."
+
+msgid "Available Bible Translations"
+msgstr "అందుబాటులో ఉన్న బైబిల్ అనువాదాలు"
+
+msgid "Free open-source Bible modules ready to download and install"
+msgstr "డౌన్‌లోడ్ చేసి ఇన్‌స్టాల్ చేయడానికి సిద్ధంగా ఉన్న ఉచిత ఓపెన్-సోర్స్ బైబిల్ మాడ్యూల్స్"
+
+msgid "Repositories"
+msgstr "రిపోజిటరీలు"
+
+msgid "Select SWORD Repository"
+msgstr "SWORD రిపోజిటరీని ఎంచుకోండి"
+
+msgid "Choose which remote repository to browse in the Download tab (default: All Repositories)"
+msgstr "డౌన్‌లోడ్ ట్యాబ్‌లో బ్రౌజ్ చేయడానికి రిమోట్ రిపోజిటరీని ఎంచుకోండి (డిఫాల్ట్: అన్ని రిపోజిటరీలు)"
+
+msgid "All Repositories"
+msgstr "అన్ని రిపోజిటరీలు"
+
+msgid "Search and browse modules across all legal SWORD repositories"
+msgstr "అన్ని చట్టబద్ధమైన SWORD రిపోజిటరీలలో మాడ్యూల్స్ వెతకండి మరియు బ్రౌజ్ చేయండి"
+
+msgid "{} (v{}) • Language: {}"
+msgstr "{} (v{}) • భాష: {}"
+
+msgid "Uninstall module"
+msgstr "మాడ్యూల్‌ని అన్‌ఇన్‌స్టాల్ చేయండి"
+
+msgid "At least one Bible translation must remain installed"
+msgstr "కనీసం ఒక బైబిల్ అనువాదం ఇన్‌స్టాల్ చేయబడి ఉండాలి"
+
+msgid "Bible Translation"
+msgstr "బైబిల్ అనువాదం"
+
+msgid "{} • {} [Repo: {}]"
+msgstr "{} • {} [రిపో: {}]"
+
+msgid "Install"
+msgstr "ఇన్‌స్టాల్"
+
+msgid "Connecting…"
+msgstr "కనెక్ట్ అవుతోంది…"
+
+msgid "Extracting…"
+msgstr "వెలికితీస్తోంది…"
+
+msgid "Processing…"
+msgstr "ప్రాసెస్ చేస్తోంది…"
+
+msgid "Failed - Retry"
+msgstr "విఫలమైంది - మళ్లీ ప్రయత్నించండి"
+
+msgid "Download failed: {}"
+msgstr "డౌన్‌లోడ్ విఫలమైంది: {}"
+
+msgid "Navigation"
+msgstr "నావిగేషన్"
+
+msgid "Jump to Passage"
+msgstr "భాగానికి వెళ్లండి"
+
+msgid "Next Chapter"
+msgstr "తదుపరి అధ్యాయం"
+
+msgid "Previous Chapter"
+msgstr "మునుపటి అధ్యాయం"
+
+msgid "View & Panels"
+msgstr "వీక్షణ & ప్యానెల్‌లు"
+
+msgid "Toggle Library Sidebar"
+msgstr "లైబ్రరీ సైడ్‌బార్‌ని టోగుల్ చేయండి"
+
+msgid "Toggle Study Notes"
+msgstr "స్టడీ నోట్స్‌ని టోగుల్ చేయండి"
+
+msgid "Bookmark Current Passage"
+msgstr "ప్రస్తుత భాగాన్ని బుక్‌మార్క్ చేయండి"
+
+msgid "Increase Font Size"
+msgstr "ఫాంట్ పరిమాణాన్ని పెంచండి"
+
+msgid "Decrease Font Size"
+msgstr "ఫాంట్ పరిమాణాన్ని తగ్గించండి"
+
+msgid "Study Notes Editor"
+msgstr "స్టడీ నోట్స్ ఎడిటర్"
+
+msgid "Bold"
+msgstr "బోల్డ్"
+
+msgid "Italic"
+msgstr "ఇటాలిక్"
+
+msgid "Underline"
+msgstr "అండర్‌లైన్"
+
+msgid "Strikethrough"
+msgstr "స్ట్రైక్‌త్రూ"
+
+msgid "Large Text"
+msgstr "పెద్ద పాఠ్యం"
+
+msgid "Small Text"
+msgstr "చిన్న పాఠ్యం"
+
+msgid "General"
+msgstr "సాధారణ"
+
+msgid "Manage Modules"
+msgstr "మాడ్యూల్స్ నిర్వహించండి"
+
+msgid "Quit Application"
+msgstr "అప్లికేషన్ నుండి నిష్క్రమించండి"
+
+msgid "Beginning of Genesis"
+msgstr "ఆదికాండము ప్రారంభం"
+
+msgid "End of Revelation"
+msgstr "ప్రకటన గ్రంథం ముగింపు"
+
+msgid "View Chapter Study Notes"
+msgstr "అధ్యాయ స్టడీ నోట్స్ చూడండి"
+
+msgid "Book Not Available in Translation"
+msgstr "అనువాదంలో పుస్తకం అందుబాటులో లేదు"
+
+msgid "The book <strong>{}</strong> is not included in <strong>{}</strong>."
+msgstr "<strong>{}</strong> పుస్తకం <strong>{}</strong>లో చేర్చబడలేదు."
+
+msgid "This translation does not contain {}. In linked view, select another translation for this pane or unlink panes to read a different book."
+msgstr "ఈ అనువాదంలో {} లేదు. లింక్డ్ వీక్షణలో, ఈ పేన్ కోసం మరొక అనువాదాన్ని ఎంచుకోండి లేదా వేరొక పుస్తకాన్ని చదవడానికి పేన్‌లను అన్‌లింక్ చేయండి."
+
+msgid "Passage Unavailable"
+msgstr "భాగం అందుబాటులో లేదు"
+
+msgid "Could not load <strong>{} {}</strong> in translation <strong>{}</strong>."
+msgstr "<strong>{}</strong> అనువాదంలో <strong>{} {}</strong> లోడ్ చేయడం సాధ్యపడలేదు."
+
+msgid "This translation is either not installed or does not contain text for this book and chapter. Please select another translation or install a complete module from the Module Manager."
+msgstr "ఈ అనువాదం ఇన్‌స్టాల్ చేయబడలేదు లేదా ఈ పుస్తకం మరియు అధ్యాయం కోసం పాఠ్యాన్ని కలిగి లేదు. దయచేసి మరొక అనువాదాన్ని ఎంచుకోండి లేదా మాడ్యూల్ మేనేజర్ నుండి పూర్తి మాడ్యూల్‌ని ఇన్‌స్టాల్ చేయండి."
+

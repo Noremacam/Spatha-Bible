@@ -1,0 +1,713 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: spatha 0.1.0\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Spatha Bible"
+msgstr "Spatha Bible"
+
+msgid "Toggle Sidebar (F9)"
+msgstr "Afficher/masquer le panneau latéral (F9)"
+
+msgid "Select Bible Translation"
+msgstr "Sélectionner la traduction de la Bible"
+
+msgid "Previous Chapter (Alt+Left)"
+msgstr "Chapitre précédent (Alt+Gauche)"
+
+msgid "Select Scripture Passage (Ctrl+J)"
+msgstr "Sélectionner un passage biblique (Ctrl+J)"
+
+msgid "Next Chapter (Alt+Right)"
+msgstr "Chapitre suivant (Alt+Droite)"
+
+msgid "Bookmark Current Passage (Ctrl+D)"
+msgstr "Ajouter un marque-page au passage actuel (Ctrl+D)"
+
+msgid "Main Menu"
+msgstr "Menu principal"
+
+msgid "Decrease Font Size (Ctrl+-)"
+msgstr "Réduire la taille de la police (Ctrl+-)"
+
+msgid "Increase Font Size (Ctrl++)"
+msgstr "Augmenter la taille de la police (Ctrl++)"
+
+msgid "Toggle Split View"
+msgstr "Basculer la vue scindée"
+
+msgid "Search Scripture (Ctrl+F)"
+msgstr "Rechercher dans les Écritures (Ctrl+F)"
+
+msgid "Bookmarks"
+msgstr "Marque-pages"
+
+msgid "Color"
+msgstr "Couleur"
+
+msgid "Sort bookmarks by color"
+msgstr "Trier les marque-pages par couleur"
+
+msgid "Date ↓"
+msgstr "Date ↓"
+
+msgid "Date ↑"
+msgstr "Date ↑"
+
+msgid "Sort bookmarks by date (click again to reverse chronological order)"
+msgstr "Trier les marque-pages par date (cliquer à nouveau pour inverser l’ordre)"
+
+msgid "Study Notes"
+msgstr "Notes d’étude"
+
+msgid "Select Left Pane Translation"
+msgstr "Sélectionner la traduction du volet gauche"
+
+msgid "Decrease Left Pane Font Size"
+msgstr "Réduire la police du volet gauche"
+
+msgid "Increase Left Pane Font Size"
+msgstr "Augmenter la police du volet gauche"
+
+msgid "Previous Chapter (Left Pane)"
+msgstr "Chapitre précédent (volet gauche)"
+
+msgid "Select Passage (Left Pane)"
+msgstr "Sélectionner un passage (volet gauche)"
+
+msgid "Next Chapter (Left Pane)"
+msgstr "Chapitre suivant (volet gauche)"
+
+msgid "Bookmark Left Pane Passage"
+msgstr "Marquer le passage du volet gauche"
+
+msgid "Welcome to Spatha Bible"
+msgstr "Bienvenue dans Spatha Bible"
+
+msgid "Select a Bible module and passage to begin reading."
+msgstr "Sélectionnez un module biblique et un passage pour commencer la lecture."
+
+msgid "Select Right Pane Translation"
+msgstr "Sélectionner la traduction du volet droit"
+
+msgid "Decrease Right Pane Font Size"
+msgstr "Réduire la police du volet droit"
+
+msgid "Increase Right Pane Font Size"
+msgstr "Augmenter la police du volet droit"
+
+msgid "Link Panes (Synchronize Passages & Verses)"
+msgstr "Lier les volets (synchroniser passages et versets)"
+
+msgid "Previous Chapter (Right Pane)"
+msgstr "Chapitre précédent (volet droit)"
+
+msgid "Select Passage (Right Pane)"
+msgstr "Sélectionner un passage (volet droit)"
+
+msgid "Next Chapter (Right Pane)"
+msgstr "Chapitre suivant (volet droit)"
+
+msgid "Bookmark Right Pane Passage"
+msgstr "Marquer le passage du volet droit"
+
+msgid "Copy Verse"
+msgstr "Copier le verset"
+
+msgid "Bookmark {}"
+msgstr "Marquer {}"
+
+msgid "Study Notes for {}"
+msgstr "Notes d’étude pour {}"
+
+msgid "Bookmark Color"
+msgstr "Couleur du marque-page"
+
+msgid "Remove Bookmark"
+msgstr "Supprimer le marque-page"
+
+msgid "Copied {} ({}) to clipboard"
+msgstr "{} ({}) copié dans le presse-papiers"
+
+msgid "Bookmarked {} ({})"
+msgstr "{} ({}) ajouté aux marque-pages"
+
+msgid "Removed bookmark for {}"
+msgstr "Marque-page supprimé pour {}"
+
+msgid "Indexing search database for {}…"
+msgstr "Indexation de la base de recherche pour {}…"
+
+msgid "\"{}\" installed and ready to read"
+msgstr "« {} » installé et prêt à être lu"
+
+msgid "\"{}\" uninstalled. Switched to {}"
+msgstr "« {} » désinstallé. Basculé sur {}"
+
+msgid "\"{}\" uninstalled"
+msgstr "« {} » désinstallé"
+
+msgid "Bookmarked {}"
+msgstr "{} ajouté aux marque-pages"
+
+msgid "System Default"
+msgstr "Valeur par défaut du système"
+
+msgid "Noto Serif (Serif)"
+msgstr "Noto Serif (Serif)"
+
+msgid "Liberation Serif (Classic)"
+msgstr "Liberation Serif (Classique)"
+
+msgid "Inter (Sans-Serif)"
+msgstr "Inter (Sans-Serif)"
+
+msgid "Atkinson Hyperlegible (Sans-Serif)"
+msgstr "Atkinson Hyperlegible (Sans-Serif)"
+
+msgid "OpenDyslexic (Dyslexia Friendly)"
+msgstr "OpenDyslexic (Adapté à la dyslexie)"
+
+msgid "Font"
+msgstr "Police"
+
+msgid "Manage Modules…"
+msgstr "Gérer les modules…"
+
+msgid "Tools"
+msgstr "Outils"
+
+msgid "Keyboard Shortcuts"
+msgstr "Raccourcis clavier"
+
+msgid "About Spatha Bible"
+msgstr "À propos de Spatha Bible"
+
+msgid "Light Mode"
+msgstr "Mode clair"
+
+msgid "Dark Mode"
+msgstr "Mode sombre"
+
+msgid "AMOLED Mode (Pitch Black)"
+msgstr "Mode AMOLED (Noir absolu)"
+
+msgid "Translation changed to {}"
+msgstr "Traduction changée en {}"
+
+msgid "Right pane translation changed to {}"
+msgstr "Traduction du volet droit changée en {}"
+
+msgid "Search database ready for {}"
+msgstr "Base de recherche prête pour {}"
+
+msgid "The book of {} is not available in {}"
+msgstr "Le livre de {} n’est pas disponible dans {}"
+
+msgid "Passage {} {} unavailable in {}"
+msgstr "Passage {} {} indisponible dans {}"
+
+msgid "Download More Translations…"
+msgstr "Télécharger plus de traductions…"
+
+msgid "Select Translation: {}"
+msgstr "Sélectionner la traduction : {}"
+
+msgid "Left Pane Translation: {}"
+msgstr "Traduction du volet gauche : {}"
+
+msgid "Right Pane Translation: {}"
+msgstr "Traduction du volet droit : {}"
+
+msgid "Yellow"
+msgstr "Jaune"
+
+msgid "Cyan"
+msgstr "Cyan"
+
+msgid "Purple"
+msgstr "Violet"
+
+msgid "Red"
+msgstr "Rouge"
+
+msgid "Green"
+msgstr "Vert"
+
+msgid "Change bookmark color ({})"
+msgstr "Changer la couleur du marque-page ({})"
+
+msgid "Delete bookmark"
+msgstr "Supprimer le marque-page"
+
+msgid "No Bookmarks Yet"
+msgstr "Aucun marque-page pour le moment"
+
+msgid "Use Ctrl+D to bookmark scripture"
+msgstr "Utilisez Ctrl+D pour marquer un passage"
+
+msgid "January"
+msgstr "Janvier"
+
+msgid "February"
+msgstr "Février"
+
+msgid "March"
+msgstr "Mars"
+
+msgid "April"
+msgstr "Avril"
+
+msgid "May"
+msgstr "Mai"
+
+msgid "June"
+msgstr "Juin"
+
+msgid "July"
+msgstr "Juillet"
+
+msgid "August"
+msgstr "Août"
+
+msgid "September"
+msgstr "Septembre"
+
+msgid "October"
+msgstr "Octobre"
+
+msgid "November"
+msgstr "Novembre"
+
+msgid "December"
+msgstr "Décembre"
+
+msgid "Unknown Date"
+msgstr "Date inconnue"
+
+msgid "A clean, distraction-free Bible study application for GNOME."
+msgstr "Une application d’étude biblique épurée et sans distraction pour GNOME."
+
+msgid "Translations and Modules"
+msgstr "Traductions et modules"
+
+msgid "Available Bible translations and study modules are sourced from the CrossWire Bible Society and eBible.org repositories and remain the property of their respective copyright holders. Modules are distributed under their respective Public Domain, Creative Commons, or Free-Use licenses as specified in each module's configuration metadata."
+msgstr "Les traductions bibliques et modules d’étude disponibles proviennent des dépôts CrossWire Bible Society et eBible.org et restent la propriété de leurs détenteurs respectifs. Les modules sont distribués sous leurs licences respectives du domaine public, Creative Commons ou de libre utilisation."
+
+msgid "Bible Study Application"
+msgstr "Application d’étude biblique"
+
+msgid "Read and study the Bible with SWORD modules"
+msgstr "Lire et étudier la Bible avec les modules SWORD"
+
+msgid "Clean, distraction-free Bible study for GNOME"
+msgstr "Étude biblique épurée et sans distraction pour GNOME"
+
+msgid "Jump to passage (e.g. Jn 3:16, Ps 23)..."
+msgstr "Aller au passage (ex. Jn 3:16, Ps 23)..."
+
+msgid "Old Testament"
+msgstr "Ancien Testament"
+
+msgid "Apocrypha / Deuterocanon"
+msgstr "Apocryphes / Deutérocanoniques"
+
+msgid "New Testament"
+msgstr "Nouveau Testament"
+
+msgid "Back to Books"
+msgstr "Retour aux livres"
+
+msgid "Select Chapter"
+msgstr "Sélectionner le chapitre"
+
+msgid "Back to Chapters"
+msgstr "Retour aux chapitres"
+
+msgid "Select Verse"
+msgstr "Sélectionner le verset"
+
+msgid "{} - Select Chapter"
+msgstr "{} - Sélectionner le chapitre"
+
+msgid "{} {} - Select Verse"
+msgstr "{} {} - Sélectionner le verset"
+
+msgid "Bold (Ctrl+B)"
+msgstr "Gras (Ctrl+B)"
+
+msgid "Italic (Ctrl+I)"
+msgstr "Italique (Ctrl+I)"
+
+msgid "Underline (Ctrl+U)"
+msgstr "Souligné (Ctrl+U)"
+
+msgid "Strikethrough (Ctrl+Shift+X)"
+msgstr "Barré (Ctrl+Maj+X)"
+
+msgid "Small Text (Ctrl+Shift+< / Ctrl+[)"
+msgstr "Petit texte (Ctrl+Maj+< / Ctrl+[)"
+
+msgid "Large Text (Ctrl+Shift+> / Ctrl+])"
+msgstr "Grand texte (Ctrl+Maj+> / Ctrl+])"
+
+msgid "All Notes in Chapter"
+msgstr "Toutes les notes du chapitre"
+
+msgid "All Notes in Book"
+msgstr "Toutes les notes du livre"
+
+msgid "All Study Notes..."
+msgstr "Toutes les notes d’étude..."
+
+msgid "Study Notes for {} {}"
+msgstr "Notes d’étude pour {} {}"
+
+msgid "There are no study notes for this chapter"
+msgstr "Il n’y a aucune note d’étude pour ce chapitre"
+
+msgid "Select a verse to write a note"
+msgstr "Sélectionnez un verset pour écrire une note"
+
+msgid "There are no study notes for this book"
+msgstr "Il n’y a aucune note d’étude pour ce livre"
+
+msgid "By Book"
+msgstr "Par livre"
+
+msgid "Books"
+msgstr "Livres"
+
+msgid "Chapters"
+msgstr "Chapitres"
+
+msgid "Select a Book & Chapter"
+msgstr "Sélectionner un livre et un chapitre"
+
+msgid "Choose a book on the left, then select a chapter to view its study notes."
+msgstr "Choisissez un livre à gauche, puis sélectionnez un chapitre pour voir ses notes d’étude."
+
+msgid "By Date"
+msgstr "Par date"
+
+msgid "Search"
+msgstr "Rechercher"
+
+msgid "Search study notes or verse references (e.g. faith, Matthew 5, grace)..."
+msgstr "Rechercher des notes d’étude ou des références (ex. foi, Matthieu 5, grâce)..."
+
+msgid "Canonical"
+msgstr "Canonique"
+
+msgid "Order results by Bible book, chapter, and verse"
+msgstr "Trier les résultats par livre, chapitre et verset"
+
+msgid "Order results by date (click again to reverse chronological order)"
+msgstr "Trier les résultats par date (cliquer à nouveau pour inverser l’ordre)"
+
+msgid "No Matching Study Notes"
+msgstr "Aucune note d’étude correspondante"
+
+msgid "Try searching for different words or verse references."
+msgstr "Essayez de rechercher d’autres mots ou références bibliques."
+
+msgid "No Study Notes Yet"
+msgstr "Aucune note d’étude pour le moment"
+
+msgid "Select a verse in the reader to write your first study note."
+msgstr "Sélectionnez un verset dans le lecteur pour rédiger votre première note d’étude."
+
+msgid "Select a Book"
+msgstr "Sélectionner un livre"
+
+msgid "Choose a book on the left to view chapters with study notes."
+msgstr "Choisissez un livre à gauche pour voir les chapitres contenant des notes d’étude."
+
+msgid "{} Chapters"
+msgstr "Chapitres de {}"
+
+msgid "Select a Chapter in {}"
+msgstr "Sélectionner un chapitre dans {}"
+
+msgid "Choose a chapter from the middle column to view its study notes."
+msgstr "Choisissez un chapitre dans la colonne centrale pour afficher ses notes d’étude."
+
+msgid "Chapter {}"
+msgstr "Chapitre {}"
+
+msgid "Your study notes will appear here organized by date."
+msgstr "Vos notes d’étude apparaîtront ici classées par date."
+
+msgid "1 note"
+msgstr "1 note"
+
+msgid "{} notes"
+msgstr "{} notes"
+
+msgid "Jan"
+msgstr "Jan"
+
+msgid "Feb"
+msgstr "Fév"
+
+msgid "Mar"
+msgstr "Mar"
+
+msgid "Apr"
+msgstr "Avr"
+
+msgid "Jun"
+msgstr "Juin"
+
+msgid "Jul"
+msgstr "Juil"
+
+msgid "Aug"
+msgstr "Août"
+
+msgid "Sep"
+msgstr "Sep"
+
+msgid "Oct"
+msgstr "Oct"
+
+msgid "Nov"
+msgstr "Nov"
+
+msgid "Dec"
+msgstr "Déc"
+
+msgid "Search Scripture"
+msgstr "Rechercher dans les Écritures"
+
+msgid "Type a word or phrase (e.g. light, beginning, love)..."
+msgstr "Saisissez un mot ou une expression (ex. lumière, commencement, amour)..."
+
+msgid "All Books"
+msgstr "Tous les livres"
+
+msgid "Filter by Bible book"
+msgstr "Filtrer par livre biblique"
+
+msgid "Search across the entire Bible"
+msgstr "Rechercher dans toute la Bible"
+
+msgid "Sort by Bible book and verse order"
+msgstr "Trier par ordre de livre et de verset"
+
+msgid "Relevance"
+msgstr "Pertinence"
+
+msgid "Sort by best match first"
+msgstr "Trier par meilleure correspondance"
+
+msgid "Search the Bible"
+msgstr "Rechercher dans la Bible"
+
+msgid "Enter keywords above to search across scripture passages."
+msgstr "Saisissez des mots-clés ci-dessus pour rechercher dans les Écritures."
+
+msgid "Searching scripture…"
+msgstr "Recherche dans les Écritures…"
+
+msgid "Show 20 more"
+msgstr "Afficher 20 de plus"
+
+msgid "Loading more results…"
+msgstr "Chargement de résultats supplémentaires…"
+
+msgid "No Verses Found"
+msgstr "Aucun verset trouvé"
+
+msgid "Try different search terms or check spelling."
+msgstr "Essayez d’autres termes de recherche ou vérifiez l’orthographe."
+
+msgid "Loading {}…"
+msgstr "Chargement de {}…"
+
+msgid "Searching for “{}” in {}…"
+msgstr "Recherche de « {} » dans {}…"
+
+msgid "Searching for “{}”…"
+msgstr "Recherche de « {} »…"
+
+msgid "1 verse found"
+msgstr "1 verset trouvé"
+
+msgid "{} verses found"
+msgstr "{} versets trouvés"
+
+msgid "Related word forms"
+msgstr "Formes de mots associées"
+
+msgid "Similar spellings"
+msgstr "Orthographes similaires"
+
+msgid "Module Manager"
+msgstr "Gestionnaire de modules"
+
+msgid "Installed"
+msgstr "Installés"
+
+msgid "Installed Bible Translations"
+msgstr "Traductions bibliques installées"
+
+msgid "Modules currently available on your local system (~/.sword, /usr/share/sword)"
+msgstr "Modules actuellement disponibles sur votre système (~/.sword, /usr/share/sword)"
+
+msgid "Download"
+msgstr "Télécharger"
+
+msgid "Language"
+msgstr "Langue"
+
+msgid "Filter available Bible translations by language"
+msgstr "Filtrer les traductions bibliques disponibles par langue"
+
+msgid "Search available Bible translations..."
+msgstr "Rechercher des traductions bibliques disponibles..."
+
+msgid "Available Bible Translations"
+msgstr "Traductions bibliques disponibles"
+
+msgid "Free open-source Bible modules ready to download and install"
+msgstr "Modules bibliques libres prêts à être téléchargés et installés"
+
+msgid "Repositories"
+msgstr "Dépôts"
+
+msgid "Select SWORD Repository"
+msgstr "Sélectionner un dépôt SWORD"
+
+msgid "Choose which remote repository to browse in the Download tab (default: All Repositories)"
+msgstr "Choisissez quel dépôt distant parcourir dans l’onglet Télécharger (par défaut : Tous les dépôts)"
+
+msgid "All Repositories"
+msgstr "Tous les dépôts"
+
+msgid "Search and browse modules across all legal SWORD repositories"
+msgstr "Rechercher et parcourir les modules dans tous les dépôts SWORD officiels"
+
+msgid "{} (v{}) • Language: {}"
+msgstr "{} (v{}) • Langue : {}"
+
+msgid "Uninstall module"
+msgstr "Désinstaller le module"
+
+msgid "At least one Bible translation must remain installed"
+msgstr "Au moins une traduction de la Bible doit rester installée"
+
+msgid "Bible Translation"
+msgstr "Traduction biblique"
+
+msgid "{} • {} [Repo: {}]"
+msgstr "{} • {} [Dépôt : {}]"
+
+msgid "Install"
+msgstr "Installer"
+
+msgid "Connecting…"
+msgstr "Connexion…"
+
+msgid "Extracting…"
+msgstr "Extraction…"
+
+msgid "Processing…"
+msgstr "Traitement…"
+
+msgid "Failed - Retry"
+msgstr "Échec - Réessayer"
+
+msgid "Download failed: {}"
+msgstr "Échec du téléchargement : {}"
+
+msgid "Navigation"
+msgstr "Navigation"
+
+msgid "Jump to Passage"
+msgstr "Aller au passage"
+
+msgid "Next Chapter"
+msgstr "Chapitre suivant"
+
+msgid "Previous Chapter"
+msgstr "Chapitre précédent"
+
+msgid "View & Panels"
+msgstr "Vue et panneaux"
+
+msgid "Toggle Library Sidebar"
+msgstr "Afficher/masquer le panneau latéral"
+
+msgid "Toggle Study Notes"
+msgstr "Afficher/masquer les notes d’étude"
+
+msgid "Bookmark Current Passage"
+msgstr "Marquer le passage actuel"
+
+msgid "Increase Font Size"
+msgstr "Augmenter la taille de la police"
+
+msgid "Decrease Font Size"
+msgstr "Réduire la taille de la police"
+
+msgid "Study Notes Editor"
+msgstr "Éditeur de notes d’étude"
+
+msgid "Bold"
+msgstr "Gras"
+
+msgid "Italic"
+msgstr "Italique"
+
+msgid "Underline"
+msgstr "Souligné"
+
+msgid "Strikethrough"
+msgstr "Barré"
+
+msgid "Large Text"
+msgstr "Grand texte"
+
+msgid "Small Text"
+msgstr "Petit texte"
+
+msgid "General"
+msgstr "Général"
+
+msgid "Manage Modules"
+msgstr "Gérer les modules"
+
+msgid "Quit Application"
+msgstr "Quitter l’application"
+
+msgid "Beginning of Genesis"
+msgstr "Début de la Genèse"
+
+msgid "End of Revelation"
+msgstr "Fin de l’Apocalypse"
+
+msgid "View Chapter Study Notes"
+msgstr "Voir les notes d’étude du chapitre"
+
+msgid "Book Not Available in Translation"
+msgstr "Livre non disponible dans cette traduction"
+
+msgid "The book <strong>{}</strong> is not included in <strong>{}</strong>."
+msgstr "Le livre <strong>{}</strong> n’est pas inclus dans <strong>{}</strong>."
+
+msgid "This translation does not contain {}. In linked view, select another translation for this pane or unlink panes to read a different book."
+msgstr "Cette traduction ne contient pas {}. En vue liée, sélectionnez une autre traduction pour ce volet ou déliez les volets pour lire un autre livre."
+
+msgid "Passage Unavailable"
+msgstr "Passage indisponible"
+
+msgid "Could not load <strong>{} {}</strong> in translation <strong>{}</strong>."
+msgstr "Impossible de charger <strong>{} {}</strong> dans la traduction <strong>{}</strong>."
+
+msgid "This translation is either not installed or does not contain text for this book and chapter. Please select another translation or install a complete module from the Module Manager."
+msgstr "Cette traduction n’est pas installée ou ne contient pas de texte pour ce livre et ce chapitre. Veuillez sélectionner une autre traduction ou installer un module complet depuis le Gestionnaire de modules."
+
