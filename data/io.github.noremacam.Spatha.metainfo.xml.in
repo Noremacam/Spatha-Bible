@@ -7,7 +7,7 @@
   <summary>Clean, focused Bible reading and study for GNOME</summary>
   <description>
     <p>
-      Spatha Bible is an open-source Bible study application for GNOME built with GTK4 and Libadwaita. Its goal is to be a clean, focused space for reading and studying Scripture, with distraction-free typography, side-by-side multi-translation split views, fast passage navigation and search, personal study notes, color-coded bookmarks, and adaptive Light, Dark, and AMOLED themes across desktop and mobile screens.
+      Spatha Bible is an open-source Bible study application for GNOME built with GTK4 and Libadwaita. Its goal is to be a clean, focused space for reading and studying Scripture, with distraction-free typography, side-by-side multi-translation split views, fast passage navigation and search, personal study notes, color-coded bookmarks, and adaptive Light, Dark, and AMOLED themes.
     </p>
     <p>
       Built with native SWORD module support, Spatha works offline out of the box with a bundled King James Version module and supports Bible translations and commentaries in the SWORD format. Its integrated module manager makes it easy to browse and fetch additional modules directly from remote repositories like CrossWire, eBible.org, Lockman Foundation, Bible.org, and the Institute for Bible Translation (IBT).

@@ -44,7 +44,7 @@
   - Passage picker (`Ctrl+J`) with fuzzy search and Testament, Book, Chapter, and Verse grids.
   - Linked previous/next chapter buttons (`Alt+Left` / `Alt+Right`) with automatic book transitions.
 - **Multi-Repository Module Manager**: Browse, search, install, and manage SWORD Bibles and commentaries (`Ctrl+M`) from CrossWire Main, Lockman Foundation, eBible.org, Bible.org, CrossWire Wycliffe, German Bible Society (DBG), CrossWire Beta, and IBT, with system-language prioritization.
-- **Adaptive & Localized**: Responsive Libadwaita layout (`AdwBreakpoint`) for desktop and mobile screens, with UI translations for 23 languages.
+- **Adaptive & Localized**: Responsive Libadwaita layout (`AdwBreakpoint`) that adapts to the window size, with UI translations for 23 languages.
 
 ---
 
