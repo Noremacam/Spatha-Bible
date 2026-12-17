@@ -52,6 +52,11 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.2.1" date="2026-12-16">
+      <description>
+        <p>Fixes a rare crash when navigating history.</p>
+      </description>
+    </release>
     <release version="0.2.0" date="2026-12-16">
       <description>
         <p>Adds font size controls to the commentary sidebar, a setting for what two-finger swipes do, and a Ctrl+W shortcut to close the Module Manager and Notes dialogs.</p>
