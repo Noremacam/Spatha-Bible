@@ -107,6 +107,12 @@ ninja -C _build install
 
 ---
 
+## AI Disclosure
+
+Spatha Bible was made almost entirely with AI(mostly Gemini Neon). I am a mediocre programmer and Linux enjoyer who always had a nice Bible app in both MacOS and Windows. Unfortunately, the Linux Bible applications - while wonderful technical achievements - always seemed dated. I wanted a Bible application that fit in with my Gnome desktop, and AI gave me a way to do that. I understand and sympathize with anti-AI sentiments. Unlike the two dozen AI-made music players, there's really not a large selection of Bible applications available, so I felt this application filled a meaningful gap. If you love the Bible, are a decent programmer, and hate AI, please make a modern Bible application that will render my modest but consistent efforts moot.
+
+---
+
 ## License
 
 Spatha Bible is free software released under the terms of the **GNU General Public License v2.0 or later** (`GPL-2.0-or-later`).
