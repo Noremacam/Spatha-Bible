@@ -10,8 +10,30 @@ use adw::prelude::*;
 use std::process::ExitCode;
 use tracing::info;
 
+/// Install the global log subscriber.
+///
+/// Equivalent to `tracing_subscriber::fmt::init()` (INFO by default, `RUST_LOG`
+/// targets honored), except that write failures are silently dropped. By
+/// default the fmt layer reports a failed write with `eprintln!`, and
+/// `eprintln!` panics if stderr is also gone. When Spatha is started by a
+/// process that later exits (a terminal or a launcher), stdout and stderr both
+/// become closed pipes, so the next log line would abort the app.
+fn init_logging() {
+    use tracing_subscriber::{filter::Targets, prelude::*};
+
+    let targets = std::env::var("RUST_LOG")
+        .ok()
+        .and_then(|v| v.parse::<Targets>().ok())
+        .unwrap_or_else(|| Targets::new().with_default(tracing::Level::INFO));
+
+    tracing_subscriber::registry()
+        .with(tracing_subscriber::fmt::layer().log_internal_errors(false))
+        .with(targets)
+        .init();
+}
+
 fn main() -> ExitCode {
-    tracing_subscriber::fmt::init();
+    init_logging();
 
     // Initialize system language detection and gettext (falls back to English)
     let active_lang = i18n::init();
