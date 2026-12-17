@@ -52,6 +52,19 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.2.0" date="2026-12-16">
+      <description>
+        <p>Adds font size controls to the commentary sidebar, a setting for what two-finger swipes do, and a Ctrl+W shortcut to close the Module Manager and Notes dialogs.</p>
+        <ul>
+          <li>Commentary sidebar has its own A-/A+ font size buttons, separate from the Bible readers</li>
+          <li>Each commentary shows its description under its name and in the selector tooltip</li>
+          <li>New Preferences option: two-finger swipes can go Back/Forward through history or to the previous/next chapter</li>
+          <li>Swiping to another chapter or history entry now scrolls to your saved verse instead of the top</li>
+          <li>Ctrl+W closes the Module Manager and Notes dialogs</li>
+          <li>Search button moved next to the main menu, and the commentary sidebar opens wider</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.1" date="2026-12-15">
       <description>
         <p>Fixes the Preferences and Module Manager dialog background in AMOLED mode. Only the dialog card is now pure black, instead of the whole window behind it.</p>
