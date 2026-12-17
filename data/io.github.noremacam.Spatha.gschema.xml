@@ -45,6 +45,10 @@
       <default>1.0</default>
       <summary>Relative font size multiplier for the secondary split reader</summary>
     </key>
+    <key name="commentary-font-scale" type="d">
+      <default>1.0</default>
+      <summary>Relative font size multiplier for the commentary sidebar</summary>
+    </key>
     <key name="color-scheme" type="s">
       <default>'system'</default>
       <summary>Color scheme for UI and scripture reader: system, light, dark, or amoled</summary>
@@ -78,6 +82,15 @@
       <default>true</default>
       <summary>Persist navigation history between sessions</summary>
       <description>Save Back and Forward passage navigation history so it is restored when the application restarts.</description>
+    </key>
+    <key name="swipe-gesture" type="s">
+      <choices>
+        <choice value='history'/>
+        <choice value='chapters'/>
+      </choices>
+      <default>'history'</default>
+      <summary>Two-finger swipe action</summary>
+      <description>What two-finger horizontal swipes do in the reader: history (go Back and Forward through navigation history) or chapters (move to the previous or next chapter).</description>
     </key>
     <key name="show-red-letter-words" type="b">
       <default>true</default>

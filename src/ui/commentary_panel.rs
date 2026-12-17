@@ -9,6 +9,7 @@ use adw::subclass::prelude::*;
 use gtk::glib;
 use serde::Serialize;
 use std::cell::{Cell, RefCell};
+use std::collections::HashMap;
 use webkit6::prelude::*;
 
 use crate::backend::{CommentaryEntry, ModuleInfo};
@@ -48,9 +49,12 @@ mod imp {
         pub selector_list: gtk::ListBox,
         pub selector_popover: gtk::Popover,
         pub popover_download_button: gtk::Button,
-        pub chapter_label: gtk::Label,
+        pub font_box: gtk::Box,
+        pub font_decrease_button: gtk::Button,
+        pub font_increase_button: gtk::Button,
         pub web_view: webkit6::WebView,
 
+        pub module_descriptions: RefCell<HashMap<String, String>>,
         pub current_color_scheme: Cell<ReaderColorScheme>,
         pub font_scale: Cell<f64>,
         pub current_font_family: RefCell<String>,
@@ -68,10 +72,11 @@ mod imp {
         fn default() -> Self {
             let title_label = gtk::Label::builder()
                 .label(crate::i18n::tr("Commentary"))
-                .halign(gtk::Align::Center)
-                .justify(gtk::Justification::Center)
-                .margin_top(12)
-                .margin_bottom(4)
+                .halign(gtk::Align::Start)
+                .valign(gtk::Align::Center)
+                .xalign(0.0)
+                .hexpand(true)
+                .ellipsize(gtk::pango::EllipsizeMode::End)
                 .build();
             title_label.add_css_class("heading");
 
@@ -97,12 +102,18 @@ mod imp {
 
             let selector_label = gtk::Label::builder()
                 .label(crate::i18n::tr("Commentary"))
+                .xalign(0.0)
+                .hexpand(true)
                 .ellipsize(gtk::pango::EllipsizeMode::End)
                 .build();
-            selector_label.add_css_class("heading");
 
-            let selector_box = gtk::Box::new(gtk::Orientation::Horizontal, 6);
+            let selector_box = gtk::Box::builder()
+                .orientation(gtk::Orientation::Horizontal)
+                .spacing(6)
+                .hexpand(true)
+                .build();
             let selector_arrow = gtk::Image::from_icon_name("pan-down-symbolic");
+            selector_arrow.set_halign(gtk::Align::End);
             selector_box.append(&selector_label);
             selector_box.append(&selector_arrow);
 
@@ -157,16 +168,29 @@ mod imp {
             let selector_button = gtk::MenuButton::builder()
                 .child(&selector_box)
                 .popover(&selector_popover)
+                .hexpand(true)
                 .tooltip_text(crate::i18n::tr("Select Commentary"))
                 .build();
-            selector_button.add_css_class("flat");
 
-            let chapter_label = gtk::Label::builder()
-                .xalign(1.0)
-                .ellipsize(gtk::pango::EllipsizeMode::End)
+            let font_decrease_button = gtk::Button::builder()
+                .label("A−")
+                .tooltip_text(crate::i18n::tr("Decrease Commentary Font Size"))
                 .build();
-            chapter_label.add_css_class("dim-label");
-            chapter_label.add_css_class("caption");
+            font_decrease_button.add_css_class("font-size-btn");
+
+            let font_increase_button = gtk::Button::builder()
+                .label("A+")
+                .tooltip_text(crate::i18n::tr("Increase Commentary Font Size"))
+                .build();
+            font_increase_button.add_css_class("font-size-btn");
+            font_increase_button.add_css_class("font-increase-btn");
+
+            let font_box = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+            font_box.add_css_class("linked");
+            font_box.set_valign(gtk::Align::Center);
+            font_box.set_visible(false);
+            font_box.append(&font_decrease_button);
+            font_box.append(&font_increase_button);
 
             let web_view = webkit6::WebView::new();
             web_view.set_hexpand(true);
@@ -182,8 +206,11 @@ mod imp {
                 selector_list,
                 selector_popover,
                 popover_download_button,
-                chapter_label,
+                font_box,
+                font_decrease_button,
+                font_increase_button,
                 web_view,
+                module_descriptions: RefCell::new(HashMap::new()),
                 current_color_scheme: Cell::new(ReaderColorScheme::System),
                 font_scale: Cell::new(1.0),
                 current_font_family: RefCell::new("system".to_string()),
@@ -212,6 +239,9 @@ mod imp {
             static SIGNALS: Lazy<Vec<glib::subclass::Signal>> = Lazy::new(|| {
                 vec![
                     glib::subclass::Signal::builder("open-commentary-downloads").build(),
+                    glib::subclass::Signal::builder("font-size-step-requested")
+                        .param_types([i32::static_type()])
+                        .build(),
                     glib::subclass::Signal::builder("commentary-selected")
                         .param_types([String::static_type()])
                         .build(),
@@ -254,7 +284,17 @@ impl SpathaCommentaryPanel {
 
     fn setup_ui(&self) {
         let imp = self.imp();
-        self.append(&imp.title_label);
+        let top_bar = gtk::Box::builder()
+            .orientation(gtk::Orientation::Horizontal)
+            .spacing(8)
+            .margin_top(10)
+            .margin_bottom(4)
+            .margin_start(12)
+            .margin_end(12)
+            .build();
+        top_bar.append(&imp.title_label);
+        top_bar.append(&imp.font_box);
+        self.append(&top_bar);
         self.append(&imp.stack);
 
         // Empty State Page (centered text + direct Module Manager button)
@@ -294,19 +334,30 @@ impl SpathaCommentaryPanel {
             .vexpand(true)
             .build();
 
-        let header_bar = gtk::Box::builder()
+        let selector_row = gtk::Box::builder()
             .orientation(gtk::Orientation::Horizontal)
-            .spacing(8)
-            .margin_top(6)
-            .margin_bottom(6)
-            .margin_start(10)
+            .margin_top(4)
+            .margin_bottom(8)
+            .margin_start(12)
             .margin_end(12)
             .build();
-        imp.chapter_label.set_hexpand(true);
-        header_bar.append(&imp.selector_button);
-        header_bar.append(&imp.chapter_label);
+        selector_row.append(&imp.selector_button);
 
-        content_box.append(&header_bar);
+        // Commentary has its own text size, independent of the Bible readers.
+        let panel_weak = self.downgrade();
+        imp.font_decrease_button.connect_clicked(move |_| {
+            if let Some(panel) = panel_weak.upgrade() {
+                panel.emit_by_name::<()>("font-size-step-requested", &[&-1i32]);
+            }
+        });
+        let panel_weak = self.downgrade();
+        imp.font_increase_button.connect_clicked(move |_| {
+            if let Some(panel) = panel_weak.upgrade() {
+                panel.emit_by_name::<()>("font-size-step-requested", &[&1i32]);
+            }
+        });
+
+        content_box.append(&selector_row);
         content_box.append(&gtk::Separator::new(gtk::Orientation::Horizontal));
         content_box.append(&imp.web_view);
         imp.stack.add_named(&content_box, Some("content"));
@@ -390,6 +441,16 @@ impl SpathaCommentaryPanel {
         }
     }
 
+    pub(crate) fn resolved_module_subtitle(&self, module_name: &str) -> String {
+        self.imp()
+            .module_descriptions
+            .borrow()
+            .get(module_name)
+            .filter(|desc| !desc.is_empty())
+            .cloned()
+            .unwrap_or_else(|| module_name.to_string())
+    }
+
     /// Updates the list of installed commentaries and switches between `"empty"` and `"content"`.
     pub fn set_installed_commentaries(&self, modules: &[ModuleInfo], active: Option<&str>) {
         let imp = self.imp();
@@ -397,17 +458,41 @@ impl SpathaCommentaryPanel {
             imp.selector_list.remove(&child);
         }
 
+        {
+            let mut descriptions = imp.module_descriptions.borrow_mut();
+            descriptions.clear();
+            for m in modules {
+                let desc = m.description.trim();
+                if !desc.is_empty() {
+                    descriptions.insert(m.name.clone(), desc.to_string());
+                }
+            }
+        }
+
         if modules.is_empty() {
             imp.selector_label.set_label(&crate::i18n::tr("Commentary"));
-            imp.chapter_label.set_label("");
+            imp.selector_button
+                .set_tooltip_text(Some(&crate::i18n::tr("Select Commentary")));
+            imp.font_box.set_visible(false);
+            imp.current_book.borrow_mut().clear();
+            imp.current_chapter.set(0);
             imp.stack.set_visible_child_name("empty");
             return;
         }
 
-        let active_name = active
-            .filter(|name| modules.iter().any(|m| m.name == *name))
-            .unwrap_or(&modules[0].name);
+        let active_mod = active
+            .and_then(|name| modules.iter().find(|m| m.name == name))
+            .unwrap_or(&modules[0]);
+        let active_name = active_mod.name.as_str();
         imp.selector_label.set_label(active_name);
+        let trimmed_desc = active_mod.description.trim();
+        let tooltip = if !trimmed_desc.is_empty() && trimmed_desc != active_name {
+            format!("{} — {}", active_name, trimmed_desc)
+        } else {
+            active_name.to_string()
+        };
+        imp.selector_button.set_tooltip_text(Some(&tooltip));
+        imp.font_box.set_visible(true);
 
         for m in modules {
             let row = adw::ActionRow::builder()
@@ -500,7 +585,6 @@ impl SpathaCommentaryPanel {
     ) {
         let imp = self.imp();
         let chapter_title = format!("{} {}", book, chapter);
-        imp.chapter_label.set_label(&chapter_title);
         imp.last_scrolled_verse.set(selected_verse);
         *imp.current_book.borrow_mut() = book.to_string();
         imp.current_chapter.set(chapter);
@@ -554,10 +638,11 @@ impl SpathaCommentaryPanel {
             "ltr"
         };
 
+        let module_subtitle = self.resolved_module_subtitle(module_name);
         let script = format!(
             "loadCommentary({}, {}, {}, {}, {}, {}, {});",
             serde_json::to_string(&chapter_title).unwrap_or_else(|_| "\"\"".to_string()),
-            serde_json::to_string(module_name).unwrap_or_else(|_| "\"\"".to_string()),
+            serde_json::to_string(&module_subtitle).unwrap_or_else(|_| "\"\"".to_string()),
             serde_json::to_string(&js_entries).unwrap_or_else(|_| "[]".to_string()),
             serde_json::to_string(&empty_msg).unwrap_or_else(|_| "\"\"".to_string()),
             serde_json::to_string(&bcp47_lang).unwrap_or_else(|_| "\"en\"".to_string()),
@@ -676,6 +761,25 @@ impl SpathaCommentaryPanel {
             .evaluate_javascript(&script, None, None, gio::Cancellable::NONE, |_| {});
     }
 
+    pub fn connect_font_size_step_requested<F: Fn(&Self, i32) + 'static>(
+        &self,
+        f: F,
+    ) -> glib::SignalHandlerId {
+        self.connect_local("font-size-step-requested", false, move |values| {
+            let obj = values[0].get::<Self>().unwrap();
+            let delta = values[1].get::<i32>().unwrap();
+            f(&obj, delta);
+            None
+        })
+    }
+
+    /// Enables/disables the A−/A+ buttons based on whether the size can still change.
+    pub fn set_font_buttons_sensitivity(&self, can_decrease: bool, can_increase: bool) {
+        let imp = self.imp();
+        imp.font_decrease_button.set_sensitive(can_decrease);
+        imp.font_increase_button.set_sensitive(can_increase);
+    }
+
     pub fn connect_open_commentary_downloads<F: Fn(&Self) + 'static>(
         &self,
         f: F,
@@ -753,7 +857,24 @@ impl SpathaCommentaryPanel {
 
     #[cfg(test)]
     pub fn chapter_header_text(&self) -> String {
-        self.imp().chapter_label.label().to_string()
+        let imp = self.imp();
+        let book = imp.current_book.borrow();
+        let ch = imp.current_chapter.get();
+        if book.is_empty() || ch == 0 {
+            String::new()
+        } else {
+            format!("{} {}", *book, ch)
+        }
+    }
+
+    #[cfg(test)]
+    pub fn selector_button(&self) -> &gtk::MenuButton {
+        &self.imp().selector_button
+    }
+
+    #[cfg(test)]
+    pub fn font_box(&self) -> &gtk::Box {
+        &self.imp().font_box
     }
 
     #[cfg(test)]
@@ -781,11 +902,16 @@ mod tests {
         crate::ui::run_gtk_test(|| {
             let panel = SpathaCommentaryPanel::new();
             assert_eq!(panel.title_label().label().as_str(), "Commentary");
-            assert_eq!(panel.title_label().halign(), gtk::Align::Center);
+            assert_eq!(panel.title_label().halign(), gtk::Align::Start);
 
             panel.set_installed_commentaries(&[], None);
             assert_eq!(panel.visible_page_name().as_deref(), Some("empty"));
             assert_eq!(panel.empty_message_text(), "No commentaries are installed.");
+            assert!(!panel.font_box().is_visible());
+            assert_eq!(
+                panel.selector_button().tooltip_text().as_deref(),
+                Some("Select Commentary")
+            );
 
             let clicked = std::rc::Rc::new(Cell::new(0u32));
             let clicked_c = clicked.clone();
@@ -799,6 +925,17 @@ mod tests {
             panel.set_installed_commentaries(&[mod_info], Some("MHC"));
             assert_eq!(panel.visible_page_name().as_deref(), Some("content"));
             assert_eq!(panel.selector_button_label(), "MHC");
+            assert!(panel.font_box().is_visible());
+            assert!(panel.selector_button().hexpands());
+            assert_eq!(
+                panel.selector_button().tooltip_text().as_deref(),
+                Some("MHC — Matthew Henry's Complete Commentary")
+            );
+            assert_eq!(
+                panel.resolved_module_subtitle("MHC"),
+                "Matthew Henry's Complete Commentary"
+            );
+            assert_eq!(panel.resolved_module_subtitle("UnknownMod"), "UnknownMod");
 
             panel.popover_download_button().emit_clicked();
             assert_eq!(clicked.get(), 2);
@@ -818,6 +955,14 @@ mod tests {
             assert_eq!(panel.chapter_header_text(), "John 3");
             panel.scroll_to_verse(16);
             assert_eq!(panel.last_scrolled_verse(), 16);
+
+            panel.set_installed_commentaries(&[], None);
+            assert_eq!(panel.visible_page_name().as_deref(), Some("empty"));
+            assert!(!panel.font_box().is_visible());
+            assert_eq!(
+                panel.selector_button().tooltip_text().as_deref(),
+                Some("Select Commentary")
+            );
         });
     }
 
@@ -878,5 +1023,25 @@ mod tests {
             set_theme_body.contains("applyDesktopAccent();"),
             "setTheme must re-apply desktop accent for the newly active theme"
         );
+    }
+
+    #[test]
+    fn test_commentary_template_narrow_margins() {
+        let html = include_str!("../../data/resources/reader/commentary_template.html");
+        assert!(html.contains("padding: 0.8rem 0.85rem 2rem 0.85rem;"));
+        assert!(html.contains("padding: 0.6rem 0.55rem;"));
+
+        let media_start = html
+            .find("@media (max-width: 340px)")
+            .expect("narrow viewport media query");
+        let style_end = html[media_start..]
+            .find("</style>")
+            .expect("closing style tag");
+        let media_block = &html[media_start..media_start + style_end];
+
+        assert!(media_block.contains("body {"));
+        assert!(media_block.contains("padding: 0.6rem 0.48rem 1.75rem 0.48rem;"));
+        assert!(media_block.contains(".com-entry {"));
+        assert!(media_block.contains("padding: 0.5rem 0.34rem;"));
     }
 }

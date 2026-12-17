@@ -17,6 +17,8 @@ pub struct AdjacentChapterData {
     pub notes: Vec<u32>,
     pub lang: String,
     pub dir: String,
+    /// Verse the sheet should be scrolled to when shown (1 = top of chapter).
+    pub verse: u32,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -338,6 +340,14 @@ mod imp {
         pub swipe_fallback_timer: RefCell<Option<glib::SourceId>>,
         pub swipe_settle_timer: RefCell<Option<glib::SourceId>>,
         pub mirrored_swipe_promoted: Cell<bool>,
+        /// When true, two-finger swipes move through Back/Forward history instead of chapters.
+        pub history_swipe_mode: Cell<bool>,
+        /// Whether the previous/next chapter exist (used by swipes in chapter mode).
+        pub chapter_bounds: Cell<(bool, bool)>,
+        /// Whether Back/Forward history entries exist (used by swipes in history mode).
+        pub history_bounds: Cell<(bool, bool)>,
+        pub pending_history_targets:
+            RefCell<Option<(bool, Option<AdjacentChapterData>, Option<AdjacentChapterData>)>>,
     }
 
     impl Default for SpathaReaderView {
@@ -365,6 +375,10 @@ mod imp {
                 swipe_fallback_timer: RefCell::new(None),
                 swipe_settle_timer: RefCell::new(None),
                 mirrored_swipe_promoted: Cell::new(false),
+                history_swipe_mode: Cell::new(false),
+                chapter_bounds: Cell::new((true, true)),
+                history_bounds: Cell::new((false, false)),
+                pending_history_targets: RefCell::new(None),
             }
         }
     }
@@ -407,6 +421,9 @@ mod imp {
                         .param_types([i32::static_type(), u32::static_type()])
                         .build(),
                     glib::subclass::Signal::builder("chapter-swipe-committed")
+                        .param_types([i32::static_type()])
+                        .build(),
+                    glib::subclass::Signal::builder("history-swipe-committed")
                         .param_types([i32::static_type()])
                         .build(),
                 ]
@@ -500,6 +517,7 @@ impl SpathaReaderView {
         ucm.register_script_message_handler("openVerseNotes", None);
         ucm.register_script_message_handler("openChapterNotes", None);
         ucm.register_script_message_handler("chapterSwipeCommitted", None);
+        ucm.register_script_message_handler("historySwipeCommitted", None);
         ucm.register_script_message_handler("chapterSwipeFinished", None);
 
         let view_verse = self.clone();
@@ -572,6 +590,15 @@ impl SpathaReaderView {
             debug!("WebKit chapterSwipeCommitted received: {}", step);
             if step == 1 || step == -1 {
                 view_swipe_commit.emit_by_name::<()>("chapter-swipe-committed", &[&step]);
+            }
+        });
+
+        let view_hist_commit = self.clone();
+        ucm.connect_script_message_received(Some("historySwipeCommitted"), move |_, js_val| {
+            let step = js_val.to_int32();
+            debug!("WebKit historySwipeCommitted received: {}", step);
+            if step == 1 || step == -1 {
+                view_hist_commit.emit_by_name::<()>("history-swipe-committed", &[&step]);
             }
         });
 
@@ -891,6 +918,54 @@ impl SpathaReaderView {
         }
     }
 
+    /// Safety net: stop ignoring new swipes even if the page never reports the settle finished.
+    fn start_swipe_settle_timer(&self, duration_ms: u32) {
+        self.cancel_swipe_settle_timer();
+        let view = self.clone();
+        let src = glib::timeout_add_local_once(
+            std::time::Duration::from_millis((duration_ms as u64) + 250),
+            move || {
+                view.imp().swipe_settle_timer.borrow_mut().take();
+                view.imp().swipe_state.borrow_mut().finish_settling();
+            },
+        );
+        *self.imp().swipe_settle_timer.borrow_mut() = Some(src);
+    }
+
+    /// Plays the swipe animation for a Back (-1) or Forward (+1) button press.
+    /// Returns false when it can't (page not loaded yet or no history page in that
+    /// direction), so the caller should navigate without animating. When `notify` is
+    /// true, the reader emits `history-swipe-committed` once the animation lands.
+    pub fn animate_history_step(&self, delta: i32, notify: bool) -> bool {
+        const DURATION_MS: u32 = 300;
+        let imp = self.imp();
+        if !*imp.template_loaded.borrow() {
+            return false;
+        }
+        let (has_back, has_forward) = imp.history_bounds.get();
+        if (delta < 0 && !has_back) || (delta > 0 && !has_forward) {
+            return false;
+        }
+        {
+            let mut st = imp.swipe_state.borrow_mut();
+            if st.in_gesture || st.is_settling {
+                // Another slide is still running; swallow this press rather than skip ahead.
+                return true;
+            }
+            st.is_settling = true;
+        }
+        self.start_swipe_settle_timer(DURATION_MS);
+        let script = format!(
+            "if (typeof animateHistoryStep === 'function') {{ animateHistoryStep({}, {}, {}); }}",
+            delta.signum(),
+            DURATION_MS,
+            notify
+        );
+        imp.web_view
+            .evaluate_javascript(&script, None, None, gio::Cancellable::NONE, |_| {});
+        true
+    }
+
     fn dispatch_swipe_offset_js(&self, offset_px: f64) {
         let script = format!(
             "if (typeof updateChapterSwipe === 'function') {{ updateChapterSwipe({:.2}); }}",
@@ -945,16 +1020,7 @@ impl SpathaReaderView {
                 .web_view
                 .evaluate_javascript(&script, None, None, gio::Cancellable::NONE, |_| {});
 
-            self.cancel_swipe_settle_timer();
-            let view = self.clone();
-            let src = glib::timeout_add_local_once(
-                std::time::Duration::from_millis((dec.duration_ms as u64) + 250),
-                move || {
-                    view.imp().swipe_settle_timer.borrow_mut().take();
-                    view.imp().swipe_state.borrow_mut().finish_settling();
-                },
-            );
-            *self.imp().swipe_settle_timer.borrow_mut() = Some(src);
+            self.start_swipe_settle_timer(dec.duration_ms);
 
             self.emit_by_name::<()>(
                 "chapter-swipe-ended",
@@ -969,9 +1035,8 @@ impl SpathaReaderView {
         next: Option<AdjacentChapterData>,
     ) {
         let imp = self.imp();
-        imp.swipe_state
-            .borrow_mut()
-            .set_bounds(prev.is_some(), next.is_some());
+        imp.chapter_bounds.set((prev.is_some(), next.is_some()));
+        self.apply_swipe_bounds();
 
         if !*imp.template_loaded.borrow() {
             *imp.pending_adjacent.borrow_mut() = Some((prev, next));
@@ -992,6 +1057,53 @@ impl SpathaReaderView {
         );
         imp.web_view
             .evaluate_javascript(&script, None, None, gio::Cancellable::NONE, |_| {});
+    }
+
+    /// Sets which pages a two-finger swipe reveals. With `history_mode` on, swiping
+    /// right shows `back` and swiping left shows `forward`; otherwise swipes use the
+    /// previous/next chapters given to `set_adjacent_chapters`.
+    pub fn set_history_swipe_targets(
+        &self,
+        history_mode: bool,
+        back: Option<AdjacentChapterData>,
+        forward: Option<AdjacentChapterData>,
+    ) {
+        let imp = self.imp();
+        imp.history_swipe_mode.set(history_mode);
+        imp.history_bounds.set((back.is_some(), forward.is_some()));
+        self.apply_swipe_bounds();
+
+        if !*imp.template_loaded.borrow() {
+            *imp.pending_history_targets.borrow_mut() = Some((history_mode, back, forward));
+            return;
+        }
+
+        let to_json = |d: &Option<AdjacentChapterData>| match d {
+            Some(d) => serde_json::to_string(d).unwrap_or_else(|_| "null".to_string()),
+            None => "null".to_string(),
+        };
+        let script = format!(
+            "if (typeof setSwipeTargets === 'function') {{ setSwipeTargets({}, {}, {}); }}",
+            history_mode,
+            to_json(&back),
+            to_json(&forward)
+        );
+        imp.web_view
+            .evaluate_javascript(&script, None, None, gio::Cancellable::NONE, |_| {});
+    }
+
+    pub fn history_swipe_mode(&self) -> bool {
+        self.imp().history_swipe_mode.get()
+    }
+
+    fn apply_swipe_bounds(&self) {
+        let imp = self.imp();
+        let (has_prev, has_next) = if imp.history_swipe_mode.get() {
+            imp.history_bounds.get()
+        } else {
+            imp.chapter_bounds.get()
+        };
+        imp.swipe_state.borrow_mut().set_bounds(has_prev, has_next);
     }
 
     pub fn sync_current_annotations(
@@ -1080,11 +1192,9 @@ impl SpathaReaderView {
         imp.pending_swipe_px.set(None);
         imp.swipe_dispatched_in_gesture.set(false);
         imp.mirrored_swipe_promoted.set(false);
-        {
-            let mut st = imp.swipe_state.borrow_mut();
-            st.reset();
-            st.set_bounds(has_prev, has_next);
-        }
+        imp.swipe_state.borrow_mut().reset();
+        imp.chapter_bounds.set((has_prev, has_next));
+        self.apply_swipe_bounds();
         if !*imp.template_loaded.borrow() {
             *imp.pending_passage.borrow_mut() = Some((
                 title.to_string(),
@@ -1188,6 +1298,10 @@ impl SpathaReaderView {
         if let Some((prev, next)) = imp.pending_adjacent.borrow_mut().take() {
             self.set_adjacent_chapters(prev, next);
         }
+        let pending_targets = imp.pending_history_targets.borrow_mut().take();
+        if let Some((mode, back, forward)) = pending_targets {
+            self.set_history_swipe_targets(mode, back, forward);
+        }
     }
 
     pub fn connect_verse_activated<F: Fn(&Self, u32) + 'static>(&self, f: F) -> glib::SignalHandlerId {
@@ -1275,6 +1389,18 @@ impl SpathaReaderView {
             let target_delta = values[1].get::<i32>().unwrap();
             let duration_ms = values[2].get::<u32>().unwrap();
             f(&obj, target_delta, duration_ms);
+            None
+        })
+    }
+
+    pub fn connect_history_swipe_committed<F: Fn(&Self, i32) + 'static>(
+        &self,
+        f: F,
+    ) -> glib::SignalHandlerId {
+        self.connect_local("history-swipe-committed", false, move |values| {
+            let obj = values[0].get::<Self>().unwrap();
+            let step = values[1].get::<i32>().unwrap();
+            f(&obj, step);
             None
         })
     }

@@ -17,6 +17,27 @@ pub use search_dialog::SpathaSearchDialog;
 pub use study_panel::SpathaStudyPanel;
 pub use verse_of_the_day_dialog::SpathaVerseOfTheDayDialog;
 
+/// Lets Ctrl+W close an `adw::Dialog`, matching the usual GNOME
+/// "close this window" shortcut. The shortcut fires while focus is
+/// anywhere inside the dialog.
+pub fn add_close_shortcut(dialog: &impl gtk::prelude::IsA<adw::Dialog>) {
+    use adw::prelude::*;
+    use gtk::glib;
+
+    let controller = gtk::ShortcutController::new();
+    let action = gtk::CallbackAction::new(|widget, _| {
+        if let Some(dialog) = widget.downcast_ref::<adw::Dialog>() {
+            dialog.close();
+        }
+        glib::Propagation::Stop
+    });
+    controller.add_shortcut(gtk::Shortcut::new(
+        gtk::ShortcutTrigger::parse_string("<Control>w"),
+        Some(action),
+    ));
+    dialog.as_ref().add_controller(controller);
+}
+
 #[cfg(test)]
 pub fn run_gtk_test<F: FnOnce() + Send + 'static>(f: F) {
     use std::any::Any;
@@ -93,5 +114,51 @@ pub fn run_gtk_test<F: FnOnce() + Send + 'static>(f: F) {
 
     if let Err(panic_payload) = reply_rx.recv().expect("GTK test runner failed to reply") {
         std::panic::resume_unwind(panic_payload);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use adw::prelude::*;
+    use gtk::glib;
+    use std::cell::Cell;
+    use std::rc::Rc;
+
+    #[test]
+    fn test_close_shortcut_closes_dialog() {
+        run_gtk_test(|| {
+            let window = gtk::Window::new();
+            let dialog = adw::Dialog::new();
+            add_close_shortcut(&dialog);
+            dialog.present(Some(&window));
+
+            let closed = Rc::new(Cell::new(false));
+            let closed_c = closed.clone();
+            dialog.connect_closed(move |_| closed_c.set(true));
+
+            let controllers = dialog.observe_controllers();
+            let shortcut = (0..controllers.n_items())
+                .filter_map(|i| controllers.item(i))
+                .filter_map(|o| o.downcast::<gtk::ShortcutController>().ok())
+                .flat_map(|c| {
+                    (0..c.n_items())
+                        .filter_map(move |i| c.item(i).and_downcast::<gtk::Shortcut>())
+                        .collect::<Vec<_>>()
+                })
+                .find(|s| {
+                    s.trigger().map(|t| t.to_str().to_string()).as_deref() == Some("<Control>w")
+                })
+                .expect("dialog should have a <Control>w shortcut");
+            assert!(shortcut
+                .action()
+                .expect("shortcut should have an action")
+                .activate(gtk::ShortcutActionFlags::empty(), &dialog, None));
+
+            let ctx = glib::MainContext::default();
+            while ctx.iteration(false) {}
+            assert!(closed.get(), "Ctrl+W action should close the dialog");
+            window.destroy();
+        });
     }
 }

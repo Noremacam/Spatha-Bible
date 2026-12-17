@@ -39,9 +39,19 @@ pub struct AppStateSnapshot {
     pub split_view_linked: bool,
     pub font_scale_bits: u64,
     pub secondary_font_scale_bits: u64,
+    pub commentary_font_scale_bits: u64,
     pub color_scheme: String,
     pub font_family: String,
     pub sidebar_width_fraction_bits: u64,
+}
+
+/// What was last sent to a reader as its history swipe targets.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct HistorySwipeTargetsKey {
+    history_mode: bool,
+    bible: String,
+    back: Option<VerseKey>,
+    forward: Option<VerseKey>,
 }
 
 mod imp {
@@ -191,13 +201,17 @@ mod imp {
         pub current_toast: RefCell<Option<adw::Toast>>,
         pub current_font_size: Cell<u32>,
         pub secondary_font_size: Cell<u32>,
+        pub commentary_font_size: Cell<u32>,
         pub current_font_family: RefCell<String>,
         pub last_focused_secondary: Cell<bool>,
+        /// Last history swipe targets sent to [primary, secondary] reader, to skip redundant renders.
+        pub history_swipe_targets_sent: RefCell<[Option<HistorySwipeTargetsKey>; 2]>,
         pub bookmarks_sort_by_date: Cell<bool>,
         pub bookmarks_date_ascending: Cell<bool>,
         pub is_updating_bookmarks_sort: Cell<bool>,
         pub suppress_commentary_collapse_save: Cell<bool>,
         pub last_allocated_width: Cell<i32>,
+        pub sidebar_switcher_wide_width: Cell<i32>,
         pub state_dirty: Cell<bool>,
         pub last_saved_state: RefCell<Option<AppStateSnapshot>>,
         pub idle_save_source: RefCell<Option<glib::SourceId>>,
@@ -291,13 +305,16 @@ mod imp {
                 current_toast: RefCell::new(None),
                 current_font_size: Cell::new(18),
                 secondary_font_size: Cell::new(18),
+                commentary_font_size: Cell::new(18),
                 current_font_family: RefCell::new("system".to_string()),
                 last_focused_secondary: Cell::new(false),
+                history_swipe_targets_sent: RefCell::new([None, None]),
                 bookmarks_sort_by_date: Cell::new(false),
                 bookmarks_date_ascending: Cell::new(false),
                 is_updating_bookmarks_sort: Cell::new(false),
                 suppress_commentary_collapse_save: Cell::new(false),
                 last_allocated_width: Cell::new(0),
+                sidebar_switcher_wide_width: Cell::new(0),
                 state_dirty: Cell::new(false),
                 last_saved_state: RefCell::new(None),
                 idle_save_source: RefCell::new(None),
@@ -471,6 +488,12 @@ impl SpathaWindow {
             win_pri_swipe_commit.commit_chapter_from_swipe(step, false);
         });
 
+        let win_pri_hist_commit = self.clone();
+        reader.connect_history_swipe_committed(move |_, step| {
+            info!("History swipe committed in primary reader: {}", step);
+            win_pri_hist_commit.commit_history_from_swipe(step, false);
+        });
+
         let win_context = self.clone();
         let reader_widget = reader.clone();
         reader.connect_verse_context_menu(move |_, start_verse, end_verse, x, y| {
@@ -591,6 +614,12 @@ impl SpathaWindow {
             win_sec_swipe_commit.set_last_focused_secondary(true);
             info!("Chapter swipe committed in secondary reader: {}", step);
             win_sec_swipe_commit.commit_chapter_from_swipe(step, true);
+        });
+
+        let win_sec_hist_commit = self.clone();
+        secondary_reader.connect_history_swipe_committed(move |_, step| {
+            info!("History swipe committed in secondary reader: {}", step);
+            win_sec_hist_commit.commit_history_from_swipe(step, true);
         });
 
         let win_sec_context = self.clone();
@@ -737,6 +766,15 @@ impl SpathaWindow {
         };
         imp.secondary_font_size.set(sec_size);
         secondary_reader.set_font_scale(sec_size as f64 / 18.0);
+
+        // Commentary font scale (independent of both readers)
+        let com_scale = imp.settings.double("commentary-font-scale");
+        let com_size = if com_scale > 0.0 {
+            (com_scale * 18.0).round().clamp(9.0, 36.0) as u32
+        } else {
+            18
+        };
+        imp.commentary_font_size.set(com_size);
         self.update_font_buttons_sensitivity();
 
         // Font family for readers
@@ -1619,14 +1657,14 @@ impl SpathaWindow {
         let win_hist_back = self.clone();
         let hist_back_action = gio::SimpleAction::new("history-back", None);
         hist_back_action.connect_activate(move |_, _| {
-            win_hist_back.navigate_history_back();
+            win_hist_back.request_history_step(false);
         });
         self.add_action(&hist_back_action);
 
         let win_hist_fwd = self.clone();
         let hist_fwd_action = gio::SimpleAction::new("history-forward", None);
         hist_fwd_action.connect_activate(move |_, _| {
-            win_hist_fwd.navigate_history_forward();
+            win_hist_fwd.request_history_step(true);
         });
         self.add_action(&hist_fwd_action);
 
@@ -1638,11 +1676,11 @@ impl SpathaWindow {
             match gesture.current_button() {
                 8 => {
                     gesture.set_state(gtk::EventSequenceState::Claimed);
-                    win_mouse_nav.navigate_history_back();
+                    win_mouse_nav.request_history_step(false);
                 }
                 9 => {
                     gesture.set_state(gtk::EventSequenceState::Claimed);
-                    win_mouse_nav.navigate_history_forward();
+                    win_mouse_nav.request_history_step(true);
                 }
                 _ => {}
             }
@@ -1657,6 +1695,13 @@ impl SpathaWindow {
                 } else {
                     win.imp().user_data.borrow().clear_navigation_history();
                 }
+            }
+        });
+
+        let win_swipe_pref = self.downgrade();
+        imp.settings.connect_changed(Some("swipe-gesture"), move |_, _| {
+            if let Some(win) = win_swipe_pref.upgrade() {
+                win.refresh_history_swipe_targets(true);
             }
         });
 
@@ -1855,6 +1900,41 @@ impl SpathaWindow {
     const MAX_LEFT_SIDEBAR_W: f64 = 510.0;
     const MIN_RIGHT_SIDEBAR_W: f64 = 280.0;
     const MAX_RIGHT_SIDEBAR_W: f64 = 540.0;
+    const MAX_RIGHT_SIDEBAR_FRACTION: f64 = 0.42;
+
+    fn effective_max_right_sidebar_width(com_sv_w: f64) -> f64 {
+        (com_sv_w * Self::MAX_RIGHT_SIDEBAR_FRACTION)
+            .round()
+            .clamp(Self::MIN_RIGHT_SIDEBAR_W, Self::MAX_RIGHT_SIDEBAR_W)
+    }
+
+    fn compute_drag_resize_target(
+        start_w: f64,
+        delta_x: f64,
+        win_w: f64,
+        own_sv_w: f64,
+        min_content_w: f64,
+        other_docked_w: f64,
+        min_sidebar_w: f64,
+        max_sidebar_w: f64,
+        is_right_sidebar: bool,
+    ) -> (f64, f64) {
+        let new_w = if is_right_sidebar {
+            (start_w - delta_x).round()
+        } else {
+            (start_w + delta_x).round()
+        };
+        let effective_max_w = if is_right_sidebar {
+            Self::effective_max_right_sidebar_width(own_sv_w).min(max_sidebar_w)
+        } else {
+            max_sidebar_w
+        };
+        let max_allowed =
+            (win_w - min_content_w - other_docked_w).clamp(min_sidebar_w, effective_max_w);
+        let target_w = new_w.clamp(min_sidebar_w, max_allowed);
+        let fraction = (target_w / own_sv_w.max(min_sidebar_w)).clamp(0.05, 0.95);
+        (target_w, fraction)
+    }
 
     /// Returns the minimum horizontal width required by the center reader area
     /// for the active view mode so pane toolbars never clip or overlap buttons.
@@ -1952,17 +2032,19 @@ impl SpathaWindow {
                 Self::MAX_LEFT_SIDEBAR_W,
                 win_w,
             );
+            let com_sv_w = (win_w - left_w).max(Self::MIN_RIGHT_SIDEBAR_W);
+            let right_max_cap = Self::effective_max_right_sidebar_width(com_sv_w);
             let right_w = Self::current_sidebar_width(
                 &imp.commentary_split_view,
                 Self::MIN_RIGHT_SIDEBAR_W,
-                Self::MAX_RIGHT_SIDEBAR_W,
-                win_w,
+                right_max_cap,
+                com_sv_w,
             );
             if left_w + right_w <= available {
                 let max_left = (available - right_w)
                     .clamp(Self::MIN_LEFT_SIDEBAR_W, Self::MAX_LEFT_SIDEBAR_W);
                 let max_right = (available - left_w)
-                    .clamp(Self::MIN_RIGHT_SIDEBAR_W, Self::MAX_RIGHT_SIDEBAR_W);
+                    .clamp(Self::MIN_RIGHT_SIDEBAR_W, right_max_cap);
                 (max_left, max_right)
             } else {
                 let total = (left_w + right_w).max(1.0);
@@ -1970,14 +2052,99 @@ impl SpathaWindow {
                     .clamp(Self::MIN_LEFT_SIDEBAR_W, Self::MAX_LEFT_SIDEBAR_W);
                 let left_budget = (available * (left_w / total))
                     .clamp(Self::MIN_LEFT_SIDEBAR_W, left_cap);
+                let right_budget_cap = Self::effective_max_right_sidebar_width(
+                    (win_w - left_budget).max(Self::MIN_RIGHT_SIDEBAR_W),
+                );
                 let right_budget = (available - left_budget)
-                    .clamp(Self::MIN_RIGHT_SIDEBAR_W, Self::MAX_RIGHT_SIDEBAR_W);
+                    .clamp(Self::MIN_RIGHT_SIDEBAR_W, right_budget_cap);
                 (left_budget, right_budget)
             }
         } else {
+            let left_w = if left_docked {
+                Self::current_sidebar_width(
+                    &imp.split_view,
+                    Self::MIN_LEFT_SIDEBAR_W,
+                    Self::MAX_LEFT_SIDEBAR_W,
+                    win_w,
+                )
+            } else {
+                0.0
+            };
+            let com_sv_w = (win_w - left_w).max(Self::MIN_RIGHT_SIDEBAR_W);
+            let right_max_cap = Self::effective_max_right_sidebar_width(com_sv_w);
             let max_left = available.clamp(Self::MIN_LEFT_SIDEBAR_W, Self::MAX_LEFT_SIDEBAR_W);
-            let max_right = available.clamp(Self::MIN_RIGHT_SIDEBAR_W, Self::MAX_RIGHT_SIDEBAR_W);
+            let max_right = available.clamp(Self::MIN_RIGHT_SIDEBAR_W, right_max_cap);
             (max_left, max_right)
+        }
+    }
+
+    fn sidebar_switcher_wide_natural_width(&self) -> i32 {
+        let imp = self.imp();
+        if imp.sidebar_switcher.policy() == adw::ViewSwitcherPolicy::Wide {
+            let (_, nat_w, _, _) = imp.sidebar_switcher.measure(gtk::Orientation::Horizontal, -1);
+            if nat_w > 0 {
+                imp.sidebar_switcher_wide_width.set(nat_w);
+                return nat_w;
+            }
+        }
+
+        let cached = imp.sidebar_switcher_wide_width.get();
+        if cached > 0 {
+            return cached;
+        }
+
+        let probe_stack = adw::ViewStack::new();
+        let pages = imp.sidebar_stack.pages();
+        for i in 0..pages.n_items() {
+            if let Some(page) = pages.item(i).and_downcast::<adw::ViewStackPage>() {
+                let dummy = gtk::Box::new(gtk::Orientation::Vertical, 0);
+                let title = page.title().unwrap_or_default();
+                let name = page.name();
+                let added = probe_stack.add_titled(&dummy, name.as_deref(), title.as_str());
+                if let Some(icon_name) = page.icon_name() {
+                    added.set_icon_name(Some(icon_name.as_str()));
+                }
+            }
+        }
+        let probe_switcher = adw::ViewSwitcher::builder()
+            .stack(&probe_stack)
+            .policy(adw::ViewSwitcherPolicy::Wide)
+            .build();
+        let (_, nat_w, _, _) = probe_switcher.measure(gtk::Orientation::Horizontal, -1);
+        if nat_w > 0 {
+            imp.sidebar_switcher_wide_width.set(nat_w);
+            nat_w
+        } else {
+            280
+        }
+    }
+
+    fn planned_left_sidebar_width(&self, win_w: f64, max_left: f64) -> f64 {
+        let imp = self.imp();
+        let min_w = imp.split_view.min_sidebar_width().max(Self::MIN_LEFT_SIDEBAR_W);
+        let frac = imp.split_view.sidebar_width_fraction();
+        let raw = if frac > 0.0 { win_w * frac } else { min_w };
+        raw.clamp(min_w, max_left.max(min_w))
+    }
+
+    pub fn update_sidebar_switcher_policy_for_sidebar_width(&self, sidebar_width: f64) {
+        let imp = self.imp();
+        let handle_w = if !imp.split_view.is_collapsed() && imp.sidebar_resize_handle.is_visible() {
+            let (min_h, _, _, _) = imp.sidebar_resize_handle.measure(gtk::Orientation::Horizontal, -1);
+            min_h.max(8)
+        } else {
+            0
+        };
+        let margins = imp.sidebar_switcher.margin_start() + imp.sidebar_switcher.margin_end();
+        let available = (sidebar_width.floor() as i32) - handle_w - margins;
+        let wide_needed = self.sidebar_switcher_wide_natural_width() + 4;
+        let target = if available >= wide_needed {
+            adw::ViewSwitcherPolicy::Wide
+        } else {
+            adw::ViewSwitcherPolicy::Narrow
+        };
+        if imp.sidebar_switcher.policy() != target {
+            imp.sidebar_switcher.set_policy(target);
         }
     }
 
@@ -2017,6 +2184,9 @@ impl SpathaWindow {
         if (imp.commentary_split_view.max_sidebar_width() - max_right).abs() > 0.5 {
             imp.commentary_split_view.set_max_sidebar_width(max_right);
         }
+
+        let left_sidebar_w = self.planned_left_sidebar_width(win_w, max_left);
+        self.update_sidebar_switcher_policy_for_sidebar_width(left_sidebar_w);
     }
 
     fn clamp_sidebar_and_paned_for_width(&self) {
@@ -2033,9 +2203,6 @@ impl SpathaWindow {
             let scale = new_size as f64 / 18.0;
             if let Some(ref reader) = *imp.reader_view.borrow() {
                 reader.set_font_scale(scale);
-            }
-            if let Some(ref panel) = *imp.commentary_panel.borrow() {
-                panel.set_font_scale(scale);
             }
             let _ = imp.settings.set_double("font-scale", scale);
             self.update_font_buttons_sensitivity();
@@ -2061,6 +2228,35 @@ impl SpathaWindow {
         }
     }
 
+    pub fn step_commentary_font_size(&self, delta: i32) {
+        let imp = self.imp();
+        let cur = imp.commentary_font_size.get() as i32;
+        let new_size = (cur + delta).clamp(9, 36) as u32;
+        if new_size != imp.commentary_font_size.get() {
+            imp.commentary_font_size.set(new_size);
+            let scale = new_size as f64 / 18.0;
+            if let Some(ref panel) = *imp.commentary_panel.borrow() {
+                panel.set_font_scale(scale);
+            }
+            let _ = imp.settings.set_double("commentary-font-scale", scale);
+            self.update_font_buttons_sensitivity();
+            info!("Commentary font size stepped to {}pt (scale: {:.3})", new_size, scale);
+            self.mark_state_changed();
+        }
+    }
+
+    /// True when keyboard focus is inside the commentary sidebar.
+    fn commentary_has_focus(&self) -> bool {
+        let imp = self.imp();
+        let Some(focus) = gtk::prelude::GtkWindowExt::focus(self) else {
+            return false;
+        };
+        match *imp.commentary_panel.borrow() {
+            Some(ref panel) => focus == *panel.upcast_ref::<gtk::Widget>() || focus.is_ancestor(panel),
+            None => false,
+        }
+    }
+
     pub fn last_focused_secondary(&self) -> bool {
         self.imp().last_focused_secondary.get()
     }
@@ -2076,7 +2272,9 @@ impl SpathaWindow {
 
     pub fn step_focused_font_size(&self, delta: i32) {
         let imp = self.imp();
-        if imp.split_view_enabled.get() && imp.last_focused_secondary.get() {
+        if self.commentary_has_focus() {
+            self.step_commentary_font_size(delta);
+        } else if imp.split_view_enabled.get() && imp.last_focused_secondary.get() {
             self.step_secondary_font_size(delta);
         } else {
             self.step_font_size(delta);
@@ -2094,6 +2292,11 @@ impl SpathaWindow {
         let sec_cur = imp.secondary_font_size.get();
         imp.secondary_font_decrease_button.set_sensitive(sec_cur > 9);
         imp.secondary_font_increase_button.set_sensitive(sec_cur < 36);
+
+        let com_cur = imp.commentary_font_size.get();
+        if let Some(ref panel) = *imp.commentary_panel.borrow() {
+            panel.set_font_buttons_sensitivity(com_cur > 9, com_cur < 36);
+        }
     }
 
     pub fn open_search_dialog(&self) {
@@ -2151,6 +2354,41 @@ impl SpathaWindow {
         panel.connect_verse_reference_activated(move |_, book, chapter, verse| {
             win_ref.navigate_from_commentary_reference(book, chapter, verse);
         });
+
+        let win_font = self.clone();
+        panel.connect_font_size_step_requested(move |_, delta| {
+            win_font.step_commentary_font_size(delta);
+        });
+
+        // Ctrl + scroll wheel over the commentary adjusts only the commentary text size
+        let scroll_com = gtk::EventControllerScroll::new(gtk::EventControllerScrollFlags::VERTICAL);
+        scroll_com.set_propagation_phase(gtk::PropagationPhase::Capture);
+        let com_accum = Rc::new(Cell::new(0.0f64));
+        let win_com_scroll = self.clone();
+        scroll_com.connect_scroll(move |controller, _dx, dy| {
+            let state = controller.current_event_state();
+            if state.contains(gdk::ModifierType::CONTROL_MASK) {
+                let mut cur = com_accum.get();
+                if (dy < 0.0 && cur > 0.0) || (dy > 0.0 && cur < 0.0) {
+                    cur = 0.0;
+                }
+                cur += dy;
+                while cur <= -1.0 {
+                    win_com_scroll.step_commentary_font_size(1);
+                    cur += 1.0;
+                }
+                while cur >= 1.0 {
+                    win_com_scroll.step_commentary_font_size(-1);
+                    cur -= 1.0;
+                }
+                com_accum.set(cur);
+                glib::Propagation::Stop
+            } else {
+                com_accum.set(0.0);
+                glib::Propagation::Proceed
+            }
+        });
+        panel.add_controller(scroll_com);
 
         imp.commentary_sidebar_container.append(&panel);
         *imp.commentary_panel.borrow_mut() = Some(panel);
@@ -2817,6 +3055,63 @@ impl SpathaWindow {
             .build();
 
         nav_group.add(&history_row);
+
+        let swipe_row = adw::ActionRow::builder()
+            .title(tr("Two-finger swipe"))
+            .subtitle(tr(
+                "Swipe left or right to go through your history or to change chapters.",
+            ))
+            .build();
+
+        let history_btn = gtk::ToggleButton::builder().label(tr("History")).build();
+        let chapters_btn = gtk::ToggleButton::builder().label(tr("Chapters")).build();
+        // Grouped toggle buttons behave like radio buttons: exactly one is pressed.
+        chapters_btn.set_group(Some(&history_btn));
+        let swipe_choices = [("history", history_btn.clone()), ("chapters", chapters_btn.clone())];
+
+        let current_swipe = imp.settings.string("swipe-gesture");
+        let swipe_choice_box = gtk::Box::builder()
+            .orientation(gtk::Orientation::Horizontal)
+            .valign(gtk::Align::Center)
+            .css_classes(["linked"])
+            .build();
+        for (value, btn) in &swipe_choices {
+            btn.set_active(current_swipe.as_str() == *value);
+            let settings_toggle = imp.settings.clone();
+            let value = *value;
+            btn.connect_toggled(move |b| {
+                if b.is_active() && settings_toggle.string("swipe-gesture").as_str() != value {
+                    let _ = settings_toggle.set_string("swipe-gesture", value);
+                }
+            });
+            swipe_choice_box.append(btn);
+        }
+
+        // Keep the buttons in sync if the setting changes elsewhere while the dialog is open.
+        let weak_choices: Vec<(&'static str, glib::WeakRef<gtk::ToggleButton>)> = swipe_choices
+            .iter()
+            .map(|(v, b)| (*v, b.downgrade()))
+            .collect();
+        let swipe_handler = imp.settings.connect_changed(Some("swipe-gesture"), move |settings, _| {
+            let active = settings.string("swipe-gesture");
+            for (value, weak_btn) in &weak_choices {
+                if let Some(btn) = weak_btn.upgrade() {
+                    if active.as_str() == *value && !btn.is_active() {
+                        btn.set_active(true);
+                    }
+                }
+            }
+        });
+        let swipe_handler = Rc::new(RefCell::new(Some(swipe_handler)));
+        let settings_for_swipe_destroy = imp.settings.clone();
+        owner_dialog.connect_destroy(move |_| {
+            if let Some(id) = swipe_handler.borrow_mut().take() {
+                settings_for_swipe_destroy.disconnect(id);
+            }
+        });
+        swipe_row.add_suffix(&swipe_choice_box);
+
+        nav_group.add(&swipe_row);
         page.add(&nav_group);
 
         page.add(&self.build_backup_group());
@@ -4088,6 +4383,7 @@ impl SpathaWindow {
             );
             reader.set_adjacent_chapters(prev_data, next_data);
         }
+        self.refresh_history_swipe_targets(true);
     }
 
     pub fn refresh_secondary_passage_display_full(&self, slide_dir: i32, scroll_to_bottom: bool) {
@@ -4165,6 +4461,7 @@ impl SpathaWindow {
             );
             sec_reader.set_adjacent_chapters(prev_data, next_data);
         }
+        self.refresh_history_swipe_targets(true);
     }
 
     fn build_adjacent_chapter_data(&self, bible: &str, vk: &VerseKey) -> AdjacentChapterData {
@@ -4197,6 +4494,7 @@ impl SpathaWindow {
             notes,
             lang,
             dir,
+            verse: 1,
         }
     }
 
@@ -5122,9 +5420,10 @@ impl SpathaWindow {
         imp.commentary_toggle.set_active(commentary_visible);
 
         if let Some(ref panel) = *imp.commentary_panel.borrow() {
-            let scale = imp.current_font_size.get() as f64 / 18.0;
+            let scale = imp.commentary_font_size.get() as f64 / 18.0;
             panel.set_font_scale(scale);
         }
+        self.update_font_buttons_sensitivity();
 
         self.clamp_sidebar_for_allocated_width(width);
         self.initialize_navigation_history();
@@ -5401,6 +5700,165 @@ impl SpathaWindow {
             None => tr("No Forward History"),
         };
         imp.history_forward_button.set_tooltip_text(Some(&fwd_tooltip));
+        self.refresh_history_swipe_targets(false);
+    }
+
+    pub fn swipe_navigates_history(&self) -> bool {
+        self.imp().settings.string("swipe-gesture").as_str() == "history"
+    }
+
+    /// Sends each reader the pages a two-finger swipe should reveal in history mode:
+    /// the Back entry (swipe right) and the Forward entry (swipe left). In chapter mode
+    /// this just tells the readers to use their previous/next chapters.
+    /// Rendering is skipped when nothing changed, unless `force` is set.
+    pub fn refresh_history_swipe_targets(&self, force: bool) {
+        let imp = self.imp();
+        let history_mode = self.swipe_navigates_history();
+        let linked = imp.split_view_linked.get();
+
+        let readers = [
+            (0usize, imp.reader_view.borrow().clone(), false),
+            (1usize, imp.secondary_reader_view.borrow().clone(), true),
+        ];
+        for (slot, reader, is_secondary_reader) in readers {
+            let Some(reader) = reader else { continue };
+            let bible = if is_secondary_reader {
+                imp.secondary_bible.borrow().clone()
+            } else {
+                imp.active_bible.borrow().clone()
+            };
+            // Back/Forward pages are always sent: the header buttons animate with them
+            // even when two-finger swipes change chapters.
+            let (back_vk, fwd_vk) = {
+                // A linked secondary pane follows the primary pane's history.
+                let hist = if is_secondary_reader && !linked {
+                    imp.secondary_history.borrow()
+                } else {
+                    imp.primary_history.borrow()
+                };
+                (hist.peek_back().cloned(), hist.peek_forward().cloned())
+            };
+            let key = HistorySwipeTargetsKey {
+                history_mode,
+                bible: bible.clone(),
+                back: back_vk.clone(),
+                forward: fwd_vk.clone(),
+            };
+            if !force && imp.history_swipe_targets_sent.borrow()[slot].as_ref() == Some(&key) {
+                continue;
+            }
+            let build = |vk: &VerseKey| {
+                let mut data = self.build_adjacent_chapter_data(&bible, vk);
+                data.verse = vk.verse.max(1);
+                data
+            };
+            let back = back_vk.as_ref().map(build);
+            let forward = fwd_vk.as_ref().map(build);
+            reader.set_history_swipe_targets(history_mode, back, forward);
+            imp.history_swipe_targets_sent.borrow_mut()[slot] = Some(key);
+        }
+    }
+
+    /// Goes Back or Forward from a button, shortcut or mouse button, sliding the page
+    /// like a swipe when the reader can. The navigation itself happens once the slide
+    /// lands (via `history-swipe-committed`); otherwise it happens right away.
+    pub fn request_history_step(&self, forward: bool) {
+        let imp = self.imp();
+        let is_sec = self.history_targets_secondary();
+        let can_step = {
+            let hist = if is_sec {
+                imp.secondary_history.borrow()
+            } else {
+                imp.primary_history.borrow()
+            };
+            if forward {
+                hist.can_go_forward()
+            } else {
+                hist.can_go_back()
+            }
+        };
+        if !can_step {
+            return;
+        }
+
+        let delta = if forward { 1 } else { -1 };
+        let split = imp.split_view_enabled.get();
+        let primary = imp.reader_view.borrow().clone();
+        let secondary = if split {
+            imp.secondary_reader_view.borrow().clone()
+        } else {
+            None
+        };
+
+        let animated = if is_sec {
+            secondary.as_ref().is_some_and(|r| r.animate_history_step(delta, true))
+        } else {
+            let ok = primary.as_ref().is_some_and(|r| r.animate_history_step(delta, true));
+            if ok && imp.split_view_linked.get() {
+                // A linked right pane slides along; the left pane reports the commit.
+                if let Some(ref sec) = secondary {
+                    sec.animate_history_step(delta, false);
+                }
+            }
+            ok
+        };
+
+        if !animated {
+            if forward {
+                self.navigate_history_forward();
+            } else {
+                self.navigate_history_back();
+            }
+        }
+    }
+
+    /// Handles a committed history slide (swipe or button): delta -1 goes Back, +1 goes Forward.
+    pub fn commit_history_from_swipe(&self, delta: i32, from_secondary: bool) {
+        if delta != 1 && delta != -1 {
+            return;
+        }
+        let imp = self.imp();
+        let is_sec = from_secondary && imp.split_view_enabled.get() && !imp.split_view_linked.get();
+        let now_ms = self.now_history_ms();
+        let target = {
+            let mut hist = if is_sec {
+                imp.secondary_history.borrow_mut()
+            } else {
+                imp.primary_history.borrow_mut()
+            };
+            if delta > 0 {
+                hist.go_forward(now_ms)
+            } else {
+                hist.go_back(now_ms)
+            }
+        };
+        let Some(vk) = target else {
+            return;
+        };
+
+        let cur = if is_sec {
+            imp.secondary_verse.borrow().clone()
+        } else {
+            imp.active_verse.borrow().clone()
+        };
+        let same_chapter = cur.book == vk.book && cur.chapter == vk.chapter;
+
+        self.apply_history_target(is_sec, vk);
+
+        if same_chapter {
+            // The reader already shows the promoted page; restore the chapter neighbors
+            // used by the overscroll buttons, which the history swipe cleared.
+            if is_sec {
+                self.refresh_secondary_adjacent_chapters();
+            } else {
+                self.refresh_primary_adjacent_chapters();
+                if imp.split_view_enabled.get() && imp.split_view_linked.get() {
+                    self.refresh_secondary_adjacent_chapters();
+                }
+            }
+        }
+        self.update_history_buttons_state();
+        self.persist_navigation_history_if_enabled();
     }
 
     pub fn build_history_popover(&self, is_forward: bool) -> Option<gtk::Popover> {
@@ -5546,11 +6004,7 @@ impl SpathaWindow {
             if suppress_click.replace(false) {
                 return;
             }
-            if is_forward {
-                win_click.navigate_history_forward();
-            } else {
-                win_click.navigate_history_back();
-            }
+            win_click.request_history_step(is_forward);
         });
     }
 
@@ -5569,6 +6023,7 @@ impl SpathaWindow {
         };
         let font_scale_bits = (imp.current_font_size.get() as f64 / 18.0 * 1000.0).round() as u64;
         let sec_font_scale_bits = (imp.secondary_font_size.get() as f64 / 18.0 * 1000.0).round() as u64;
+        let com_font_scale_bits = (imp.commentary_font_size.get() as f64 / 18.0 * 1000.0).round() as u64;
         let sidebar_frac_bits = (imp.split_view.sidebar_width_fraction() * 1000.0).round() as u64;
 
         AppStateSnapshot {
@@ -5583,6 +6038,7 @@ impl SpathaWindow {
             split_view_linked: imp.split_view_linked.get(),
             font_scale_bits,
             secondary_font_scale_bits: sec_font_scale_bits,
+            commentary_font_scale_bits: com_font_scale_bits,
             color_scheme: imp.current_color_scheme.borrow().to_str().to_string(),
             font_family: imp.current_font_family.borrow().clone(),
             sidebar_width_fraction_bits: sidebar_frac_bits,
@@ -5670,6 +6126,7 @@ impl SpathaWindow {
         let _ = imp.settings.set_boolean("split-view-linked", snap.split_view_linked);
         let _ = imp.settings.set_double("font-scale", imp.current_font_size.get() as f64 / 18.0);
         let _ = imp.settings.set_double("secondary-font-scale", imp.secondary_font_size.get() as f64 / 18.0);
+        let _ = imp.settings.set_double("commentary-font-scale", imp.commentary_font_size.get() as f64 / 18.0);
         let _ = imp.settings.set_string("color-scheme", &snap.color_scheme);
         let _ = imp.settings.set_string("font-family", &snap.font_family);
         self.persist_navigation_history_if_enabled();
@@ -5737,6 +6194,12 @@ impl SpathaWindow {
 
     fn setup_sidebar_resizing(&self) {
         let imp = self.imp();
+        let win_weak = self.downgrade();
+        imp.sidebar_switcher.connect_realize(move |_| {
+            if let Some(win) = win_weak.upgrade() {
+                win.imp().sidebar_switcher_wide_width.set(0);
+            }
+        });
         self.setup_split_view_resizing(
             &imp.split_view,
             &imp.sidebar_resize_handle,
@@ -5820,13 +6283,7 @@ impl SpathaWindow {
                     .unwrap_or_else(|| start_x_update.get() + offset_x);
 
                 let delta_x = cur_win_x - start_x_update.get();
-                let split_w = sv_update.width().max(win.width()).max(700) as f64;
-                let new_w = if is_right_sidebar {
-                    (start_w_update.get() - delta_x).round()
-                } else {
-                    (start_w_update.get() + delta_x).round()
-                };
-
+                let win_w = win.width().max(sv_update.width()).max(700) as f64;
                 let min_content_w = win.effective_min_content_width();
                 let other_sv = if is_right_sidebar {
                     &win.imp().split_view
@@ -5834,25 +6291,55 @@ impl SpathaWindow {
                     &win.imp().commentary_split_view
                 };
                 let other_docked_w = if other_sv.shows_sidebar() && !other_sv.is_collapsed() {
-                    let (other_min, other_max) = if is_right_sidebar {
-                        (Self::MIN_LEFT_SIDEBAR_W, Self::MAX_LEFT_SIDEBAR_W)
+                    let (other_min, other_max, other_ref_w) = if is_right_sidebar {
+                        (Self::MIN_LEFT_SIDEBAR_W, Self::MAX_LEFT_SIDEBAR_W, win_w)
                     } else {
-                        (Self::MIN_RIGHT_SIDEBAR_W, Self::MAX_RIGHT_SIDEBAR_W)
+                        let ref_w = {
+                            let w = other_sv.width() as f64;
+                            if w > 0.0 {
+                                w
+                            } else {
+                                (win_w - start_w_update.get()).max(Self::MIN_RIGHT_SIDEBAR_W)
+                            }
+                        };
+                        (
+                            Self::MIN_RIGHT_SIDEBAR_W,
+                            Self::effective_max_right_sidebar_width(ref_w),
+                            ref_w,
+                        )
                     };
-                    Self::current_sidebar_width(other_sv, other_min, other_max, split_w)
+                    Self::current_sidebar_width(other_sv, other_min, other_max, other_ref_w)
                 } else {
                     0.0
                 };
 
-                let max_allowed =
-                    (split_w - min_content_w - other_docked_w).clamp(min_sidebar_w, max_sidebar_w);
-                let target_w = new_w.clamp(min_sidebar_w, max_allowed);
+                let own_sv_w = {
+                    let w = sv_update.width() as f64;
+                    if w > 0.0 {
+                        w
+                    } else if is_right_sidebar {
+                        (win_w - other_docked_w).max(min_sidebar_w)
+                    } else {
+                        win_w
+                    }
+                };
+
+                let (target_w, fraction) = Self::compute_drag_resize_target(
+                    start_w_update.get(),
+                    delta_x,
+                    win_w,
+                    own_sv_w,
+                    min_content_w,
+                    other_docked_w,
+                    min_sidebar_w,
+                    max_sidebar_w,
+                    is_right_sidebar,
+                );
 
                 if (target_w - last_w_update.get()).abs() >= 1.0 {
                     last_w_update.set(target_w);
-                    let fraction = target_w / split_w;
                     sv_update.set_sidebar_width_fraction(fraction);
-                    win.clamp_sidebar_for_allocated_width(split_w as i32);
+                    win.clamp_sidebar_for_allocated_width(win_w as i32);
                     win.mark_state_changed();
                 }
             }
@@ -5921,8 +6408,13 @@ mod tests {
             assert!(imp.header_font_box.property::<bool>("visible"));
             assert_eq!(
                 imp.header_font_box.next_sibling().as_ref(),
+                Some(imp.search_button.upcast_ref::<gtk::Widget>()),
+                "header_font_box should be immediately to the left of search_button"
+            );
+            assert_eq!(
+                imp.search_button.next_sibling().as_ref(),
                 Some(imp.split_reader_toggle.upcast_ref::<gtk::Widget>()),
-                "header_font_box should be immediately to the left of split_reader_toggle"
+                "search_button should be immediately to the left of split_reader_toggle"
             );
             assert!(imp.font_decrease_button.has_css_class("font-size-btn"));
             assert!(imp.font_increase_button.has_css_class("font-size-btn"));
@@ -5975,6 +6467,20 @@ mod tests {
             assert_eq!(imp.current_font_size.get(), (initial_pri_font as i32 + 2).clamp(9, 36) as u32);
             assert_eq!(imp.secondary_font_size.get(), (initial_sec_font as i32 - 2).clamp(9, 36) as u32);
             assert_ne!(imp.current_font_size.get(), imp.secondary_font_size.get());
+
+            // 3b. Commentary text size is independent of both reader panes
+            let pri_before = imp.current_font_size.get();
+            let sec_before = imp.secondary_font_size.get();
+            imp.commentary_font_size.set(18);
+            win.step_commentary_font_size(3);
+            assert_eq!(imp.commentary_font_size.get(), 21);
+            assert_eq!(imp.current_font_size.get(), pri_before);
+            assert_eq!(imp.secondary_font_size.get(), sec_before);
+            win.step_font_size(-1);
+            assert_eq!(imp.commentary_font_size.get(), 21);
+            if let Some(ref panel) = *imp.commentary_panel.borrow() {
+                assert!((panel.imp().font_scale.get() - 21.0 / 18.0).abs() < 1e-9);
+            }
 
             // 4. When Linked, changing active passage updates both panes
             let john_3_16 = VerseKey::new("John", 3, 16);
@@ -6985,6 +7491,11 @@ mod tests {
                 panel.set_user_data(imp.user_data.clone());
             }
 
+            // 0. Right commentary sidebar defaults to wider 0.42 fraction within [280, 540]
+            assert!((imp.commentary_split_view.sidebar_width_fraction() - 0.42).abs() < 0.001);
+            assert_eq!(imp.commentary_split_view.min_sidebar_width(), 280.0);
+            assert!(imp.commentary_split_view.max_sidebar_width() <= 540.0);
+
             // 1. Toggle commentary sidebar on & check empty state if no local commentaries
             imp.commentary_toggle.set_active(true);
             assert!(imp.commentary_split_view.shows_sidebar());
@@ -7355,6 +7866,115 @@ mod tests {
             assert_eq!(*imp.active_verse.borrow(), VerseKey::new("John", 5, 1));
             assert_eq!(*imp.secondary_verse.borrow(), VerseKey::new("John", 5, 1));
 
+            win.close();
+            let _ = std::fs::remove_file(&temp_db);
+        });
+    }
+
+    #[test]
+    fn test_preferences_swipe_gesture_toggle_buttons_follow_setting() {
+        fn collect(widget: &gtk::Widget, out: &mut Vec<gtk::ToggleButton>) {
+            if let Some(btn) = widget.downcast_ref::<gtk::ToggleButton>() {
+                let label = btn.label();
+                if matches!(label.as_deref(), Some("History") | Some("Chapters")) {
+                    out.push(btn.clone());
+                }
+            }
+            let mut child = widget.first_child();
+            while let Some(c) = child {
+                collect(&c, out);
+                child = c.next_sibling();
+            }
+        }
+
+        crate::ui::run_gtk_test(|| {
+            let win: SpathaWindow = glib::Object::builder().build();
+            let imp = win.imp();
+            let prev_setting = imp.settings.string("swipe-gesture");
+            let _ = imp.settings.set_string("swipe-gesture", "history");
+
+            let (dialog, ..) = win.create_preferences_dialog_all_rows();
+            let mut buttons = Vec::new();
+            collect(dialog.preferences_page().upcast_ref::<gtk::Widget>(), &mut buttons);
+            assert_eq!(buttons.len(), 2, "expected History and Chapters buttons");
+            let (history_btn, chapters_btn) = (&buttons[0], &buttons[1]);
+            assert!(history_btn.is_active());
+            assert!(!chapters_btn.is_active());
+
+            // Choosing "Chapters" updates the setting and the other button.
+            chapters_btn.set_active(true);
+            assert_eq!(imp.settings.string("swipe-gesture").as_str(), "chapters");
+            assert!(!win.swipe_navigates_history());
+            assert!(chapters_btn.is_active());
+            assert!(!history_btn.is_active());
+
+            // Changing the setting elsewhere updates the buttons.
+            let _ = imp.settings.set_string("swipe-gesture", "history");
+            assert!(history_btn.is_active());
+            assert!(!chapters_btn.is_active());
+
+            let _ = imp.settings.set_string("swipe-gesture", &prev_setting);
+            win.close();
+        });
+    }
+
+    #[test]
+    fn test_history_swipe_mode_navigates_back_and_forward() {
+        crate::ui::run_gtk_test(|| {
+            let win: SpathaWindow = glib::Object::builder().build();
+            let imp = win.imp();
+            let temp_db = std::env::temp_dir().join(format!(
+                "spatha_history_swipe_test_{}.db",
+                glib::random_int()
+            ));
+            *imp.user_data.borrow_mut() = UserDataManager::new_with_path(temp_db.clone());
+            if let Some(ref panel) = *imp.study_panel.borrow() {
+                panel.set_user_data(imp.user_data.clone());
+            }
+            let prev_setting = imp.settings.string("swipe-gesture");
+            let _ = imp.settings.set_string("swipe-gesture", "history");
+            assert!(win.swipe_navigates_history());
+
+            win.set_split_view_enabled(false);
+            win.set_active_bible("KJV");
+            win.set_history_clock_ms(Some(1_000));
+            win.set_active_passage(VerseKey::new("John", 3, 16));
+            win.set_history_clock_ms(Some(20_000));
+            win.set_active_passage(VerseKey::new("Romans", 8, 28));
+
+            let reader = imp.reader_view.borrow().clone().expect("primary reader");
+            assert!(reader.history_swipe_mode());
+            assert_eq!(reader.imp().history_bounds.get(), (true, false));
+            {
+                let st = reader.imp().swipe_state.borrow();
+                assert!(st.has_prev && !st.has_next);
+            }
+
+            // Swipe right (delta -1) goes Back, landing on the remembered verse.
+            win.set_history_clock_ms(Some(40_000));
+            win.commit_history_from_swipe(-1, false);
+            assert_eq!(*imp.active_verse.borrow(), VerseKey::new("John", 3, 16));
+            assert_eq!(reader.imp().history_bounds.get(), (true, true));
+
+            // Swipe left (delta +1) goes Forward again.
+            win.commit_history_from_swipe(1, false);
+            assert_eq!(*imp.active_verse.borrow(), VerseKey::new("Romans", 8, 28));
+            assert!(!imp.primary_history.borrow().can_go_forward());
+
+            // No forward history: committing does nothing.
+            win.commit_history_from_swipe(1, false);
+            assert_eq!(*imp.active_verse.borrow(), VerseKey::new("Romans", 8, 28));
+
+            // Turning the setting off restores chapter swipes and chapter bounds.
+            let _ = imp.settings.set_string("swipe-gesture", "chapters");
+            assert!(!reader.history_swipe_mode());
+            {
+                let st = reader.imp().swipe_state.borrow();
+                assert!(st.has_prev && st.has_next);
+            }
+
+            let _ = imp.settings.set_string("swipe-gesture", &prev_setting);
+            win.set_history_clock_ms(None);
             win.close();
             let _ = std::fs::remove_file(&temp_db);
         });
@@ -8757,6 +9377,132 @@ mod tests {
             let (com_dialog, ..) = win.create_module_manager_dialog(Some("commentaries_catalog"));
             assert_eq!(com_dialog.visible_tab_name().as_deref(), Some("catalog"));
             assert_eq!(com_dialog.active_download_type(), ModuleType::Commentary);
+
+            win.close();
+        });
+    }
+
+    #[test]
+    fn test_sidebar_switcher_adapts_policy_to_sidebar_width() {
+        crate::ui::run_gtk_test(|| {
+            let win: SpathaWindow = glib::Object::builder().build();
+            let imp = win.imp();
+            let _restore_split = RestoreSettingOnDrop::new(&imp.settings, "split-view-enabled");
+            let _restore_sec = RestoreSettingOnDrop::new(&imp.settings, "secondary-verse-key");
+            win.set_split_view_enabled(false);
+            imp.split_view.set_show_sidebar(true);
+
+            win.update_sidebar_switcher_policy_for_sidebar_width(260.0);
+            assert_eq!(imp.sidebar_switcher.policy(), adw::ViewSwitcherPolicy::Narrow);
+
+            win.update_sidebar_switcher_policy_for_sidebar_width(480.0);
+            assert_eq!(imp.sidebar_switcher.policy(), adw::ViewSwitcherPolicy::Wide);
+
+            win.update_sidebar_switcher_policy_for_sidebar_width(260.0);
+            assert_eq!(imp.sidebar_switcher.policy(), adw::ViewSwitcherPolicy::Narrow);
+
+            imp.split_view.set_sidebar_width_fraction(260.0 / 1080.0);
+            win.clamp_sidebar_for_allocated_width(1080);
+            assert_eq!(imp.sidebar_switcher.policy(), adw::ViewSwitcherPolicy::Narrow);
+
+            imp.split_view.set_sidebar_width_fraction(460.0 / 1200.0);
+            win.clamp_sidebar_for_allocated_width(1200);
+            assert_eq!(imp.sidebar_switcher.policy(), adw::ViewSwitcherPolicy::Wide);
+
+            win.close();
+        });
+    }
+
+    #[test]
+    fn test_right_sidebar_resize_uses_nested_width_and_caps_at_default_proportion() {
+        // 1. Nested right sidebar on 1080px window with 270px left sidebar (own_sv_w = 810px, default = 340px)
+        let (target_narrower, frac_narrower) = SpathaWindow::compute_drag_resize_target(
+            340.0,
+            10.0,
+            1080.0,
+            810.0,
+            380.0,
+            270.0,
+            280.0,
+            540.0,
+            true,
+        );
+        assert_eq!(target_narrower, 330.0);
+        assert_eq!((frac_narrower * 810.0).round(), 330.0);
+
+        let (target_wider_capped, frac_wider_capped) = SpathaWindow::compute_drag_resize_target(
+            340.0,
+            -40.0,
+            1080.0,
+            810.0,
+            380.0,
+            270.0,
+            280.0,
+            540.0,
+            true,
+        );
+        assert_eq!(target_wider_capped, 340.0);
+        assert_eq!((frac_wider_capped * 810.0).round(), 340.0);
+
+        let (target_min_clamped, _) = SpathaWindow::compute_drag_resize_target(
+            340.0,
+            120.0,
+            1080.0,
+            810.0,
+            380.0,
+            270.0,
+            280.0,
+            540.0,
+            true,
+        );
+        assert_eq!(target_min_clamped, 280.0);
+
+        // 2. Wide window (1920px, left = 480px, own_sv_w = 1440px): still capped at 540px
+        let (wide_narrower, wide_frac) = SpathaWindow::compute_drag_resize_target(
+            540.0,
+            10.0,
+            1920.0,
+            1440.0,
+            380.0,
+            480.0,
+            280.0,
+            540.0,
+            true,
+        );
+        assert_eq!(wide_narrower, 530.0);
+        assert_eq!((wide_frac * 1440.0).round(), 530.0);
+
+        let (wide_capped, _) = SpathaWindow::compute_drag_resize_target(
+            540.0,
+            -40.0,
+            1920.0,
+            1440.0,
+            380.0,
+            480.0,
+            280.0,
+            540.0,
+            true,
+        );
+        assert_eq!(wide_capped, 540.0);
+
+        // 3. Clamping sets max_sidebar_width to 0.42 of nested commentary_split_view width (capped at 540)
+        crate::ui::run_gtk_test(|| {
+            let win: SpathaWindow = glib::Object::builder().build();
+            let imp = win.imp();
+            let _restore_split = RestoreSettingOnDrop::new(&imp.settings, "split-view-enabled");
+            let _restore_sec = RestoreSettingOnDrop::new(&imp.settings, "secondary-verse-key");
+            let _restore_com = RestoreSettingOnDrop::new(&imp.settings, "commentary-sidebar-visible");
+
+            win.set_split_view_enabled(false);
+            imp.split_view.set_show_sidebar(true);
+            imp.split_view.set_sidebar_width_fraction(270.0 / 1080.0);
+            imp.commentary_split_view.set_show_sidebar(true);
+            win.clamp_sidebar_for_allocated_width(1080);
+            assert_eq!(imp.commentary_split_view.max_sidebar_width(), 340.0);
+
+            imp.split_view.set_show_sidebar(false);
+            win.clamp_sidebar_for_allocated_width(1080);
+            assert_eq!(imp.commentary_split_view.max_sidebar_width(), 454.0);
 
             win.close();
         });

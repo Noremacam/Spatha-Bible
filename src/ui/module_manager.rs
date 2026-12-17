@@ -102,6 +102,7 @@ mod imp {
         fn constructed(&self) {
             self.parent_constructed();
             self.obj().add_css_class("module-manager-dialog");
+            crate::ui::add_close_shortcut(&*self.obj());
             crate::i18n::localize_widget_tree(&*self.obj());
             self.obj().setup_responsive_breakpoint();
             self.obj().setup_catalog_state();

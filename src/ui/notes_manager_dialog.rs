@@ -136,6 +136,7 @@ mod imp {
             self.parent_constructed();
             let obj = self.obj();
             crate::i18n::localize_widget_tree(&*obj);
+            crate::ui::add_close_shortcut(&*obj);
 
             // Search entry changed (both debounced search-changed and immediate text property notify)
             let dlg_search = obj.downgrade();

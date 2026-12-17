@@ -144,6 +144,13 @@
                 </child>
 
                 <child type="end">
+                  <object class="GtkButton" id="search_button">
+                    <property name="icon-name">system-search-symbolic</property>
+                    <property name="tooltip-text" translatable="yes">Search Scripture (Ctrl+F)</property>
+                  </object>
+                </child>
+
+                <child type="end">
                   <object class="GtkBox" id="header_font_box">
                     <property name="valign">center</property>
                     <style>
@@ -168,13 +175,6 @@
                         </style>
                       </object>
                     </child>
-                  </object>
-                </child>
-
-                <child type="end">
-                  <object class="GtkButton" id="search_button">
-                    <property name="icon-name">system-search-symbolic</property>
-                    <property name="tooltip-text" translatable="yes">Search Scripture (Ctrl+F)</property>
                   </object>
                 </child>
               </object>
@@ -311,6 +311,7 @@
                     <property name="show-sidebar">false</property>
                     <property name="min-sidebar-width">280</property>
                     <property name="max-sidebar-width">540</property>
+                    <property name="sidebar-width-fraction">0.42</property>
 
                     <!-- Right Sidebar: Commentary -->
                     <property name="sidebar">

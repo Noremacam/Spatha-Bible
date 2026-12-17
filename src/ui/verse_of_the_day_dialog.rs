@@ -122,6 +122,7 @@ mod imp {
             obj.set_follows_content_size(true);
             obj.set_can_close(true);
             obj.add_css_class("votd-dialog");
+            crate::ui::add_close_shortcut(&*obj);
 
             obj.build_ui();
             obj.setup_actions_and_signals();
@@ -297,7 +298,6 @@ impl SpathaVerseOfTheDayDialog {
 
         imp.passage_label.set_wrap(true);
         imp.passage_label.set_wrap_mode(pango::WrapMode::WordChar);
-        imp.passage_label.set_selectable(true);
         imp.passage_label.set_use_markup(true);
         imp.passage_label.set_xalign(0.0);
         imp.passage_label.add_css_class("votd-passage");

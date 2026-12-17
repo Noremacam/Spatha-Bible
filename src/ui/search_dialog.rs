@@ -144,6 +144,7 @@ mod imp {
         fn constructed(&self) {
             self.parent_constructed();
             crate::i18n::localize_widget_tree(&*self.obj());
+            crate::ui::add_close_shortcut(&*self.obj());
             self.obj().setup_search();
         }
     }
