@@ -45,15 +45,18 @@
                     <property name="tooltip-text" translatable="yes">Filter by Bible book</property>
                     <property name="popover">
                       <object class="GtkPopover" id="book_picker_popover">
-                        <property name="width-request">590</property>
+                        <property name="width-request">524</property>
+                        <style>
+                          <class name="spatha-book-picker-popover"/>
+                        </style>
                         <child>
                           <object class="GtkBox">
                             <property name="orientation">vertical</property>
-                            <property name="spacing">8</property>
-                            <property name="margin-top">8</property>
-                            <property name="margin-bottom">8</property>
-                            <property name="margin-start">8</property>
-                            <property name="margin-end">8</property>
+                            <property name="spacing">6</property>
+                            <property name="margin-top">4</property>
+                            <property name="margin-bottom">4</property>
+                            <property name="margin-start">4</property>
+                            <property name="margin-end">4</property>
 
                             <!-- All Books Option -->
                             <child>
@@ -63,7 +66,8 @@
                                 <property name="hexpand">true</property>
                                 <style>
                                   <class name="flat"/>
-                                  <class name="suggested-action"/>
+                                  <class name="spatha-all-books-btn"/>
+                                  <class name="selected"/>
                                 </style>
                               </object>
                             </child>
@@ -84,8 +88,8 @@
                                 <property name="child">
                                   <object class="GtkBox">
                                     <property name="orientation">vertical</property>
-                                    <property name="spacing">4</property>
-                                    <property name="margin-top">2</property>
+                                    <property name="spacing">3</property>
+                                    <property name="margin-top">1</property>
                                     <property name="margin-bottom">2</property>
                                     <property name="margin-start">2</property>
                                     <property name="margin-end">2</property>
@@ -95,12 +99,9 @@
                                       <object class="GtkLabel" id="search_ot_label">
                                         <property name="label" translatable="yes">Old Testament</property>
                                         <property name="xalign">0</property>
-                                        <property name="margin-start">4</property>
-                                        <property name="margin-top">2</property>
-                                        <property name="margin-bottom">1</property>
+                                        <property name="margin-start">2</property>
                                         <style>
-                                          <class name="heading"/>
-                                          <class name="dim-label"/>
+                                          <class name="spatha-book-section-label"/>
                                         </style>
                                       </object>
                                     </child>
@@ -108,12 +109,15 @@
                                     <child>
                                       <object class="GtkFlowBox" id="search_ot_flowbox">
                                         <property name="valign">start</property>
-                                        <property name="max-children-per-line">6</property>
-                                        <property name="min-children-per-line">6</property>
+                                        <property name="max-children-per-line">8</property>
+                                        <property name="min-children-per-line">8</property>
                                         <property name="selection-mode">none</property>
                                         <property name="homogeneous">true</property>
-                                        <property name="row-spacing">3</property>
-                                        <property name="column-spacing">3</property>
+                                        <property name="row-spacing">4</property>
+                                        <property name="column-spacing">4</property>
+                                        <style>
+                                          <class name="book-grid"/>
+                                        </style>
                                       </object>
                                     </child>
 
@@ -121,8 +125,8 @@
                                     <child>
                                       <object class="GtkSeparator" id="search_ot_separator">
                                         <property name="orientation">horizontal</property>
-                                        <property name="margin-top">4</property>
-                                        <property name="margin-bottom">4</property>
+                                        <property name="margin-top">6</property>
+                                        <property name="margin-bottom">3</property>
                                       </object>
                                     </child>
 
@@ -131,13 +135,10 @@
                                       <object class="GtkLabel" id="search_apocrypha_label">
                                         <property name="label" translatable="yes">Apocrypha / Deuterocanon</property>
                                         <property name="xalign">0</property>
-                                        <property name="margin-start">4</property>
-                                        <property name="margin-top">2</property>
-                                        <property name="margin-bottom">1</property>
+                                        <property name="margin-start">2</property>
                                         <property name="visible">false</property>
                                         <style>
-                                          <class name="heading"/>
-                                          <class name="dim-label"/>
+                                          <class name="spatha-book-section-label"/>
                                         </style>
                                       </object>
                                     </child>
@@ -145,13 +146,16 @@
                                     <child>
                                       <object class="GtkFlowBox" id="search_apocrypha_flowbox">
                                         <property name="valign">start</property>
-                                        <property name="max-children-per-line">6</property>
-                                        <property name="min-children-per-line">6</property>
+                                        <property name="max-children-per-line">8</property>
+                                        <property name="min-children-per-line">8</property>
                                         <property name="selection-mode">none</property>
                                         <property name="homogeneous">true</property>
-                                        <property name="row-spacing">3</property>
-                                        <property name="column-spacing">3</property>
+                                        <property name="row-spacing">4</property>
+                                        <property name="column-spacing">4</property>
                                         <property name="visible">false</property>
+                                        <style>
+                                          <class name="book-grid"/>
+                                        </style>
                                       </object>
                                     </child>
 
@@ -159,8 +163,8 @@
                                     <child>
                                       <object class="GtkSeparator" id="search_apocrypha_separator">
                                         <property name="orientation">horizontal</property>
-                                        <property name="margin-top">4</property>
-                                        <property name="margin-bottom">4</property>
+                                        <property name="margin-top">6</property>
+                                        <property name="margin-bottom">3</property>
                                         <property name="visible">false</property>
                                       </object>
                                     </child>
@@ -170,12 +174,9 @@
                                       <object class="GtkLabel" id="search_nt_label">
                                         <property name="label" translatable="yes">New Testament</property>
                                         <property name="xalign">0</property>
-                                        <property name="margin-start">4</property>
-                                        <property name="margin-top">2</property>
-                                        <property name="margin-bottom">1</property>
+                                        <property name="margin-start">2</property>
                                         <style>
-                                          <class name="heading"/>
-                                          <class name="dim-label"/>
+                                          <class name="spatha-book-section-label"/>
                                         </style>
                                       </object>
                                     </child>
@@ -183,12 +184,15 @@
                                     <child>
                                       <object class="GtkFlowBox" id="search_nt_flowbox">
                                         <property name="valign">start</property>
-                                        <property name="max-children-per-line">6</property>
-                                        <property name="min-children-per-line">6</property>
+                                        <property name="max-children-per-line">8</property>
+                                        <property name="min-children-per-line">8</property>
                                         <property name="selection-mode">none</property>
                                         <property name="homogeneous">true</property>
-                                        <property name="row-spacing">3</property>
-                                        <property name="column-spacing">3</property>
+                                        <property name="row-spacing">4</property>
+                                        <property name="column-spacing">4</property>
+                                        <style>
+                                          <class name="book-grid"/>
+                                        </style>
                                       </object>
                                     </child>
                                   </object>

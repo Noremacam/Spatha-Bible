@@ -412,6 +412,8 @@ impl SpathaPassagePicker {
                 .hexpand(true)
                 .build();
             btn.add_css_class("flat");
+            btn.add_css_class("book-grid-btn");
+            btn.add_css_class("numeric");
 
             let picker = self.clone();
             btn.connect_clicked(move |_| {
@@ -453,6 +455,8 @@ impl SpathaPassagePicker {
                 .hexpand(true)
                 .build();
             btn.add_css_class("flat");
+            btn.add_css_class("book-grid-btn");
+            btn.add_css_class("numeric");
 
             let picker = self.clone();
             btn.connect_clicked(move |_| {
@@ -610,15 +614,26 @@ mod tests {
 
             let books_box = imp.ot_flowbox.parent().expect("books box");
             let outer_box = picker.child().expect("popover outer box");
-            let (_, bb_nat_h, _, _) = books_box.measure(gtk::Orientation::Vertical, 570);
+            // 524px popover width minus Adwaita contents padding (16px) and outer box margins (8px) = 500px;
+            // minus inner box margins (4px) = 496px.
+            let (_, bb_nat_h, _, _) = books_box.measure(gtk::Orientation::Vertical, 496);
             let (sw_min_h, sw_nat_h, _, _) =
-                imp.books_scrolled_window.measure(gtk::Orientation::Vertical, 574);
+                imp.books_scrolled_window.measure(gtk::Orientation::Vertical, 500);
             let (_, bin_nat_h, _, _) =
-                imp.books_page_bin.measure(gtk::Orientation::Vertical, 574);
+                imp.books_page_bin.measure(gtk::Orientation::Vertical, 500);
             let (outer_min_h, outer_nat_h, _, _) =
-                outer_box.measure(gtk::Orientation::Vertical, 590);
+                outer_box.measure(gtk::Orientation::Vertical, 508);
             let (_, search_nat_h, _, _) =
-                imp.search_entry.measure(gtk::Orientation::Vertical, 574);
+                imp.search_entry.measure(gtk::Orientation::Vertical, 500);
+
+            assert_eq!(picker.width_request(), 524, "Popover should use compact 524px width");
+            assert_eq!(imp.ot_flowbox.max_children_per_line(), 8);
+            assert_eq!(imp.nt_flowbox.max_children_per_line(), 8);
+            assert!(
+                outer_nat_h < 480,
+                "Compact popover content natural height ({}) should be under 480px",
+                outer_nat_h
+            );
 
             assert!(
                 sw_nat_h >= bb_nat_h,
@@ -656,7 +671,7 @@ mod tests {
             imp.search_entry.set_text("ps");
             imp.search_entry.emit_by_name::<()>("search-changed", &[]);
             let (_, filtered_sw_nat_h, _, _) =
-                imp.books_scrolled_window.measure(gtk::Orientation::Vertical, 574);
+                imp.books_scrolled_window.measure(gtk::Orientation::Vertical, 500);
             assert!(
                 filtered_sw_nat_h < sw_nat_h,
                 "Filtering to 'ps' should reduce scrolled window height ({} < {})",
@@ -664,7 +679,7 @@ mod tests {
                 sw_nat_h
             );
             let (filtered_bin_min_h, filtered_bin_nat_h, _, _) =
-                imp.books_page_bin.measure(gtk::Orientation::Vertical, 574);
+                imp.books_page_bin.measure(gtk::Orientation::Vertical, 500);
             assert!(
                 filtered_bin_nat_h >= sw_nat_h,
                 "Filtered books bin natural height ({}) should stay at unfiltered height ({})",
@@ -684,9 +699,9 @@ mod tests {
             {
                 let _dpi_guard = DpiSettingGuard::set(192 * 1024);
                 let (_, scaled_bb_nat_h, _, _) =
-                    books_box.measure(gtk::Orientation::Vertical, 570);
+                    books_box.measure(gtk::Orientation::Vertical, 496);
                 let (scaled_sw_min_h, scaled_sw_nat_h, _, _) =
-                    imp.books_scrolled_window.measure(gtk::Orientation::Vertical, 574);
+                    imp.books_scrolled_window.measure(gtk::Orientation::Vertical, 500);
                 assert!(
                     scaled_sw_nat_h >= scaled_bb_nat_h,
                     "At 2.0x DPI scaling, ScrolledWindow natural height ({}) should fit books box ({})",
@@ -718,9 +733,9 @@ mod tests {
             }
             assert_eq!(kjva_apo_count, 14, "KJVA should have 14 Apocrypha books");
 
-            let (_, kjva_bb_nat_h, _, _) = books_box.measure(gtk::Orientation::Vertical, 570);
+            let (_, kjva_bb_nat_h, _, _) = books_box.measure(gtk::Orientation::Vertical, 496);
             let (kjva_sw_min_h, kjva_sw_nat_h, _, _) =
-                imp.books_scrolled_window.measure(gtk::Orientation::Vertical, 574);
+                imp.books_scrolled_window.measure(gtk::Orientation::Vertical, 500);
             assert!(
                 kjva_sw_nat_h > sw_nat_h,
                 "KJVA ScrolledWindow natural height ({}) should grow beyond KJV ({})",
@@ -745,9 +760,9 @@ mod tests {
             assert!(!imp.apocrypha_label.property::<bool>("visible"), "Apocrypha section should be hidden again when switching back to KJV");
             assert!(!imp.apocrypha_flowbox.property::<bool>("visible"));
 
-            let (_, restored_bb_nat_h, _, _) = books_box.measure(gtk::Orientation::Vertical, 570);
+            let (_, restored_bb_nat_h, _, _) = books_box.measure(gtk::Orientation::Vertical, 496);
             let (_, restored_sw_nat_h, _, _) =
-                imp.books_scrolled_window.measure(gtk::Orientation::Vertical, 574);
+                imp.books_scrolled_window.measure(gtk::Orientation::Vertical, 500);
             assert!(
                 restored_sw_nat_h < kjva_sw_nat_h,
                 "Switching back to KJV should shrink natural height ({} < {})",

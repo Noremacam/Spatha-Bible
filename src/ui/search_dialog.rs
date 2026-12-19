@@ -241,6 +241,43 @@ impl SpathaSearchDialog {
 
         imp.search_nt_label.set_visible(nt_count > 0);
         imp.search_nt_flowbox.set_visible(nt_count > 0);
+
+        self.update_book_selection_styles();
+    }
+
+    fn update_book_selection_styles(&self) {
+        let imp = self.imp();
+        let selected = imp.selected_filter_book.borrow().clone();
+
+        if selected.is_none() {
+            imp.all_books_button.add_css_class("selected");
+        } else {
+            imp.all_books_button.remove_css_class("selected");
+        }
+
+        for flowbox in [
+            &*imp.search_ot_flowbox,
+            &*imp.search_apocrypha_flowbox,
+            &*imp.search_nt_flowbox,
+        ] {
+            let mut child = flowbox.first_child();
+            while let Some(widget) = child {
+                if let Some(btn) = widget
+                    .downcast_ref::<gtk::FlowBoxChild>()
+                    .and_then(|c| c.child())
+                    .and_then(|c| c.downcast::<gtk::Button>().ok())
+                {
+                    let is_selected = selected.is_some()
+                        && btn.tooltip_text().as_deref() == selected.as_deref();
+                    if is_selected {
+                        btn.add_css_class("selected");
+                    } else {
+                        btn.remove_css_class("selected");
+                    }
+                }
+                child = widget.next_sibling();
+            }
+        }
     }
 
     fn create_book_button(&self, book: &'static BibleBook) -> gtk::Button {
@@ -284,6 +321,7 @@ impl SpathaSearchDialog {
             imp.book_picker_button
                 .set_label(&crate::i18n::tr("All Books"));
         }
+        self.update_book_selection_styles();
 
         self.trigger_search();
     }
@@ -833,13 +871,32 @@ mod tests {
             }
             assert_eq!(nt_count, 27, "Search NT grid should have 27 books");
 
-            // Selecting a book updates the menu button label
+            // Selecting a book updates the menu button label and active button highlight
             dialog.set_filter_book(Some("Rom"));
             assert_eq!(imp.book_picker_button.label().as_deref(), Some("Romans"));
+            assert!(!imp.all_books_button.has_css_class("selected"));
+            let mut rom_selected = false;
+            let mut child = imp.search_nt_flowbox.first_child();
+            while let Some(w) = child {
+                if let Some(btn) = w
+                    .downcast_ref::<gtk::FlowBoxChild>()
+                    .and_then(|c| c.child())
+                    .and_then(|c| c.downcast::<gtk::Button>().ok())
+                {
+                    if btn.tooltip_text().as_deref() == Some("Romans") {
+                        rom_selected = btn.has_css_class("selected");
+                    } else {
+                        assert!(!btn.has_css_class("selected"));
+                    }
+                }
+                child = w.next_sibling();
+            }
+            assert!(rom_selected, "Romans button should be marked selected");
 
-            // Selecting all books reverts label
+            // Selecting all books reverts label and highlight
             dialog.set_filter_book(None);
             assert_eq!(imp.book_picker_button.label().as_deref(), Some("All Books"));
+            assert!(imp.all_books_button.has_css_class("selected"));
 
             // Verify scripture book picker popover in search dialog dynamically fits all books
             let display = gtk::gdk::Display::default();
@@ -877,14 +934,27 @@ mod tests {
 
             let books_box = imp.search_ot_flowbox.parent().unwrap();
             let outer_box = imp.book_picker_popover.child().unwrap();
-            let (_, bb_nat_h, _, _) = books_box.measure(gtk::Orientation::Vertical, 570);
+            let (_, bb_nat_h, _, _) = books_box.measure(gtk::Orientation::Vertical, 496);
             let (sw_min_h, sw_nat_h, _, _) = imp
                 .book_picker_scrolled_window
-                .measure(gtk::Orientation::Vertical, 574);
+                .measure(gtk::Orientation::Vertical, 500);
             let (outer_min_h, outer_nat_h, _, _) =
-                outer_box.measure(gtk::Orientation::Vertical, 590);
+                outer_box.measure(gtk::Orientation::Vertical, 508);
             let (_, all_books_nat_h, _, _) =
-                imp.all_books_button.measure(gtk::Orientation::Vertical, 574);
+                imp.all_books_button.measure(gtk::Orientation::Vertical, 500);
+
+            assert_eq!(
+                imp.book_picker_popover.width_request(),
+                524,
+                "Search book picker popover should use compact 524px width"
+            );
+            assert_eq!(imp.search_ot_flowbox.max_children_per_line(), 8);
+            assert_eq!(imp.search_nt_flowbox.max_children_per_line(), 8);
+            assert!(
+                outer_nat_h < 480,
+                "Compact search book picker content height ({}) should be under 480px",
+                outer_nat_h
+            );
 
             assert!(
                 sw_nat_h >= bb_nat_h,
@@ -936,10 +1006,10 @@ mod tests {
             }
             assert_eq!(apo_count, 14, "Search Apocrypha grid should have 14 books for KJVA");
 
-            let (_, kjva_bb_nat_h, _, _) = books_box.measure(gtk::Orientation::Vertical, 570);
+            let (_, kjva_bb_nat_h, _, _) = books_box.measure(gtk::Orientation::Vertical, 496);
             let (kjva_sw_min_h, kjva_sw_nat_h, _, _) = imp
                 .book_picker_scrolled_window
-                .measure(gtk::Orientation::Vertical, 574);
+                .measure(gtk::Orientation::Vertical, 500);
             assert!(
                 kjva_sw_nat_h > sw_nat_h,
                 "Search KJVA ScrolledWindow natural height ({}) should grow beyond KJV ({})",

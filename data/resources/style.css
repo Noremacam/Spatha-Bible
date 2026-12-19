@@ -276,12 +276,149 @@ headerbar .spatha-passage-capsule menubutton.spatha-passage-button > button:acti
   background-color: alpha(@accent_color, 0.35);
 }
 
-.book-grid-btn {
+/* Compact book, chapter, and verse selector grids (passage picker + search filter) */
+.amoled-mode .spatha-book-picker-popover contents {
+  background-color: #0d0d0d;
+  border-color: #242424;
+}
+
+.spatha-book-section-label {
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0;
+  opacity: 0.74;
+  margin-top: 3px;
+  margin-bottom: 2px;
+}
+
+flowbox.book-grid > flowboxchild,
+flowbox.book-grid > flowboxchild:hover,
+flowbox.book-grid > flowboxchild:active {
+  padding: 0;
+  margin: 0;
+  background: none;
+  box-shadow: none;
+}
+
+button.book-grid-btn,
+button.flat.book-grid-btn {
   font-weight: 600;
-  font-size: 12px;
-  padding: 3px 2px;
-  min-width: 38px;
+  font-size: 12.5px;
+  letter-spacing: 0.01em;
+  padding: 2px 3px;
+  min-width: 0;
+  min-height: 25px;
+  border-radius: 6px;
+  background-color: alpha(@theme_fg_color, 0.045);
+  background-image: none;
+  box-shadow: none;
+  border: 1px solid transparent;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+button.book-grid-btn.numeric,
+button.flat.book-grid-btn.numeric {
+  font-feature-settings: "tnum";
+}
+
+button.book-grid-btn:hover,
+button.flat.book-grid-btn:hover {
+  background-color: alpha(@theme_fg_color, 0.11);
+  border-color: alpha(@theme_fg_color, 0.08);
+}
+
+button.book-grid-btn:active,
+button.flat.book-grid-btn:active {
+  background-color: alpha(@theme_fg_color, 0.17);
+}
+
+button.book-grid-btn.selected,
+button.flat.book-grid-btn.selected {
+  background-color: alpha(@accent_bg_color, 0.2);
+  border-color: alpha(@accent_bg_color, 0.42);
+  color: @accent_color;
+}
+
+button.book-grid-btn.selected:hover,
+button.flat.book-grid-btn.selected:hover {
+  background-color: alpha(@accent_bg_color, 0.28);
+}
+
+.amoled-mode button.book-grid-btn,
+.amoled-mode button.flat.book-grid-btn {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.amoled-mode button.book-grid-btn:hover,
+.amoled-mode button.flat.book-grid-btn:hover {
+  background-color: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.11);
+}
+
+.amoled-mode button.book-grid-btn:active,
+.amoled-mode button.flat.book-grid-btn:active {
+  background-color: rgba(255, 255, 255, 0.19);
+}
+
+.amoled-mode button.book-grid-btn.selected,
+.amoled-mode button.flat.book-grid-btn.selected {
+  background-color: alpha(@accent_bg_color, 0.24);
+  border-color: alpha(@accent_bg_color, 0.5);
+  color: @accent_color;
+}
+
+button.spatha-all-books-btn,
+button.flat.spatha-all-books-btn {
+  font-weight: 600;
+  font-size: 13px;
   min-height: 28px;
+  padding: 2px 10px;
+  border-radius: 7px;
+  background-color: alpha(@theme_fg_color, 0.05);
+  background-image: none;
+  box-shadow: none;
+  border: 1px solid alpha(@theme_fg_color, 0.08);
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+button.spatha-all-books-btn:hover,
+button.flat.spatha-all-books-btn:hover {
+  background-color: alpha(@theme_fg_color, 0.1);
+}
+
+button.spatha-all-books-btn:active,
+button.flat.spatha-all-books-btn:active {
+  background-color: alpha(@theme_fg_color, 0.16);
+}
+
+button.spatha-all-books-btn.selected,
+button.flat.spatha-all-books-btn.selected {
+  background-color: alpha(@accent_bg_color, 0.2);
+  border-color: alpha(@accent_bg_color, 0.42);
+  color: @accent_color;
+}
+
+button.spatha-all-books-btn.selected:hover,
+button.flat.spatha-all-books-btn.selected:hover {
+  background-color: alpha(@accent_bg_color, 0.28);
+}
+
+.amoled-mode button.spatha-all-books-btn,
+.amoled-mode button.flat.spatha-all-books-btn {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.11);
+}
+
+.amoled-mode button.spatha-all-books-btn:hover,
+.amoled-mode button.flat.spatha-all-books-btn:hover {
+  background-color: rgba(255, 255, 255, 0.13);
+}
+
+.amoled-mode button.spatha-all-books-btn.selected,
+.amoled-mode button.flat.spatha-all-books-btn.selected {
+  background-color: alpha(@accent_bg_color, 0.24);
+  border-color: alpha(@accent_bg_color, 0.5);
+  color: @accent_color;
 }
 
 /* Ptyxis-style circular theme selector in primary menu */
