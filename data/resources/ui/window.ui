@@ -81,19 +81,26 @@
                     <child>
                       <object class="GtkBox">
                         <property name="orientation">horizontal</property>
+                        <property name="spacing">2</property>
+                        <property name="valign">center</property>
                         <style>
-                          <class name="linked"/>
+                          <class name="spatha-passage-capsule"/>
                         </style>
 
                         <child>
                           <object class="GtkButton" id="prev_chapter_button">
                             <property name="icon-name">go-previous-symbolic</property>
                             <property name="tooltip-text" translatable="yes">Previous Chapter (Alt+Left)</property>
+                            <style>
+                              <class name="flat"/>
+                              <class name="spatha-passage-step-btn"/>
+                            </style>
                           </object>
                         </child>
 
                         <child>
                           <object class="GtkMenuButton" id="passage_button">
+                            <property name="has-frame">false</property>
                             <property name="label">John 1:1</property>
                             <property name="tooltip-text" translatable="yes">Select Scripture Passage (Ctrl+J)</property>
                             <style>
@@ -106,6 +113,10 @@
                           <object class="GtkButton" id="next_chapter_button">
                             <property name="icon-name">go-next-symbolic</property>
                             <property name="tooltip-text" translatable="yes">Next Chapter (Alt+Right)</property>
+                            <style>
+                              <class name="flat"/>
+                              <class name="spatha-passage-step-btn"/>
+                            </style>
                           </object>
                         </child>
                       </object>
@@ -153,14 +164,16 @@
                 <child type="end">
                   <object class="GtkBox" id="header_font_box">
                     <property name="valign">center</property>
+                    <property name="spacing">2</property>
                     <style>
-                      <class name="linked"/>
+                      <class name="spatha-control-group"/>
                     </style>
                     <child>
                       <object class="GtkButton" id="font_decrease_button">
                         <property name="label">A−</property>
                         <property name="tooltip-text" translatable="yes">Decrease Font Size (Ctrl+-)</property>
                         <style>
+                          <class name="flat"/>
                           <class name="font-size-btn"/>
                         </style>
                       </object>
@@ -170,6 +183,7 @@
                         <property name="label">A+</property>
                         <property name="tooltip-text" translatable="yes">Increase Font Size (Ctrl++)</property>
                         <style>
+                          <class name="flat"/>
                           <class name="font-size-btn"/>
                           <class name="font-increase-btn"/>
                         </style>
@@ -381,14 +395,16 @@
                                 <child>
                                   <object class="GtkBox" id="primary_font_box">
                                     <property name="valign">center</property>
+                                    <property name="spacing">2</property>
                                     <style>
-                                      <class name="linked"/>
+                                      <class name="spatha-control-group"/>
                                     </style>
                                     <child>
                                       <object class="GtkButton" id="primary_font_decrease_button">
                                         <property name="label">A−</property>
                                         <property name="tooltip-text" translatable="yes">Decrease Left Pane Font Size</property>
                                         <style>
+                                          <class name="flat"/>
                                           <class name="font-size-btn"/>
                                         </style>
                                       </object>
@@ -398,6 +414,7 @@
                                         <property name="label">A+</property>
                                         <property name="tooltip-text" translatable="yes">Increase Left Pane Font Size</property>
                                         <style>
+                                          <class name="flat"/>
                                           <class name="font-size-btn"/>
                                           <class name="font-increase-btn"/>
                                         </style>
@@ -418,17 +435,24 @@
                                 <child>
                                   <object class="GtkBox">
                                     <property name="orientation">horizontal</property>
+                                    <property name="spacing">2</property>
+                                    <property name="valign">center</property>
                                     <style>
-                                      <class name="linked"/>
+                                      <class name="spatha-passage-capsule"/>
                                     </style>
                                     <child>
                                       <object class="GtkButton" id="primary_prev_button">
                                         <property name="icon-name">go-previous-symbolic</property>
                                         <property name="tooltip-text" translatable="yes">Previous Chapter (Left Pane)</property>
+                                        <style>
+                                          <class name="flat"/>
+                                          <class name="spatha-passage-step-btn"/>
+                                        </style>
                                       </object>
                                     </child>
                                     <child>
                                       <object class="GtkMenuButton" id="primary_passage_button">
+                                        <property name="has-frame">false</property>
                                         <property name="label">John 1:1</property>
                                         <property name="tooltip-text" translatable="yes">Select Passage (Left Pane)</property>
                                         <style>
@@ -440,6 +464,10 @@
                                       <object class="GtkButton" id="primary_next_button">
                                         <property name="icon-name">go-next-symbolic</property>
                                         <property name="tooltip-text" translatable="yes">Next Chapter (Left Pane)</property>
+                                        <style>
+                                          <class name="flat"/>
+                                          <class name="spatha-passage-step-btn"/>
+                                        </style>
                                       </object>
                                     </child>
                                   </object>
@@ -503,14 +531,16 @@
                                 <child>
                                   <object class="GtkBox" id="secondary_font_box">
                                     <property name="valign">center</property>
+                                    <property name="spacing">2</property>
                                     <style>
-                                      <class name="linked"/>
+                                      <class name="spatha-control-group"/>
                                     </style>
                                     <child>
                                       <object class="GtkButton" id="secondary_font_decrease_button">
                                         <property name="label">A−</property>
                                         <property name="tooltip-text" translatable="yes">Decrease Right Pane Font Size</property>
                                         <style>
+                                          <class name="flat"/>
                                           <class name="font-size-btn"/>
                                         </style>
                                       </object>
@@ -520,6 +550,7 @@
                                         <property name="label">A+</property>
                                         <property name="tooltip-text" translatable="yes">Increase Right Pane Font Size</property>
                                         <style>
+                                          <class name="flat"/>
                                           <class name="font-size-btn"/>
                                           <class name="font-increase-btn"/>
                                         </style>
@@ -547,17 +578,24 @@
                                 <child>
                                   <object class="GtkBox">
                                     <property name="orientation">horizontal</property>
+                                    <property name="spacing">2</property>
+                                    <property name="valign">center</property>
                                     <style>
-                                      <class name="linked"/>
+                                      <class name="spatha-passage-capsule"/>
                                     </style>
                                     <child>
                                       <object class="GtkButton" id="secondary_prev_button">
                                         <property name="icon-name">go-previous-symbolic</property>
                                         <property name="tooltip-text" translatable="yes">Previous Chapter (Right Pane)</property>
+                                        <style>
+                                          <class name="flat"/>
+                                          <class name="spatha-passage-step-btn"/>
+                                        </style>
                                       </object>
                                     </child>
                                     <child>
                                       <object class="GtkMenuButton" id="secondary_passage_button">
+                                        <property name="has-frame">false</property>
                                         <property name="label">John 1:1</property>
                                         <property name="tooltip-text" translatable="yes">Select Passage (Right Pane)</property>
                                         <style>
@@ -569,6 +607,10 @@
                                       <object class="GtkButton" id="secondary_next_button">
                                         <property name="icon-name">go-next-symbolic</property>
                                         <property name="tooltip-text" translatable="yes">Next Chapter (Right Pane)</property>
+                                        <style>
+                                          <class name="flat"/>
+                                          <class name="spatha-passage-step-btn"/>
+                                        </style>
                                       </object>
                                     </child>
                                   </object>

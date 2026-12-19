@@ -54,6 +54,83 @@ pub struct HistorySwipeTargetsKey {
     forward: Option<VerseKey>,
 }
 
+fn split_passage_reference(reference: &str) -> (&str, &str) {
+    let trimmed = reference.trim();
+    if let Some((book, rest)) = trimmed.rsplit_once(' ') {
+        if rest.bytes().next().is_some_and(|b| b.is_ascii_digit()) {
+            return (book, rest);
+        }
+    }
+    (trimmed, "")
+}
+
+fn set_passage_button_label(button: &gtk::MenuButton, reference: &str) {
+    let (book, chapter_verse) = split_passage_reference(reference);
+    let existing = button
+        .child()
+        .and_then(|w| w.downcast::<gtk::Box>().ok())
+        .filter(|b| b.has_css_class("spatha-passage-content"))
+        .and_then(|content| {
+            let book_label = content.first_child()?.downcast::<gtk::Label>().ok()?;
+            let ref_label = book_label.next_sibling()?.downcast::<gtk::Label>().ok()?;
+            Some((book_label, ref_label))
+        });
+
+    if let Some((book_label, ref_label)) = existing {
+        book_label.set_label(book);
+        ref_label.set_label(chapter_verse);
+        ref_label.set_visible(!chapter_verse.is_empty());
+    } else {
+        let content = gtk::Box::builder()
+            .orientation(gtk::Orientation::Horizontal)
+            .spacing(5)
+            .valign(gtk::Align::Center)
+            .halign(gtk::Align::Center)
+            .build();
+        content.add_css_class("spatha-passage-content");
+
+        let book_label = gtk::Label::new(Some(book));
+        book_label.add_css_class("spatha-passage-book");
+        book_label.set_ellipsize(gtk::pango::EllipsizeMode::None);
+
+        let ref_label = gtk::Label::new(Some(chapter_verse));
+        ref_label.add_css_class("spatha-passage-ref");
+        ref_label.set_visible(!chapter_verse.is_empty());
+
+        let arrow = gtk::Image::from_icon_name("pan-down-symbolic");
+        arrow.set_pixel_size(14);
+        arrow.add_css_class("spatha-passage-arrow");
+
+        content.append(&book_label);
+        content.append(&ref_label);
+        content.append(&arrow);
+        button.set_child(Some(&content));
+    }
+
+    button.update_property(&[gtk::accessible::Property::Label(reference)]);
+}
+
+#[cfg(test)]
+fn passage_button_label(button: &gtk::MenuButton) -> Option<String> {
+    if let Some(content) = button
+        .child()
+        .and_then(|w| w.downcast::<gtk::Box>().ok())
+        .filter(|b| b.has_css_class("spatha-passage-content"))
+    {
+        if let Some(book_label) = content.first_child().and_then(|w| w.downcast::<gtk::Label>().ok()) {
+            if let Some(ref_label) = book_label.next_sibling().and_then(|w| w.downcast::<gtk::Label>().ok()) {
+                let book = book_label.text();
+                let chv = ref_label.text();
+                if chv.is_empty() {
+                    return Some(book.to_string());
+                }
+                return Some(format!("{book} {chv}"));
+            }
+        }
+    }
+    button.label().map(|s| s.to_string())
+}
+
 mod imp {
     use super::*;
 
@@ -346,6 +423,9 @@ mod imp {
             let obj = self.obj();
             localize_widget_tree(&*obj);
             obj.set_icon_name(Some(crate::config::APP_ID));
+            set_passage_button_label(&self.passage_button, "John 1:1");
+            set_passage_button_label(&self.primary_passage_button, "John 1:1");
+            set_passage_button_label(&self.secondary_passage_button, "John 1:1");
             obj.setup_actions();
             obj.setup_reader();
             obj.setup_study_panel();
@@ -411,8 +491,8 @@ impl SpathaWindow {
             let updated_vk = VerseKey::new(&cur.book, cur.chapter, v);
             let label = updated_vk.to_string();
             *win_verse.imp().active_verse.borrow_mut() = updated_vk.clone();
-            win_verse.imp().passage_button.set_label(&label);
-            win_verse.imp().primary_passage_button.set_label(&label);
+            set_passage_button_label(&win_verse.imp().passage_button, &label);
+            set_passage_button_label(&win_verse.imp().primary_passage_button, &label);
             let _ = win_verse.imp().settings.set_string("active-verse-key", &label);
             if let Some(ref panel) = *win_verse.imp().study_panel.borrow() {
                 panel.set_active_verse(&updated_vk);
@@ -428,7 +508,7 @@ impl SpathaWindow {
 
                 if book_available && same_passage {
                     *win_verse.imp().secondary_verse.borrow_mut() = updated_vk.clone();
-                    win_verse.imp().secondary_passage_button.set_label(&label);
+                    set_passage_button_label(&win_verse.imp().secondary_passage_button, &label);
                     let _ = win_verse.imp().settings.set_string("secondary-verse-key", &label);
                     if !is_linked {
                         win_verse.update_current_history_verse(true, v);
@@ -532,7 +612,7 @@ impl SpathaWindow {
             let updated_vk = VerseKey::new(&cur.book, cur.chapter, v);
             let label = updated_vk.to_string();
             *win_sec_verse.imp().secondary_verse.borrow_mut() = updated_vk.clone();
-            win_sec_verse.imp().secondary_passage_button.set_label(&label);
+            set_passage_button_label(&win_sec_verse.imp().secondary_passage_button, &label);
             let _ = win_sec_verse.imp().settings.set_string("secondary-verse-key", &label);
             if let Some(ref panel) = *win_sec_verse.imp().study_panel.borrow() {
                 panel.set_active_verse(&updated_vk);
@@ -551,8 +631,8 @@ impl SpathaWindow {
 
                 if book_available && same_passage {
                     *win_sec_verse.imp().active_verse.borrow_mut() = updated_vk.clone();
-                    win_sec_verse.imp().passage_button.set_label(&label);
-                    win_sec_verse.imp().primary_passage_button.set_label(&label);
+                    set_passage_button_label(&win_sec_verse.imp().passage_button, &label);
+                    set_passage_button_label(&win_sec_verse.imp().primary_passage_button, &label);
                     let _ = win_sec_verse.imp().settings.set_string("active-verse-key", &label);
                     if !is_linked {
                         win_sec_verse.update_current_history_verse(false, v);
@@ -1005,12 +1085,12 @@ impl SpathaWindow {
             let updated = VerseKey::new(&cur.book, cur.chapter, verse);
             let label = updated.to_string();
             *imp.secondary_verse.borrow_mut() = updated.clone();
-            imp.secondary_passage_button.set_label(&label);
+            set_passage_button_label(&imp.secondary_passage_button, &label);
             let _ = imp.settings.set_string("secondary-verse-key", &label);
             if imp.split_view_enabled.get() && imp.split_view_linked.get() {
                 *imp.active_verse.borrow_mut() = updated.clone();
-                imp.passage_button.set_label(&label);
-                imp.primary_passage_button.set_label(&label);
+                set_passage_button_label(&imp.passage_button, &label);
+                set_passage_button_label(&imp.primary_passage_button, &label);
                 let _ = imp.settings.set_string("active-verse-key", &label);
             }
             updated
@@ -1019,12 +1099,12 @@ impl SpathaWindow {
             let updated = VerseKey::new(&cur.book, cur.chapter, verse);
             let label = updated.to_string();
             *imp.active_verse.borrow_mut() = updated.clone();
-            imp.passage_button.set_label(&label);
-            imp.primary_passage_button.set_label(&label);
+            set_passage_button_label(&imp.passage_button, &label);
+            set_passage_button_label(&imp.primary_passage_button, &label);
             let _ = imp.settings.set_string("active-verse-key", &label);
             if imp.split_view_enabled.get() && imp.split_view_linked.get() {
                 *imp.secondary_verse.borrow_mut() = updated.clone();
-                imp.secondary_passage_button.set_label(&label);
+                set_passage_button_label(&imp.secondary_passage_button, &label);
                 let _ = imp.settings.set_string("secondary-verse-key", &label);
             }
             updated
@@ -1756,20 +1836,20 @@ impl SpathaWindow {
         if let Some(vk) = VerseKey::parse(&active_key) {
             let label = vk.to_string();
             *imp.active_verse.borrow_mut() = vk;
-            imp.passage_button.set_label(&label);
-            imp.primary_passage_button.set_label(&label);
+            set_passage_button_label(&imp.passage_button, &label);
+            set_passage_button_label(&imp.primary_passage_button, &label);
         }
 
         let sec_key = imp.settings.string("secondary-verse-key");
         if let Some(vk) = VerseKey::parse(&sec_key) {
             let label = vk.to_string();
             *imp.secondary_verse.borrow_mut() = vk;
-            imp.secondary_passage_button.set_label(&label);
+            set_passage_button_label(&imp.secondary_passage_button, &label);
         } else {
             let pri_vk = imp.active_verse.borrow().clone();
             let label = pri_vk.to_string();
             *imp.secondary_verse.borrow_mut() = pri_vk;
-            imp.secondary_passage_button.set_label(&label);
+            set_passage_button_label(&imp.secondary_passage_button, &label);
         }
     }
 
@@ -1785,7 +1865,7 @@ impl SpathaWindow {
             let pri_vk = imp.active_verse.borrow().clone();
             let label = pri_vk.to_string();
             *imp.secondary_verse.borrow_mut() = pri_vk;
-            imp.secondary_passage_button.set_label(&label);
+            set_passage_button_label(&imp.secondary_passage_button, &label);
             let _ = imp.settings.set_string("secondary-verse-key", &label);
         } else if enabled {
             let sec_vk = imp.secondary_verse.borrow().clone();
@@ -1822,7 +1902,7 @@ impl SpathaWindow {
             let pri_vk = imp.active_verse.borrow().clone();
             let label = pri_vk.to_string();
             *imp.secondary_verse.borrow_mut() = pri_vk;
-            imp.secondary_passage_button.set_label(&label);
+            set_passage_button_label(&imp.secondary_passage_button, &label);
             let _ = imp.settings.set_string("secondary-verse-key", &label);
             if imp.split_view_enabled.get() {
                 self.refresh_secondary_passage_display();
@@ -2418,7 +2498,7 @@ impl SpathaWindow {
             if cur.book == vk.book && cur.chapter == vk.chapter {
                 let label = vk.to_string();
                 *imp.secondary_verse.borrow_mut() = vk.clone();
-                imp.secondary_passage_button.set_label(&label);
+                set_passage_button_label(&imp.secondary_passage_button, &label);
                 let _ = imp.settings.set_string("secondary-verse-key", &label);
                 self.record_pane_history(true, &vk, NavigationKind::Jump);
                 if self.is_history_persistence_enabled() {
@@ -2446,8 +2526,8 @@ impl SpathaWindow {
             if cur.book == vk.book && cur.chapter == vk.chapter {
                 let label = vk.to_string();
                 *imp.active_verse.borrow_mut() = vk.clone();
-                imp.passage_button.set_label(&label);
-                imp.primary_passage_button.set_label(&label);
+                set_passage_button_label(&imp.passage_button, &label);
+                set_passage_button_label(&imp.primary_passage_button, &label);
                 self.update_header_bible_button_label();
                 let _ = imp.settings.set_string("active-verse-key", &label);
                 self.record_pane_history(false, &vk, NavigationKind::Jump);
@@ -2462,7 +2542,7 @@ impl SpathaWindow {
                 }
                 if imp.split_view_linked.get() {
                     *imp.secondary_verse.borrow_mut() = vk.clone();
-                    imp.secondary_passage_button.set_label(&label);
+                    set_passage_button_label(&imp.secondary_passage_button, &label);
                     let _ = imp.settings.set_string("secondary-verse-key", &label);
                     if imp.split_view_enabled.get() {
                         if let Some(ref sec_reader) = *imp.secondary_reader_view.borrow() {
@@ -4214,8 +4294,8 @@ impl SpathaWindow {
         let imp = self.imp();
         let label = vk.to_string();
         *imp.active_verse.borrow_mut() = vk.clone();
-        imp.passage_button.set_label(&label);
-        imp.primary_passage_button.set_label(&label);
+        set_passage_button_label(&imp.passage_button, &label);
+        set_passage_button_label(&imp.primary_passage_button, &label);
         self.update_header_bible_button_label();
         let _ = imp.settings.set_string("active-verse-key", &label);
         info!("Active passage changed to: {}", label);
@@ -4235,7 +4315,7 @@ impl SpathaWindow {
 
         if imp.split_view_linked.get() {
             *imp.secondary_verse.borrow_mut() = vk;
-            imp.secondary_passage_button.set_label(&label);
+            set_passage_button_label(&imp.secondary_passage_button, &label);
             let _ = imp.settings.set_string("secondary-verse-key", &label);
             if imp.split_view_enabled.get() {
                 self.refresh_secondary_passage_display_full(slide_dir, scroll_to_bottom);
@@ -4276,7 +4356,7 @@ impl SpathaWindow {
 
         let label = vk.to_string();
         *imp.secondary_verse.borrow_mut() = vk.clone();
-        imp.secondary_passage_button.set_label(&label);
+        set_passage_button_label(&imp.secondary_passage_button, &label);
         let _ = imp.settings.set_string("secondary-verse-key", &label);
         info!("Secondary passage changed to: {}", label);
 
@@ -4599,7 +4679,7 @@ impl SpathaWindow {
             };
             let label = vk.to_string();
             *imp.secondary_verse.borrow_mut() = vk.clone();
-            imp.secondary_passage_button.set_label(&label);
+            set_passage_button_label(&imp.secondary_passage_button, &label);
             let _ = imp.settings.set_string("secondary-verse-key", &label);
             info!("Secondary passage swiped to: {}", label);
 
@@ -4647,8 +4727,8 @@ impl SpathaWindow {
 
         let label = vk.to_string();
         *imp.active_verse.borrow_mut() = vk.clone();
-        imp.passage_button.set_label(&label);
-        imp.primary_passage_button.set_label(&label);
+        set_passage_button_label(&imp.passage_button, &label);
+        set_passage_button_label(&imp.primary_passage_button, &label);
         self.update_header_bible_button_label();
         let _ = imp.settings.set_string("active-verse-key", &label);
         info!("Active passage swiped to: {}", label);
@@ -4677,7 +4757,7 @@ impl SpathaWindow {
 
             if imp.split_view_linked.get() {
                 *imp.secondary_verse.borrow_mut() = vk.clone();
-                imp.secondary_passage_button.set_label(&label);
+                set_passage_button_label(&imp.secondary_passage_button, &label);
                 let _ = imp.settings.set_string("secondary-verse-key", &label);
                 if imp.split_view_enabled.get() {
                     let sec_bible = imp.secondary_bible.borrow().clone();
@@ -4699,7 +4779,7 @@ impl SpathaWindow {
             }
         } else {
             *imp.secondary_verse.borrow_mut() = vk.clone();
-            imp.secondary_passage_button.set_label(&label);
+            set_passage_button_label(&imp.secondary_passage_button, &label);
             let _ = imp.settings.set_string("secondary-verse-key", &label);
             if let Some(ref sec_reader) = *imp.secondary_reader_view.borrow() {
                 sec_reader.sync_current_annotations(&bookmarks, &notes);
@@ -5600,7 +5680,7 @@ impl SpathaWindow {
             if cur.book == vk.book && cur.chapter == vk.chapter {
                 let label = vk.to_string();
                 *imp.secondary_verse.borrow_mut() = vk.clone();
-                imp.secondary_passage_button.set_label(&label);
+                set_passage_button_label(&imp.secondary_passage_button, &label);
                 let _ = imp.settings.set_string("secondary-verse-key", &label);
                 if let Some(ref panel) = *imp.study_panel.borrow() {
                     panel.set_active_verse(&vk);
@@ -5619,8 +5699,8 @@ impl SpathaWindow {
             if cur.book == vk.book && cur.chapter == vk.chapter {
                 let label = vk.to_string();
                 *imp.active_verse.borrow_mut() = vk.clone();
-                imp.passage_button.set_label(&label);
-                imp.primary_passage_button.set_label(&label);
+                set_passage_button_label(&imp.passage_button, &label);
+                set_passage_button_label(&imp.primary_passage_button, &label);
                 self.update_header_bible_button_label();
                 let _ = imp.settings.set_string("active-verse-key", &label);
                 if let Some(ref panel) = *imp.study_panel.borrow() {
@@ -5631,7 +5711,7 @@ impl SpathaWindow {
                 }
                 if imp.split_view_linked.get() {
                     *imp.secondary_verse.borrow_mut() = vk.clone();
-                    imp.secondary_passage_button.set_label(&label);
+                    set_passage_button_label(&imp.secondary_passage_button, &label);
                     let _ = imp.settings.set_string("secondary-verse-key", &label);
                     if imp.split_view_enabled.get() {
                         if let Some(ref sec_reader) = *imp.secondary_reader_view.borrow() {
@@ -6501,13 +6581,13 @@ mod tests {
             win.set_secondary_passage(rom_8_28.clone());
             assert_eq!(*imp.active_verse.borrow(), gen_1_1);
             assert_eq!(*imp.secondary_verse.borrow(), rom_8_28);
-            assert_eq!(imp.primary_passage_button.label().as_deref(), Some("Genesis 1:1"));
-            assert_eq!(imp.secondary_passage_button.label().as_deref(), Some("Romans 8:28"));
+            assert_eq!(passage_button_label(&imp.primary_passage_button).as_deref(), Some("Genesis 1:1"));
+            assert_eq!(passage_button_label(&imp.secondary_passage_button).as_deref(), Some("Romans 8:28"));
 
             // 6. Re-linking panes synchronizes the right pane back to the left pane's passage
             win.set_split_view_linked(true);
             assert_eq!(*imp.secondary_verse.borrow(), gen_1_1);
-            assert_eq!(imp.secondary_passage_button.label().as_deref(), Some("Genesis 1:1"));
+            assert_eq!(passage_button_label(&imp.secondary_passage_button).as_deref(), Some("Genesis 1:1"));
 
             // 6b. Clicking a verse in one pane highlights the same verse in the other pane and vice versa
             let pri_reader = imp.reader_view.borrow().as_ref().unwrap().clone();
@@ -6517,15 +6597,15 @@ mod tests {
             pri_reader.emit_by_name::<()>("verse-activated", &[&5u32]);
             assert_eq!(imp.active_verse.borrow().verse, 5);
             assert_eq!(imp.secondary_verse.borrow().verse, 5);
-            assert_eq!(imp.primary_passage_button.label().as_deref(), Some("Genesis 1:5"));
-            assert_eq!(imp.secondary_passage_button.label().as_deref(), Some("Genesis 1:5"));
+            assert_eq!(passage_button_label(&imp.primary_passage_button).as_deref(), Some("Genesis 1:5"));
+            assert_eq!(passage_button_label(&imp.secondary_passage_button).as_deref(), Some("Genesis 1:5"));
 
             // When secondary pane activates verse 12:
             sec_reader.emit_by_name::<()>("verse-activated", &[&12u32]);
             assert_eq!(imp.secondary_verse.borrow().verse, 12);
             assert_eq!(imp.active_verse.borrow().verse, 12);
-            assert_eq!(imp.primary_passage_button.label().as_deref(), Some("Genesis 1:12"));
-            assert_eq!(imp.secondary_passage_button.label().as_deref(), Some("Genesis 1:12"));
+            assert_eq!(passage_button_label(&imp.primary_passage_button).as_deref(), Some("Genesis 1:12"));
+            assert_eq!(passage_button_label(&imp.secondary_passage_button).as_deref(), Some("Genesis 1:12"));
 
             // When a book is NOT available in the other translation, it does not update the other pane
             win.set_secondary_bible("ESV");
@@ -7680,8 +7760,8 @@ mod tests {
             assert!(imp.settings.boolean("commentary-sidebar-visible"));
 
             // 6. Long book title increases effective_min_content_width() to prevent pane bar button overlap
-            imp.primary_passage_button.set_label("1 Thessalonians 5:16");
-            imp.secondary_passage_button.set_label("1 Thessalonians 5:16");
+            set_passage_button_label(&imp.primary_passage_button, "1 Thessalonians 5:16");
+            set_passage_button_label(&imp.secondary_passage_button, "1 Thessalonians 5:16");
             let long_min = win.effective_min_content_width();
             assert!(long_min > min_unlinked);
 
@@ -7811,13 +7891,13 @@ mod tests {
 
             win.commit_chapter_from_swipe(1, false);
             assert_eq!(*imp.active_verse.borrow(), VerseKey::new("John", 2, 1));
-            assert_eq!(imp.passage_button.label().as_deref(), Some("John 2:1"));
-            assert_eq!(imp.primary_passage_button.label().as_deref(), Some("John 2:1"));
+            assert_eq!(passage_button_label(&imp.passage_button).as_deref(), Some("John 2:1"));
+            assert_eq!(passage_button_label(&imp.primary_passage_button).as_deref(), Some("John 2:1"));
             assert_eq!(imp.settings.string("active-verse-key").as_str(), "John 2:1");
 
             win.commit_chapter_from_swipe(-1, false);
             assert_eq!(*imp.active_verse.borrow(), VerseKey::new("John", 1, 1));
-            assert_eq!(imp.passage_button.label().as_deref(), Some("John 1:1"));
+            assert_eq!(passage_button_label(&imp.passage_button).as_deref(), Some("John 1:1"));
 
             // 2. Boundaries (Genesis 1 and Revelation 22) do not wrap or advance past bounds
             win.set_active_passage(VerseKey::new("Genesis", 1, 1));
@@ -7837,7 +7917,7 @@ mod tests {
             win.commit_chapter_from_swipe(1, false);
             assert_eq!(*imp.active_verse.borrow(), VerseKey::new("John", 4, 1));
             assert_eq!(*imp.secondary_verse.borrow(), VerseKey::new("John", 4, 1));
-            assert_eq!(imp.secondary_passage_button.label().as_deref(), Some("John 4:1"));
+            assert_eq!(passage_button_label(&imp.secondary_passage_button).as_deref(), Some("John 4:1"));
 
             win.commit_chapter_from_swipe(1, true);
             assert_eq!(*imp.active_verse.borrow(), VerseKey::new("John", 5, 1));
@@ -8378,18 +8458,18 @@ mod tests {
 
             assert!(panel.handle_scripture_ref_click("John 3:16"));
             assert_eq!(*imp.active_verse.borrow(), VerseKey::new("John", 3, 16));
-            assert_eq!(imp.passage_button.label().as_deref(), Some("John 3:16"));
+            assert_eq!(passage_button_label(&imp.passage_button).as_deref(), Some("John 3:16"));
             assert!(imp.commentary_split_view.shows_sidebar());
 
             // 2. Same-chapter reference & relative reference ("v. 1")
             panel.display_chapter("John", 3, "TestCom", &[], "en", 16);
             assert!(panel.handle_scripture_ref_click("John 3:18"));
             assert_eq!(*imp.active_verse.borrow(), VerseKey::new("John", 3, 18));
-            assert_eq!(imp.passage_button.label().as_deref(), Some("John 3:18"));
+            assert_eq!(passage_button_label(&imp.passage_button).as_deref(), Some("John 3:18"));
 
             assert!(panel.handle_scripture_ref_click("v. 1"));
             assert_eq!(*imp.active_verse.borrow(), VerseKey::new("John", 3, 1));
-            assert_eq!(imp.passage_button.label().as_deref(), Some("John 3:1"));
+            assert_eq!(passage_button_label(&imp.passage_button).as_deref(), Some("John 3:1"));
 
             // 3. Linked split view updates both active_verse and secondary_verse
             win.set_split_view_enabled(true);

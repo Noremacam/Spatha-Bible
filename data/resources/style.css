@@ -3,10 +3,143 @@
 @define-color spatha_desktop_accent_bg @accent_bg_color;
 @define-color spatha_desktop_accent_fg @accent_fg_color;
 
-.spatha-passage-button {
-  font-weight: bold;
-  padding-left: 12px;
-  padding-right: 12px;
+/* Cohesive bordered squircle groups (passage selector, font size selectors, study notes toolbar) */
+.spatha-passage-capsule,
+.spatha-control-group {
+  border-radius: 9px;
+  padding: 2px;
+  background-color: alpha(@theme_fg_color, 0.06);
+  border: 1px solid alpha(@theme_fg_color, 0.09);
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.spatha-passage-capsule:hover,
+.spatha-control-group:hover {
+  background-color: alpha(@theme_fg_color, 0.08);
+  border-color: alpha(@theme_fg_color, 0.14);
+}
+
+.spatha-passage-capsule:backdrop,
+.spatha-control-group:backdrop {
+  opacity: 0.78;
+}
+
+.amoled-mode .spatha-passage-capsule,
+.amoled-mode .spatha-control-group {
+  background-color: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.11);
+}
+
+.amoled-mode .spatha-passage-capsule:hover,
+.amoled-mode .spatha-control-group:hover {
+  background-color: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.spatha-passage-capsule button.spatha-passage-step-btn,
+headerbar .spatha-passage-capsule button.spatha-passage-step-btn,
+.spatha-passage-capsule menubutton.spatha-passage-button > button,
+headerbar .spatha-passage-capsule menubutton.spatha-passage-button > button,
+.spatha-control-group button,
+headerbar .spatha-control-group button {
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  border: none;
+  border-radius: 7px;
+  min-height: 28px;
+  padding-top: 0;
+  padding-bottom: 0;
+  margin: 0;
+  transition: background-color 140ms ease, opacity 140ms ease;
+}
+
+.spatha-passage-capsule button.spatha-passage-step-btn,
+headerbar .spatha-passage-capsule button.spatha-passage-step-btn {
+  min-width: 28px;
+  padding: 0 4px;
+  opacity: 0.78;
+}
+
+.spatha-passage-capsule button.spatha-passage-step-btn:hover,
+headerbar .spatha-passage-capsule button.spatha-passage-step-btn:hover,
+.spatha-control-group button:hover,
+headerbar .spatha-control-group button:hover {
+  background-color: alpha(@theme_fg_color, 0.1);
+  opacity: 1.0;
+}
+
+.spatha-passage-capsule button.spatha-passage-step-btn:active,
+headerbar .spatha-passage-capsule button.spatha-passage-step-btn:active,
+.spatha-control-group button:active,
+headerbar .spatha-control-group button:active {
+  background-color: alpha(@theme_fg_color, 0.16);
+}
+
+.spatha-control-group button:checked,
+headerbar .spatha-control-group button:checked {
+  background-color: alpha(@theme_fg_color, 0.14);
+}
+
+.spatha-passage-capsule menubutton.spatha-passage-button,
+headerbar .spatha-passage-capsule menubutton.spatha-passage-button {
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  min-height: 0;
+}
+
+.spatha-passage-capsule menubutton.spatha-passage-button > button,
+headerbar .spatha-passage-capsule menubutton.spatha-passage-button > button {
+  padding: 0 9px 0 12px;
+}
+
+.spatha-passage-capsule menubutton.spatha-passage-button > button:hover,
+.spatha-passage-capsule menubutton.spatha-passage-button > button:checked,
+headerbar .spatha-passage-capsule menubutton.spatha-passage-button > button:hover,
+headerbar .spatha-passage-capsule menubutton.spatha-passage-button > button:checked {
+  background-color: alpha(@theme_fg_color, 0.1);
+}
+
+.spatha-passage-capsule menubutton.spatha-passage-button > button:active,
+headerbar .spatha-passage-capsule menubutton.spatha-passage-button > button:active {
+  background-color: alpha(@theme_fg_color, 0.16);
+}
+
+.amoled-mode .spatha-passage-capsule button.spatha-passage-step-btn:hover,
+.amoled-mode .spatha-passage-capsule menubutton.spatha-passage-button > button:hover,
+.amoled-mode .spatha-passage-capsule menubutton.spatha-passage-button > button:checked,
+.amoled-mode .spatha-control-group button:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.amoled-mode .spatha-control-group button:checked {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+.amoled-mode .spatha-passage-capsule button.spatha-passage-step-btn:active,
+.amoled-mode .spatha-passage-capsule menubutton.spatha-passage-button > button:active,
+.amoled-mode .spatha-control-group button:active {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+.spatha-passage-content {
+  padding: 0;
+}
+
+.spatha-passage-book {
+  font-weight: 600;
+}
+
+.spatha-passage-ref {
+  font-weight: 400;
+  font-feature-settings: "tnum";
+  opacity: 0.72;
+}
+
+.spatha-passage-arrow {
+  opacity: 0.62;
+  margin-left: 1px;
 }
 
 .spatha-reader-view {
@@ -229,6 +362,8 @@
 .font-size-btn {
   font-weight: 600;
   font-size: 13px;
+  padding-top: 0;
+  padding-bottom: 0;
   padding-left: 7px;
   padding-right: 7px;
   min-width: 32px;
@@ -498,9 +633,9 @@ headerbar button.bookmark-btn-active.bookmark-btn-green:active {
 }
 
 .spatha-notes-toolbar button {
-  min-width: 32px;
-  min-height: 32px;
-  padding: 4px;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0 4px;
 }
 
 .amoled-mode .spatha-notes-toolbar {

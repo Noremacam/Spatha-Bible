@@ -65,31 +65,44 @@
                         <child>
                           <object class="GtkBox">
                             <property name="orientation">horizontal</property>
+                            <property name="spacing">2</property>
                             <style>
-                              <class name="linked"/>
+                              <class name="spatha-control-group"/>
                             </style>
                             <child>
                               <object class="GtkToggleButton" id="note_bold_button">
                                 <property name="icon-name">format-text-bold-symbolic</property>
                                 <property name="tooltip-text" translatable="yes">Bold (Ctrl+B)</property>
+                                <style>
+                                  <class name="flat"/>
+                                </style>
                               </object>
                             </child>
                             <child>
                               <object class="GtkToggleButton" id="note_italic_button">
                                 <property name="icon-name">format-text-italic-symbolic</property>
                                 <property name="tooltip-text" translatable="yes">Italic (Ctrl+I)</property>
+                                <style>
+                                  <class name="flat"/>
+                                </style>
                               </object>
                             </child>
                             <child>
                               <object class="GtkToggleButton" id="note_underline_button">
                                 <property name="icon-name">format-text-underline-symbolic</property>
                                 <property name="tooltip-text" translatable="yes">Underline (Ctrl+U)</property>
+                                <style>
+                                  <class name="flat"/>
+                                </style>
                               </object>
                             </child>
                             <child>
                               <object class="GtkToggleButton" id="note_strikethrough_button">
                                 <property name="icon-name">format-text-strikethrough-symbolic</property>
                                 <property name="tooltip-text" translatable="yes">Strikethrough (Ctrl+Shift+X)</property>
+                                <style>
+                                  <class name="flat"/>
+                                </style>
                               </object>
                             </child>
                           </object>
@@ -99,12 +112,16 @@
                         <child>
                           <object class="GtkBox">
                             <property name="orientation">horizontal</property>
+                            <property name="spacing">2</property>
                             <style>
-                              <class name="linked"/>
+                              <class name="spatha-control-group"/>
                             </style>
                             <child>
                               <object class="GtkToggleButton" id="note_small_button">
                                 <property name="tooltip-text" translatable="yes">Small Text (Ctrl+Shift+&lt; / Ctrl+[)</property>
+                                <style>
+                                  <class name="flat"/>
+                                </style>
                                 <child>
                                   <object class="GtkLabel">
                                     <property name="use-markup">true</property>
@@ -116,6 +133,9 @@
                             <child>
                               <object class="GtkToggleButton" id="note_big_button">
                                 <property name="tooltip-text" translatable="yes">Large Text (Ctrl+Shift+&gt; / Ctrl+])</property>
+                                <style>
+                                  <class name="flat"/>
+                                </style>
                                 <child>
                                   <object class="GtkLabel">
                                     <property name="use-markup">true</property>

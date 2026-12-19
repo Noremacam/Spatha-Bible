@@ -176,17 +176,19 @@ mod imp {
                 .label("A−")
                 .tooltip_text(crate::i18n::tr("Decrease Commentary Font Size"))
                 .build();
+            font_decrease_button.add_css_class("flat");
             font_decrease_button.add_css_class("font-size-btn");
 
             let font_increase_button = gtk::Button::builder()
                 .label("A+")
                 .tooltip_text(crate::i18n::tr("Increase Commentary Font Size"))
                 .build();
+            font_increase_button.add_css_class("flat");
             font_increase_button.add_css_class("font-size-btn");
             font_increase_button.add_css_class("font-increase-btn");
 
-            let font_box = gtk::Box::new(gtk::Orientation::Horizontal, 0);
-            font_box.add_css_class("linked");
+            let font_box = gtk::Box::new(gtk::Orientation::Horizontal, 2);
+            font_box.add_css_class("spatha-control-group");
             font_box.set_valign(gtk::Align::Center);
             font_box.set_visible(false);
             font_box.append(&font_decrease_button);
