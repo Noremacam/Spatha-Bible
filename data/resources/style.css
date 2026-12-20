@@ -1441,6 +1441,12 @@ headerbar menubutton.spatha-unified-pill > button:checked {
   margin: 0 2px;
 }
 
+/* Keep AdwToastOverlay toasts cleanly above the floating compact reader dock
+ * (dock height ~40px + 14px bottom margin = ~54px; default toast bottom gap is 24px). */
+toastoverlay.spatha-compact-toast toast {
+  transform: translateY(-42px);
+}
+
 /* Unified Pill Translation Chip Strip */
 .spatha-translation-scrolled scrollbar.horizontal {
   min-height: 0;

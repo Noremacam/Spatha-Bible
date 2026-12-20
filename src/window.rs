@@ -2227,6 +2227,33 @@ impl SpathaWindow {
         base
     }
 
+    /// Minimum horizontal window width required to show both split pane bars side-by-side
+    /// without clipping or crowding buttons, accounting for the 50/50 split and paned handle.
+    fn required_horizontal_split_width(&self) -> i32 {
+        let imp = self.imp();
+        let (pri_min, _, _, _) = imp.primary_pane_bar.measure(gtk::Orientation::Horizontal, -1);
+        let (sec_min, _, _, _) = imp.secondary_pane_bar.measure(gtk::Orientation::Horizontal, -1);
+        (pri_min.max(sec_min) * 2 + 12).max(pri_min + sec_min + 12)
+    }
+
+    fn update_reader_paned_orientation(&self, allocated_width: i32) {
+        let imp = self.imp();
+        let desired = if imp.is_compact_layout.get() {
+            gtk::Orientation::Vertical
+        } else if imp.split_view_enabled.get()
+            && allocated_width > 0
+            && allocated_width < self.required_horizontal_split_width()
+        {
+            gtk::Orientation::Vertical
+        } else {
+            gtk::Orientation::Horizontal
+        };
+
+        if imp.reader_paned.orientation() != desired {
+            imp.reader_paned.set_orientation(desired);
+        }
+    }
+
     fn current_sidebar_width(
         sv: &adw::OverlaySplitView,
         min_w: f64,
@@ -2432,6 +2459,7 @@ impl SpathaWindow {
         }
         imp.last_allocated_width.set(allocated_width);
         let win_w = allocated_width as f64;
+        self.update_reader_paned_orientation(allocated_width);
         let min_content_w = self.effective_min_content_width();
         let available = (win_w - min_content_w).max(0.0);
 
@@ -4100,19 +4128,15 @@ impl SpathaWindow {
         let imp = self.imp();
 
         // Libadwaita picks the LAST matching breakpoint, so add broader (720sp) before narrower (580sp).
-        // Header/dock visibility is NOT driven by breakpoint setters to avoid races with imperative
-        // single/split visibility updates; apply_responsive_chrome() owns all of those centrally.
+        // Header/dock visibility and reader_paned orientation are NOT driven by breakpoint setters
+        // to avoid races with imperative single/split updates; apply_responsive_chrome() and
+        // update_reader_paned_orientation() own those centrally.
         let compact_cond = adw::BreakpointCondition::new_length(
             adw::BreakpointConditionLengthType::MaxWidth,
             720.0,
             adw::LengthUnit::Sp,
         );
         let bp_compact = adw::Breakpoint::new(compact_cond);
-        bp_compact.add_setter(
-            &*imp.reader_paned,
-            "orientation",
-            Some(&gtk::Orientation::Vertical.to_value()),
-        );
         *imp.compact_breakpoint.borrow_mut() = Some(bp_compact.clone());
         self.add_breakpoint(bp_compact);
 
@@ -4122,11 +4146,6 @@ impl SpathaWindow {
             adw::LengthUnit::Sp,
         );
         let bp_narrow = adw::Breakpoint::new(narrow_cond);
-        bp_narrow.add_setter(
-            &*imp.reader_paned,
-            "orientation",
-            Some(&gtk::Orientation::Vertical.to_value()),
-        );
         bp_narrow.add_setter(&*imp.history_nav_box, "visible", Some(&false.to_value()));
         bp_narrow.add_setter(&*imp.primary_font_box, "visible", Some(&false.to_value()));
         bp_narrow.add_setter(&*imp.secondary_font_box, "visible", Some(&false.to_value()));
@@ -4194,6 +4213,11 @@ impl SpathaWindow {
         let linked = imp.split_view_linked.get();
 
         imp.reader_dock.set_visible(compact);
+        if compact {
+            imp.toast_overlay.add_css_class("spatha-compact-toast");
+        } else {
+            imp.toast_overlay.remove_css_class("spatha-compact-toast");
+        }
         imp.split_reader_toggle.set_visible(!compact);
         imp.search_button.set_visible(!compact);
         imp.commentary_toggle.set_visible(!compact);
@@ -4206,6 +4230,7 @@ impl SpathaWindow {
         imp.secondary_pane_box.set_visible(split);
         imp.primary_pane_nav_box.set_visible(split && !linked);
         imp.secondary_pane_nav_box.set_visible(split && !linked);
+        self.update_reader_paned_orientation(self.current_window_width());
 
         if compact {
             imp.header_bible_button.set_visible(false);
@@ -7512,6 +7537,7 @@ mod tests {
             assert!(imp.split_reader_toggle.property::<bool>("visible"));
             assert!(!imp.compact_pill_button.property::<bool>("visible"));
             assert!(!imp.reader_dock.property::<bool>("visible"));
+            assert!(!imp.toast_overlay.has_css_class("spatha-compact-toast"));
             assert_eq!(
                 imp.header_font_box.next_sibling().as_ref(),
                 Some(imp.search_button.upcast_ref::<gtk::Widget>()),
@@ -8673,6 +8699,7 @@ mod tests {
             assert!(imp.commentary_toggle.property::<bool>("visible"));
             assert!(!imp.compact_pill_button.property::<bool>("visible"));
             assert!(!imp.reader_dock.property::<bool>("visible"));
+            assert!(!imp.toast_overlay.has_css_class("spatha-compact-toast"));
             assert!(!imp
                 .reader_view
                 .borrow()
@@ -8690,6 +8717,7 @@ mod tests {
             assert!(!imp.commentary_toggle.property::<bool>("visible"));
             assert!(imp.compact_pill_button.property::<bool>("visible"));
             assert!(imp.reader_dock.property::<bool>("visible"));
+            assert!(imp.toast_overlay.has_css_class("spatha-compact-toast"));
             assert!(imp
                 .dock_search_button
                 .is_ancestor(imp.reader_dock.upcast_ref::<gtk::Widget>()));
@@ -8779,6 +8807,7 @@ mod tests {
             // Transitioning back to wide mode while in split view restores wide split chrome cleanly
             win.set_responsive_layout_state(false, false);
             assert!(!imp.reader_dock.property::<bool>("visible"));
+            assert!(!imp.toast_overlay.has_css_class("spatha-compact-toast"));
             assert!(!imp.compact_pill_button.property::<bool>("visible"));
             assert!(!imp.dock_link_toggle.property::<bool>("visible"));
             assert!(imp.link_panes_toggle.property::<bool>("visible"));
@@ -8797,6 +8826,145 @@ mod tests {
             win.set_split_view_enabled(false);
             assert!(imp.header_bible_button.property::<bool>("visible"));
             assert!(imp.header_nav_box.property::<bool>("visible"));
+        });
+    }
+
+    #[test]
+    fn test_compact_toast_clears_floating_dock() {
+        crate::ui::run_gtk_test(|| {
+            if let Some(display) = gdk::Display::default() {
+                let provider = gtk::CssProvider::new();
+                provider.load_from_resource("/io/github/noremacam/Spatha/style.css");
+                gtk::style_context_add_provider_for_display(
+                    &display,
+                    &provider,
+                    gtk::STYLE_PROVIDER_PRIORITY_APPLICATION,
+                );
+            }
+
+            let win: SpathaWindow = glib::Object::builder().build();
+            let imp = win.imp();
+            let temp_db = std::env::temp_dir().join(format!(
+                "spatha_toast_dock_test_{}.db",
+                glib::random_int()
+            ));
+            *imp.user_data.borrow_mut() = UserDataManager::new_with_path(temp_db.clone());
+            if let Some(ref panel) = *imp.study_panel.borrow() {
+                panel.set_user_data(imp.user_data.clone());
+            }
+            win.set_default_size(500, 480);
+            win.set_split_view_enabled(false);
+            imp.split_view.set_show_sidebar(false);
+            imp.commentary_split_view.set_show_sidebar(false);
+            win.set_responsive_layout_state(true, false);
+            win.present();
+            win.show_toast("Copied John 2:1 (KJV) to clipboard");
+
+            let ctx = glib::MainContext::default();
+            let start = std::time::Instant::now();
+            while start.elapsed() < std::time::Duration::from_millis(450) {
+                while ctx.pending() {
+                    ctx.iteration(false);
+                }
+                std::thread::sleep(std::time::Duration::from_millis(10));
+            }
+
+            let toast_ov = imp.toast_overlay.get();
+            let mut toast_widget: Option<gtk::Widget> = None;
+            let mut child = toast_ov.first_child();
+            while let Some(w) = child {
+                if w.css_name() == "toast" {
+                    toast_widget = Some(w);
+                    break;
+                }
+                child = w.next_sibling();
+            }
+            let toast_widget = toast_widget.expect("expected AdwToastWidget child");
+            let toast_bounds = toast_widget
+                .compute_bounds(toast_ov.upcast_ref::<gtk::Widget>())
+                .expect("toast bounds");
+            let dock_bounds = imp
+                .reader_dock
+                .compute_bounds(toast_ov.upcast_ref::<gtk::Widget>())
+                .expect("dock bounds");
+
+            let toast_bottom = toast_bounds.y() + toast_bounds.height();
+            let dock_top = dock_bounds.y();
+            assert!(
+                toast_bottom < dock_top,
+                "toast bottom ({toast_bottom}) should sit above reader_dock top ({dock_top})"
+            );
+
+            let dock_cx = dock_bounds.x() + dock_bounds.width() / 2.0;
+            let dock_cy = dock_bounds.y() + dock_bounds.height() / 2.0;
+            let picked = toast_ov
+                .pick(dock_cx.into(), dock_cy.into(), gtk::PickFlags::DEFAULT)
+                .expect("expected widget at dock center");
+            assert!(
+                picked == *imp.reader_dock || picked.is_ancestor(imp.reader_dock.upcast_ref::<gtk::Widget>()),
+                "dock center should not be blocked by toast (picked {:?})",
+                picked.css_name()
+            );
+            win.close();
+            let _ = std::fs::remove_file(temp_db);
+        });
+    }
+
+    #[test]
+    fn test_unlinked_split_stacks_before_pane_bars_clip() {
+        crate::ui::run_gtk_test(|| {
+            if let Some(display) = gdk::Display::default() {
+                let provider = gtk::CssProvider::new();
+                provider.load_from_resource("/io/github/noremacam/Spatha/style.css");
+                gtk::style_context_add_provider_for_display(
+                    &display,
+                    &provider,
+                    gtk::STYLE_PROVIDER_PRIORITY_APPLICATION,
+                );
+            }
+
+            let win: SpathaWindow = glib::Object::builder().build();
+            let imp = win.imp();
+            let temp_db = std::env::temp_dir().join(format!(
+                "spatha_split_stack_test_{}.db",
+                glib::random_int()
+            ));
+            *imp.user_data.borrow_mut() = UserDataManager::new_with_path(temp_db.clone());
+            if let Some(ref panel) = *imp.study_panel.borrow() {
+                panel.set_user_data(imp.user_data.clone());
+            }
+            imp.split_view.set_show_sidebar(false);
+            imp.commentary_split_view.set_show_sidebar(false);
+            win.set_split_view_enabled(true);
+            win.set_split_view_linked(false);
+            set_passage_button_label(&imp.primary_passage_button, "1 Thessalonians 5:16");
+            set_passage_button_label(&imp.secondary_passage_button, "1 Thessalonians 5:16");
+
+            let needed_unlinked = win.required_horizontal_split_width();
+            assert!(
+                needed_unlinked > 720,
+                "unlinked split pane bars should require > 720px, got {needed_unlinked}"
+            );
+
+            // Narrower than the pane bars need (yet still > 720sp): stacks vertically so nothing clips
+            win.clamp_sidebar_for_allocated_width(needed_unlinked - 1);
+            assert_eq!(imp.reader_paned.orientation(), gtk::Orientation::Vertical);
+
+            // Wide enough for both pane bars side-by-side: stays horizontal
+            win.clamp_sidebar_for_allocated_width(needed_unlinked);
+            assert_eq!(imp.reader_paned.orientation(), gtk::Orientation::Horizontal);
+
+            // Linked split has much narrower pane bars, so it stays side-by-side at 760px
+            win.set_split_view_linked(true);
+            win.clamp_sidebar_for_allocated_width(760);
+            assert_eq!(imp.reader_paned.orientation(), gtk::Orientation::Horizontal);
+
+            // Compact mode always stacks vertically regardless of width
+            win.set_responsive_layout_state(true, false);
+            assert_eq!(imp.reader_paned.orientation(), gtk::Orientation::Vertical);
+
+            win.close();
+            let _ = std::fs::remove_file(temp_db);
         });
     }
 
