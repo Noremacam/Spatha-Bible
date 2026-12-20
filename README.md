@@ -13,7 +13,7 @@
 ## Screenshots
 
 <p align="center">
-  <img src="data/screenshots/main-view.png" alt="Main reading view in Dark mode with study notes, multi-color verse bookmarks, red-letter text, and commentary sidebar" />
+  <img src="data/screenshots/main-view-modern.png" alt="Main reading view in Dark mode with study notes, multi-color verse bookmarks, red-letter text, and commentary sidebar" />
 </p>
 
 | | |
