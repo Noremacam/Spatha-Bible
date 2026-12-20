@@ -327,6 +327,7 @@ mod imp {
         pub font_scale: RefCell<f64>,
         pub current_font_family: RefCell<String>,
         pub red_letter_enabled: Cell<bool>,
+        pub floating_dock_active: Cell<bool>,
         pub use_desktop_accent: Cell<bool>,
         pub accent_choice: Cell<crate::ui::accent::AccentChoice>,
         pub template_loaded: RefCell<bool>,
@@ -362,6 +363,7 @@ mod imp {
                 font_scale: RefCell::new(1.0),
                 current_font_family: RefCell::new("system".to_string()),
                 red_letter_enabled: Cell::new(true),
+                floating_dock_active: Cell::new(false),
                 use_desktop_accent: Cell::new(true),
                 accent_choice: Cell::new(crate::ui::accent::AccentChoice::System),
                 template_loaded: RefCell::new(false),
@@ -501,6 +503,7 @@ impl SpathaReaderView {
                 let family = view_clone.imp().current_font_family.borrow().clone();
                 view_clone.set_font_family(&family);
                 view_clone.set_red_letter_enabled(view_clone.imp().red_letter_enabled.get());
+                view_clone.set_floating_dock_active(view_clone.imp().floating_dock_active.get());
                 view_clone.apply_current_theme();
                 view_clone.apply_current_accent();
                 view_clone.flush_pending_passage();
@@ -817,6 +820,22 @@ impl SpathaReaderView {
     #[cfg(test)]
     pub fn red_letter_enabled(&self) -> bool {
         self.imp().red_letter_enabled.get()
+    }
+
+    pub fn set_floating_dock_active(&self, active: bool) {
+        self.imp().floating_dock_active.set(active);
+        let script = format!(
+            "if (typeof setFloatingDockActive === 'function') {{ setFloatingDockActive({}); }}",
+            active
+        );
+        self.imp()
+            .web_view
+            .evaluate_javascript(&script, None, None, gio::Cancellable::NONE, |_| {});
+    }
+
+    #[cfg(test)]
+    pub fn floating_dock_active(&self) -> bool {
+        self.imp().floating_dock_active.get()
     }
 
     pub fn set_use_desktop_accent(&self, enabled: bool) {

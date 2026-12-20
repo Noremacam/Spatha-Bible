@@ -1320,5 +1320,200 @@ button.toggle.accent-swatch-btn.accent-swatch-slate:hover:not(:checked) {
   border-color: rgba(111, 131, 150, 0.45);
 }
 
+/* Focus-First Unified Header Pill */
+menubutton.spatha-unified-pill,
+headerbar menubutton.spatha-unified-pill {
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+menubutton.spatha-unified-pill > button,
+headerbar menubutton.spatha-unified-pill > button {
+  border-radius: 9999px;
+  min-height: 28px;
+  padding: 0 9px 0 11px;
+  background-color: alpha(@theme_fg_color, 0.06);
+  border: 1px solid alpha(@theme_fg_color, 0.10);
+  box-shadow: none;
+  background-image: none;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+menubutton.spatha-unified-pill > button:hover,
+menubutton.spatha-unified-pill > button:checked,
+headerbar menubutton.spatha-unified-pill > button:hover,
+headerbar menubutton.spatha-unified-pill > button:checked {
+  background-color: alpha(@theme_fg_color, 0.11);
+  border-color: alpha(@theme_fg_color, 0.16);
+}
+
+.amoled-mode menubutton.spatha-unified-pill > button,
+.amoled-mode headerbar menubutton.spatha-unified-pill > button {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.amoled-mode menubutton.spatha-unified-pill > button:hover,
+.amoled-mode menubutton.spatha-unified-pill > button:checked {
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.spatha-pill-dot {
+  opacity: 0.45;
+  font-weight: 400;
+}
+
+.spatha-pill-trans {
+  font-size: 0.86em;
+  font-weight: 600;
+  color: @accent_color;
+  opacity: 0.92;
+}
+
+/* Focus-First Floating Reader Dock */
+.spatha-reader-dock {
+  border-radius: 9999px;
+  padding: 4px 6px;
+  background-color: alpha(@popover_bg_color, 0.92);
+  border: 1px solid alpha(@theme_fg_color, 0.14);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24);
+  transition: opacity 160ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+.spatha-reader-dock:backdrop {
+  opacity: 0.78;
+}
+
+.amoled-mode .spatha-reader-dock {
+  background-color: rgba(24, 24, 28, 0.94);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+}
+
+.spatha-reader-dock button.spatha-dock-btn,
+.spatha-reader-dock menubutton.spatha-dock-btn > button {
+  min-width: 30px;
+  min-height: 30px;
+  padding: 0 6px;
+  border-radius: 9999px;
+  border: none;
+  box-shadow: none;
+  background-image: none;
+  background-color: transparent;
+  transition: background-color 130ms ease, opacity 130ms ease;
+}
+
+.spatha-reader-dock menubutton.spatha-dock-btn {
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  min-height: 0;
+}
+
+.spatha-reader-dock button.spatha-dock-btn:hover,
+.spatha-reader-dock menubutton.spatha-dock-btn > button:hover,
+.spatha-reader-dock menubutton.spatha-dock-btn > button:checked {
+  background-color: alpha(@theme_fg_color, 0.11);
+}
+
+.spatha-reader-dock button.spatha-dock-btn:checked {
+  background-color: alpha(@accent_bg_color, 0.22);
+  color: @accent_color;
+}
+
+.spatha-reader-dock button.spatha-dock-btn:active,
+.spatha-reader-dock menubutton.spatha-dock-btn > button:active {
+  background-color: alpha(@theme_fg_color, 0.18);
+}
+
+.amoled-mode .spatha-reader-dock button.spatha-dock-btn:hover,
+.amoled-mode .spatha-reader-dock menubutton.spatha-dock-btn > button:hover,
+.amoled-mode .spatha-reader-dock menubutton.spatha-dock-btn > button:checked {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.spatha-dock-sep {
+  min-width: 1px;
+  min-height: 16px;
+  background-color: alpha(@theme_fg_color, 0.14);
+  margin: 0 2px;
+}
+
+/* Unified Pill Translation Chip Strip */
+.spatha-translation-scrolled scrollbar.horizontal {
+  min-height: 0;
+  margin: 0;
+  padding: 2px 0 0;
+  border: none;
+  background-color: transparent;
+}
+
+.spatha-translation-scrolled scrollbar.horizontal trough {
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+}
+
+.spatha-translation-scrolled scrollbar.horizontal slider {
+  min-height: 4px;
+  min-width: 24px;
+  margin: 2px 0;
+  padding: 0;
+  border: none;
+  border-radius: 9999px;
+}
+
+.spatha-translation-strip {
+  padding: 2px 0 4px;
+}
+
+.spatha-translation-fade-start {
+  background-image: linear-gradient(to left, alpha(@popover_bg_color, 0), @popover_bg_color);
+}
+
+.spatha-translation-fade-end {
+  background-image: linear-gradient(to right, alpha(@popover_bg_color, 0), @popover_bg_color);
+}
+
+button.spatha-translation-chip {
+  min-height: 24px;
+  padding: 1px 10px;
+  border-radius: 9999px;
+  font-size: 0.85em;
+  font-weight: 600;
+  border: 1px solid alpha(@theme_fg_color, 0.12);
+  background-color: alpha(@theme_fg_color, 0.06);
+  background-image: none;
+  box-shadow: none;
+}
+
+button.spatha-translation-chip:hover {
+  background-color: alpha(@theme_fg_color, 0.11);
+}
+
+button.spatha-translation-chip.active {
+  background-color: @accent_bg_color;
+  border-color: @accent_bg_color;
+  color: @accent_fg_color;
+}
+
+button.spatha-translation-dl-btn {
+  min-width: 26px;
+  min-height: 24px;
+  padding: 0 4px;
+  border-radius: 9999px;
+}
+
+.spatha-menu-history-row button {
+  min-height: 28px;
+  border-radius: 7px;
+  font-size: 0.9em;
+}
+
+
 
 

@@ -145,6 +145,18 @@ mod imp {
         #[template_child]
         pub search_entry: TemplateChild<gtk::SearchEntry>,
         #[template_child]
+        pub translation_strip_container: TemplateChild<gtk::Box>,
+        #[template_child]
+        pub translation_strip_scrolled: TemplateChild<gtk::ScrolledWindow>,
+        #[template_child]
+        pub translation_strip_fade_start: TemplateChild<gtk::Box>,
+        #[template_child]
+        pub translation_strip_fade_end: TemplateChild<gtk::Box>,
+        #[template_child]
+        pub translation_chips_box: TemplateChild<gtk::Box>,
+        #[template_child]
+        pub download_translations_btn: TemplateChild<gtk::Button>,
+        #[template_child]
         pub nav_stack: TemplateChild<gtk::Stack>,
         #[template_child]
         pub books_page_bin: TemplateChild<SpathaBooksPageBin>,
@@ -204,9 +216,15 @@ mod imp {
         fn signals() -> &'static [glib::subclass::Signal] {
             use once_cell::sync::Lazy;
             static SIGNALS: Lazy<Vec<glib::subclass::Signal>> = Lazy::new(|| {
-                vec![glib::subclass::Signal::builder("passage-selected")
-                    .param_types([String::static_type(), u32::static_type(), u32::static_type()])
-                    .build()]
+                vec![
+                    glib::subclass::Signal::builder("passage-selected")
+                        .param_types([String::static_type(), u32::static_type(), u32::static_type()])
+                        .build(),
+                    glib::subclass::Signal::builder("translation-selected")
+                        .param_types([String::static_type()])
+                        .build(),
+                    glib::subclass::Signal::builder("download-translations-requested").build(),
+                ]
             });
             SIGNALS.as_ref()
         }
@@ -279,6 +297,121 @@ impl SpathaPassagePicker {
             Self::filter_flowbox(&apo_fb, &query);
             Self::filter_flowbox(&nt_fb, &query);
         });
+
+        let picker_dl = self.clone();
+        imp.download_translations_btn.connect_clicked(move |_| {
+            picker_dl.emit_by_name::<()>("download-translations-requested", &[]);
+            picker_dl.popdown();
+        });
+
+        let hadj = imp.translation_strip_scrolled.hadjustment();
+        let picker_val = self.clone();
+        hadj.connect_value_changed(move |_| {
+            picker_val.sync_translation_strip_fade();
+        });
+        let picker_chg = self.clone();
+        hadj.connect_changed(move |_| {
+            picker_chg.sync_translation_strip_fade();
+        });
+    }
+
+    fn sync_translation_strip_fade(&self) {
+        let imp = self.imp();
+        let hadj = imp.translation_strip_scrolled.hadjustment();
+        let has_more_left = hadj.page_size() > 0.0 && hadj.value() > 1.0;
+        let has_more_right = hadj.page_size() > 0.0
+            && (hadj.value() + hadj.page_size() < hadj.upper() - 1.0);
+        imp.translation_strip_fade_start.set_visible(has_more_left);
+        imp.translation_strip_fade_end.set_visible(has_more_right);
+    }
+
+    pub fn set_translation_strip_visible(&self, visible: bool) {
+        self.imp().translation_strip_container.set_visible(visible);
+    }
+
+    pub fn set_translations(&self, bibles: &[crate::backend::ModuleInfo], active: &str) {
+        let imp = self.imp();
+        while let Some(child) = imp.translation_chips_box.first_child() {
+            imp.translation_chips_box.remove(&child);
+        }
+
+        for bible in bibles {
+            let is_active = bible.name == active;
+            let btn = gtk::Button::builder()
+                .tooltip_text(format!("{} — {}", bible.name, bible.description))
+                .valign(gtk::Align::Center)
+                .build();
+            btn.add_css_class("spatha-translation-chip");
+            if is_active {
+                btn.add_css_class("active");
+            }
+
+            if bible.is_locked {
+                let row = gtk::Box::builder()
+                    .orientation(gtk::Orientation::Horizontal)
+                    .spacing(4)
+                    .valign(gtk::Align::Center)
+                    .build();
+                let lbl = gtk::Label::new(Some(&bible.name));
+                let lock = gtk::Image::from_icon_name("changes-prevent-symbolic");
+                lock.set_pixel_size(12);
+                lock.add_css_class("module-lock-icon");
+                lock.add_css_class("locked");
+                row.append(&lbl);
+                row.append(&lock);
+                btn.set_child(Some(&row));
+            } else {
+                btn.set_label(&bible.name);
+            }
+
+            let picker_clone = self.clone();
+            let name = bible.name.clone();
+            btn.connect_clicked(move |_| {
+                picker_clone.emit_by_name::<()>("translation-selected", &[&name]);
+                picker_clone.popdown();
+            });
+
+            imp.translation_chips_box.append(&btn);
+        }
+
+        self.sync_translation_strip_height();
+        self.sync_translation_strip_fade();
+    }
+
+    fn sync_translation_strip_height(&self) {
+        let imp = self.imp();
+        // GTK4 ignores min-content-height and the non-overlay horizontal scrollbar height
+        // when measuring a GtkScrolledWindow with vscrollbar-policy="never".
+        // Reserve explicit space for the chips plus the scrollbar below them.
+        let (_, chips_nat_h, _, _) =
+            imp.translation_chips_box.measure(gtk::Orientation::Vertical, -1);
+        let scrollbar_h = imp
+            .translation_strip_scrolled
+            .hscrollbar()
+            .measure(gtk::Orientation::Vertical, -1)
+            .1;
+        let scrollbar_lane = scrollbar_h.max(20);
+        if chips_nat_h > 0 {
+            imp.translation_strip_scrolled
+                .set_height_request(chips_nat_h + scrollbar_lane);
+        }
+    }
+
+    pub fn set_compact_width(&self, width: Option<i32>) {
+        let imp = self.imp();
+        let target_w = width.unwrap_or(524);
+        self.set_width_request(target_w);
+        let cols = match width {
+            None => 8,
+            Some(w) if w >= 524 => 8,
+            Some(w) if w >= 440 => 6,
+            Some(_) => 5,
+        };
+        for fb in [&imp.ot_flowbox, &imp.apocrypha_flowbox, &imp.nt_flowbox] {
+            fb.set_min_children_per_line(cols);
+            fb.set_max_children_per_line(cols);
+        }
+        imp.books_page_bin.reset_cached_height();
     }
 
     pub fn set_translation(&self, translation: &str) {
@@ -489,6 +622,29 @@ impl SpathaPassagePicker {
             let chapter = values[2].get::<u32>().unwrap();
             let verse = values[3].get::<u32>().unwrap();
             f(&obj, &book, chapter, verse);
+            None
+        })
+    }
+
+    pub fn connect_translation_selected<F: Fn(&Self, &str) + 'static>(
+        &self,
+        f: F,
+    ) -> glib::SignalHandlerId {
+        self.connect_local("translation-selected", false, move |values| {
+            let obj = values[0].get::<Self>().unwrap();
+            let name = values[1].get::<String>().unwrap();
+            f(&obj, &name);
+            None
+        })
+    }
+
+    pub fn connect_download_translations_requested<F: Fn(&Self) + 'static>(
+        &self,
+        f: F,
+    ) -> glib::SignalHandlerId {
+        self.connect_local("download-translations-requested", false, move |values| {
+            let obj = values[0].get::<Self>().unwrap();
+            f(&obj);
             None
         })
     }
@@ -775,6 +931,118 @@ mod tests {
                 restored_sw_nat_h,
                 restored_bb_nat_h
             );
+        });
+    }
+
+    #[test]
+    fn test_passage_picker_translation_strip_and_compact_width() {
+        crate::ui::run_gtk_test(|| {
+            use std::rc::Rc;
+
+            let picker = SpathaPassagePicker::new();
+            let imp = picker.imp();
+
+            assert!(!imp.translation_strip_container.property::<bool>("visible"));
+            picker.set_translation_strip_visible(true);
+            assert!(imp.translation_strip_container.property::<bool>("visible"));
+
+            let bibles = vec![
+                crate::backend::module::ModuleInfo::new(
+                    "KJV",
+                    "King James Version",
+                    crate::backend::module::ModuleType::Bible,
+                    "en",
+                ),
+                crate::backend::module::ModuleInfo::new(
+                    "WEB",
+                    "World English Bible",
+                    crate::backend::module::ModuleType::Bible,
+                    "en",
+                ),
+            ];
+            picker.set_translations(&bibles, "KJV");
+
+            let selected: Rc<RefCell<Option<String>>> = Rc::new(RefCell::new(None));
+            let selected_cb = selected.clone();
+            picker.connect_translation_selected(move |_, name| {
+                *selected_cb.borrow_mut() = Some(name.to_string());
+            });
+
+            let mut clicked = false;
+            let mut chip = imp.translation_chips_box.first_child();
+            while let Some(w) = chip {
+                if let Ok(btn) = w.clone().downcast::<gtk::Button>() {
+                    if btn.label().as_deref() == Some("KJV") {
+                        assert!(btn.has_css_class("active"));
+                    } else if btn.label().as_deref() == Some("WEB") {
+                        assert!(!btn.has_css_class("active"));
+                        btn.emit_clicked();
+                        clicked = true;
+                    }
+                }
+                chip = w.next_sibling();
+            }
+            assert!(clicked, "expected WEB chip button");
+            assert_eq!(selected.borrow().as_deref(), Some("WEB"));
+
+            // Compact width adapts width_request and FlowBox columns cleanly
+            picker.set_compact_width(Some(336));
+            assert_eq!(picker.width_request(), 336);
+            assert_eq!(imp.ot_flowbox.max_children_per_line(), 5);
+            assert_eq!(imp.nt_flowbox.min_children_per_line(), 5);
+
+            picker.set_compact_width(Some(460));
+            assert_eq!(picker.width_request(), 460);
+            assert_eq!(imp.ot_flowbox.max_children_per_line(), 6);
+
+            picker.set_compact_width(None);
+            assert_eq!(picker.width_request(), 524);
+            assert_eq!(imp.ot_flowbox.max_children_per_line(), 8);
+
+            // With several translations at minimum width, the scrolled window must reserve
+            // enough vertical height for both the chips and the non-overlay horizontal scrollbar.
+            let many_bibles = vec![
+                ("KJV", "King James Version"),
+                ("KJVA", "King James Version with Apocrypha"),
+                ("NASB", "New American Standard Bible"),
+                ("NASB1995", "New American Standard Bible 1995"),
+                ("NETtext", "NET Bible"),
+                ("ESV", "English Standard Version"),
+            ]
+            .into_iter()
+            .map(|(n, d)| {
+                crate::backend::module::ModuleInfo::new(
+                    n,
+                    d,
+                    crate::backend::module::ModuleType::Bible,
+                    "en",
+                )
+            })
+            .collect::<Vec<_>>();
+            picker.set_translations(&many_bibles, "KJV");
+            picker.set_compact_width(Some(336));
+            let (_, chips_nat_h, _, _) =
+                imp.translation_chips_box.measure(gtk::Orientation::Vertical, -1);
+            let sw = imp.translation_strip_scrolled.clone();
+            let (sw_min_h, sw_nat_h, _, _) = sw.measure(gtk::Orientation::Vertical, 260);
+            assert!(
+                sw_min_h >= chips_nat_h + 14 && sw_nat_h >= chips_nat_h + 14,
+                "scrolled window (min={sw_min_h}, nat={sw_nat_h}) must fit chips ({chips_nat_h}) + scrollbar"
+            );
+
+            // Edge fade indicators follow horizontal overflow state and do not block clicks
+            assert!(!imp.translation_strip_fade_start.can_target());
+            assert!(!imp.translation_strip_fade_end.can_target());
+            let hadj = sw.hadjustment();
+            hadj.configure(0.0, 0.0, 500.0, 10.0, 100.0, 260.0);
+            assert!(!imp.translation_strip_fade_start.property::<bool>("visible"));
+            assert!(imp.translation_strip_fade_end.property::<bool>("visible"));
+            hadj.set_value(120.0);
+            assert!(imp.translation_strip_fade_start.property::<bool>("visible"));
+            assert!(imp.translation_strip_fade_end.property::<bool>("visible"));
+            hadj.set_value(240.0);
+            assert!(imp.translation_strip_fade_start.property::<bool>("visible"));
+            assert!(!imp.translation_strip_fade_end.property::<bool>("visible"));
         });
     }
 }

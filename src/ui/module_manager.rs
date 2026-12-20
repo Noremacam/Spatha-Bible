@@ -26,15 +26,27 @@ mod imp {
     #[template(resource = "/io/github/noremacam/Spatha/ui/module_manager.ui")]
     pub struct SpathaModuleManager {
         #[template_child]
+        pub toast_overlay: TemplateChild<adw::ToastOverlay>,
+        #[template_child]
+        pub nav_view: TemplateChild<adw::NavigationView>,
+        #[template_child]
+        pub hub_page: TemplateChild<adw::NavigationPage>,
+        #[template_child]
+        pub detail_page: TemplateChild<adw::NavigationPage>,
+        #[template_child]
+        pub hub_installed_row: TemplateChild<adw::ActionRow>,
+        #[template_child]
+        pub hub_download_row: TemplateChild<adw::ActionRow>,
+        #[template_child]
+        pub hub_sources_row: TemplateChild<adw::ActionRow>,
+        #[template_child]
+        pub hub_preferences_row: TemplateChild<adw::ActionRow>,
+        #[template_child]
         pub header_bar: TemplateChild<adw::HeaderBar>,
         #[template_child]
         pub header_view_switcher: TemplateChild<adw::ViewSwitcher>,
         #[template_child]
-        pub bottom_view_switcher_bar: TemplateChild<adw::ViewSwitcherBar>,
-        #[template_child]
         pub mod_stack: TemplateChild<adw::ViewStack>,
-        #[template_child]
-        pub toast_overlay: TemplateChild<adw::ToastOverlay>,
         #[template_child]
         pub install_local_row: TemplateChild<adw::ActionRow>,
         #[template_child]
@@ -47,6 +59,8 @@ mod imp {
         pub installed_commentaries_list: TemplateChild<gtk::ListBox>,
         #[template_child]
         pub catalog_stack: TemplateChild<gtk::Stack>,
+        #[template_child]
+        pub network_btns_box: TemplateChild<gtk::Box>,
         #[template_child]
         pub network_allow_btn: TemplateChild<gtk::Button>,
         #[template_child]
@@ -90,22 +104,31 @@ mod imp {
         pub network_settings_handler: RefCell<Option<glib::SignalHandlerId>>,
         pub catalog_cache_path: RefCell<std::path::PathBuf>,
         pub last_network_approved: Cell<bool>,
+        pub is_narrow: Cell<bool>,
+        pub show_hub_on_first_narrow: Cell<bool>,
     }
 
     impl Default for SpathaModuleManager {
         fn default() -> Self {
             Self {
+                toast_overlay: Default::default(),
+                nav_view: Default::default(),
+                hub_page: Default::default(),
+                detail_page: Default::default(),
+                hub_installed_row: Default::default(),
+                hub_download_row: Default::default(),
+                hub_sources_row: Default::default(),
+                hub_preferences_row: Default::default(),
                 header_bar: Default::default(),
                 header_view_switcher: Default::default(),
-                bottom_view_switcher_bar: Default::default(),
                 mod_stack: Default::default(),
-                toast_overlay: Default::default(),
                 install_local_row: Default::default(),
                 install_local_spinner: Default::default(),
                 install_local_chevron: Default::default(),
                 installed_bibles_list: Default::default(),
                 installed_commentaries_list: Default::default(),
                 catalog_stack: Default::default(),
+                network_btns_box: Default::default(),
                 network_allow_btn: Default::default(),
                 network_decline_btn: Default::default(),
                 download_bibles_btn: Default::default(),
@@ -136,6 +159,8 @@ mod imp {
                 network_settings_handler: Default::default(),
                 catalog_cache_path: RefCell::new(repository::catalog_cache_path()),
                 last_network_approved: Cell::new(false),
+                is_narrow: Cell::new(false),
+                show_hub_on_first_narrow: Cell::new(true),
             }
         }
     }
@@ -166,6 +191,9 @@ mod imp {
                     glib::subclass::Signal::builder("module-uninstalled")
                         .param_types([String::static_type()])
                         .build(),
+                    glib::subclass::Signal::builder("narrow-changed")
+                        .param_types([bool::static_type()])
+                        .build(),
                 ]
             });
             SIGNALS.as_ref()
@@ -176,6 +204,7 @@ mod imp {
             self.obj().add_css_class("module-manager-dialog");
             crate::ui::add_close_shortcut(&*self.obj());
             crate::i18n::localize_widget_tree(&*self.obj());
+            self.obj().setup_navigation_hub();
             self.obj().setup_responsive_breakpoint();
             self.obj().setup_catalog_state();
             self.obj().setup_search();
@@ -212,6 +241,31 @@ impl SpathaModuleManager {
         self.imp().preferences_page.clone()
     }
 
+    pub fn is_narrow(&self) -> bool {
+        self.imp().is_narrow.get()
+    }
+
+    pub fn is_showing_hub(&self) -> bool {
+        self.imp()
+            .nav_view
+            .visible_page()
+            .and_then(|p| p.tag())
+            .as_deref()
+            == Some("hub")
+    }
+
+    pub fn connect_narrow_changed<F: Fn(&Self, bool) + 'static>(
+        &self,
+        f: F,
+    ) -> glib::SignalHandlerId {
+        self.connect_local("narrow-changed", false, move |values| {
+            let obj = values[0].get::<Self>().unwrap();
+            let narrow = values[1].get::<bool>().unwrap();
+            f(&obj, narrow);
+            None
+        })
+    }
+
     pub fn visible_tab_name(&self) -> Option<String> {
         self.imp()
             .mod_stack
@@ -245,6 +299,7 @@ impl SpathaModuleManager {
     }
 
     pub fn show_tab(&self, tab_name: &str) {
+        self.imp().show_hub_on_first_narrow.set(false);
         match tab_name {
             "commentaries_catalog" => {
                 self.set_download_category(ModuleType::Commentary);
@@ -263,6 +318,9 @@ impl SpathaModuleManager {
             other => {
                 self.imp().mod_stack.set_visible_child_name(other);
             }
+        }
+        if self.imp().is_narrow.get() && self.is_showing_hub() {
+            self.imp().nav_view.push(&self.imp().detail_page.get());
         }
     }
 
@@ -290,6 +348,94 @@ impl SpathaModuleManager {
         })
     }
 
+    fn setup_navigation_hub(&self) {
+        let imp = self.imp();
+        // Default root is detail_page (wide mode shows no back button).
+        imp.nav_view.replace(&[imp.detail_page.get()]);
+
+        let wire_row = |row: &adw::ActionRow, tab: &'static str| {
+            let dialog_weak = self.downgrade();
+            row.connect_activated(move |_| {
+                if let Some(dlg) = dialog_weak.upgrade() {
+                    dlg.show_tab(tab);
+                }
+            });
+        };
+
+        wire_row(&imp.hub_installed_row, "installed");
+        wire_row(&imp.hub_download_row, "catalog");
+        wire_row(&imp.hub_sources_row, "sources");
+        wire_row(&imp.hub_preferences_row, "preferences");
+    }
+
+    fn update_hub_subtitles(&self) {
+        let imp = self.imp();
+
+        if let Some(mgr_rc) = imp.sword_mgr.borrow().as_ref() {
+            let mgr = mgr_rc.borrow();
+            let bible_count = mgr.list_modules(Some(ModuleType::Bible)).len();
+            let com_count = mgr.list_modules(Some(ModuleType::Commentary)).len();
+            let bibles_label = if bible_count == 1 {
+                crate::i18n::tr("1 Bible")
+            } else {
+                crate::i18n::tr_fmt("{} Bibles", &[&bible_count.to_string()])
+            };
+            let installed_sub = if com_count == 0 {
+                bibles_label
+            } else if com_count == 1 {
+                format!("{bibles_label} · {}", crate::i18n::tr("1 Commentary"))
+            } else {
+                format!(
+                    "{bibles_label} · {}",
+                    crate::i18n::tr_fmt("{} Commentaries", &[&com_count.to_string()])
+                )
+            };
+            imp.hub_installed_row.set_subtitle(&installed_sub);
+        }
+
+        if self.is_network_access_approved() {
+            imp.hub_download_row
+                .set_subtitle(&crate::i18n::tr("Browse online catalog"));
+            let repo_sub = imp
+                .selected_repository
+                .borrow()
+                .clone()
+                .unwrap_or_else(|| crate::i18n::tr("All Repositories"));
+            imp.hub_sources_row.set_subtitle(&repo_sub);
+        } else {
+            imp.hub_download_row
+                .set_subtitle(&crate::i18n::tr("Safety warning required"));
+            imp.hub_sources_row
+                .set_subtitle(&crate::i18n::tr("Locked until approved"));
+        }
+    }
+
+    pub fn apply_narrow_mode(&self, narrow: bool) {
+        let imp = self.imp();
+        let prev = imp.is_narrow.replace(narrow);
+
+        if narrow {
+            self.update_hub_subtitles();
+            if !prev {
+                if imp.show_hub_on_first_narrow.replace(false) {
+                    imp.nav_view.replace(&[imp.hub_page.get()]);
+                } else {
+                    imp.nav_view
+                        .replace(&[imp.hub_page.get(), imp.detail_page.get()]);
+                }
+            }
+        } else {
+            imp.show_hub_on_first_narrow.set(false);
+            if prev {
+                imp.nav_view.replace(&[imp.detail_page.get()]);
+            }
+        }
+
+        if prev != narrow {
+            self.emit_by_name::<()>("narrow-changed", &[&narrow]);
+        }
+    }
+
     fn setup_responsive_breakpoint(&self) {
         let imp = self.imp();
         let narrow_title = adw::WindowTitle::builder()
@@ -298,6 +444,7 @@ impl SpathaModuleManager {
 
         let update_narrow_title = {
             let narrow_title = narrow_title.clone();
+            let detail_page = imp.detail_page.clone();
             move |stack: &adw::ViewStack| {
                 let title = stack
                     .visible_child()
@@ -305,6 +452,7 @@ impl SpathaModuleManager {
                     .map(|t| t.to_string())
                     .unwrap_or_else(|| crate::i18n::tr("Module Manager"));
                 narrow_title.set_title(&title);
+                detail_page.set_title(&title);
             }
         };
         update_narrow_title(&imp.mod_stack);
@@ -320,7 +468,26 @@ impl SpathaModuleManager {
         );
         let breakpoint = adw::Breakpoint::new(condition);
         breakpoint.add_setter(&*imp.header_bar, "title-widget", Some(&narrow_title.to_value()));
-        breakpoint.add_setter(&*imp.bottom_view_switcher_bar, "reveal", Some(&true.to_value()));
+        breakpoint.add_setter(
+            &*imp.network_btns_box,
+            "orientation",
+            Some(&gtk::Orientation::Vertical.to_value()),
+        );
+        breakpoint.add_setter(&*imp.network_btns_box, "spacing", Some(&8i32.to_value()));
+
+        let dialog_weak = self.downgrade();
+        breakpoint.connect_apply(move |_| {
+            if let Some(dlg) = dialog_weak.upgrade() {
+                dlg.apply_narrow_mode(true);
+            }
+        });
+        let dialog_weak = self.downgrade();
+        breakpoint.connect_unapply(move |_| {
+            if let Some(dlg) = dialog_weak.upgrade() {
+                dlg.apply_narrow_mode(false);
+            }
+        });
+
         self.add_breakpoint(breakpoint);
     }
 
@@ -401,6 +568,7 @@ impl SpathaModuleManager {
             imp.catalog_stack.set_visible_child_name("permission");
             imp.sources_stack.set_visible_child_name("permission");
         }
+        self.update_hub_subtitles();
     }
 
     fn setup_catalog_state(&self) {
@@ -693,6 +861,7 @@ impl SpathaModuleManager {
         self.populate_repositories_list();
         self.recompute_language_lists(true);
         self.populate_remote_catalog();
+        self.update_hub_subtitles();
     }
 
     fn recompute_language_lists(&self, preserve_selection: bool) {
@@ -871,6 +1040,7 @@ impl SpathaModuleManager {
                 imp.installed_commentaries_list.append(&row);
             }
         }
+        self.update_hub_subtitles();
     }
 
     fn build_module_row(
@@ -2709,6 +2879,103 @@ mod tests {
             );
 
             let _ = std::fs::remove_dir_all(&temp);
+        });
+    }
+
+    #[test]
+    fn test_narrow_hub_navigation_and_min_widths() {
+        crate::ui::run_gtk_test(|| {
+            let mgr = Rc::new(RefCell::new(SwordManager::new()));
+            let dlg = SpathaModuleManager::new(mgr.clone());
+            let imp = dlg.imp();
+
+            // Wide mode starts on detail_page with no hub underneath.
+            assert!(!dlg.is_narrow());
+            assert!(!dlg.is_showing_hub());
+            assert_eq!(
+                imp.nav_view.visible_page().and_then(|p| p.tag()).as_deref(),
+                Some("detail")
+            );
+            assert!(imp.nav_view.previous_page(&imp.detail_page.get()).is_none());
+
+            // Entering narrow mode without an explicit tab lands on the Hub.
+            dlg.apply_narrow_mode(true);
+            assert!(dlg.is_narrow());
+            assert!(dlg.is_showing_hub());
+            assert_eq!(
+                imp.hub_installed_row.title().as_str(),
+                crate::i18n::tr("Installed").as_str()
+            );
+            assert!(!imp.hub_installed_row.subtitle().unwrap_or_default().is_empty());
+
+            // Activating a Hub row pushes detail_page onto the NavigationView.
+            ActionRowExt::activate(&*imp.hub_preferences_row);
+            assert!(
+                !dlg.is_showing_hub(),
+                "expected detail_page after hub activation; tab={:?}, visible={:?}",
+                dlg.visible_tab_name(),
+                imp.nav_view.visible_page().and_then(|p| p.tag())
+            );
+            assert_eq!(dlg.visible_tab_name().as_deref(), Some("preferences"));
+            assert_eq!(
+                imp.detail_page.title().as_str(),
+                crate::i18n::tr("Preferences").as_str()
+            );
+            assert!(imp.nav_view.previous_page(&imp.detail_page.get()).is_some());
+
+            // Returning to wide mode replaces the stack with detail_page alone (no back button).
+            dlg.apply_narrow_mode(false);
+            assert!(!dlg.is_narrow());
+            assert!(!dlg.is_showing_hub());
+            assert!(imp.nav_view.previous_page(&imp.detail_page.get()).is_none());
+
+            // Opening directly with show_tab("preferences") before entering narrow mode
+            // lands straight on detail_page with hub_page underneath for Back navigation.
+            let direct_dlg = SpathaModuleManager::new(mgr);
+            let direct_imp = direct_dlg.imp();
+            direct_dlg.show_tab("preferences");
+            direct_dlg.apply_narrow_mode(true);
+            assert!(!direct_dlg.is_showing_hub());
+            assert_eq!(direct_dlg.visible_tab_name().as_deref(), Some("preferences"));
+            assert!(direct_imp
+                .nav_view
+                .previous_page(&direct_imp.detail_page.get())
+                .is_some());
+
+            // Minimum horizontal widths for Hub, Download warning, and all tabs must fit 360dp.
+            let (hub_min, _, _, _) = direct_imp.hub_page.measure(gtk::Orientation::Horizontal, -1);
+            assert!(
+                hub_min <= 360,
+                "hub_page min width {hub_min}px exceeds 360dp"
+            );
+            // Simulate breakpoint stacking of network_btns_box
+            direct_imp.network_btns_box.set_orientation(gtk::Orientation::Vertical);
+            for tab in ["installed", "catalog", "sources", "preferences"] {
+                direct_dlg.show_tab(tab);
+                let (w_min, _, _, _) = direct_imp.mod_stack.measure(gtk::Orientation::Horizontal, -1);
+                assert!(
+                    w_min <= 360,
+                    "tab '{tab}' min width {w_min}px exceeds 360dp"
+                );
+            }
+            // Also check unlocked Download / Repositories content pages.
+            direct_imp.catalog_stack.set_visible_child_name("content");
+            direct_imp.sources_stack.set_visible_child_name("content");
+            for tab in ["catalog", "sources"] {
+                direct_dlg.show_tab(tab);
+                let (w_min, _, _, _) = direct_imp.mod_stack.measure(gtk::Orientation::Horizontal, -1);
+                assert!(
+                    w_min <= 360,
+                    "unlocked tab '{tab}' min width {w_min}px exceeds 360dp"
+                );
+            }
+            // Also check detail_page itself with narrow header title-widget swapped in.
+            direct_imp.header_bar.set_title_widget(Some(&adw::WindowTitle::builder().title("Preferences").build()));
+            let (detail_min, _, _, _) = direct_imp.detail_page.measure(gtk::Orientation::Horizontal, -1);
+            assert!(
+                detail_min <= 360,
+                "detail_page min width {detail_min}px exceeds 360dp"
+            );
         });
     }
 }

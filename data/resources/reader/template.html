@@ -117,6 +117,20 @@
       margin: 0 auto;
     }
 
+    body.has-floating-dock .sheet-page {
+      padding-bottom: 5.5rem;
+    }
+
+    @media (max-width: 480px) {
+      .sheet-page {
+        padding: 1.5rem 1.15rem 2.5rem;
+      }
+
+      body.has-floating-dock .sheet-page {
+        padding-bottom: 5.5rem;
+      }
+    }
+
     /* Light Theme */
     body.theme-light {
       background-color: #ffffff;
@@ -713,6 +727,10 @@
       transform: translateX(-50%) translateY(12px) scale(0.94);
     }
 
+    body.has-floating-dock .overscroll-btn.bottom {
+      bottom: 70px;
+    }
+
     .overscroll-btn.peeking {
       opacity: 0.85;
       pointer-events: none;
@@ -1048,6 +1066,10 @@
 
     function setRedLetterEnabled(enabled) {
       document.body.classList.toggle('hide-red-letter', !enabled);
+    }
+
+    function setFloatingDockActive(active) {
+      document.body.classList.toggle('has-floating-dock', !!active);
     }
 
     var anchorVerse = 1;

@@ -6,29 +6,111 @@
     <property name="content-height">600</property>
 
     <property name="child">
-      <object class="AdwToolbarView">
-        <child type="top">
-          <object class="AdwHeaderBar" id="header_bar">
-            <property name="title-widget">
-              <object class="AdwViewSwitcher" id="header_view_switcher">
-                <property name="stack">mod_stack</property>
-                <property name="policy">wide</property>
+      <object class="AdwToastOverlay" id="toast_overlay">
+        <property name="child">
+          <object class="AdwNavigationView" id="nav_view">
+            <!-- Narrow-mode Hub Page (root when width <= 620sp) -->
+            <child>
+              <object class="AdwNavigationPage" id="hub_page">
+                <property name="tag">hub</property>
+                <property name="title" translatable="yes">Module Manager</property>
+                <property name="child">
+                  <object class="AdwToolbarView">
+                    <child type="top">
+                      <object class="AdwHeaderBar">
+                        <property name="title-widget">
+                          <object class="AdwWindowTitle">
+                            <property name="title" translatable="yes">Module Manager</property>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+                    <property name="content">
+                      <object class="AdwPreferencesPage">
+                        <child>
+                          <object class="AdwPreferencesGroup">
+                            <child>
+                              <object class="AdwActionRow" id="hub_installed_row">
+                                <property name="title" translatable="yes">Installed</property>
+                                <property name="icon-name">package-x-generic-symbolic</property>
+                                <property name="activatable">true</property>
+                                <child type="suffix">
+                                  <object class="GtkImage">
+                                    <property name="icon-name">go-next-symbolic</property>
+                                    <property name="valign">center</property>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="AdwActionRow" id="hub_download_row">
+                                <property name="title" translatable="yes">Download</property>
+                                <property name="icon-name">folder-download-symbolic</property>
+                                <property name="activatable">true</property>
+                                <child type="suffix">
+                                  <object class="GtkImage">
+                                    <property name="icon-name">go-next-symbolic</property>
+                                    <property name="valign">center</property>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="AdwActionRow" id="hub_sources_row">
+                                <property name="title" translatable="yes">Repositories</property>
+                                <property name="icon-name">network-server-symbolic</property>
+                                <property name="activatable">true</property>
+                                <child type="suffix">
+                                  <object class="GtkImage">
+                                    <property name="icon-name">go-next-symbolic</property>
+                                    <property name="valign">center</property>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="AdwActionRow" id="hub_preferences_row">
+                                <property name="title" translatable="yes">Preferences</property>
+                                <property name="subtitle" translatable="yes">Startup, appearance, reading, and backup</property>
+                                <property name="icon-name">preferences-system-symbolic</property>
+                                <property name="activatable">true</property>
+                                <child type="suffix">
+                                  <object class="GtkImage">
+                                    <property name="icon-name">go-next-symbolic</property>
+                                    <property name="valign">center</property>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                      </object>
+                    </property>
+                  </object>
+                </property>
               </object>
-            </property>
-          </object>
-        </child>
+            </child>
 
-        <child type="bottom">
-          <object class="AdwViewSwitcherBar" id="bottom_view_switcher_bar">
-            <property name="stack">mod_stack</property>
-            <property name="reveal">false</property>
-          </object>
-        </child>
+            <!-- Detail Page (sole root when wide; pushed over Hub when narrow) -->
+            <child>
+              <object class="AdwNavigationPage" id="detail_page">
+                <property name="tag">detail</property>
+                <property name="title" translatable="yes">Module Manager</property>
+                <property name="child">
+                  <object class="AdwToolbarView">
+                    <child type="top">
+                      <object class="AdwHeaderBar" id="header_bar">
+                        <property name="title-widget">
+                          <object class="AdwViewSwitcher" id="header_view_switcher">
+                            <property name="stack">mod_stack</property>
+                            <property name="policy">wide</property>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
 
-        <property name="content">
-          <object class="AdwToastOverlay" id="toast_overlay">
-            <property name="child">
-              <object class="AdwViewStack" id="mod_stack">
+                    <property name="content">
+                      <object class="AdwViewStack" id="mod_stack">
             <!-- Installed Tab -->
             <child>
               <object class="AdwViewStackPage">
@@ -146,7 +228,7 @@
                                   </object>
                                 </child>
                                 <child>
-                                  <object class="GtkBox">
+                                  <object class="GtkBox" id="network_btns_box">
                                     <property name="orientation">horizontal</property>
                                     <property name="spacing">12</property>
                                     <property name="halign">center</property>
@@ -349,8 +431,12 @@
                 </property>
               </object>
             </child>
-          </object>
-            </property>
+                      </object>
+                    </property>
+                  </object>
+                </property>
+              </object>
+            </child>
           </object>
         </property>
       </object>

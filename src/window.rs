@@ -89,12 +89,13 @@ fn set_passage_button_label(button: &gtk::MenuButton, reference: &str) {
 
     if let Some((book_label, ref_label)) = existing {
         book_label.set_label(book);
+        book_label.set_ellipsize(gtk::pango::EllipsizeMode::End);
         ref_label.set_label(chapter_verse);
         ref_label.set_visible(!chapter_verse.is_empty());
     } else {
         let content = gtk::Box::builder()
             .orientation(gtk::Orientation::Horizontal)
-            .spacing(5)
+            .spacing(4)
             .valign(gtk::Align::Center)
             .halign(gtk::Align::Center)
             .build();
@@ -102,7 +103,7 @@ fn set_passage_button_label(button: &gtk::MenuButton, reference: &str) {
 
         let book_label = gtk::Label::new(Some(book));
         book_label.add_css_class("spatha-passage-book");
-        book_label.set_ellipsize(gtk::pango::EllipsizeMode::None);
+        book_label.set_ellipsize(gtk::pango::EllipsizeMode::End);
 
         let ref_label = gtk::Label::new(Some(chapter_verse));
         ref_label.add_css_class("spatha-passage-ref");
@@ -119,6 +120,106 @@ fn set_passage_button_label(button: &gtk::MenuButton, reference: &str) {
     }
 
     button.update_property(&[gtk::accessible::Property::Label(reference)]);
+}
+
+fn set_unified_pill_label(button: &gtk::MenuButton, reference: &str, translation: Option<&str>) {
+    let (book, chapter_verse) = split_passage_reference(reference);
+    let existing = button
+        .child()
+        .and_then(|w| w.downcast::<gtk::Box>().ok())
+        .filter(|b| b.has_css_class("spatha-passage-content"))
+        .and_then(|content| {
+            let book_label = content.first_child()?.downcast::<gtk::Label>().ok()?;
+            let ref_label = book_label.next_sibling()?.downcast::<gtk::Label>().ok()?;
+            let dot_label = ref_label
+                .next_sibling()?
+                .downcast::<gtk::Label>()
+                .ok()
+                .filter(|l| l.has_css_class("spatha-pill-dot"))?;
+            let trans_label = dot_label
+                .next_sibling()?
+                .downcast::<gtk::Label>()
+                .ok()
+                .filter(|l| l.has_css_class("spatha-pill-trans"))?;
+            Some((book_label, ref_label, dot_label, trans_label))
+        });
+
+    if let Some((book_label, ref_label, dot_label, trans_label)) = existing {
+        book_label.set_label(book);
+        book_label.set_ellipsize(gtk::pango::EllipsizeMode::End);
+        ref_label.set_label(chapter_verse);
+        ref_label.set_visible(!chapter_verse.is_empty());
+        if let Some(tr_code) = translation {
+            dot_label.set_visible(true);
+            trans_label.set_label(tr_code);
+            trans_label.set_visible(true);
+        } else {
+            dot_label.set_visible(false);
+            trans_label.set_visible(false);
+        }
+    } else {
+        let content = gtk::Box::builder()
+            .orientation(gtk::Orientation::Horizontal)
+            .spacing(4)
+            .valign(gtk::Align::Center)
+            .halign(gtk::Align::Center)
+            .build();
+        content.add_css_class("spatha-passage-content");
+
+        let book_label = gtk::Label::new(Some(book));
+        book_label.add_css_class("spatha-passage-book");
+        book_label.set_ellipsize(gtk::pango::EllipsizeMode::End);
+
+        let ref_label = gtk::Label::new(Some(chapter_verse));
+        ref_label.add_css_class("spatha-passage-ref");
+        ref_label.set_visible(!chapter_verse.is_empty());
+
+        let dot_label = gtk::Label::new(Some("·"));
+        dot_label.add_css_class("spatha-pill-dot");
+        dot_label.set_visible(translation.is_some());
+
+        let trans_label = gtk::Label::new(translation);
+        trans_label.add_css_class("spatha-pill-trans");
+        trans_label.set_visible(translation.is_some());
+
+        let arrow = gtk::Image::from_icon_name("pan-down-symbolic");
+        arrow.set_pixel_size(14);
+        arrow.add_css_class("spatha-passage-arrow");
+
+        content.append(&book_label);
+        content.append(&ref_label);
+        content.append(&dot_label);
+        content.append(&trans_label);
+        content.append(&arrow);
+        button.set_child(Some(&content));
+    }
+
+    let accessible_label = match translation {
+        Some(tr_code) => format!("{reference} · {tr_code}"),
+        None => reference.to_string(),
+    };
+    button.update_property(&[gtk::accessible::Property::Label(&accessible_label)]);
+}
+
+#[cfg(test)]
+fn unified_pill_translation(button: &gtk::MenuButton) -> Option<String> {
+    let content = button
+        .child()
+        .and_then(|w| w.downcast::<gtk::Box>().ok())
+        .filter(|b| b.has_css_class("spatha-passage-content"))?;
+    let book_label = content.first_child()?.downcast::<gtk::Label>().ok()?;
+    let ref_label = book_label.next_sibling()?.downcast::<gtk::Label>().ok()?;
+    let dot_label = ref_label.next_sibling()?.downcast::<gtk::Label>().ok()?;
+    let trans_label = dot_label
+        .next_sibling()?
+        .downcast::<gtk::Label>()
+        .ok()
+        .filter(|l| l.has_css_class("spatha-pill-trans"))?;
+    if trans_label.property::<bool>("visible") {
+        Some(trans_label.text().to_string())
+    } else {
+        None
+    }
 }
 
 #[cfg(test)]
@@ -167,6 +268,8 @@ mod imp {
         #[template_child]
         pub header_nav_box: TemplateChild<gtk::Box>,
         #[template_child]
+        pub compact_pill_button: TemplateChild<gtk::MenuButton>,
+        #[template_child]
         pub prev_chapter_button: TemplateChild<gtk::Button>,
         #[template_child]
         pub passage_button: TemplateChild<gtk::MenuButton>,
@@ -198,6 +301,26 @@ mod imp {
         pub commentary_sidebar_container: TemplateChild<gtk::Box>,
         #[template_child]
         pub commentary_resize_handle: TemplateChild<gtk::Separator>,
+        #[template_child]
+        pub reader_overlay: TemplateChild<gtk::Overlay>,
+        #[template_child]
+        pub reader_dock: TemplateChild<gtk::Box>,
+        #[template_child]
+        pub dock_prev_button: TemplateChild<gtk::Button>,
+        #[template_child]
+        pub dock_bookmark_button: TemplateChild<gtk::Button>,
+        #[template_child]
+        pub dock_search_button: TemplateChild<gtk::Button>,
+        #[template_child]
+        pub dock_font_button: TemplateChild<gtk::MenuButton>,
+        #[template_child]
+        pub dock_split_toggle: TemplateChild<gtk::ToggleButton>,
+        #[template_child]
+        pub dock_link_toggle: TemplateChild<gtk::ToggleButton>,
+        #[template_child]
+        pub dock_commentary_toggle: TemplateChild<gtk::ToggleButton>,
+        #[template_child]
+        pub dock_next_button: TemplateChild<gtk::Button>,
         #[template_child]
         pub sidebar_switcher: TemplateChild<adw::ViewSwitcher>,
         #[template_child]
@@ -295,6 +418,16 @@ mod imp {
         pub menu_font_increase_button: RefCell<Option<gtk::Button>>,
         pub menu_font_size_label: RefCell<Option<gtk::Label>>,
         pub header_font_box_width: Cell<i32>,
+        pub dock_font_picker_items: RefCell<Vec<(&'static str, gtk::Image)>>,
+        pub dock_font_decrease_button: RefCell<Option<gtk::Button>>,
+        pub dock_font_increase_button: RefCell<Option<gtk::Button>>,
+        pub dock_font_size_label: RefCell<Option<gtk::Label>>,
+        pub menu_history_back_button: RefCell<Option<gtk::Button>>,
+        pub menu_history_forward_button: RefCell<Option<gtk::Button>>,
+        pub is_compact_layout: Cell<bool>,
+        pub is_narrow_layout: Cell<bool>,
+        pub compact_breakpoint: RefCell<Option<adw::Breakpoint>>,
+        pub narrow_breakpoint: RefCell<Option<adw::Breakpoint>>,
         pub current_toast: RefCell<Option<adw::Toast>>,
         pub current_font_size: Cell<u32>,
         pub secondary_font_size: Cell<u32>,
@@ -330,6 +463,7 @@ mod imp {
                 header_bible_button: TemplateChild::default(),
                 header_bible_button_content: TemplateChild::default(),
                 header_nav_box: TemplateChild::default(),
+                compact_pill_button: TemplateChild::default(),
                 prev_chapter_button: TemplateChild::default(),
                 passage_button: TemplateChild::default(),
                 next_chapter_button: TemplateChild::default(),
@@ -346,6 +480,16 @@ mod imp {
                 commentary_split_view: TemplateChild::default(),
                 commentary_sidebar_container: TemplateChild::default(),
                 commentary_resize_handle: TemplateChild::default(),
+                reader_overlay: TemplateChild::default(),
+                reader_dock: TemplateChild::default(),
+                dock_prev_button: TemplateChild::default(),
+                dock_bookmark_button: TemplateChild::default(),
+                dock_search_button: TemplateChild::default(),
+                dock_font_button: TemplateChild::default(),
+                dock_split_toggle: TemplateChild::default(),
+                dock_link_toggle: TemplateChild::default(),
+                dock_commentary_toggle: TemplateChild::default(),
+                dock_next_button: TemplateChild::default(),
                 sidebar_switcher: TemplateChild::default(),
                 sidebar_stack: TemplateChild::default(),
                 bookmarks_sort_bar: TemplateChild::default(),
@@ -408,6 +552,16 @@ mod imp {
                 menu_font_increase_button: RefCell::new(None),
                 menu_font_size_label: RefCell::new(None),
                 header_font_box_width: Cell::new(0),
+                dock_font_picker_items: RefCell::new(Vec::new()),
+                dock_font_decrease_button: RefCell::new(None),
+                dock_font_increase_button: RefCell::new(None),
+                dock_font_size_label: RefCell::new(None),
+                menu_history_back_button: RefCell::new(None),
+                menu_history_forward_button: RefCell::new(None),
+                is_compact_layout: Cell::new(false),
+                is_narrow_layout: Cell::new(false),
+                compact_breakpoint: RefCell::new(None),
+                narrow_breakpoint: RefCell::new(None),
                 current_toast: RefCell::new(None),
                 current_font_size: Cell::new(18),
                 secondary_font_size: Cell::new(18),
@@ -454,6 +608,7 @@ mod imp {
             localize_widget_tree(&*obj);
             obj.set_icon_name(Some(crate::config::APP_ID));
             set_passage_button_label(&self.passage_button, "John 1:1");
+            set_unified_pill_label(&self.compact_pill_button, "John 1:1", Some("KJV"));
             set_passage_button_label(&self.primary_passage_button, "John 1:1");
             set_passage_button_label(&self.secondary_passage_button, "John 1:1");
             obj.setup_actions();
@@ -462,6 +617,7 @@ mod imp {
             obj.setup_commentary_panel();
             obj.setup_navigation();
             obj.setup_primary_menu();
+            obj.setup_responsive_breakpoints();
             obj.populate_bookmarks();
             obj.restore_window_state();
             obj.populate_library();
@@ -479,7 +635,9 @@ mod imp {
     impl WidgetImpl for SpathaWindow {
         fn size_allocate(&self, width: i32, height: i32, baseline: i32) {
             self.obj().clamp_sidebar_for_allocated_width(width);
-            self.obj().update_header_bible_button_label_for_width(width);
+            if !self.is_compact_layout.get() {
+                self.obj().update_header_bible_button_label_for_width(width);
+            }
             self.parent_size_allocate(width, height, baseline);
         }
     }
@@ -521,7 +679,7 @@ impl SpathaWindow {
             let updated_vk = VerseKey::new(&cur.book, cur.chapter, v);
             let label = updated_vk.to_string();
             *win_verse.imp().active_verse.borrow_mut() = updated_vk.clone();
-            set_passage_button_label(&win_verse.imp().passage_button, &label);
+            win_verse.sync_unified_pill_label();
             set_passage_button_label(&win_verse.imp().primary_passage_button, &label);
             let _ = win_verse.imp().settings.set_string("active-verse-key", &label);
             if let Some(ref panel) = *win_verse.imp().study_panel.borrow() {
@@ -661,7 +819,7 @@ impl SpathaWindow {
 
                 if book_available && same_passage {
                     *win_sec_verse.imp().active_verse.borrow_mut() = updated_vk.clone();
-                    set_passage_button_label(&win_sec_verse.imp().passage_button, &label);
+                    win_sec_verse.sync_unified_pill_label();
                     set_passage_button_label(&win_sec_verse.imp().primary_passage_button, &label);
                     let _ = win_sec_verse.imp().settings.set_string("active-verse-key", &label);
                     if !is_linked {
@@ -1119,7 +1277,7 @@ impl SpathaWindow {
             let _ = imp.settings.set_string("secondary-verse-key", &label);
             if imp.split_view_enabled.get() && imp.split_view_linked.get() {
                 *imp.active_verse.borrow_mut() = updated.clone();
-                set_passage_button_label(&imp.passage_button, &label);
+                self.sync_unified_pill_label();
                 set_passage_button_label(&imp.primary_passage_button, &label);
                 let _ = imp.settings.set_string("active-verse-key", &label);
             }
@@ -1129,7 +1287,7 @@ impl SpathaWindow {
             let updated = VerseKey::new(&cur.book, cur.chapter, verse);
             let label = updated.to_string();
             *imp.active_verse.borrow_mut() = updated.clone();
-            set_passage_button_label(&imp.passage_button, &label);
+            self.sync_unified_pill_label();
             set_passage_button_label(&imp.primary_passage_button, &label);
             let _ = imp.settings.set_string("active-verse-key", &label);
             if imp.split_view_enabled.get() && imp.split_view_linked.get() {
@@ -1561,12 +1719,23 @@ impl SpathaWindow {
             }
         });
 
+        let commentary_split_view_dock = imp.commentary_split_view.clone();
+        imp.dock_commentary_toggle.connect_toggled(move |btn| {
+            if commentary_split_view_dock.shows_sidebar() != btn.is_active() {
+                commentary_split_view_dock.set_show_sidebar(btn.is_active());
+            }
+        });
+
         let commentary_toggle = imp.commentary_toggle.clone();
+        let dock_commentary_toggle = imp.dock_commentary_toggle.clone();
         let win_com_notify = self.clone();
         imp.commentary_split_view.connect_show_sidebar_notify(move |sv| {
             let shown = sv.shows_sidebar();
             if commentary_toggle.is_active() != shown {
                 commentary_toggle.set_active(shown);
+            }
+            if dock_commentary_toggle.is_active() != shown {
+                dock_commentary_toggle.set_active(shown);
             }
             if !win_com_notify.imp().suppress_commentary_collapse_save.get() {
                 let _ = win_com_notify
@@ -1591,9 +1760,19 @@ impl SpathaWindow {
             win_split_toggle.set_split_view_enabled(btn.is_active());
         });
 
+        let win_dock_split_toggle = self.clone();
+        imp.dock_split_toggle.connect_toggled(move |btn| {
+            win_dock_split_toggle.set_split_view_enabled(btn.is_active());
+        });
+
         let win_link_toggle = self.clone();
         imp.link_panes_toggle.connect_toggled(move |btn| {
             win_link_toggle.set_split_view_linked(btn.is_active());
+        });
+
+        let win_dock_link_toggle = self.clone();
+        imp.dock_link_toggle.connect_toggled(move |btn| {
+            win_dock_link_toggle.set_split_view_linked(btn.is_active());
         });
 
         let win_search = self.clone();
@@ -1601,7 +1780,12 @@ impl SpathaWindow {
             win_search.open_search_dialog();
         });
 
-        // Single-view topbar font buttons (control primary reader)
+        let win_dock_search = self.clone();
+        imp.dock_search_button.connect_clicked(move |_| {
+            win_dock_search.open_search_dialog();
+        });
+
+        // Single-view wide topbar font buttons (control primary reader)
         let win_dec = self.clone();
         imp.font_decrease_button.connect_clicked(move |_| {
             win_dec.set_last_focused_secondary(false);
@@ -1866,7 +2050,7 @@ impl SpathaWindow {
         if let Some(vk) = VerseKey::parse(&active_key) {
             let label = vk.to_string();
             *imp.active_verse.borrow_mut() = vk;
-            set_passage_button_label(&imp.passage_button, &label);
+            self.sync_unified_pill_label();
             set_passage_button_label(&imp.primary_passage_button, &label);
         }
 
@@ -1888,6 +2072,9 @@ impl SpathaWindow {
         imp.split_view_enabled.set(enabled);
         if imp.split_reader_toggle.is_active() != enabled {
             imp.split_reader_toggle.set_active(enabled);
+        }
+        if imp.dock_split_toggle.is_active() != enabled {
+            imp.dock_split_toggle.set_active(enabled);
         }
         let _ = imp.settings.set_boolean("split-view-enabled", enabled);
 
@@ -1926,6 +2113,9 @@ impl SpathaWindow {
         if imp.link_panes_toggle.is_active() != linked {
             imp.link_panes_toggle.set_active(linked);
         }
+        if imp.dock_link_toggle.is_active() != linked {
+            imp.dock_link_toggle.set_active(linked);
+        }
         let _ = imp.settings.set_boolean("split-view-linked", linked);
 
         if linked {
@@ -1959,50 +2149,19 @@ impl SpathaWindow {
 
     fn update_split_view_ui(&self) {
         let imp = self.imp();
-        let split = imp.split_view_enabled.get();
-        let linked = imp.split_view_linked.get();
 
-        // Hide topbar translation selector & topbar font controls when split view is enabled
-        imp.header_bible_button.set_visible(!split);
-        if split {
-            imp.header_font_box.set_visible(false);
-            self.set_primary_menu_font_mode(PrimaryMenuFontMode::FontOnly);
-        } else {
-            self.update_header_bible_button_label();
-        }
-
-        imp.primary_pane_bar.set_visible(split);
-        imp.secondary_pane_box.set_visible(split);
-
-        imp.header_nav_box.set_visible(!split || linked);
-        imp.primary_pane_nav_box.set_visible(split && !linked);
-        imp.secondary_pane_nav_box.set_visible(split && !linked);
-
-        // Dynamically adjust window minimal width constraint so topbar widgets (close button,
-        // hamburger menu, etc.) and dual pane toolbars are never covered or clipped:
-        // - Single view minimal width: 700px (accommodates topbar items with longest book titles)
-        // - Dual pane linked minimal width: 860px (topbar passage navigation + dual pane bars)
-        // - Dual pane unlinked minimal width: 1160px (accommodates open sidebar + independent passage & verse selectors in both pane sub-bars)
-        let min_width = if split {
-            if !linked {
-                1160
-            } else {
-                860
-            }
-        } else {
-            700
-        };
-        self.set_size_request(min_width, 400);
-
-        let (cur_width, cur_height) = self.default_size();
-        if cur_width < min_width {
-            self.set_default_size(min_width, cur_height);
-        }
+        // Keep minimum window width at 380px in every mode so GNOME/Mutter edge snapping
+        // always works while giving the compact dock breathing room; AdwBreakpoints switch
+        // from the original wide headerbar to the Focus-First unified pill + floating reader
+        // dock when cramped (<= 720sp).
+        self.set_size_request(380, 400);
+        self.apply_responsive_chrome();
+        self.update_font_buttons_sensitivity();
 
         let cur_alloc_w = if self.width() > 0 || imp.last_allocated_width.get() > 0 {
             self.current_window_width()
         } else {
-            self.default_size().0.max(min_width)
+            self.default_size().0.max(380)
         };
         self.clamp_sidebar_for_allocated_width(cur_alloc_w);
     }
@@ -2052,25 +2211,18 @@ impl SpathaWindow {
     fn effective_min_content_width(&self) -> f64 {
         let imp = self.imp();
         let split = imp.split_view_enabled.get();
+        if !split || imp.reader_paned.orientation() == gtk::Orientation::Vertical {
+            return 380.0;
+        }
         let linked = imp.split_view_linked.get();
-        let base: f64 = if split {
-            if !linked {
-                860.0
-            } else {
-                580.0
-            }
-        } else {
-            380.0
-        };
+        let base: f64 = if !linked { 860.0 } else { 580.0 };
 
-        if split {
-            let (pri_min, _, _, _) = imp.primary_pane_bar.measure(gtk::Orientation::Horizontal, -1);
-            let (sec_min, _, _, _) = imp.secondary_pane_bar.measure(gtk::Orientation::Horizontal, -1);
-            // reader_paned splits 50/50 by default, so both halves need at least the wider bar.
-            let per_pane_min = (pri_min.max(sec_min) as f64).max(0.0);
-            if per_pane_min > 0.0 {
-                return base.max(per_pane_min * 2.0 + 12.0);
-            }
+        let (_, pri_nat, _, _) = imp.primary_pane_bar.measure(gtk::Orientation::Horizontal, -1);
+        let (_, sec_nat, _, _) = imp.secondary_pane_bar.measure(gtk::Orientation::Horizontal, -1);
+        // reader_paned splits 50/50 by default, so both halves need at least the wider bar.
+        let per_pane_min = (pri_nat.max(sec_nat) as f64).max(0.0);
+        if per_pane_min > 0.0 {
+            return base.max(per_pane_min * 2.0 + 12.0);
         }
         base
     }
@@ -2397,6 +2549,10 @@ impl SpathaWindow {
         if changed && self.imp().split_view_enabled.get() && !self.imp().split_view_linked.get() {
             self.refresh_commentary_display();
             self.update_history_buttons_state();
+            self.update_bookmark_buttons_state();
+            self.update_font_buttons_sensitivity();
+        } else if changed && self.imp().split_view_enabled.get() {
+            self.update_font_buttons_sensitivity();
         }
     }
 
@@ -2432,6 +2588,21 @@ impl SpathaWindow {
         imp.secondary_font_decrease_button.set_sensitive(sec_cur > 9);
         imp.secondary_font_increase_button.set_sensitive(sec_cur < 36);
 
+        let dock_cur = if imp.split_view_enabled.get() && imp.last_focused_secondary.get() {
+            sec_cur
+        } else {
+            pri_cur
+        };
+        if let Some(ref btn) = *imp.dock_font_decrease_button.borrow() {
+            btn.set_sensitive(dock_cur > 9);
+        }
+        if let Some(ref btn) = *imp.dock_font_increase_button.borrow() {
+            btn.set_sensitive(dock_cur < 36);
+        }
+        if let Some(ref lbl) = *imp.dock_font_size_label.borrow() {
+            lbl.set_label(&format!("{}pt", dock_cur));
+        }
+
         let com_cur = imp.commentary_font_size.get();
         if let Some(ref panel) = *imp.commentary_panel.borrow() {
             panel.set_font_buttons_sensitivity(com_cur > 9, com_cur < 36);
@@ -2458,6 +2629,8 @@ impl SpathaWindow {
         let imp = self.imp();
         if imp.split_view_enabled.get() && !imp.split_view_linked.get() {
             imp.primary_passage_button.popup();
+        } else if imp.is_compact_layout.get() {
+            imp.compact_pill_button.popup();
         } else {
             imp.passage_button.popup();
         }
@@ -2590,9 +2763,8 @@ impl SpathaWindow {
             if cur.book == vk.book && cur.chapter == vk.chapter {
                 let label = vk.to_string();
                 *imp.active_verse.borrow_mut() = vk.clone();
-                set_passage_button_label(&imp.passage_button, &label);
+                self.sync_unified_pill_label();
                 set_passage_button_label(&imp.primary_passage_button, &label);
-                self.update_header_bible_button_label();
                 let _ = imp.settings.set_string("active-verse-key", &label);
                 self.record_pane_history(false, &vk, NavigationKind::Jump);
                 if self.is_history_persistence_enabled() {
@@ -2997,7 +3169,7 @@ impl SpathaWindow {
     fn populate_preferences_page(
         &self,
         page: &adw::PreferencesPage,
-        owner_dialog: &impl IsA<gtk::Widget>,
+        owner_dialog: &SpathaModuleManager,
     ) -> (
         adw::SwitchRow,
         adw::SwitchRow,
@@ -3034,7 +3206,7 @@ impl SpathaWindow {
         let accent_flow = gtk::FlowBox::builder()
             .selection_mode(gtk::SelectionMode::None)
             .homogeneous(true)
-            .max_children_per_line(10)
+            .max_children_per_line(if owner_dialog.is_narrow() { 5 } else { 10 })
             .min_children_per_line(5)
             .column_spacing(4)
             .row_spacing(6)
@@ -3046,6 +3218,13 @@ impl SpathaWindow {
             .margin_end(12)
             .build();
         accent_flow.add_css_class("accent-color-flowbox");
+
+        let accent_flow_weak = accent_flow.downgrade();
+        owner_dialog.connect_narrow_changed(move |_, narrow| {
+            if let Some(flow) = accent_flow_weak.upgrade() {
+                flow.set_max_children_per_line(if narrow { 5 } else { 10 });
+            }
+        });
 
         let mut first_swatch_btn: Option<gtk::ToggleButton> = None;
         let mut swatch_btns: Vec<(AccentChoice, glib::WeakRef<gtk::ToggleButton>)> = Vec::new();
@@ -3651,10 +3830,25 @@ impl SpathaWindow {
             (p_col, s_col)
         };
 
+        let focus_secondary = imp.split_view_enabled.get()
+            && !imp.split_view_linked.get()
+            && imp.last_focused_secondary.get();
+        let (dock_vk, dock_color) = if focus_secondary {
+            (&sec_vk, sec_color.as_deref())
+        } else {
+            (&pri_vk, pri_color.as_deref())
+        };
+
         Self::apply_bookmark_button_style(
             &imp.bookmark_button,
             &pri_vk,
             pri_color.as_deref(),
+            "Bookmark Current Passage (Ctrl+D)",
+        );
+        Self::apply_bookmark_button_style(
+            &imp.dock_bookmark_button,
+            dock_vk,
+            dock_color,
             "Bookmark Current Passage (Ctrl+D)",
         );
         Self::apply_bookmark_button_style(
@@ -3703,7 +3897,12 @@ impl SpathaWindow {
 
         let popover = gtk::Popover::new();
         popover.set_parent(parent);
-        popover.set_position(gtk::PositionType::Bottom);
+        let pop_pos = if parent == imp.dock_bookmark_button.upcast_ref::<gtk::Widget>() {
+            gtk::PositionType::Top
+        } else {
+            gtk::PositionType::Bottom
+        };
+        popover.set_position(pop_pos);
         popover.set_has_arrow(true);
         popover.connect_closed(|p| {
             if p.parent().is_some() {
@@ -3830,6 +4029,9 @@ impl SpathaWindow {
         for (key, check) in imp.header_font_picker_items.borrow().iter() {
             check.set_opacity(if current == *key { 1.0 } else { 0.0 });
         }
+        for (key, check) in imp.dock_font_picker_items.borrow().iter() {
+            check.set_opacity(if current == *key { 1.0 } else { 0.0 });
+        }
         for (key, check) in imp.menu_font_picker_items.borrow().iter() {
             check.set_opacity(if current == *key { 1.0 } else { 0.0 });
         }
@@ -3837,12 +4039,45 @@ impl SpathaWindow {
 
     fn setup_primary_menu(&self) {
         let imp = self.imp();
-        let font_popover = gtk::Popover::new();
-        let font_list = self.build_font_picker_list(false, &font_popover);
-        font_popover.set_child(Some(&font_list));
-        imp.header_font_button.set_popover(Some(&font_popover));
+
+        // Wide headerbar font dropdown popover (original layout)
+        let header_font_popover = gtk::Popover::new();
+        let header_font_list = self.build_font_picker_list(false, &header_font_popover);
+        header_font_popover.set_child(Some(&header_font_list));
+        imp.header_font_button.set_popover(Some(&header_font_popover));
         imp.header_font_button
             .update_property(&[gtk::accessible::Property::Label(&tr("Font"))]);
+
+        // Compact floating dock typography popover (size stepper + font picker)
+        let dock_font_popover = gtk::Popover::new();
+        dock_font_popover.set_position(gtk::PositionType::Top);
+
+        let outer = gtk::Box::builder()
+            .orientation(gtk::Orientation::Vertical)
+            .spacing(6)
+            .margin_top(6)
+            .margin_bottom(6)
+            .margin_start(6)
+            .margin_end(6)
+            .build();
+
+        let size_row = self.build_dock_font_size_selector();
+        outer.append(&size_row);
+        outer.append(&gtk::Separator::new(gtk::Orientation::Horizontal));
+
+        let current = imp.current_font_family.borrow().clone();
+        let win = self.clone();
+        let (dock_font_list, dock_items) =
+            crate::ui::build_font_picker_list(&current, &dock_font_popover, move |key| {
+                win.apply_font_family(key);
+            });
+        *imp.dock_font_picker_items.borrow_mut() = dock_items;
+        outer.append(&dock_font_list);
+
+        dock_font_popover.set_child(Some(&outer));
+        imp.dock_font_button.set_popover(Some(&dock_font_popover));
+        imp.dock_font_button
+            .update_property(&[gtk::accessible::Property::Label(&tr("Typography & Font"))]);
 
         imp.primary_menu_font_mode.set(PrimaryMenuFontMode::None);
         self.rebuild_primary_menu(PrimaryMenuFontMode::None);
@@ -3861,14 +4096,157 @@ impl SpathaWindow {
         self.imp().primary_menu_font_mode.get()
     }
 
+    fn setup_responsive_breakpoints(&self) {
+        let imp = self.imp();
+
+        // Libadwaita picks the LAST matching breakpoint, so add broader (720sp) before narrower (580sp).
+        // Header/dock visibility is NOT driven by breakpoint setters to avoid races with imperative
+        // single/split visibility updates; apply_responsive_chrome() owns all of those centrally.
+        let compact_cond = adw::BreakpointCondition::new_length(
+            adw::BreakpointConditionLengthType::MaxWidth,
+            720.0,
+            adw::LengthUnit::Sp,
+        );
+        let bp_compact = adw::Breakpoint::new(compact_cond);
+        bp_compact.add_setter(
+            &*imp.reader_paned,
+            "orientation",
+            Some(&gtk::Orientation::Vertical.to_value()),
+        );
+        *imp.compact_breakpoint.borrow_mut() = Some(bp_compact.clone());
+        self.add_breakpoint(bp_compact);
+
+        let narrow_cond = adw::BreakpointCondition::new_length(
+            adw::BreakpointConditionLengthType::MaxWidth,
+            580.0,
+            adw::LengthUnit::Sp,
+        );
+        let bp_narrow = adw::Breakpoint::new(narrow_cond);
+        bp_narrow.add_setter(
+            &*imp.reader_paned,
+            "orientation",
+            Some(&gtk::Orientation::Vertical.to_value()),
+        );
+        bp_narrow.add_setter(&*imp.history_nav_box, "visible", Some(&false.to_value()));
+        bp_narrow.add_setter(&*imp.primary_font_box, "visible", Some(&false.to_value()));
+        bp_narrow.add_setter(&*imp.secondary_font_box, "visible", Some(&false.to_value()));
+        bp_narrow.add_setter(&*imp.primary_prev_button, "visible", Some(&false.to_value()));
+        bp_narrow.add_setter(&*imp.primary_next_button, "visible", Some(&false.to_value()));
+        bp_narrow.add_setter(&*imp.secondary_prev_button, "visible", Some(&false.to_value()));
+        bp_narrow.add_setter(&*imp.secondary_next_button, "visible", Some(&false.to_value()));
+        *imp.narrow_breakpoint.borrow_mut() = Some(bp_narrow.clone());
+        self.add_breakpoint(bp_narrow);
+
+        let win_bp = self.clone();
+        self.connect_current_breakpoint_notify(move |win| {
+            let imp = win.imp();
+            for btn in [
+                &imp.header_bible_button,
+                &imp.passage_button,
+                &imp.compact_pill_button,
+                &imp.header_font_button,
+                &imp.dock_font_button,
+            ] {
+                if let Some(pop) = btn.popover() {
+                    if pop.is_visible() {
+                        pop.popdown();
+                    }
+                }
+            }
+            let cur = win.current_breakpoint();
+            let compact = cur.is_some();
+            let narrow = cur.is_some() && cur == *imp.narrow_breakpoint.borrow();
+            win_bp.set_responsive_layout_state(compact, narrow);
+        });
+    }
+
+    pub fn set_responsive_layout_state(&self, compact: bool, narrow: bool) {
+        let imp = self.imp();
+        let prev_compact = imp.is_compact_layout.get();
+        let prev_narrow = imp.is_narrow_layout.get();
+        if prev_compact == compact && prev_narrow == narrow {
+            return;
+        }
+        imp.is_compact_layout.set(compact);
+        imp.is_narrow_layout.set(narrow);
+
+        if let Some(ref reader) = *imp.reader_view.borrow() {
+            reader.set_floating_dock_active(compact);
+        }
+        if let Some(ref sec_reader) = *imp.secondary_reader_view.borrow() {
+            sec_reader.set_floating_dock_active(compact);
+        }
+
+        self.apply_responsive_chrome();
+        if prev_narrow != narrow && !compact {
+            self.rebuild_primary_menu(imp.primary_menu_font_mode.get());
+        }
+        self.update_history_buttons_state();
+        self.update_bookmark_buttons_state();
+        self.update_font_buttons_sensitivity();
+        self.clamp_sidebar_and_paned_for_width();
+    }
+
+    fn apply_responsive_chrome(&self) {
+        let imp = self.imp();
+        let compact = imp.is_compact_layout.get();
+        let split = imp.split_view_enabled.get();
+        let linked = imp.split_view_linked.get();
+
+        imp.reader_dock.set_visible(compact);
+        imp.split_reader_toggle.set_visible(!compact);
+        imp.search_button.set_visible(!compact);
+        imp.commentary_toggle.set_visible(!compact);
+        imp.header_nav_box.set_visible(!compact && (!split || linked));
+        imp.compact_pill_button.set_visible(compact && (!split || linked));
+        imp.link_panes_toggle.set_visible(!compact);
+        imp.dock_link_toggle.set_visible(compact && split);
+
+        imp.primary_pane_bar.set_visible(split);
+        imp.secondary_pane_box.set_visible(split);
+        imp.primary_pane_nav_box.set_visible(split && !linked);
+        imp.secondary_pane_nav_box.set_visible(split && !linked);
+
+        if compact {
+            imp.header_bible_button.set_visible(false);
+            imp.header_font_box.set_visible(false);
+            imp.primary_menu_font_mode.set(PrimaryMenuFontMode::None);
+            self.rebuild_primary_menu(PrimaryMenuFontMode::None);
+        } else {
+            imp.header_bible_button.set_visible(!split);
+            if split {
+                imp.header_font_box.set_visible(false);
+                self.set_primary_menu_font_mode(PrimaryMenuFontMode::FontOnly);
+            } else {
+                self.update_header_bible_button_label();
+            }
+        }
+
+        if let Some(p) = imp
+            .compact_pill_button
+            .popover()
+            .and_then(|p| p.downcast::<SpathaPassagePicker>().ok())
+        {
+            p.set_translation_strip_visible(!split);
+        }
+        self.sync_unified_pill_label();
+    }
+
     fn rebuild_primary_menu(&self, mode: PrimaryMenuFontMode) {
         let imp = self.imp();
+        let narrow = imp.is_narrow_layout.get();
         let menu = gio::Menu::new();
 
         let appearance_section = gio::Menu::new();
         let theme_item = gio::MenuItem::new(None, None);
         theme_item.set_attribute_value("custom", Some(&"theme_selector".to_variant()));
         appearance_section.append_item(&theme_item);
+
+        if narrow {
+            let history_item = gio::MenuItem::new(None, None);
+            history_item.set_attribute_value("custom", Some(&"history_nav_row".to_variant()));
+            appearance_section.append_item(&history_item);
+        }
 
         if mode == PrimaryMenuFontMode::FontAndSize {
             let font_size_item = gio::MenuItem::new(None, None);
@@ -3903,6 +4281,14 @@ impl SpathaWindow {
         let popover = gtk::PopoverMenu::from_model(Some(&menu));
         let theme_selector = self.build_theme_selector();
         popover.add_child(&theme_selector, "theme_selector");
+
+        if narrow {
+            let history_row = self.build_menu_history_nav_row(popover.upcast_ref::<gtk::Popover>());
+            popover.add_child(&history_row, "history_nav_row");
+        } else {
+            *imp.menu_history_back_button.borrow_mut() = None;
+            *imp.menu_history_forward_button.borrow_mut() = None;
+        }
 
         if mode == PrimaryMenuFontMode::FontAndSize {
             let font_size_selector = self.build_menu_font_size_selector();
@@ -3986,6 +4372,142 @@ impl SpathaWindow {
         *imp.menu_font_decrease_button.borrow_mut() = Some(dec_btn);
         *imp.menu_font_increase_button.borrow_mut() = Some(inc_btn);
         *imp.menu_font_size_label.borrow_mut() = Some(size_label);
+
+        outer
+    }
+
+    fn build_menu_history_nav_row(&self, popover: &gtk::Popover) -> gtk::Box {
+        let imp = self.imp();
+        let outer = gtk::Box::builder()
+            .orientation(gtk::Orientation::Horizontal)
+            .spacing(4)
+            .margin_top(2)
+            .margin_bottom(2)
+            .build();
+        outer.add_css_class("spatha-menu-history-row");
+
+        let back_btn = gtk::Button::builder()
+            .tooltip_text(tr("Go Back"))
+            .hexpand(true)
+            .build();
+        back_btn.add_css_class("flat");
+        let back_box = gtk::Box::builder()
+            .orientation(gtk::Orientation::Horizontal)
+            .spacing(6)
+            .halign(gtk::Align::Center)
+            .build();
+        back_box.append(&gtk::Image::from_icon_name("spatha-history-back-symbolic"));
+        back_box.append(&gtk::Label::new(Some(&tr("Back"))));
+        back_btn.set_child(Some(&back_box));
+
+        let fwd_btn = gtk::Button::builder()
+            .tooltip_text(tr("Go Forward"))
+            .hexpand(true)
+            .build();
+        fwd_btn.add_css_class("flat");
+        let fwd_box = gtk::Box::builder()
+            .orientation(gtk::Orientation::Horizontal)
+            .spacing(6)
+            .halign(gtk::Align::Center)
+            .build();
+        fwd_box.append(&gtk::Label::new(Some(&tr("Forward"))));
+        fwd_box.append(&gtk::Image::from_icon_name("spatha-history-forward-symbolic"));
+        fwd_btn.set_child(Some(&fwd_box));
+
+        let win_back = self.clone();
+        let pop_back = popover.clone();
+        back_btn.connect_clicked(move |_| {
+            pop_back.popdown();
+            win_back.navigate_history_back();
+        });
+
+        let win_fwd = self.clone();
+        let pop_fwd = popover.clone();
+        fwd_btn.connect_clicked(move |_| {
+            pop_fwd.popdown();
+            win_fwd.navigate_history_forward();
+        });
+
+        outer.append(&back_btn);
+        outer.append(&fwd_btn);
+
+        *imp.menu_history_back_button.borrow_mut() = Some(back_btn);
+        *imp.menu_history_forward_button.borrow_mut() = Some(fwd_btn);
+
+        outer
+    }
+
+    fn build_dock_font_size_selector(&self) -> gtk::Box {
+        let imp = self.imp();
+        let outer = gtk::Box::builder()
+            .orientation(gtk::Orientation::Horizontal)
+            .build();
+        outer.add_css_class("menu-font-size-box");
+
+        let group = gtk::Box::builder()
+            .orientation(gtk::Orientation::Horizontal)
+            .spacing(2)
+            .hexpand(true)
+            .valign(gtk::Align::Center)
+            .build();
+        group.add_css_class("spatha-control-group");
+
+        let dec_btn = gtk::Button::builder()
+            .label("A−")
+            .tooltip_text(tr("Decrease Font Size (Ctrl+-)"))
+            .hexpand(true)
+            .build();
+        dec_btn.add_css_class("flat");
+        dec_btn.add_css_class("font-size-btn");
+
+        let size_label = gtk::Label::builder()
+            .label(&format!("{}pt", imp.current_font_size.get()))
+            .halign(gtk::Align::Center)
+            .valign(gtk::Align::Center)
+            .build();
+        size_label.add_css_class("menu-font-size-label");
+
+        let inc_btn = gtk::Button::builder()
+            .label("A+")
+            .tooltip_text(tr("Increase Font Size (Ctrl++)"))
+            .hexpand(true)
+            .build();
+        inc_btn.add_css_class("flat");
+        inc_btn.add_css_class("font-size-btn");
+        inc_btn.add_css_class("font-increase-btn");
+
+        let cur = imp.current_font_size.get();
+        dec_btn.set_sensitive(cur > 9);
+        inc_btn.set_sensitive(cur < 36);
+
+        let win_dec = self.clone();
+        dec_btn.connect_clicked(move |_| {
+            let imp = win_dec.imp();
+            if imp.split_view_enabled.get() && imp.last_focused_secondary.get() {
+                win_dec.step_secondary_font_size(-1);
+            } else {
+                win_dec.step_font_size(-1);
+            }
+        });
+
+        let win_inc = self.clone();
+        inc_btn.connect_clicked(move |_| {
+            let imp = win_inc.imp();
+            if imp.split_view_enabled.get() && imp.last_focused_secondary.get() {
+                win_inc.step_secondary_font_size(1);
+            } else {
+                win_inc.step_font_size(1);
+            }
+        });
+
+        group.append(&dec_btn);
+        group.append(&size_label);
+        group.append(&inc_btn);
+        outer.append(&group);
+
+        *imp.dock_font_decrease_button.borrow_mut() = Some(dec_btn);
+        *imp.dock_font_increase_button.borrow_mut() = Some(inc_btn);
+        *imp.dock_font_size_label.borrow_mut() = Some(size_label);
 
         outer
     }
@@ -4235,7 +4757,7 @@ impl SpathaWindow {
     fn setup_navigation(&self) {
         let imp = self.imp();
 
-        // Main Header Passage Picker
+        // Wide Main Header Passage Picker (original layout)
         let picker = SpathaPassagePicker::new();
         let act_trans = imp.active_bible.borrow().clone();
         picker.set_translation(&act_trans);
@@ -4246,6 +4768,34 @@ impl SpathaWindow {
         });
         imp.passage_button.set_popover(Some(&picker));
 
+        // Compact Unified Pill Passage & Translation Picker
+        let compact_picker = SpathaPassagePicker::new();
+        compact_picker.set_translation(&act_trans);
+        compact_picker.set_translation_strip_visible(!imp.split_view_enabled.get());
+        let win_cp_clone = self.clone();
+        compact_picker.connect_passage_selected(move |_, book, chapter, verse| {
+            let vk = VerseKey::new(book, chapter, verse);
+            win_cp_clone.set_active_passage(vk);
+        });
+        let win_tr_clone = self.clone();
+        compact_picker.connect_translation_selected(move |_, name| {
+            win_tr_clone.set_active_bible(name);
+        });
+        let win_dl_clone = self.clone();
+        compact_picker.connect_download_translations_requested(move |_| {
+            win_dl_clone.open_module_manager_tab(Some("catalog"));
+        });
+        let win_picker_show = self.clone();
+        compact_picker.connect_show(move |p| {
+            let w = win_picker_show.current_window_width();
+            if w < 560 {
+                p.set_compact_width(Some((w - 24).clamp(320, 524)));
+            } else {
+                p.set_compact_width(None);
+            }
+        });
+        imp.compact_pill_button.set_popover(Some(&compact_picker));
+
         // Left / Primary Pane Passage Picker
         let pri_picker = SpathaPassagePicker::new();
         pri_picker.set_translation(&act_trans);
@@ -4254,6 +4804,15 @@ impl SpathaWindow {
             win_pri_clone.set_last_focused_secondary(false);
             let vk = VerseKey::new(book, chapter, verse);
             win_pri_clone.set_active_passage(vk);
+        });
+        let win_pri_show = self.clone();
+        pri_picker.connect_show(move |p| {
+            let w = win_pri_show.current_window_width();
+            if w < 560 {
+                p.set_compact_width(Some((w - 24).clamp(320, 524)));
+            } else {
+                p.set_compact_width(None);
+            }
         });
         imp.primary_passage_button.set_popover(Some(&pri_picker));
 
@@ -4267,9 +4826,18 @@ impl SpathaWindow {
             let vk = VerseKey::new(book, chapter, verse);
             win_sec_clone.set_secondary_passage(vk);
         });
+        let win_sec_show = self.clone();
+        sec_picker.connect_show(move |p| {
+            let w = win_sec_show.current_window_width();
+            if w < 560 {
+                p.set_compact_width(Some((w - 24).clamp(320, 524)));
+            } else {
+                p.set_compact_width(None);
+            }
+        });
         imp.secondary_passage_button.set_popover(Some(&sec_picker));
 
-        // Main Header Prev/Next
+        // Wide Main Header Prev/Next
         let win_prev = self.clone();
         imp.prev_chapter_button.connect_clicked(move |_| {
             win_prev.step_chapter(-1);
@@ -4278,6 +4846,33 @@ impl SpathaWindow {
         let win_next = self.clone();
         imp.next_chapter_button.connect_clicked(move |_| {
             win_next.step_chapter(1);
+        });
+
+        // Floating Dock Prev/Next (targets last focused pane in unlinked split view)
+        let win_dock_prev = self.clone();
+        imp.dock_prev_button.connect_clicked(move |_| {
+            let imp = win_dock_prev.imp();
+            if imp.split_view_enabled.get()
+                && !imp.split_view_linked.get()
+                && imp.last_focused_secondary.get()
+            {
+                win_dock_prev.step_secondary_chapter(-1);
+            } else {
+                win_dock_prev.step_chapter(-1);
+            }
+        });
+
+        let win_dock_next = self.clone();
+        imp.dock_next_button.connect_clicked(move |_| {
+            let imp = win_dock_next.imp();
+            if imp.split_view_enabled.get()
+                && !imp.split_view_linked.get()
+                && imp.last_focused_secondary.get()
+            {
+                win_dock_next.step_secondary_chapter(1);
+            } else {
+                win_dock_next.step_chapter(1);
+            }
         });
 
         // Main Header History Back/Forward
@@ -4316,6 +4911,29 @@ impl SpathaWindow {
             win_bm.bookmark_passage_for_pane(false);
         });
         self.attach_bookmark_button_context_menu(&imp.bookmark_button, false);
+
+        let win_dock_bm = self.clone();
+        imp.dock_bookmark_button.connect_clicked(move |_| {
+            win_dock_bm.bookmark_current_passage();
+        });
+        let dock_right_click = gtk::GestureClick::builder()
+            .button(gdk::BUTTON_SECONDARY)
+            .build();
+        dock_right_click.set_propagation_phase(gtk::PropagationPhase::Capture);
+        let win_dock_rc = self.clone();
+        let btn_dock_rc = imp.dock_bookmark_button.clone();
+        dock_right_click.connect_pressed(move |gesture, _, _, _| {
+            gesture.set_state(gtk::EventSequenceState::Claimed);
+            let imp = win_dock_rc.imp();
+            let is_secondary = imp.split_view_enabled.get()
+                && !imp.split_view_linked.get()
+                && imp.last_focused_secondary.get();
+            win_dock_rc.show_bookmark_options_popover(
+                btn_dock_rc.upcast_ref::<gtk::Widget>(),
+                is_secondary,
+            );
+        });
+        imp.dock_bookmark_button.add_controller(dock_right_click);
 
         let win_pri_bm = self.clone();
         imp.primary_bookmark_button.connect_clicked(move |_| {
@@ -4386,7 +5004,7 @@ impl SpathaWindow {
 
         self.ensure_bible_search_index(name);
         self.populate_library();
-        self.update_header_bible_button_label();
+        self.sync_unified_pill_label();
         self.update_passage_picker_books();
         self.show_toast(&tr_fmt("Translation changed to {}", &[name]));
         self.refresh_passage_display();
@@ -4421,6 +5039,9 @@ impl SpathaWindow {
         let active = imp.active_bible.borrow().clone();
         let secondary = imp.secondary_bible.borrow().clone();
         if let Some(p) = imp.passage_button.popover().and_then(|p| p.downcast::<SpathaPassagePicker>().ok()) {
+            p.update_books_for_translation(&active);
+        }
+        if let Some(p) = imp.compact_pill_button.popover().and_then(|p| p.downcast::<SpathaPassagePicker>().ok()) {
             p.update_books_for_translation(&active);
         }
         if let Some(p) = imp.primary_passage_button.popover().and_then(|p| p.downcast::<SpathaPassagePicker>().ok()) {
@@ -4469,20 +5090,19 @@ impl SpathaWindow {
         let is_locked = imp.sword_mgr.borrow().is_module_locked(&active);
         let ready = !is_locked && crate::backend::bible_db::BibleDb::is_module_ready(&active);
         imp.search_button.set_sensitive(ready);
-        if ready {
-            imp.search_button
-                .set_tooltip_text(Some(&tr("Search Scripture (Ctrl+F)")));
+        imp.dock_search_button.set_sensitive(ready);
+        let tooltip = if ready {
+            tr("Search Scripture (Ctrl+F)")
         } else if is_locked {
-            imp.search_button.set_tooltip_text(Some(&tr_fmt(
+            tr_fmt(
                 "\"{}\" is locked — open Module Manager to unlock",
                 &[&active],
-            )));
+            )
         } else {
-            imp.search_button.set_tooltip_text(Some(&tr_fmt(
-                "Indexing search database for {}…",
-                &[&active],
-            )));
-        }
+            tr_fmt("Indexing search database for {}…", &[&active])
+        };
+        imp.search_button.set_tooltip_text(Some(&tooltip));
+        imp.dock_search_button.set_tooltip_text(Some(&tooltip));
     }
 
     pub fn start_background_bible_indexing(&self) {
@@ -4566,9 +5186,8 @@ impl SpathaWindow {
         let imp = self.imp();
         let label = vk.to_string();
         *imp.active_verse.borrow_mut() = vk.clone();
-        set_passage_button_label(&imp.passage_button, &label);
+        self.sync_unified_pill_label();
         set_passage_button_label(&imp.primary_passage_button, &label);
-        self.update_header_bible_button_label();
         let _ = imp.settings.set_string("active-verse-key", &label);
         info!("Active passage changed to: {}", label);
 
@@ -4999,9 +5618,8 @@ impl SpathaWindow {
 
         let label = vk.to_string();
         *imp.active_verse.borrow_mut() = vk.clone();
-        set_passage_button_label(&imp.passage_button, &label);
+        self.sync_unified_pill_label();
         set_passage_button_label(&imp.primary_passage_button, &label);
-        self.update_header_bible_button_label();
         let _ = imp.settings.set_string("active-verse-key", &label);
         info!("Active passage swiped to: {}", label);
 
@@ -5211,8 +5829,11 @@ impl SpathaWindow {
             }
         }
 
-        // Update labels & tooltips on all 3 translation selector buttons
-        self.update_header_bible_button_label();
+        // Update labels & tooltips on wide header + compact pill + pane translation selector buttons
+        self.sync_unified_pill_label();
+        if !imp.is_compact_layout.get() {
+            self.update_header_bible_button_label();
+        }
         imp.header_bible_button
             .set_tooltip_text(Some(&tr_fmt("Select Translation: {}", &[&pri_desc])));
 
@@ -5224,9 +5845,19 @@ impl SpathaWindow {
         imp.secondary_bible_button
             .set_tooltip_text(Some(&tr_fmt("Right Pane Translation: {}", &[&sec_desc])));
 
-        // Rebuild popovers with the translation list + download button at bottom
+        // Rebuild wide headerbar translation popover
         let header_pop = self.build_bible_selector_popover(&bibles, &current_bible, false);
         imp.header_bible_button.set_popover(Some(&header_pop));
+
+        // Update compact unified pill picker translation strip
+        if let Some(p) = imp
+            .compact_pill_button
+            .popover()
+            .and_then(|p| p.downcast::<SpathaPassagePicker>().ok())
+        {
+            p.set_translations(&bibles, &current_bible);
+            p.set_translation_strip_visible(!imp.split_view_enabled.get());
+        }
 
         let pri_pop = self.build_bible_selector_popover(&bibles, &current_bible, false);
         imp.primary_bible_button.set_popover(Some(&pri_pop));
@@ -5280,8 +5911,47 @@ impl SpathaWindow {
             if last_w > 0 {
                 last_w
             } else {
-                self.default_size().0.max(700)
+                self.default_size().0.max(380)
             }
+        }
+    }
+
+    pub fn sync_unified_pill_label(&self) {
+        let imp = self.imp();
+        let split = imp.split_view_enabled.get();
+        let reference = imp.active_verse.borrow().to_string();
+        let current_bible = imp.active_bible.borrow().clone();
+        set_passage_button_label(&imp.passage_button, &reference);
+        let trans_opt = if split {
+            None
+        } else {
+            Some(current_bible.as_str())
+        };
+        set_unified_pill_label(&imp.compact_pill_button, &reference, trans_opt);
+
+        if split {
+            imp.compact_pill_button
+                .set_tooltip_text(Some(&tr("Select Scripture Passage (Ctrl+J)")));
+        } else {
+            let mut full_name = {
+                let mgr = imp.sword_mgr.borrow();
+                let bibles = mgr.list_modules(Some(crate::backend::module::ModuleType::Bible));
+                bibles
+                    .into_iter()
+                    .find(|b| b.name == current_bible)
+                    .map(|b| Self::clean_bible_full_name(&b.description))
+                    .filter(|name| !name.is_empty())
+                    .unwrap_or_else(|| current_bible.clone())
+            };
+            if current_bible.eq_ignore_ascii_case("KJVA")
+                && !full_name.to_lowercase().contains("apocrypha")
+            {
+                full_name = format!("{} with Apocrypha", full_name);
+            }
+            imp.compact_pill_button.set_tooltip_text(Some(&format!(
+                "{reference} · {full_name} ({})",
+                tr("Ctrl+J")
+            )));
         }
     }
 
@@ -5358,7 +6028,6 @@ impl SpathaWindow {
             return false;
         }
 
-        // Measure width required for button with full name and book icon
         let test_content = adw::ButtonContent::builder()
             .icon_name("accessories-dictionary-symbolic")
             .label(full_name)
@@ -5381,9 +6050,6 @@ impl SpathaWindow {
         let end_w = self.header_end_width_with_font_box();
         let start_w = sidebar_w + history_extra + btn_w + 12;
 
-        // In AdwHeaderBar, for header_nav_box to remain centered at window_width / 2,
-        // both start and end clusters must fit in the space to the left and right of the title widget:
-        // space_available = (window_width - nav_w) / 2
         let max_side = start_w.max(end_w);
         let needed_width = max_side * 2 + nav_w + 24;
 
@@ -5396,6 +6062,9 @@ impl SpathaWindow {
 
     pub fn update_header_bible_button_label_for_width(&self, width: i32) {
         let imp = self.imp();
+        if imp.is_compact_layout.get() {
+            return;
+        }
         if imp.split_view_enabled.get() {
             if imp.header_font_box.property::<bool>("visible") {
                 imp.header_font_box.set_visible(false);
@@ -5428,7 +6097,9 @@ impl SpathaWindow {
                 .unwrap_or_else(|| current_bible.clone())
         };
 
-        if current_bible.eq_ignore_ascii_case("KJVA") && !full_name.to_lowercase().contains("apocrypha") {
+        if current_bible.eq_ignore_ascii_case("KJVA")
+            && !full_name.to_lowercase().contains("apocrypha")
+        {
             full_name = format!("{} with Apocrypha", full_name);
         }
 
@@ -5798,7 +6469,7 @@ impl SpathaWindow {
 
     fn restore_window_state(&self) {
         let imp = self.imp();
-        let width = imp.settings.int("window-width").max(700);
+        let width = imp.settings.int("window-width").max(380);
         let height = imp.settings.int("window-height").max(400);
         let is_maximized = imp.settings.boolean("is-maximized");
 
@@ -6042,9 +6713,8 @@ impl SpathaWindow {
             if cur.book == vk.book && cur.chapter == vk.chapter {
                 let label = vk.to_string();
                 *imp.active_verse.borrow_mut() = vk.clone();
-                set_passage_button_label(&imp.passage_button, &label);
+                self.sync_unified_pill_label();
                 set_passage_button_label(&imp.primary_passage_button, &label);
-                self.update_header_bible_button_label();
                 let _ = imp.settings.set_string("active-verse-key", &label);
                 if let Some(ref panel) = *imp.study_panel.borrow() {
                     panel.set_active_verse(&vk);
@@ -6090,6 +6760,12 @@ impl SpathaWindow {
 
         imp.history_back_button.set_sensitive(can_back);
         imp.history_forward_button.set_sensitive(can_fwd);
+        if let Some(ref btn) = *imp.menu_history_back_button.borrow() {
+            btn.set_sensitive(can_back);
+        }
+        if let Some(ref btn) = *imp.menu_history_forward_button.borrow() {
+            btn.set_sensitive(can_fwd);
+        }
 
         let unlinked_split = imp.split_view_enabled.get() && !imp.split_view_linked.get();
         let pane_label = if targets_secondary {
@@ -6827,10 +7503,15 @@ mod tests {
             }
             win.populate_bookmarks();
 
-            // 0. In single view, topbar translation selector and topbar font box are visible
+            // 0. In single view at wide width, original topbar translation selector and topbar font box are visible,
+            // while compact unified pill and floating reader dock are hidden.
             win.set_split_view_enabled(false);
             assert!(imp.header_bible_button.property::<bool>("visible"));
             assert!(imp.header_font_box.property::<bool>("visible"));
+            assert!(imp.header_nav_box.property::<bool>("visible"));
+            assert!(imp.split_reader_toggle.property::<bool>("visible"));
+            assert!(!imp.compact_pill_button.property::<bool>("visible"));
+            assert!(!imp.reader_dock.property::<bool>("visible"));
             assert_eq!(
                 imp.header_font_box.next_sibling().as_ref(),
                 Some(imp.search_button.upcast_ref::<gtk::Widget>()),
@@ -6859,10 +7540,12 @@ mod tests {
             assert!(!imp.header_font_box.property::<bool>("visible"));
             assert!(imp.primary_pane_bar.property::<bool>("visible"));
             assert!(imp.secondary_pane_box.property::<bool>("visible"));
-            // Link panes button is in the secondary pane bar
+            // Link panes button is in the secondary pane bar in wide mode
             assert!(imp
                 .link_panes_toggle
                 .is_ancestor(imp.secondary_pane_bar.upcast_ref::<gtk::Widget>()));
+            assert!(imp.link_panes_toggle.property::<bool>("visible"));
+            assert!(!imp.dock_link_toggle.property::<bool>("visible"));
             // Passage selectors are centered in each pane's sub-bar
             assert_eq!(
                 imp.primary_pane_bar.center_widget().as_ref(),
@@ -6873,6 +7556,7 @@ mod tests {
                 Some(imp.secondary_pane_nav_box.upcast_ref::<gtk::Widget>())
             );
             assert!(imp.header_nav_box.property::<bool>("visible"));
+            assert!(!imp.compact_pill_button.property::<bool>("visible"));
             assert!(!imp.primary_pane_nav_box.property::<bool>("visible"));
             assert!(!imp.secondary_pane_nav_box.property::<bool>("visible"));
 
@@ -7378,19 +8062,31 @@ mod tests {
             assert!(sec_html.contains("Passage Unavailable"));
             assert!(!sec_html.contains("all things work together"));
 
-            // 12. Dynamic window size request:
-            // Single view: 700px request
+            // 12. Focus-First window minimum width across all modes (enables GNOME/Mutter edge snapping):
             win.set_split_view_enabled(false);
-            assert_eq!(win.width_request(), 700);
+            assert_eq!(win.width_request(), 380);
+            let (min_single, _, _, _) = win.measure(gtk::Orientation::Horizontal, -1);
+            assert!(
+                min_single <= 380,
+                "single-view minimum width ({min_single}) must be <= 380"
+            );
 
-            // Split view (linked): 860px request
             win.set_split_view_enabled(true);
             win.set_split_view_linked(true);
-            assert_eq!(win.width_request(), 860);
+            assert_eq!(win.width_request(), 380);
+            let (min_linked, _, _, _) = win.measure(gtk::Orientation::Horizontal, -1);
+            assert!(
+                min_linked <= 380,
+                "linked split minimum width ({min_linked}) must be <= 380"
+            );
 
-            // Split view (unlinked): 1160px request (sidebar open + dual unlinked panes)
             win.set_split_view_linked(false);
-            assert_eq!(win.width_request(), 1160);
+            assert_eq!(win.width_request(), 380);
+            let (min_unlinked, _, _, _) = win.measure(gtk::Orientation::Horizontal, -1);
+            assert!(
+                min_unlinked <= 380,
+                "unlinked split minimum width ({min_unlinked}) must be <= 380"
+            );
 
             // 13. Font family options (system, serif, classic-serif, sans, atkinson_hyperlegible, dyslexic)
             win.apply_font_family("atkinson_hyperlegible");
@@ -7648,8 +8344,6 @@ mod tests {
             );
             assert_eq!(SpathaWindow::clean_bible_full_name("SWORD Module"), "");
 
-            // 2. Window in single pane mode (with application CSS loaded before construction,
-            // matching runtime startup so header widget measurements reflect real styling)
             if let Some(display) = gdk::Display::default() {
                 let provider = gtk::CssProvider::new();
                 provider.load_from_resource("/io/github/noremacam/Spatha/style.css");
@@ -7673,33 +8367,26 @@ mod tests {
             win.set_split_view_enabled(false);
             win.set_active_bible("KJV");
 
-            // Verify book icon is present on the button content
             assert_eq!(
                 imp.header_bible_button_content.icon_name().as_str(),
                 "accessories-dictionary-symbolic"
             );
 
-            // At wide window width (1080px), full translation name is shown
             win.update_header_bible_button_label_for_width(1080);
             assert_eq!(
                 win.header_bible_button_label().as_str(),
                 "King James Version (1769)"
             );
 
-            // At narrow window width (700px), abbreviation is shown
             win.update_header_bible_button_label_for_width(700);
             assert_eq!(win.header_bible_button_label().as_str(), "KJV");
 
-            // When resizing back to wide width (1080px), full name is restored
             win.update_header_bible_button_label_for_width(1080);
             assert_eq!(
                 win.header_bible_button_label().as_str(),
                 "King James Version (1769)"
             );
 
-            // KJVA testing:
-            // At 1300px, KJVA has room and displays full name with Apocrypha
-            // (symmetrically centered headerbar needs ~1282px with history & font controls)
             win.set_active_bible("KJVA");
             win.update_header_bible_button_label_for_width(1300);
             assert_eq!(
@@ -7707,31 +8394,20 @@ mod tests {
                 "King James Version (1769) with Apocrypha"
             );
 
-            // At narrow width (850px), KJVA does not fit, so abbreviation "KJVA" is shown
             win.update_header_bible_button_label_for_width(850);
-            assert_eq!(
-                win.header_bible_button_label().as_str(),
-                "KJVA"
-            );
+            assert_eq!(win.header_bible_button_label().as_str(), "KJVA");
 
-            // Switching back to KJV at 950px: full KJV name (~1046px needed centered) collapses to "KJV",
-            // while header font controls (~918px needed centered) remain visible in the headerbar.
             win.set_active_bible("KJV");
             win.update_header_bible_button_label_for_width(950);
             assert_eq!(win.header_bible_button_label().as_str(), "KJV");
             assert!(imp.header_font_box.property::<bool>("visible"));
 
-            // At 1080px, KJV full name fits symmetrically alongside header font controls
             win.update_header_bible_button_label_for_width(1080);
             assert_eq!(
                 win.header_bible_button_label().as_str(),
                 "King James Version (1769)"
             );
 
-            // On startup, before the window is first shown (so it has no real width yet),
-            // the label must already match the window width restored from settings, so the
-            // user never sees a flash of the wrong label. Simulate a saved width, then build
-            // a new window, which runs the real restore_window_state() path.
             {
                 let settings = imp.settings.clone();
                 let _restore = RestoreSettingOnDrop::new(&settings, "window-width");
@@ -7760,11 +8436,9 @@ mod tests {
             }
             win.set_active_bible("KJVA");
 
-            // When split view is enabled, header_bible_button is hidden
             win.set_split_view_enabled(true);
             assert!(!imp.header_bible_button.property::<bool>("visible"));
 
-            // Returning to single view mode restores full name if there is room (1300px)
             win.set_split_view_enabled(false);
             win.update_header_bible_button_label_for_width(1300);
             assert_eq!(
@@ -7789,7 +8463,6 @@ mod tests {
             let win: SpathaWindow = glib::Object::builder().build();
             let imp = win.imp();
 
-            // Helper to check whether the primary menu model contains a "Font" submenu
             let menu_has_font_submenu = |win: &SpathaWindow| -> bool {
                 let Some(pop) = win
                     .imp()
@@ -7819,7 +8492,6 @@ mod tests {
                 false
             };
 
-            // Verify header_font_button is inside header_font_box and has a custom-styled font picker popover
             assert!(imp
                 .header_font_button
                 .is_ancestor(imp.header_font_box.upcast_ref::<gtk::Widget>()));
@@ -7834,7 +8506,6 @@ mod tests {
             assert!(font_list.has_css_class("spatha-font-picker-list"));
             assert_eq!(imp.header_font_picker_items.borrow().len(), 6);
 
-            // Verify each font option label carries its own font-family CSS class
             let expected_classes = [
                 "font-opt-system",
                 "font-opt-serif",
@@ -7861,7 +8532,6 @@ mod tests {
             }
             assert_eq!(found_classes, expected_classes);
 
-            // Verify selecting a font updates checkmarks across the picker
             win.apply_font_family("dyslexic");
             for (key, check) in imp.header_font_picker_items.borrow().iter() {
                 assert_eq!(check.opacity(), if *key == "dyslexic" { 1.0 } else { 0.0 });
@@ -7871,7 +8541,6 @@ mod tests {
             win.set_split_view_enabled(false);
             win.set_active_bible("KJV");
 
-            // Measure the exact threshold where header_font_box overflows
             let font_threshold = (700..=1400)
                 .find(|&w| win.has_room_for_header_font_box(w))
                 .expect("header_font_box should fit within 1400px");
@@ -7884,7 +8553,6 @@ mod tests {
                 "Bible full name ({bible_threshold}px) should collapse before header font controls ({font_threshold}px)"
             );
 
-            // Wide single view: font controls in headerbar, absent from hamburger menu
             win.update_header_bible_button_label_for_width(1080);
             assert!(imp.header_font_box.property::<bool>("visible"));
             assert_eq!(win.primary_menu_font_mode(), PrimaryMenuFontMode::None);
@@ -7892,7 +8560,6 @@ mod tests {
             assert!(imp.menu_font_decrease_button.borrow().is_none());
             assert!(imp.menu_font_increase_button.borrow().is_none());
 
-            // Just below threshold: font controls move to hamburger menu
             win.update_header_bible_button_label_for_width(font_threshold - 1);
             assert!(!imp.header_font_box.property::<bool>("visible"));
             assert_eq!(
@@ -7903,7 +8570,6 @@ mod tests {
             assert!(imp.menu_font_decrease_button.borrow().is_some());
             assert!(imp.menu_font_increase_button.borrow().is_some());
 
-            // Verify menu font submenu also populates all 6 font-styled items and stays synced
             assert_eq!(imp.menu_font_picker_items.borrow().len(), 6);
             win.apply_font_family("atkinson_hyperlegible");
             for (key, check) in imp.menu_font_picker_items.borrow().iter() {
@@ -7914,7 +8580,6 @@ mod tests {
             }
             win.apply_font_family("system");
 
-            // Menu font size buttons drive the real primary font size and stay in sync
             imp.current_font_size.set(18);
             win.update_font_buttons_sensitivity();
             let menu_inc = imp
@@ -7936,7 +8601,6 @@ mod tests {
             assert_eq!(imp.current_font_size.get(), 18);
             assert_eq!(menu_lbl.label().as_str(), "18pt");
 
-            // Narrow startup with saved width 700
             {
                 let settings = imp.settings.clone();
                 let _restore = RestoreSettingOnDrop::new(&settings, "window-width");
@@ -7953,13 +8617,11 @@ mod tests {
                 assert!(menu_has_font_submenu(&narrow));
             }
 
-            // Resizing back to wide restores headerbar font controls and clears hamburger menu
             win.update_header_bible_button_label_for_width(1080);
             assert!(imp.header_font_box.property::<bool>("visible"));
             assert_eq!(win.primary_menu_font_mode(), PrimaryMenuFontMode::None);
             assert!(!menu_has_font_submenu(&win));
 
-            // Split view: header font box hidden, only font family submenu in hamburger menu
             win.set_split_view_enabled(true);
             assert!(!imp.header_font_box.property::<bool>("visible"));
             assert_eq!(win.primary_menu_font_mode(), PrimaryMenuFontMode::FontOnly);
@@ -7967,12 +8629,342 @@ mod tests {
             assert!(imp.menu_font_decrease_button.borrow().is_none());
             assert!(imp.menu_font_increase_button.borrow().is_none());
 
-            // Switching back to single view at wide width restores headerbar font controls
             win.set_split_view_enabled(false);
             win.update_header_bible_button_label_for_width(1080);
             assert!(imp.header_font_box.property::<bool>("visible"));
             assert_eq!(win.primary_menu_font_mode(), PrimaryMenuFontMode::None);
             assert!(!menu_has_font_submenu(&win));
+        });
+    }
+
+    #[test]
+    fn test_compact_unified_pill_and_dock_transitions() {
+        crate::ui::run_gtk_test(|| {
+            if let Some(display) = gdk::Display::default() {
+                let provider = gtk::CssProvider::new();
+                provider.load_from_resource("/io/github/noremacam/Spatha/style.css");
+                gtk::style_context_add_provider_for_display(
+                    &display,
+                    &provider,
+                    gtk::STYLE_PROVIDER_PRIORITY_APPLICATION,
+                );
+            }
+            let win: SpathaWindow = glib::Object::builder().build();
+            let imp = win.imp();
+            let kjva_module = crate::backend::module::ModuleInfo::new(
+                "KJVA",
+                "King James Version (1769) with Strongs Numbers and Morphology and CatchWords, including Apocrypha (without glosses)",
+                crate::backend::module::ModuleType::Bible,
+                "en",
+            );
+            imp.sword_mgr
+                .borrow_mut()
+                .insert_module_for_test(kjva_module);
+            win.populate_library();
+
+            // Wide mode starts with original headerbar and no floating bottom dock
+            win.set_split_view_enabled(false);
+            win.set_active_bible("KJV");
+            win.set_active_passage(VerseKey::new("1 Thessalonians", 5, 16));
+            assert!(imp.header_bible_button.property::<bool>("visible"));
+            assert!(imp.header_nav_box.property::<bool>("visible"));
+            assert!(imp.split_reader_toggle.property::<bool>("visible"));
+            assert!(imp.search_button.property::<bool>("visible"));
+            assert!(imp.commentary_toggle.property::<bool>("visible"));
+            assert!(!imp.compact_pill_button.property::<bool>("visible"));
+            assert!(!imp.reader_dock.property::<bool>("visible"));
+            assert!(!imp
+                .reader_view
+                .borrow()
+                .as_ref()
+                .unwrap()
+                .floating_dock_active());
+
+            // Switching to compact mode shows unified pill + floating dock and enables reader clearance
+            win.set_responsive_layout_state(true, false);
+            assert!(!imp.header_bible_button.property::<bool>("visible"));
+            assert!(!imp.header_font_box.property::<bool>("visible"));
+            assert!(!imp.header_nav_box.property::<bool>("visible"));
+            assert!(!imp.split_reader_toggle.property::<bool>("visible"));
+            assert!(!imp.search_button.property::<bool>("visible"));
+            assert!(!imp.commentary_toggle.property::<bool>("visible"));
+            assert!(imp.compact_pill_button.property::<bool>("visible"));
+            assert!(imp.reader_dock.property::<bool>("visible"));
+            assert!(imp
+                .dock_search_button
+                .is_ancestor(imp.reader_dock.upcast_ref::<gtk::Widget>()));
+            assert!(imp
+                .dock_commentary_toggle
+                .is_ancestor(imp.reader_dock.upcast_ref::<gtk::Widget>()));
+            assert_eq!(
+                imp.dock_search_button.is_sensitive(),
+                imp.search_button.is_sensitive()
+            );
+            assert!(imp
+                .reader_view
+                .borrow()
+                .as_ref()
+                .unwrap()
+                .floating_dock_active());
+
+            assert_eq!(
+                passage_button_label(&imp.compact_pill_button).as_deref(),
+                Some("1 Thessalonians 5:16")
+            );
+            assert_eq!(
+                unified_pill_translation(&imp.compact_pill_button).as_deref(),
+                Some("KJV")
+            );
+            let tooltip = imp.compact_pill_button.tooltip_text().unwrap_or_default();
+            assert!(
+                tooltip.contains("King James Version (1769)"),
+                "pill tooltip should include full translation name, got: {tooltip}"
+            );
+
+            let (min_w, _, _, _) = win.measure(gtk::Orientation::Horizontal, -1);
+            assert!(
+                min_w <= 380,
+                "long book title raised window min width to {min_w}"
+            );
+
+            // Unified pill popover switches translation in compact single view
+            let picker = imp
+                .compact_pill_button
+                .popover()
+                .and_downcast::<SpathaPassagePicker>()
+                .expect("compact pill should use SpathaPassagePicker");
+            assert!(picker.imp().translation_strip_container.property::<bool>("visible"));
+            let mut switched = false;
+            let mut chip = picker.imp().translation_chips_box.first_child();
+            while let Some(w) = chip {
+                if let Ok(btn) = w.clone().downcast::<gtk::Button>() {
+                    if btn.label().as_deref() == Some("KJVA") {
+                        btn.emit_clicked();
+                        switched = true;
+                        break;
+                    }
+                }
+                chip = w.next_sibling();
+            }
+            assert!(switched, "expected KJVA translation chip in compact pill popover");
+            assert_eq!(imp.active_bible.borrow().as_str(), "KJVA");
+            assert_eq!(
+                unified_pill_translation(&imp.compact_pill_button).as_deref(),
+                Some("KJVA")
+            );
+
+            // dock_split_toggle and dock_link_toggle drive split view cleanly
+            imp.dock_split_toggle.set_active(true);
+            assert!(imp.split_view_enabled.get());
+            assert!(imp.split_reader_toggle.is_active());
+            assert!(imp.dock_link_toggle.property::<bool>("visible"));
+            assert!(!imp.link_panes_toggle.property::<bool>("visible"));
+            assert_eq!(unified_pill_translation(&imp.compact_pill_button), None);
+            assert!(!picker.imp().translation_strip_container.property::<bool>("visible"));
+
+            imp.dock_link_toggle.set_active(false);
+            assert!(!imp.split_view_linked.get());
+            assert!(!imp.link_panes_toggle.is_active());
+            imp.dock_link_toggle.set_active(true);
+            assert!(imp.split_view_linked.get());
+            assert!(imp.link_panes_toggle.is_active());
+
+            imp.dock_commentary_toggle.set_active(true);
+            assert!(imp.commentary_split_view.shows_sidebar());
+            assert!(imp.commentary_toggle.is_active());
+            imp.dock_commentary_toggle.set_active(false);
+            assert!(!imp.commentary_split_view.shows_sidebar());
+            assert!(!imp.commentary_toggle.is_active());
+
+            // Transitioning back to wide mode while in split view restores wide split chrome cleanly
+            win.set_responsive_layout_state(false, false);
+            assert!(!imp.reader_dock.property::<bool>("visible"));
+            assert!(!imp.compact_pill_button.property::<bool>("visible"));
+            assert!(!imp.dock_link_toggle.property::<bool>("visible"));
+            assert!(imp.link_panes_toggle.property::<bool>("visible"));
+            assert!(imp.split_reader_toggle.property::<bool>("visible"));
+            assert!(imp.search_button.property::<bool>("visible"));
+            assert!(imp.commentary_toggle.property::<bool>("visible"));
+            assert!(!imp.header_bible_button.property::<bool>("visible"));
+            assert!(!imp
+                .reader_view
+                .borrow()
+                .as_ref()
+                .unwrap()
+                .floating_dock_active());
+
+            // Returning to single view in wide mode restores original headerbar
+            win.set_split_view_enabled(false);
+            assert!(imp.header_bible_button.property::<bool>("visible"));
+            assert!(imp.header_nav_box.property::<bool>("visible"));
+        });
+    }
+
+    #[test]
+    fn test_floating_dock_typography_popover_and_controls() {
+        crate::ui::run_gtk_test(|| {
+            if let Some(display) = gdk::Display::default() {
+                let provider = gtk::CssProvider::new();
+                provider.load_from_resource("/io/github/noremacam/Spatha/style.css");
+                gtk::style_context_add_provider_for_display(
+                    &display,
+                    &provider,
+                    gtk::STYLE_PROVIDER_PRIORITY_APPLICATION,
+                );
+            }
+            let win: SpathaWindow = glib::Object::builder().build();
+            let imp = win.imp();
+
+            assert!(imp
+                .dock_font_button
+                .is_ancestor(imp.reader_dock.upcast_ref::<gtk::Widget>()));
+            let font_pop = imp
+                .dock_font_button
+                .popover()
+                .expect("dock_font_button should have a popover");
+            assert_eq!(font_pop.position(), gtk::PositionType::Top);
+
+            let outer = font_pop
+                .child()
+                .and_downcast::<gtk::Box>()
+                .expect("typography popover child should be a GtkBox");
+            let mut font_list_opt: Option<gtk::Box> = None;
+            let mut child = outer.first_child();
+            while let Some(w) = child {
+                if w.has_css_class("spatha-font-picker-list") {
+                    font_list_opt = w.clone().downcast::<gtk::Box>().ok();
+                }
+                child = w.next_sibling();
+            }
+            let font_list = font_list_opt.expect("spatha-font-picker-list inside dock popover");
+            assert_eq!(imp.dock_font_picker_items.borrow().len(), 6);
+
+            let expected_classes = [
+                "font-opt-system",
+                "font-opt-serif",
+                "font-opt-classic-serif",
+                "font-opt-sans",
+                "font-opt-atkinson",
+                "font-opt-dyslexic",
+            ];
+            let mut opt_child = font_list.first_child();
+            let mut found_classes = Vec::new();
+            while let Some(w) = opt_child {
+                if let Ok(btn) = w.clone().downcast::<gtk::Button>() {
+                    if let Some(row) = btn.child().and_downcast::<gtk::Box>() {
+                        if let Some(lbl) = row.last_child().and_downcast::<gtk::Label>() {
+                            for cls in expected_classes {
+                                if lbl.has_css_class(cls) {
+                                    found_classes.push(cls);
+                                }
+                            }
+                        }
+                    }
+                }
+                opt_child = w.next_sibling();
+            }
+            assert_eq!(found_classes, expected_classes);
+
+            win.apply_font_family("dyslexic");
+            for (key, check) in imp.dock_font_picker_items.borrow().iter() {
+                assert_eq!(check.opacity(), if *key == "dyslexic" { 1.0 } else { 0.0 });
+            }
+            for (key, check) in imp.header_font_picker_items.borrow().iter() {
+                assert_eq!(check.opacity(), if *key == "dyslexic" { 1.0 } else { 0.0 });
+            }
+            win.apply_font_family("system");
+
+            let inc = imp.dock_font_increase_button.borrow().clone().expect("dock inc");
+            let dec = imp.dock_font_decrease_button.borrow().clone().expect("dock dec");
+            let lbl = imp.dock_font_size_label.borrow().clone().expect("dock lbl");
+            imp.current_font_size.set(18);
+            imp.secondary_font_size.set(22);
+            win.set_split_view_enabled(false);
+            win.update_font_buttons_sensitivity();
+            assert_eq!(lbl.label().as_str(), "18pt");
+            inc.emit_clicked();
+            assert_eq!(imp.current_font_size.get(), 19);
+            assert_eq!(lbl.label().as_str(), "19pt");
+            dec.emit_clicked();
+            assert_eq!(imp.current_font_size.get(), 18);
+            assert_eq!(lbl.label().as_str(), "18pt");
+
+            win.set_split_view_enabled(true);
+            win.set_split_view_linked(false);
+            win.set_last_focused_secondary(true);
+            assert_eq!(lbl.label().as_str(), "22pt");
+            inc.emit_clicked();
+            assert_eq!(imp.secondary_font_size.get(), 23);
+            assert_eq!(imp.current_font_size.get(), 18);
+            assert_eq!(lbl.label().as_str(), "23pt");
+        });
+    }
+
+    #[test]
+    fn test_focus_first_breakpoints_and_narrow_layout() {
+        crate::ui::run_gtk_test(|| {
+            let win: SpathaWindow = glib::Object::builder().build();
+            let imp = win.imp();
+            let temp_db = std::env::temp_dir().join(format!(
+                "spatha_bp_test_{}.db",
+                glib::random_int()
+            ));
+            *imp.user_data.borrow_mut() = UserDataManager::new_with_path(temp_db.clone());
+            if let Some(ref panel) = *imp.study_panel.borrow() {
+                panel.set_user_data(imp.user_data.clone());
+            }
+
+            // Min width stays <= 380px in BOTH wide and compact modes across all split/sidebar states
+            imp.split_view.set_show_sidebar(true);
+            imp.commentary_split_view.set_show_sidebar(true);
+            for compact in [false, true] {
+                win.set_responsive_layout_state(compact, false);
+                for (split, linked) in [(false, true), (true, true), (true, false)] {
+                    win.set_split_view_enabled(split);
+                    win.set_split_view_linked(linked);
+                    let (min_w, _, _, _) = win.measure(gtk::Orientation::Horizontal, -1);
+                    assert!(
+                        min_w <= 380,
+                        "compact={compact} split={split} linked={linked}: min_w={min_w} exceeded 380px"
+                    );
+                }
+            }
+
+            // Vertical split orientation lowers effective_min_content_width() to 380.0
+            win.set_split_view_enabled(true);
+            win.set_split_view_linked(false);
+            imp.reader_paned.set_orientation(gtk::Orientation::Vertical);
+            assert_eq!(win.effective_min_content_width(), 380.0);
+
+            // Narrow layout adds Back/Forward buttons to the primary menu and syncs sensitivity
+            win.set_responsive_layout_state(false, false);
+            assert!(imp.menu_history_back_button.borrow().is_none());
+            assert!(imp.menu_history_forward_button.borrow().is_none());
+            win.set_responsive_layout_state(true, true);
+            let back_btn = imp
+                .menu_history_back_button
+                .borrow()
+                .clone()
+                .expect("menu history back button in narrow mode");
+            let fwd_btn = imp
+                .menu_history_forward_button
+                .borrow()
+                .clone()
+                .expect("menu history forward button in narrow mode");
+
+            win.set_split_view_enabled(false);
+            win.set_active_passage(VerseKey::new("Genesis", 1, 1));
+            win.set_active_passage(VerseKey::new("Psalms", 23, 1));
+            win.update_history_buttons_state();
+            assert!(back_btn.is_sensitive());
+            assert!(!fwd_btn.is_sensitive());
+
+            win.set_responsive_layout_state(false, false);
+            assert!(imp.menu_history_back_button.borrow().is_none());
+            assert!(imp.menu_history_forward_button.borrow().is_none());
+
+            win.close();
+            let _ = std::fs::remove_file(temp_db);
         });
     }
 
@@ -10163,6 +11155,29 @@ mod tests {
             let (com_dialog, ..) = win.create_module_manager_dialog(Some("commentaries_catalog"));
             assert_eq!(com_dialog.visible_tab_name().as_deref(), Some("catalog"));
             assert_eq!(com_dialog.active_download_type(), ModuleType::Commentary);
+
+            // Narrow mode caps accent_flow to 5 columns (5x2 grid) and fits within 360dp.
+            let mut flow_boxes: Vec<gtk::FlowBox> = Vec::new();
+            collect_descendants(
+                default_dialog.preferences_page().upcast_ref(),
+                &mut flow_boxes,
+            );
+            let accent_flow = flow_boxes
+                .into_iter()
+                .find(|f| f.has_css_class("accent-color-flowbox"))
+                .expect("Preferences tab must contain accent-color-flowbox");
+            assert_eq!(accent_flow.max_children_per_line(), 10);
+            default_dialog.apply_narrow_mode(true);
+            assert_eq!(accent_flow.max_children_per_line(), 5);
+            let (prefs_min, _, _, _) = default_dialog
+                .preferences_page()
+                .measure(gtk::Orientation::Horizontal, -1);
+            assert!(
+                prefs_min <= 360,
+                "preferences_page min width {prefs_min}px exceeds 360dp"
+            );
+            default_dialog.apply_narrow_mode(false);
+            assert_eq!(accent_flow.max_children_per_line(), 10);
 
             win.close();
         });

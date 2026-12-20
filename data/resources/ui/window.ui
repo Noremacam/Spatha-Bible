@@ -4,7 +4,7 @@
     <property name="title" translatable="yes">Spatha Bible</property>
     <property name="default-width">1080</property>
     <property name="default-height">720</property>
-    <property name="width-request">700</property>
+    <property name="width-request">380</property>
     <property name="height-request">400</property>
 
     <property name="content">
@@ -72,61 +72,82 @@
                   </object>
                 </child>
 
-                <!-- Center: Prev Chapter / Passage Jump / Next Chapter + Bookmark -->
+                <!-- Center: Original Wide Passage Controls OR Compact Unified Pill -->
                 <property name="title-widget">
-                  <object class="GtkBox" id="header_nav_box">
+                  <object class="GtkBox" id="header_title_box">
                     <property name="orientation">horizontal</property>
-                    <property name="spacing">6</property>
+                    <property name="halign">center</property>
+                    <property name="valign">center</property>
 
                     <child>
-                      <object class="GtkBox">
+                      <object class="GtkBox" id="header_nav_box">
                         <property name="orientation">horizontal</property>
-                        <property name="spacing">2</property>
-                        <property name="valign">center</property>
-                        <style>
-                          <class name="spatha-passage-capsule"/>
-                        </style>
+                        <property name="spacing">6</property>
 
                         <child>
-                          <object class="GtkButton" id="prev_chapter_button">
-                            <property name="icon-name">go-previous-symbolic</property>
-                            <property name="tooltip-text" translatable="yes">Previous Chapter (Alt+Left)</property>
+                          <object class="GtkBox">
+                            <property name="orientation">horizontal</property>
+                            <property name="spacing">2</property>
+                            <property name="valign">center</property>
                             <style>
-                              <class name="flat"/>
-                              <class name="spatha-passage-step-btn"/>
+                              <class name="spatha-passage-capsule"/>
                             </style>
+
+                            <child>
+                              <object class="GtkButton" id="prev_chapter_button">
+                                <property name="icon-name">go-previous-symbolic</property>
+                                <property name="tooltip-text" translatable="yes">Previous Chapter (Alt+Left)</property>
+                                <style>
+                                  <class name="flat"/>
+                                  <class name="spatha-passage-step-btn"/>
+                                </style>
+                              </object>
+                            </child>
+
+                            <child>
+                              <object class="GtkMenuButton" id="passage_button">
+                                <property name="has-frame">false</property>
+                                <property name="label">John 1:1</property>
+                                <property name="tooltip-text" translatable="yes">Select Scripture Passage (Ctrl+J)</property>
+                                <style>
+                                  <class name="spatha-passage-button"/>
+                                </style>
+                              </object>
+                            </child>
+
+                            <child>
+                              <object class="GtkButton" id="next_chapter_button">
+                                <property name="icon-name">go-next-symbolic</property>
+                                <property name="tooltip-text" translatable="yes">Next Chapter (Alt+Right)</property>
+                                <style>
+                                  <class name="flat"/>
+                                  <class name="spatha-passage-step-btn"/>
+                                </style>
+                              </object>
+                            </child>
                           </object>
                         </child>
 
                         <child>
-                          <object class="GtkMenuButton" id="passage_button">
-                            <property name="has-frame">false</property>
-                            <property name="label">John 1:1</property>
-                            <property name="tooltip-text" translatable="yes">Select Scripture Passage (Ctrl+J)</property>
-                            <style>
-                              <class name="spatha-passage-button"/>
-                            </style>
-                          </object>
-                        </child>
-
-                        <child>
-                          <object class="GtkButton" id="next_chapter_button">
-                            <property name="icon-name">go-next-symbolic</property>
-                            <property name="tooltip-text" translatable="yes">Next Chapter (Alt+Right)</property>
-                            <style>
-                              <class name="flat"/>
-                              <class name="spatha-passage-step-btn"/>
-                            </style>
+                          <object class="GtkButton" id="bookmark_button">
+                            <property name="icon-name">bookmark-new-symbolic</property>
+                            <property name="tooltip-text" translatable="yes">Bookmark Current Passage (Ctrl+D)</property>
+                            <property name="valign">center</property>
                           </object>
                         </child>
                       </object>
                     </child>
 
                     <child>
-                      <object class="GtkButton" id="bookmark_button">
-                        <property name="icon-name">bookmark-new-symbolic</property>
-                        <property name="tooltip-text" translatable="yes">Bookmark Current Passage (Ctrl+D)</property>
-                        <property name="valign">center</property>
+                      <object class="GtkMenuButton" id="compact_pill_button">
+                        <property name="visible">false</property>
+                        <property name="has-frame">false</property>
+                        <property name="label">John 1:1</property>
+                        <property name="tooltip-text" translatable="yes">Select Scripture Passage (Ctrl+J)</property>
+                        <style>
+                          <class name="spatha-passage-button"/>
+                          <class name="spatha-unified-pill"/>
+                        </style>
                       </object>
                     </child>
                   </object>
@@ -396,9 +417,187 @@
                       </object>
                     </property>
 
-                    <!-- Main Reader Area (Single or Split Paned) -->
+                    <!-- Main Reader Area (Single or Split Paned) + Floating Dock Overlay -->
                     <property name="content">
-                      <object class="GtkPaned" id="reader_paned">
+                      <object class="GtkOverlay" id="reader_overlay">
+                        <property name="hexpand">true</property>
+                        <property name="vexpand">true</property>
+
+                        <child type="overlay">
+                          <object class="GtkBox" id="reader_dock">
+                            <property name="visible">false</property>
+                            <property name="orientation">horizontal</property>
+                            <property name="halign">center</property>
+                            <property name="valign">end</property>
+                            <property name="margin-bottom">14</property>
+                            <property name="spacing">2</property>
+                            <style>
+                              <class name="spatha-reader-dock"/>
+                            </style>
+
+                            <child>
+                              <object class="GtkButton" id="dock_prev_button">
+                                <property name="icon-name">go-previous-symbolic</property>
+                                <property name="tooltip-text" translatable="yes">Previous Chapter (Alt+Left)</property>
+                                <style>
+                                  <class name="flat"/>
+                                  <class name="spatha-dock-btn"/>
+                                </style>
+                              </object>
+                            </child>
+
+                            <child>
+                              <object class="GtkSeparator">
+                                <property name="orientation">vertical</property>
+                                <property name="valign">center</property>
+                                <style>
+                                  <class name="spatha-dock-sep"/>
+                                </style>
+                              </object>
+                            </child>
+
+                            <child>
+                              <object class="GtkButton" id="dock_bookmark_button">
+                                <property name="icon-name">bookmark-new-symbolic</property>
+                                <property name="tooltip-text" translatable="yes">Bookmark Current Passage (Ctrl+D)</property>
+                                <style>
+                                  <class name="flat"/>
+                                  <class name="spatha-dock-btn"/>
+                                </style>
+                              </object>
+                            </child>
+
+                            <child>
+                              <object class="GtkSeparator">
+                                <property name="orientation">vertical</property>
+                                <property name="valign">center</property>
+                                <style>
+                                  <class name="spatha-dock-sep"/>
+                                </style>
+                              </object>
+                            </child>
+
+                            <child>
+                              <object class="GtkButton" id="dock_search_button">
+                                <property name="icon-name">system-search-symbolic</property>
+                                <property name="tooltip-text" translatable="yes">Search Scripture (Ctrl+F)</property>
+                                <style>
+                                  <class name="flat"/>
+                                  <class name="spatha-dock-btn"/>
+                                </style>
+                              </object>
+                            </child>
+
+                            <child>
+                              <object class="GtkSeparator">
+                                <property name="orientation">vertical</property>
+                                <property name="valign">center</property>
+                                <style>
+                                  <class name="spatha-dock-sep"/>
+                                </style>
+                              </object>
+                            </child>
+
+                            <child>
+                              <object class="GtkMenuButton" id="dock_font_button">
+                                <property name="direction">up</property>
+                                <property name="tooltip-text" translatable="yes">Typography &amp; Font</property>
+                                <style>
+                                  <class name="flat"/>
+                                  <class name="spatha-dock-btn"/>
+                                  <class name="spatha-dock-font-btn"/>
+                                </style>
+                                <property name="child">
+                                  <object class="GtkLabel">
+                                    <property name="label">Aa</property>
+                                    <style>
+                                      <class name="spatha-font-menu-label"/>
+                                    </style>
+                                  </object>
+                                </property>
+                              </object>
+                            </child>
+
+                            <child>
+                              <object class="GtkSeparator">
+                                <property name="orientation">vertical</property>
+                                <property name="valign">center</property>
+                                <style>
+                                  <class name="spatha-dock-sep"/>
+                                </style>
+                              </object>
+                            </child>
+
+                            <child>
+                              <object class="GtkToggleButton" id="dock_split_toggle">
+                                <property name="icon-name">view-dual-symbolic</property>
+                                <property name="tooltip-text" translatable="yes">Toggle Split View</property>
+                                <style>
+                                  <class name="flat"/>
+                                  <class name="spatha-dock-btn"/>
+                                </style>
+                              </object>
+                            </child>
+
+                            <child>
+                              <object class="GtkToggleButton" id="dock_link_toggle">
+                                <property name="icon-name">insert-link-symbolic</property>
+                                <property name="tooltip-text" translatable="yes">Link Panes (Synchronize Passages &amp; Verses)</property>
+                                <property name="active">true</property>
+                                <property name="visible">false</property>
+                                <style>
+                                  <class name="flat"/>
+                                  <class name="spatha-dock-btn"/>
+                                </style>
+                              </object>
+                            </child>
+
+                            <child>
+                              <object class="GtkSeparator">
+                                <property name="orientation">vertical</property>
+                                <property name="valign">center</property>
+                                <style>
+                                  <class name="spatha-dock-sep"/>
+                                </style>
+                              </object>
+                            </child>
+
+                            <child>
+                              <object class="GtkToggleButton" id="dock_commentary_toggle">
+                                <property name="icon-name">sidebar-show-right-symbolic</property>
+                                <property name="tooltip-text" translatable="yes">Toggle Commentary Sidebar (Ctrl+Shift+C)</property>
+                                <style>
+                                  <class name="flat"/>
+                                  <class name="spatha-dock-btn"/>
+                                </style>
+                              </object>
+                            </child>
+
+                            <child>
+                              <object class="GtkSeparator">
+                                <property name="orientation">vertical</property>
+                                <property name="valign">center</property>
+                                <style>
+                                  <class name="spatha-dock-sep"/>
+                                </style>
+                              </object>
+                            </child>
+
+                            <child>
+                              <object class="GtkButton" id="dock_next_button">
+                                <property name="icon-name">go-next-symbolic</property>
+                                <property name="tooltip-text" translatable="yes">Next Chapter (Alt+Right)</property>
+                                <style>
+                                  <class name="flat"/>
+                                  <class name="spatha-dock-btn"/>
+                                </style>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+
+                        <property name="child">
+                          <object class="GtkPaned" id="reader_paned">
                     <property name="orientation">horizontal</property>
                     <property name="wide-handle">true</property>
                     <property name="shrink-start-child">true</property>
@@ -680,6 +879,8 @@
                       </object>
                     </property>
                   </object>
+                        </property>
+                      </object>
                 </property>
                   </object>
                 </property>

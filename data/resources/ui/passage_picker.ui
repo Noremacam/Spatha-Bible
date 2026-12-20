@@ -24,6 +24,89 @@
           </object>
         </child>
 
+        <!-- Translation Strip (shown on unified header pill in single view) -->
+        <child>
+          <object class="GtkBox" id="translation_strip_container">
+            <property name="orientation">vertical</property>
+            <property name="spacing">4</property>
+            <property name="visible">false</property>
+            <child>
+              <object class="GtkBox">
+                <property name="orientation">horizontal</property>
+                <property name="spacing">4</property>
+                <child>
+                  <object class="GtkOverlay" id="translation_strip_overlay">
+                    <property name="hexpand">true</property>
+                    <property name="child">
+                      <object class="GtkScrolledWindow" id="translation_strip_scrolled">
+                        <property name="hscrollbar-policy">automatic</property>
+                        <property name="vscrollbar-policy">never</property>
+                        <property name="overlay-scrolling">false</property>
+                        <property name="hexpand">true</property>
+                        <style>
+                          <class name="spatha-translation-scrolled"/>
+                        </style>
+                        <property name="child">
+                          <object class="GtkBox" id="translation_chips_box">
+                            <property name="orientation">horizontal</property>
+                            <property name="spacing">4</property>
+                            <style>
+                              <class name="spatha-translation-strip"/>
+                            </style>
+                          </object>
+                        </property>
+                      </object>
+                    </property>
+                    <child type="overlay">
+                      <object class="GtkBox" id="translation_strip_fade_start">
+                        <property name="halign">start</property>
+                        <property name="valign">fill</property>
+                        <property name="width-request">28</property>
+                        <property name="margin-bottom">12</property>
+                        <property name="can-target">false</property>
+                        <property name="visible">false</property>
+                        <style>
+                          <class name="spatha-translation-fade-start"/>
+                        </style>
+                      </object>
+                    </child>
+                    <child type="overlay">
+                      <object class="GtkBox" id="translation_strip_fade_end">
+                        <property name="halign">end</property>
+                        <property name="valign">fill</property>
+                        <property name="width-request">28</property>
+                        <property name="margin-bottom">12</property>
+                        <property name="can-target">false</property>
+                        <property name="visible">false</property>
+                        <style>
+                          <class name="spatha-translation-fade-end"/>
+                        </style>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkButton" id="download_translations_btn">
+                    <property name="icon-name">folder-download-symbolic</property>
+                    <property name="tooltip-text" translatable="yes">Download More Translations…</property>
+                    <property name="valign">start</property>
+                    <property name="margin-top">2</property>
+                    <style>
+                      <class name="flat"/>
+                      <class name="spatha-translation-dl-btn"/>
+                    </style>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="GtkSeparator">
+                <property name="orientation">horizontal</property>
+              </object>
+            </child>
+          </object>
+        </child>
+
         <!-- Navigation Stack -->
         <child>
           <object class="GtkStack" id="nav_stack">
