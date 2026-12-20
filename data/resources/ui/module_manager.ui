@@ -115,87 +115,154 @@
                 <property name="title" translatable="yes">Download</property>
                 <property name="icon-name">folder-download-symbolic</property>
                 <property name="child">
-                  <object class="GtkScrolledWindow">
-                    <property name="hscrollbar-policy">never</property>
-                    <property name="child">
-                      <object class="GtkBox">
-                        <property name="orientation">vertical</property>
-                        <property name="spacing">12</property>
-                        <property name="margin-top">16</property>
-                        <property name="margin-bottom">16</property>
-                        <property name="margin-start">16</property>
-                        <property name="margin-end">16</property>
-
-                        <!-- Category Switcher: Bibles | Commentaries -->
-                        <child>
-                          <object class="GtkBox">
-                            <property name="orientation">horizontal</property>
-                            <property name="halign">center</property>
+                  <object class="GtkStack" id="catalog_stack">
+                    <property name="transition-type">none</property>
+                    <child>
+                      <object class="GtkStackPage">
+                        <property name="name">permission</property>
+                        <property name="child">
+                          <object class="AdwStatusPage" id="network_warning_page">
+                            <property name="icon-name">dialog-warning-symbolic</property>
+                            <property name="title" translatable="yes">Safety Warning</property>
+                            <property name="description" translatable="yes">If you live in a persecuted country and do not wish to risk detection, you should NOT download Bibles/Commentaries through the application!</property>
                             <style>
-                              <class name="linked"/>
-                              <class name="download-category-switcher"/>
+                              <class name="network-warning-page"/>
                             </style>
-                            <child>
-                              <object class="GtkToggleButton" id="download_bibles_btn">
-                                <property name="active">true</property>
-                                <property name="child">
-                                  <object class="AdwButtonContent">
-                                    <property name="icon-name">accessories-dictionary-symbolic</property>
-                                    <property name="label" translatable="yes">Bibles</property>
+                            <property name="child">
+                              <object class="GtkBox">
+                                <property name="orientation">vertical</property>
+                                <property name="spacing">16</property>
+                                <property name="halign">center</property>
+                                <child>
+                                  <object class="GtkLabel">
+                                    <property name="label" translatable="yes">Continuing will allow Spatha to connect to online repositories to browse and download Bibles and commentaries. You can show this warning again anytime in Preferences.</property>
+                                    <property name="wrap">true</property>
+                                    <property name="wrap-mode">word-char</property>
+                                    <property name="max-width-chars">52</property>
+                                    <property name="justify">center</property>
+                                    <style>
+                                      <class name="dim-label"/>
+                                    </style>
                                   </object>
-                                </property>
-                              </object>
-                            </child>
-                            <child>
-                              <object class="GtkToggleButton" id="download_commentaries_btn">
-                                <property name="group">download_bibles_btn</property>
-                                <property name="child">
-                                  <object class="AdwButtonContent">
-                                    <property name="icon-name">document-edit-symbolic</property>
-                                    <property name="label" translatable="yes">Commentaries</property>
+                                </child>
+                                <child>
+                                  <object class="GtkBox">
+                                    <property name="orientation">horizontal</property>
+                                    <property name="spacing">12</property>
+                                    <property name="halign">center</property>
+                                    <child>
+                                      <object class="GtkButton" id="network_decline_btn">
+                                        <property name="label" translatable="yes">Stay Offline</property>
+                                        <style>
+                                          <class name="pill"/>
+                                        </style>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkButton" id="network_allow_btn">
+                                        <property name="label" translatable="yes">Allow Network Access</property>
+                                        <style>
+                                          <class name="pill"/>
+                                        </style>
+                                      </object>
+                                    </child>
                                   </object>
-                                </property>
+                                </child>
                               </object>
-                            </child>
+                            </property>
                           </object>
-                        </child>
-
-                        <!-- Language Selector -->
-                        <child>
-                          <object class="AdwPreferencesGroup">
-                            <child>
-                              <object class="AdwComboRow" id="language_combo_row">
-                                <property name="title" translatable="yes">Language</property>
-                                <property name="subtitle" translatable="yes">Filter available Bible translations by language</property>
-                                <property name="icon-name">preferences-desktop-locale-symbolic</property>
-                              </object>
-                            </child>
-                          </object>
-                        </child>
-
-                        <!-- Search and Filter -->
-                        <child>
-                          <object class="GtkSearchEntry" id="remote_search_entry">
-                            <property name="placeholder-text" translatable="yes">Search available Bible translations...</property>
-                          </object>
-                        </child>
-
-                        <child>
-                          <object class="AdwPreferencesGroup" id="remote_modules_group">
-                            <property name="title" translatable="yes">Available Bible Translations</property>
-                            <property name="description" translatable="yes">SWORD Bible modules ready to download and install (padlock indicates an unlock key is required)</property>
-                            <child>
-                              <object class="GtkListBox" id="remote_modules_list">
-                                <property name="selection-mode">none</property>
-                                <style>
-                                  <class name="boxed-list"/>
-                                </style>
-                              </object>
-                            </child>
-                          </object>
-                        </child>
+                        </property>
                       </object>
-                    </property>
+                    </child>
+                    <child>
+                      <object class="GtkStackPage">
+                        <property name="name">content</property>
+                        <property name="child">
+                          <object class="GtkScrolledWindow">
+                            <property name="hscrollbar-policy">never</property>
+                            <property name="child">
+                              <object class="GtkBox">
+                                <property name="orientation">vertical</property>
+                                <property name="spacing">12</property>
+                                <property name="margin-top">16</property>
+                                <property name="margin-bottom">16</property>
+                                <property name="margin-start">16</property>
+                                <property name="margin-end">16</property>
+
+                                <!-- Category Switcher: Bibles | Commentaries -->
+                                <child>
+                                  <object class="GtkBox">
+                                    <property name="orientation">horizontal</property>
+                                    <property name="halign">center</property>
+                                    <style>
+                                      <class name="linked"/>
+                                      <class name="download-category-switcher"/>
+                                    </style>
+                                    <child>
+                                      <object class="GtkToggleButton" id="download_bibles_btn">
+                                        <property name="active">true</property>
+                                        <property name="child">
+                                          <object class="AdwButtonContent">
+                                            <property name="icon-name">accessories-dictionary-symbolic</property>
+                                            <property name="label" translatable="yes">Bibles</property>
+                                          </object>
+                                        </property>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkToggleButton" id="download_commentaries_btn">
+                                        <property name="group">download_bibles_btn</property>
+                                        <property name="child">
+                                          <object class="AdwButtonContent">
+                                            <property name="icon-name">document-edit-symbolic</property>
+                                            <property name="label" translatable="yes">Commentaries</property>
+                                          </object>
+                                        </property>
+                                      </object>
+                                    </child>
+                                  </object>
+                                </child>
+
+                                <!-- Language Selector -->
+                                <child>
+                                  <object class="AdwPreferencesGroup">
+                                    <child>
+                                      <object class="AdwComboRow" id="language_combo_row">
+                                        <property name="title" translatable="yes">Language</property>
+                                        <property name="subtitle" translatable="yes">Filter available Bible translations by language</property>
+                                        <property name="icon-name">preferences-desktop-locale-symbolic</property>
+                                      </object>
+                                    </child>
+                                  </object>
+                                </child>
+
+                                <!-- Search and Filter -->
+                                <child>
+                                  <object class="GtkSearchEntry" id="remote_search_entry">
+                                    <property name="placeholder-text" translatable="yes">Search available Bible translations...</property>
+                                  </object>
+                                </child>
+
+                                <child>
+                                  <object class="AdwPreferencesGroup" id="remote_modules_group">
+                                    <property name="title" translatable="yes">Available Bible Translations</property>
+                                    <property name="description" translatable="yes">SWORD Bible modules ready to download and install (padlock indicates an unlock key is required)</property>
+                                    <child>
+                                      <object class="GtkListBox" id="remote_modules_list">
+                                        <property name="selection-mode">none</property>
+                                        <style>
+                                          <class name="boxed-list"/>
+                                        </style>
+                                      </object>
+                                    </child>
+                                  </object>
+                                </child>
+                              </object>
+                            </property>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
                   </object>
                 </property>
               </object>
@@ -208,33 +275,64 @@
                 <property name="title" translatable="yes">Repositories</property>
                 <property name="icon-name">network-server-symbolic</property>
                 <property name="child">
-                  <object class="GtkScrolledWindow">
-                    <property name="hscrollbar-policy">never</property>
-                    <property name="child">
-                      <object class="GtkBox">
-                        <property name="orientation">vertical</property>
-                        <property name="spacing">16</property>
-                        <property name="margin-top">16</property>
-                        <property name="margin-bottom">16</property>
-                        <property name="margin-start">16</property>
-                        <property name="margin-end">16</property>
-
-                        <child>
-                          <object class="AdwPreferencesGroup">
-                            <property name="title" translatable="yes">Select SWORD Repository</property>
-                            <property name="description" translatable="yes">Choose which remote repository to browse in the Download tab (default: All Repositories)</property>
-                            <child>
-                              <object class="GtkListBox" id="repositories_list">
-                                <property name="selection-mode">none</property>
+                  <object class="GtkStack" id="sources_stack">
+                    <property name="transition-type">none</property>
+                    <child>
+                      <object class="GtkStackPage">
+                        <property name="name">permission</property>
+                        <property name="child">
+                          <object class="AdwStatusPage" id="sources_locked_page">
+                            <property name="icon-name">changes-prevent-symbolic</property>
+                            <property name="title" translatable="yes">Network Access Required</property>
+                            <property name="description" translatable="yes">Repositories are hidden until you approve network access in the Download tab.</property>
+                            <property name="child">
+                              <object class="GtkButton" id="sources_go_download_btn">
+                                <property name="label" translatable="yes">Review Warning in Download Tab</property>
+                                <property name="halign">center</property>
                                 <style>
-                                  <class name="boxed-list"/>
+                                  <class name="pill"/>
                                 </style>
                               </object>
-                            </child>
+                            </property>
                           </object>
-                        </child>
+                        </property>
                       </object>
-                    </property>
+                    </child>
+                    <child>
+                      <object class="GtkStackPage">
+                        <property name="name">content</property>
+                        <property name="child">
+                          <object class="GtkScrolledWindow">
+                            <property name="hscrollbar-policy">never</property>
+                            <property name="child">
+                              <object class="GtkBox">
+                                <property name="orientation">vertical</property>
+                                <property name="spacing">16</property>
+                                <property name="margin-top">16</property>
+                                <property name="margin-bottom">16</property>
+                                <property name="margin-start">16</property>
+                                <property name="margin-end">16</property>
+
+                                <child>
+                                  <object class="AdwPreferencesGroup">
+                                    <property name="title" translatable="yes">Select SWORD Repository</property>
+                                    <property name="description" translatable="yes">Choose which remote repository to browse in the Download tab (default: All Repositories)</property>
+                                    <child>
+                                      <object class="GtkListBox" id="repositories_list">
+                                        <property name="selection-mode">none</property>
+                                        <style>
+                                          <class name="boxed-list"/>
+                                        </style>
+                                      </object>
+                                    </child>
+                                  </object>
+                                </child>
+                              </object>
+                            </property>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
                   </object>
                 </property>
               </object>

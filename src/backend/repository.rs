@@ -2,6 +2,7 @@
 //! package download with progress reporting, and extraction.
 
 use gio::prelude::*;
+use serde::{Deserialize, Serialize};
 use soup::prelude::*;
 use std::collections::BTreeSet;
 use std::io::Read;
@@ -92,7 +93,7 @@ pub fn find_repository_source(repo_name_or_id: &str) -> Option<&'static Reposito
     })
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RemoteModule {
     pub name: String,
     pub description: String,
@@ -135,6 +136,99 @@ pub const MAX_TOTAL_UNCOMPRESSED_SIZE: u64 = 150 * 1024 * 1024; // 150 MB
 pub const MAX_CATALOG_ENTRIES: usize = 3_000;
 pub const MAX_CONF_ENTRY_SIZE: u64 = 256 * 1024; // 256 KB max for a single .conf
 pub const MAX_CATALOG_UNCOMPRESSED_TOTAL: u64 = 25 * 1024 * 1024; // 25 MB max total
+pub const MAX_CATALOG_CACHE_SIZE: u64 = 15 * 1024 * 1024; // 15 MB max cached catalog JSON
+
+/// Default on-disk cache path for previously fetched remote SWORD catalogs.
+pub fn catalog_cache_path() -> PathBuf {
+    glib::user_cache_dir()
+        .join("spatha")
+        .join("catalog_cache.json")
+}
+
+/// Loads cached remote modules from `path`, returning an empty list if missing,
+/// oversized, or invalid.
+pub fn load_catalog_cache_from(path: &Path) -> Vec<RemoteModule> {
+    let Ok(meta) = std::fs::metadata(path) else {
+        return Vec::new();
+    };
+    if !meta.is_file() || meta.len() > MAX_CATALOG_CACHE_SIZE {
+        return Vec::new();
+    }
+    let Ok(bytes) = std::fs::read(path) else {
+        return Vec::new();
+    };
+    let Ok(mut modules) = serde_json::from_slice::<Vec<RemoteModule>>(&bytes) else {
+        return Vec::new();
+    };
+    modules.retain(|m| is_valid_sword_module_name(&m.name));
+    modules.sort_by(|a, b| {
+        a.name
+            .to_ascii_lowercase()
+            .cmp(&b.name.to_ascii_lowercase())
+            .then_with(|| {
+                a.repository
+                    .to_ascii_lowercase()
+                    .cmp(&b.repository.to_ascii_lowercase())
+            })
+    });
+    modules
+}
+
+/// Atomically writes fetched remote modules to the JSON cache at `path`.
+pub fn save_catalog_cache_to(path: &Path, modules: &[RemoteModule]) -> Result<(), String> {
+    if let Some(parent) = path.parent() {
+        std::fs::create_dir_all(parent).map_err(|e| format!("Failed to create cache dir: {}", e))?;
+    }
+    let json = serde_json::to_vec(modules)
+        .map_err(|e| format!("Failed to serialize catalog cache: {}", e))?;
+    if json.len() as u64 > MAX_CATALOG_CACHE_SIZE {
+        return Err("Catalog cache exceeds maximum permitted size".to_string());
+    }
+    let seq = STAGING_COUNTER.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    let tmp_name = format!(
+        ".{}.tmp-{}-{}",
+        path.file_name()
+            .and_then(|n| n.to_str())
+            .unwrap_or("catalog_cache.json"),
+        std::process::id(),
+        seq
+    );
+    let tmp_path = path.with_file_name(tmp_name);
+    std::fs::write(&tmp_path, &json)
+        .map_err(|e| format!("Failed to write catalog cache: {}", e))?;
+    if let Err(e) = std::fs::rename(&tmp_path, path) {
+        let _ = std::fs::remove_file(&tmp_path);
+        return Err(format!("Failed to finalize catalog cache: {}", e));
+    }
+    Ok(())
+}
+
+/// Deletes the cached catalog file at `path` if it exists.
+pub fn delete_catalog_cache_at(path: &Path) {
+    let _ = std::fs::remove_file(path);
+}
+
+/// Replaces all cached/loaded entries belonging to `repo_name` with `fresh`,
+/// preserving modules from other repositories and returning a deterministically sorted list.
+pub fn replace_repository_modules(
+    mut existing: Vec<RemoteModule>,
+    repo_name: &str,
+    fresh: Vec<RemoteModule>,
+) -> Vec<RemoteModule> {
+    existing.retain(|m| !m.repository.eq_ignore_ascii_case(repo_name));
+    existing.extend(fresh);
+    existing.sort_by(|a, b| {
+        a.name
+            .to_ascii_lowercase()
+            .cmp(&b.name.to_ascii_lowercase())
+            .then_with(|| {
+                a.repository
+                    .to_ascii_lowercase()
+                    .cmp(&b.repository.to_ascii_lowercase())
+            })
+    });
+    existing
+}
 
 /// Strict whitelist of permissible file extensions in SWORD module packages.
 const ALLOWED_SWORD_EXTENSIONS: &[&str] = &[
@@ -1209,9 +1303,34 @@ pub fn validate_download_url(url: &str) -> Result<String, String> {
     Ok(host)
 }
 
+static NETWORK_ACCESS_APPROVED: std::sync::atomic::AtomicBool =
+    std::sync::atomic::AtomicBool::new(false);
+
+/// Returns whether the user has approved making network connections to remote repositories.
+pub fn is_network_access_approved() -> bool {
+    NETWORK_ACCESS_APPROVED.load(std::sync::atomic::Ordering::SeqCst)
+}
+
+/// Updates whether the application is permitted to make network connections.
+pub fn set_network_access_approved(approved: bool) {
+    NETWORK_ACCESS_APPROVED.store(approved, std::sync::atomic::Ordering::SeqCst);
+}
+
+/// Fails closed unless the user has explicitly approved network access.
+pub fn check_network_access_allowed(approved: bool) -> Result<(), String> {
+    if approved {
+        Ok(())
+    } else {
+        Err("Network access blocked: permission has not been granted by the user.".to_string())
+    }
+}
+
 /// Downloads a URL with libsoup, reporting `(received, total)` progress.
-/// Enforces HTTPS, trusted host allowlisting, and strict byte limits to defend against DoS and MitM attacks.
+/// Enforces explicit user approval, HTTPS, trusted host allowlisting, and strict byte limits to defend against DoS and MitM attacks.
 pub async fn download_bytes<F: Fn(u64, Option<u64>)>(url: &str, on_progress: F) -> Result<Vec<u8>, String> {
+    // 0. Anti-persecution gate: never open a network connection without explicit user approval
+    check_network_access_allowed(is_network_access_approved())?;
+
     // 1. Strict protocol and host allowlist validation
     let _host = validate_download_url(url)?;
 
@@ -1253,6 +1372,8 @@ pub async fn download_bytes<F: Fn(u64, Option<u64>)>(url: &str, on_progress: F) 
 
     // 5. Streaming limit check
     loop {
+        check_network_access_allowed(is_network_access_approved())?;
+
         let chunk = stream
             .read_bytes_future(64 * 1024, glib::Priority::DEFAULT)
             .await
@@ -2062,6 +2183,110 @@ About=********************\\par * THIS MODULE IS LOCKED. TO UNLOCK VISIT:\\par *
         assert!(validate_download_url("https://sub.crosswire.org/test.zip").is_ok());
         assert!(validate_download_url("https://ebible.org/test.zip").is_ok());
         assert!(validate_download_url("https://ibt.org.ru/test.zip").is_ok());
+    }
+
+    #[test]
+    fn test_network_access_gate_fails_closed() {
+        let err = check_network_access_allowed(false).unwrap_err();
+        assert!(err.contains("permission has not been granted"));
+        assert!(check_network_access_allowed(true).is_ok());
+    }
+
+    #[test]
+    fn test_catalog_cache_roundtrip_validation_and_replace() {
+        let temp_dir = std::env::temp_dir().join(format!(
+            "spatha-catalog-cache-test-{}-{}",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        let cache_file = temp_dir.join("catalog_cache.json");
+
+        // Missing file loads cleanly as empty
+        assert!(load_catalog_cache_from(&cache_file).is_empty());
+
+        let initial = vec![
+            RemoteModule {
+                name: "KJV".to_string(),
+                description: "King James Version".to_string(),
+                module_type: ModuleType::Bible,
+                language: "en".to_string(),
+                version: "2.10".to_string(),
+                install_size: Some(5_000_000),
+                repository: "CrossWire".to_string(),
+                is_locked: false,
+                unlock_info: None,
+            },
+            RemoteModule {
+                name: "OldMod".to_string(),
+                description: "Removed module".to_string(),
+                module_type: ModuleType::Bible,
+                language: "en".to_string(),
+                version: "1.0".to_string(),
+                install_size: None,
+                repository: "CrossWire".to_string(),
+                is_locked: false,
+                unlock_info: None,
+            },
+            RemoteModule {
+                name: "NASB".to_string(),
+                description: "New American Standard Bible".to_string(),
+                module_type: ModuleType::Bible,
+                language: "en".to_string(),
+                version: "2.0".to_string(),
+                install_size: Some(4_570_059),
+                repository: "Lockman Foundation".to_string(),
+                is_locked: false,
+                unlock_info: None,
+            },
+        ];
+
+        save_catalog_cache_to(&cache_file, &initial).expect("save cache should succeed");
+        let loaded = load_catalog_cache_from(&cache_file);
+        assert_eq!(loaded.len(), 3);
+        assert_eq!(loaded[0].name, "KJV");
+        assert_eq!(loaded[1].name, "NASB");
+        assert_eq!(loaded[2].name, "OldMod");
+
+        // Replacing CrossWire removes OldMod while preserving Lockman's NASB
+        let refreshed_cw = vec![RemoteModule {
+            name: "KJV".to_string(),
+            description: "King James Version Updated".to_string(),
+            module_type: ModuleType::Bible,
+            language: "en".to_string(),
+            version: "2.11".to_string(),
+            install_size: Some(5_000_000),
+            repository: "CrossWire".to_string(),
+            is_locked: false,
+            unlock_info: None,
+        }];
+        let merged = replace_repository_modules(loaded, "CrossWire", refreshed_cw);
+        assert_eq!(merged.len(), 2);
+        assert!(merged.iter().any(|m| m.name == "KJV" && m.version == "2.11"));
+        assert!(merged.iter().any(|m| m.name == "NASB" && m.repository == "Lockman Foundation"));
+        assert!(!merged.iter().any(|m| m.name == "OldMod"));
+
+        // Invalid module names are filtered out on load
+        let bad_cache = vec![RemoteModule {
+            name: "../evil".to_string(),
+            description: "Invalid".to_string(),
+            module_type: ModuleType::Bible,
+            language: "en".to_string(),
+            version: "1.0".to_string(),
+            install_size: None,
+            repository: "CrossWire".to_string(),
+            is_locked: false,
+            unlock_info: None,
+        }];
+        save_catalog_cache_to(&cache_file, &bad_cache).unwrap();
+        assert!(load_catalog_cache_from(&cache_file).is_empty());
+
+        // Delete clears the cache file
+        delete_catalog_cache_at(&cache_file);
+        assert!(!cache_file.exists());
+        let _ = std::fs::remove_dir_all(&temp_dir);
     }
 
     fn write_test_zip(path: &Path, entries: &[(&str, &[u8], u32)]) {

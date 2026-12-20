@@ -117,5 +117,10 @@
       <summary>Last directory used when installing a local SWORD module</summary>
       <description>Remembers the folder from which a local .zip or .tar.gz SWORD module archive was last opened.</description>
     </key>
+    <key name="network-access-approved" type="b">
+      <default>false</default>
+      <summary>Allow network connections for remote repositories</summary>
+      <description>Whether the user has acknowledged the safety warning and approved connecting to remote SWORD repositories to browse and download modules.</description>
+    </key>
   </schema>
 </schemalist>

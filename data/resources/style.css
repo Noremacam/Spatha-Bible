@@ -1007,6 +1007,10 @@ headerbar button.bookmark-btn-active.bookmark-btn-green:active {
   font-size: 0.9em;
 }
 
+.network-warning-page image.icon-dropshadow {
+  color: @warning_color;
+}
+
 /* Headerbar Back/Forward navigation history */
 .spatha-history-nav-box {
   margin-left: 2px;

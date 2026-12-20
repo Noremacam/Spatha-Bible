@@ -3194,6 +3194,7 @@ impl SpathaWindow {
         nav_group.add(&swipe_row);
         page.add(&nav_group);
 
+        page.add(&self.build_privacy_group(owner_dialog));
         page.add(&self.build_backup_group());
 
         (
@@ -3232,6 +3233,69 @@ impl SpathaWindow {
 
     pub fn open_preferences_dialog(&self) {
         self.open_module_manager_tab(Some("preferences"));
+    }
+
+    fn build_privacy_group(&self, owner_dialog: &impl IsA<gtk::Widget>) -> adw::PreferencesGroup {
+        let imp = self.imp();
+        let group = adw::PreferencesGroup::builder()
+            .title(tr("Network Safety"))
+            .build();
+
+        let warning_row = adw::ActionRow::builder()
+            .title(tr("Network safety warning"))
+            .build();
+
+        let show_again_btn = gtk::Button::builder()
+            .label(tr("Show Again"))
+            .valign(gtk::Align::Center)
+            .build();
+
+        let update_row = |row: &adw::ActionRow, btn: &gtk::Button, approved: bool| {
+            if approved {
+                row.set_subtitle(&tr(
+                    "Warning dismissed. Online repository access is currently allowed.",
+                ));
+                btn.set_sensitive(true);
+            } else {
+                row.set_subtitle(&tr(
+                    "Warning active. Repositories are hidden and network connections are blocked until approved in the Download tab.",
+                ));
+                btn.set_sensitive(false);
+            }
+        };
+
+        update_row(
+            &warning_row,
+            &show_again_btn,
+            imp.settings.boolean("network-access-approved"),
+        );
+
+        let settings_click = imp.settings.clone();
+        show_again_btn.connect_clicked(move |_| {
+            let _ = settings_click.set_boolean("network-access-approved", false);
+        });
+
+        let row_weak = warning_row.downgrade();
+        let btn_weak = show_again_btn.downgrade();
+        let handler_id =
+            imp.settings
+                .connect_changed(Some("network-access-approved"), move |settings, _| {
+                    let (Some(row), Some(btn)) = (row_weak.upgrade(), btn_weak.upgrade()) else {
+                        return;
+                    };
+                    update_row(&row, &btn, settings.boolean("network-access-approved"));
+                });
+        let handler_id = Rc::new(RefCell::new(Some(handler_id)));
+        let settings_for_destroy = imp.settings.clone();
+        owner_dialog.connect_destroy(move |_| {
+            if let Some(id) = handler_id.borrow_mut().take() {
+                settings_for_destroy.disconnect(id);
+            }
+        });
+
+        warning_row.add_suffix(&show_again_btn);
+        group.add(&warning_row);
+        group
     }
 
     fn build_backup_group(&self) -> adw::PreferencesGroup {
@@ -9436,6 +9500,15 @@ mod tests {
             let win: SpathaWindow = glib::Object::builder().build();
 
             let (default_dialog, ..) = win.create_module_manager_dialog(None);
+            let test_cache = std::env::temp_dir().join(format!(
+                "spatha-win-prefs-cache-{}-{}.json",
+                std::process::id(),
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_nanos()
+            ));
+            default_dialog.set_catalog_cache_path(test_cache);
             assert_eq!(
                 default_dialog.visible_tab_name().as_deref(),
                 Some("installed")
@@ -9450,9 +9523,33 @@ mod tests {
                 "Module Manager Preferences tab must contain Startup group"
             );
             assert!(
+                groups.iter().any(|g| g.title() == tr("Network Safety")),
+                "Module Manager Preferences tab must contain Network Safety group"
+            );
+            assert!(
                 groups.iter().any(|g| g.title() == tr("Backup")),
                 "Module Manager Preferences tab must contain Backup group"
             );
+
+            // Network Safety "Show Again" button is disabled while unapproved, enables after
+            // approval, and resets network-access-approved back to false when clicked.
+            let mut buttons: Vec<gtk::Button> = Vec::new();
+            collect_descendants(
+                default_dialog.preferences_page().upcast_ref(),
+                &mut buttons,
+            );
+            let show_again_btn = buttons
+                .into_iter()
+                .find(|b| b.label().as_deref() == Some(tr("Show Again").as_str()))
+                .expect("Preferences tab must contain 'Show Again' button");
+            assert!(!show_again_btn.is_sensitive());
+
+            default_dialog.set_network_access_approved(true);
+            assert!(show_again_btn.is_sensitive());
+
+            show_again_btn.emit_clicked();
+            assert!(!default_dialog.is_network_access_approved());
+            assert!(!show_again_btn.is_sensitive());
 
             let (com_dialog, ..) = win.create_module_manager_dialog(Some("commentaries_catalog"));
             assert_eq!(com_dialog.visible_tab_name().as_deref(), Some("catalog"));

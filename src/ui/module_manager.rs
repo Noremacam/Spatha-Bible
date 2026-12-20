@@ -46,6 +46,12 @@ mod imp {
         #[template_child]
         pub installed_commentaries_list: TemplateChild<gtk::ListBox>,
         #[template_child]
+        pub catalog_stack: TemplateChild<gtk::Stack>,
+        #[template_child]
+        pub network_allow_btn: TemplateChild<gtk::Button>,
+        #[template_child]
+        pub network_decline_btn: TemplateChild<gtk::Button>,
+        #[template_child]
         pub download_bibles_btn: TemplateChild<gtk::ToggleButton>,
         #[template_child]
         pub download_commentaries_btn: TemplateChild<gtk::ToggleButton>,
@@ -57,6 +63,10 @@ mod imp {
         pub remote_modules_group: TemplateChild<adw::PreferencesGroup>,
         #[template_child]
         pub remote_modules_list: TemplateChild<gtk::ListBox>,
+        #[template_child]
+        pub sources_stack: TemplateChild<gtk::Stack>,
+        #[template_child]
+        pub sources_go_download_btn: TemplateChild<gtk::Button>,
         #[template_child]
         pub repositories_list: TemplateChild<gtk::ListBox>,
         #[template_child]
@@ -74,8 +84,12 @@ mod imp {
         pub catalog_downloaded: RefCell<bool>,
         pub catalog_fetching: RefCell<bool>,
         pub pending_repo_fetches: Cell<usize>,
+        pub fetch_generation: Cell<u64>,
         pub installing_local: Cell<bool>,
         pub settings: gio::Settings,
+        pub network_settings_handler: RefCell<Option<glib::SignalHandlerId>>,
+        pub catalog_cache_path: RefCell<std::path::PathBuf>,
+        pub last_network_approved: Cell<bool>,
     }
 
     impl Default for SpathaModuleManager {
@@ -91,12 +105,17 @@ mod imp {
                 install_local_chevron: Default::default(),
                 installed_bibles_list: Default::default(),
                 installed_commentaries_list: Default::default(),
+                catalog_stack: Default::default(),
+                network_allow_btn: Default::default(),
+                network_decline_btn: Default::default(),
                 download_bibles_btn: Default::default(),
                 download_commentaries_btn: Default::default(),
                 language_combo_row: Default::default(),
                 remote_search_entry: Default::default(),
                 remote_modules_group: Default::default(),
                 remote_modules_list: Default::default(),
+                sources_stack: Default::default(),
+                sources_go_download_btn: Default::default(),
                 repositories_list: Default::default(),
                 preferences_page: Default::default(),
                 sword_mgr: Default::default(),
@@ -111,8 +130,12 @@ mod imp {
                 catalog_downloaded: Default::default(),
                 catalog_fetching: Default::default(),
                 pending_repo_fetches: Default::default(),
+                fetch_generation: Default::default(),
                 installing_local: Default::default(),
                 settings: gio::Settings::new(crate::config::BASE_ID),
+                network_settings_handler: Default::default(),
+                catalog_cache_path: RefCell::new(repository::catalog_cache_path()),
+                last_network_approved: Cell::new(false),
             }
         }
     }
@@ -301,17 +324,132 @@ impl SpathaModuleManager {
         self.add_breakpoint(breakpoint);
     }
 
+    pub fn is_network_access_approved(&self) -> bool {
+        self.imp().settings.boolean("network-access-approved")
+    }
+
+    pub fn set_network_access_approved(&self, approved: bool) {
+        let current = self.imp().settings.boolean("network-access-approved");
+        if current != approved {
+            let _ = self
+                .imp()
+                .settings
+                .set_boolean("network-access-approved", approved);
+        } else {
+            self.apply_network_access_state(approved);
+        }
+    }
+
+    #[cfg(test)]
+    pub fn set_catalog_cache_path(&self, path: std::path::PathBuf) {
+        *self.imp().catalog_cache_path.borrow_mut() = path;
+    }
+
+    fn apply_network_access_state(&self, approved: bool) {
+        repository::set_network_access_approved(approved);
+        let imp = self.imp();
+        let was_approved = imp.last_network_approved.replace(approved);
+
+        if approved {
+            imp.catalog_stack.set_visible_child_name("content");
+            imp.sources_stack.set_visible_child_name("content");
+            if imp.available_modules.borrow().is_empty() {
+                let cache_path = imp.catalog_cache_path.borrow().clone();
+                let cached = repository::load_catalog_cache_from(&cache_path);
+                if !cached.is_empty() {
+                    info!(
+                        "Loaded {} cached remote modules from {:?}",
+                        cached.len(),
+                        cache_path
+                    );
+                    *imp.available_modules.borrow_mut() = cached;
+                }
+            }
+            self.populate_repositories_list();
+            self.recompute_language_lists(true);
+            self.populate_remote_catalog();
+            if matches!(
+                imp.mod_stack.visible_child_name().as_deref(),
+                Some("catalog") | Some("sources")
+            ) {
+                self.ensure_remote_catalog_fetched();
+            }
+        } else {
+            if was_approved {
+                let cache_path = imp.catalog_cache_path.borrow().clone();
+                repository::delete_catalog_cache_at(&cache_path);
+            }
+            imp.fetch_generation
+                .set(imp.fetch_generation.get().wrapping_add(1));
+            *imp.catalog_fetching.borrow_mut() = false;
+            *imp.catalog_downloaded.borrow_mut() = false;
+            imp.pending_repo_fetches.set(0);
+            imp.available_modules.borrow_mut().clear();
+            imp.available_languages.borrow_mut().clear();
+            *imp.selected_repository.borrow_mut() = None;
+            imp.catalog_rows.borrow_mut().clear();
+            while let Some(child) = imp.remote_modules_list.first_child() {
+                imp.remote_modules_list.remove(&child);
+            }
+            while let Some(child) = imp.repositories_list.first_child() {
+                imp.repositories_list.remove(&child);
+            }
+            imp.updating_language_combo.set(true);
+            imp.language_combo_row
+                .set_model(Some(&gtk::StringList::new(&[])));
+            imp.updating_language_combo.set(false);
+            imp.catalog_stack.set_visible_child_name("permission");
+            imp.sources_stack.set_visible_child_name("permission");
+        }
+    }
+
     fn setup_catalog_state(&self) {
         let imp = self.imp();
-        let initial_modules = Self::curated_catalog();
-        *imp.available_modules.borrow_mut() = initial_modules;
         *imp.selected_repository.borrow_mut() = None; // None = All Repositories (default)
 
         self.attach_language_combo_factory(&imp.language_combo_row);
-        self.populate_repositories_list();
-        self.recompute_language_lists(true);
-
         self.connect_language_combo(&imp.language_combo_row);
+
+        let dialog_weak = self.downgrade();
+        imp.network_allow_btn.connect_clicked(move |_| {
+            if let Some(dlg) = dialog_weak.upgrade() {
+                dlg.set_network_access_approved(true);
+            }
+        });
+
+        let dialog_weak = self.downgrade();
+        imp.network_decline_btn.connect_clicked(move |_| {
+            if let Some(dlg) = dialog_weak.upgrade() {
+                dlg.show_tab("installed");
+            }
+        });
+
+        let dialog_weak = self.downgrade();
+        imp.sources_go_download_btn.connect_clicked(move |_| {
+            if let Some(dlg) = dialog_weak.upgrade() {
+                dlg.show_tab("catalog");
+            }
+        });
+
+        let dialog_weak = self.downgrade();
+        let handler_id =
+            imp.settings
+                .connect_changed(Some("network-access-approved"), move |settings, _| {
+                    if let Some(dlg) = dialog_weak.upgrade() {
+                        dlg.apply_network_access_state(settings.boolean("network-access-approved"));
+                    }
+                });
+        *imp.network_settings_handler.borrow_mut() = Some(handler_id);
+
+        let settings_for_destroy = imp.settings.clone();
+        self.connect_destroy(move |dlg| {
+            if let Some(id) = dlg.imp().network_settings_handler.borrow_mut().take() {
+                settings_for_destroy.disconnect(id);
+            }
+        });
+
+        let approved = imp.settings.boolean("network-access-approved");
+        self.apply_network_access_state(approved);
 
         let dialog_weak = self.downgrade();
         imp.download_bibles_btn.connect_toggled(move |btn| {
@@ -493,6 +631,10 @@ impl SpathaModuleManager {
             imp.repositories_list.remove(&child);
         }
 
+        if !self.is_network_access_approved() {
+            return;
+        }
+
         let current_selection = imp.selected_repository.borrow().clone();
 
         // 1. "All Repositories" default option
@@ -544,6 +686,9 @@ impl SpathaModuleManager {
     }
 
     fn set_selected_repository(&self, repo: Option<String>) {
+        if !self.is_network_access_approved() {
+            return;
+        }
         *self.imp().selected_repository.borrow_mut() = repo;
         self.populate_repositories_list();
         self.recompute_language_lists(true);
@@ -551,6 +696,9 @@ impl SpathaModuleManager {
     }
 
     fn recompute_language_lists(&self, preserve_selection: bool) {
+        if !self.is_network_access_approved() {
+            return;
+        }
         let imp = self.imp();
         let active_type = self.active_download_type();
         let filtered_mods = self.modules_matching_selected_repo();
@@ -598,14 +746,16 @@ impl SpathaModuleManager {
 
     fn ensure_remote_catalog_fetched(&self) {
         let imp = self.imp();
+        if !self.is_network_access_approved() {
+            return;
+        }
         if *imp.catalog_downloaded.borrow() || *imp.catalog_fetching.borrow() {
             return;
         }
+        let generation = imp.fetch_generation.get();
         *imp.catalog_fetching.borrow_mut() = true;
         imp.pending_repo_fetches.set(REPOSITORY_SOURCES.len());
-        if self.active_download_type() == ModuleType::Commentary {
-            self.populate_remote_catalog();
-        }
+        self.populate_remote_catalog();
 
         for source in REPOSITORY_SOURCES {
             let dialog_weak = self.downgrade();
@@ -618,6 +768,11 @@ impl SpathaModuleManager {
 
                 if let Some(dialog) = dialog_weak.upgrade() {
                     let imp = dialog.imp();
+                    if !dialog.is_network_access_approved()
+                        || imp.fetch_generation.get() != generation
+                    {
+                        return;
+                    }
                     let remaining = imp.pending_repo_fetches.get().saturating_sub(1);
                     imp.pending_repo_fetches.set(remaining);
                     if remaining == 0 {
@@ -636,13 +791,18 @@ impl SpathaModuleManager {
                                     *imp.catalog_downloaded.borrow_mut() = true;
 
                                     let existing = imp.available_modules.borrow().clone();
-                                    let mut merged_pool = existing;
-                                    merged_pool.extend(remote_mods);
-
-                                    let combined = repository::merge_remote_catalog(
-                                        Self::curated_catalog(),
-                                        merged_pool,
+                                    let combined = repository::replace_repository_modules(
+                                        existing,
+                                        repo_name,
+                                        remote_mods,
                                     );
+
+                                    let cache_path = imp.catalog_cache_path.borrow().clone();
+                                    if let Err(e) =
+                                        repository::save_catalog_cache_to(&cache_path, &combined)
+                                    {
+                                        warn!("Failed to save catalog cache {:?}: {}", cache_path, e);
+                                    }
 
                                     *imp.available_modules.borrow_mut() = combined;
                                     dialog.recompute_language_lists(true);
@@ -650,17 +810,13 @@ impl SpathaModuleManager {
                                 }
                                 Err(e) => {
                                     warn!("Failed to parse catalog archive for [{}]: {}", repo_name, e);
-                                    if dialog.active_download_type() == ModuleType::Commentary {
-                                        dialog.populate_remote_catalog();
-                                    }
+                                    dialog.populate_remote_catalog();
                                 }
                             }
                         }
                         Err(e) => {
                             debug!("Online repository catalog [{}] unavailable: {}", repo_name, e);
-                            if dialog.active_download_type() == ModuleType::Commentary {
-                                dialog.populate_remote_catalog();
-                            }
+                            dialog.populate_remote_catalog();
                         }
                     }
                 }
@@ -918,6 +1074,10 @@ impl SpathaModuleManager {
         }
         rows_cell.borrow_mut().clear();
 
+        if !self.is_network_access_approved() {
+            return;
+        }
+
         let selected_lang = self.selected_language();
         let repo_modules = self.modules_matching_selected_repo();
         let has_any_for_type = repo_modules.iter().any(|m| m.module_type == module_type);
@@ -929,23 +1089,48 @@ impl SpathaModuleManager {
             })
             .collect();
 
-        if filtered.is_empty() && module_type == ModuleType::Commentary {
-            let (title, subtitle) = if *imp.catalog_fetching.borrow() && !has_any_for_type {
+        if filtered.is_empty() {
+            let (title, subtitle) = if module_type == ModuleType::Commentary {
+                if *imp.catalog_fetching.borrow() && !has_any_for_type {
+                    (
+                        crate::i18n::tr("Loading commentaries…"),
+                        crate::i18n::tr(
+                            "Fetching available SWORD commentary catalogs from repositories",
+                        ),
+                    )
+                } else if !has_any_for_type {
+                    (
+                        crate::i18n::tr("No commentaries available"),
+                        crate::i18n::tr(
+                            "Connect to the internet or select another repository in the Repositories tab",
+                        ),
+                    )
+                } else {
+                    (
+                        crate::i18n::tr("No commentaries match the selected language"),
+                        crate::i18n::tr(
+                            "Choose another language above to browse available commentaries",
+                        ),
+                    )
+                }
+            } else if *imp.catalog_fetching.borrow() && !has_any_for_type {
                 (
-                    crate::i18n::tr("Loading commentaries…"),
-                    crate::i18n::tr("Fetching available SWORD commentary catalogs from repositories"),
+                    crate::i18n::tr("Loading Bible translations…"),
+                    crate::i18n::tr("Fetching available SWORD Bible catalogs from repositories"),
                 )
             } else if !has_any_for_type {
                 (
-                    crate::i18n::tr("No commentaries available"),
+                    crate::i18n::tr("No Bible translations available"),
                     crate::i18n::tr(
                         "Connect to the internet or select another repository in the Repositories tab",
                     ),
                 )
             } else {
                 (
-                    crate::i18n::tr("No commentaries match the selected language"),
-                    crate::i18n::tr("Choose another language above to browse available commentaries"),
+                    crate::i18n::tr("No Bible translations match the selected language"),
+                    crate::i18n::tr(
+                        "Choose another language above to browse available Bible translations",
+                    ),
                 )
             };
             let status_row = adw::ActionRow::builder()
@@ -1100,6 +1285,12 @@ impl SpathaModuleManager {
         pbar: gtk::ProgressBar,
         target_mod: RemoteModule,
     ) {
+        if !repository::is_network_access_approved() {
+            let msg = crate::i18n::tr("Network access has not been approved.");
+            Self::set_install_failed(&btn, &pbar, Some(&msg));
+            return;
+        }
+
         btn.set_visible(false);
         pbar.set_visible(true);
         pbar.set_fraction(0.0);
@@ -2022,183 +2213,6 @@ impl SpathaModuleManager {
             row_widget.set_visible(visible);
         }
     }
-
-    fn curated_catalog() -> Vec<RemoteModule> {
-        vec![
-            // English Bibles & Commentaries
-            RemoteModule {
-                name: "KJV".to_string(),
-                description: "King James Version (1769) with Strong's Numbers and Morphology".to_string(),
-                module_type: ModuleType::Bible,
-                language: "en".to_string(),
-                version: "2.10".to_string(),
-                install_size: Some(5_000_000),
-                repository: "CrossWire".to_string(),
-                is_locked: false,
-                unlock_info: None,
-            },
-            RemoteModule {
-                name: "NASB".to_string(),
-                description: "New American Standard Bible - NASB 2020".to_string(),
-                module_type: ModuleType::Bible,
-                language: "en".to_string(),
-                version: "2.0".to_string(),
-                install_size: Some(4_570_059),
-                repository: "Lockman Foundation".to_string(),
-                is_locked: false,
-                unlock_info: None,
-            },
-            RemoteModule {
-                name: "NASB1995".to_string(),
-                description: "New American Standard Bible - 1995 Edition".to_string(),
-                module_type: ModuleType::Bible,
-                language: "en".to_string(),
-                version: "1.1".to_string(),
-                install_size: Some(4_472_092),
-                repository: "Lockman Foundation".to_string(),
-                is_locked: false,
-                unlock_info: None,
-            },
-            RemoteModule {
-                name: "NETtext".to_string(),
-                description: "New English Translation (NET Bible)".to_string(),
-                module_type: ModuleType::Bible,
-                language: "en".to_string(),
-                version: "1.0".to_string(),
-                install_size: Some(2_200_000),
-                repository: "CrossWire".to_string(),
-                is_locked: false,
-                unlock_info: None,
-            },
-            RemoteModule {
-                name: "NET".to_string(),
-                description: "New English Translation with over 60,000 translator, study and text-critical notes".to_string(),
-                module_type: ModuleType::Bible,
-                language: "en".to_string(),
-                version: "1.0".to_string(),
-                install_size: Some(6_292_519),
-                repository: "Bible.org".to_string(),
-                is_locked: true,
-                unlock_info: Some(
-                    "Please visit the online store of bible.org to purchase an unlock key: <a href=\"https://store.bible.org/store/product/108\">NET Bible, CrossWire Bible Society - SWORD Module</a>".to_string(),
-                ),
-            },
-            RemoteModule {
-                name: "ASV".to_string(),
-                description: "American Standard Version (1901)".to_string(),
-                module_type: ModuleType::Bible,
-                language: "en".to_string(),
-                version: "1.4".to_string(),
-                install_size: Some(4_100_000),
-                repository: "CrossWire".to_string(),
-                is_locked: false,
-                unlock_info: None,
-            },
-            RemoteModule {
-                name: "AKJV".to_string(),
-                description: "American King James Version".to_string(),
-                module_type: ModuleType::Bible,
-                language: "en".to_string(),
-                version: "1.0".to_string(),
-                install_size: Some(2_000_000),
-                repository: "CrossWire".to_string(),
-                is_locked: false,
-                unlock_info: None,
-            },
-            RemoteModule {
-                name: "BSB".to_string(),
-                description: "Berean Standard Bible".to_string(),
-                module_type: ModuleType::Bible,
-                language: "en".to_string(),
-                version: "1.0".to_string(),
-                install_size: Some(2_200_000),
-                repository: "CrossWire".to_string(),
-                is_locked: false,
-                unlock_info: None,
-            },
-            // Spanish Bibles
-            RemoteModule {
-                name: "LBLA".to_string(),
-                description: "La Biblia de las Américas".to_string(),
-                module_type: ModuleType::Bible,
-                language: "es".to_string(),
-                version: "1.0".to_string(),
-                install_size: Some(3_100_000),
-                repository: "Lockman Foundation".to_string(),
-                is_locked: false,
-                unlock_info: None,
-            },
-            RemoteModule {
-                name: "NBLA".to_string(),
-                description: "Nueva Biblia de las Américas".to_string(),
-                module_type: ModuleType::Bible,
-                language: "es".to_string(),
-                version: "1.0".to_string(),
-                install_size: Some(3_000_000),
-                repository: "Lockman Foundation".to_string(),
-                is_locked: false,
-                unlock_info: None,
-            },
-            RemoteModule {
-                name: "SpaRV1909".to_string(),
-                description: "Reina-Valera 1909 con números de Strong".to_string(),
-                module_type: ModuleType::Bible,
-                language: "es".to_string(),
-                version: "1.1".to_string(),
-                install_size: Some(2_500_000),
-                repository: "CrossWire".to_string(),
-                is_locked: false,
-                unlock_info: None,
-            },
-            // French Bible
-            RemoteModule {
-                name: "FreBDM1744".to_string(),
-                description: "Bible David Martin (1744)".to_string(),
-                module_type: ModuleType::Bible,
-                language: "fr".to_string(),
-                version: "1.0".to_string(),
-                install_size: Some(2_400_000),
-                repository: "CrossWire".to_string(),
-                is_locked: false,
-                unlock_info: None,
-            },
-            // German Bible
-            RemoteModule {
-                name: "GerBoLut".to_string(),
-                description: "Luther 1545 Bibel (moderne Rechtschreibung)".to_string(),
-                module_type: ModuleType::Bible,
-                language: "de".to_string(),
-                version: "1.2".to_string(),
-                install_size: Some(2_400_000),
-                repository: "CrossWire".to_string(),
-                is_locked: false,
-                unlock_info: None,
-            },
-            // Greek & Hebrew Biblical Texts
-            RemoteModule {
-                name: "SBLGNT".to_string(),
-                description: "Society of Biblical Literature Greek New Testament".to_string(),
-                module_type: ModuleType::Bible,
-                language: "grc".to_string(),
-                version: "1.4".to_string(),
-                install_size: Some(2_200_000),
-                repository: "CrossWire".to_string(),
-                is_locked: false,
-                unlock_info: None,
-            },
-            RemoteModule {
-                name: "WLC".to_string(),
-                description: "Westminster Leningrad Codex (Hebrew OT)".to_string(),
-                module_type: ModuleType::Bible,
-                language: "he".to_string(),
-                version: "1.6".to_string(),
-                install_size: Some(6_500_000),
-                repository: "CrossWire".to_string(),
-                is_locked: false,
-                unlock_info: None,
-            },
-        ]
-    }
 }
 
 #[cfg(test)]
@@ -2206,38 +2220,55 @@ mod tests {
     use super::*;
 
     #[test]
-    fn test_curated_catalog_includes_nasb_and_lockman() {
-        let curated = SpathaModuleManager::curated_catalog();
-        let nasb = curated.iter().find(|m| m.name == "NASB").expect("NASB must be in curated catalog");
-        assert_eq!(nasb.repository, "Lockman Foundation");
-        assert_eq!(
-            nasb.package_url(),
-            "https://crosswire.org/ftpmirror/pub/sword/lockmanraw/packages/NASB.zip"
-        );
+    fn test_no_hardcoded_catalog_and_cache_reloads_after_approval() {
+        crate::ui::run_gtk_test(|| {
+            let temp = std::env::temp_dir().join(format!(
+                "spatha-ui-cache-test-{}-{}",
+                std::process::id(),
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_nanos()
+            ));
+            let cache_path = temp.join("catalog_cache.json");
 
-        let nasb95 = curated.iter().find(|m| m.name == "NASB1995").expect("NASB1995 must be in curated catalog");
-        assert_eq!(nasb95.repository, "Lockman Foundation");
-        assert_eq!(
-            nasb95.package_url(),
-            "https://crosswire.org/ftpmirror/pub/sword/lockmanraw/packages/NASB1995.zip"
-        );
+            let dlg = SpathaModuleManager::default();
+            dlg.set_catalog_cache_path(cache_path.clone());
 
-        let langs = catalog_languages(&curated);
-        let user_lang = repository::user_language_code();
-        if curated.iter().any(|m| m.language.eq_ignore_ascii_case(&user_lang)) {
-            assert!(
-                langs[0].eq_ignore_ascii_case(&user_lang),
-                "System language '{}' must be at index 0 of language list, got {:?}",
-                user_lang,
-                langs
-            );
-        }
+            // Approving with no cache leaves the catalog empty (no hardcoded Bible list)
+            dlg.set_network_access_approved(true);
+            assert!(dlg.imp().available_modules.borrow().is_empty());
 
-        // Strict guard: curated catalog must never inject fake/dummy commentary entries
-        assert!(
-            curated.iter().all(|m| m.module_type == ModuleType::Bible),
-            "Curated catalog must only contain verified Bible fallback entries, not dummy commentaries"
-        );
+            // Save a cached catalog entry and confirm it loads immediately upon approval
+            let cached = vec![RemoteModule {
+                name: "CachedBible".to_string(),
+                description: "Cached Test Bible".to_string(),
+                module_type: ModuleType::Bible,
+                language: "en".to_string(),
+                version: "1.0".to_string(),
+                install_size: None,
+                repository: "CrossWire".to_string(),
+                is_locked: false,
+                unlock_info: None,
+            }];
+            repository::save_catalog_cache_to(&cache_path, &cached).unwrap();
+
+            // Revoking removes the cache file; recreate it before re-approving to simulate next run
+            dlg.set_network_access_approved(false);
+            assert!(!cache_path.exists());
+            assert!(dlg.imp().available_modules.borrow().is_empty());
+
+            repository::save_catalog_cache_to(&cache_path, &cached).unwrap();
+            dlg.set_network_access_approved(true);
+            let loaded = dlg.imp().available_modules.borrow();
+            assert_eq!(loaded.len(), 1);
+            assert_eq!(loaded[0].name, "CachedBible");
+            drop(loaded);
+
+            dlg.set_network_access_approved(false);
+            assert!(!cache_path.exists());
+            let _ = std::fs::remove_dir_all(&temp);
+        });
     }
 
     #[test]
@@ -2341,6 +2372,8 @@ mod tests {
 
             let mgr = SwordManager::isolated_for_test(temp.join("state"));
             let dlg = SpathaModuleManager::new(Rc::new(RefCell::new(mgr)));
+            dlg.set_catalog_cache_path(temp.join("catalog_cache.json"));
+            dlg.set_network_access_approved(true);
             let imp = dlg.imp();
 
             // Register installed encrypted modules into SwordManager
@@ -2355,6 +2388,17 @@ mod tests {
             // Inject an encrypted remote commentary and Bible into catalog
             {
                 let mut avail = imp.available_modules.borrow_mut();
+                avail.push(RemoteModule {
+                    name: "NET".to_string(),
+                    description: "New English Translation".to_string(),
+                    module_type: ModuleType::Bible,
+                    language: "en".to_string(),
+                    version: "1.0".to_string(),
+                    install_size: None,
+                    repository: "Bible.org".to_string(),
+                    is_locked: true,
+                    unlock_info: Some("https://store.bible.org/store/product/108".to_string()),
+                });
                 avail.push(RemoteModule {
                     name: "NETnotes".to_string(),
                     description: "NET Bible Notes".to_string(),
@@ -2443,6 +2487,8 @@ mod tests {
             ));
             let mgr = SwordManager::isolated_for_test(temp.join("state"));
             let dlg = SpathaModuleManager::new(Rc::new(RefCell::new(mgr)));
+            dlg.set_catalog_cache_path(temp.join("catalog_cache.json"));
+            dlg.set_network_access_approved(true);
             let imp = dlg.imp();
 
             let catalog_unlock = "Please visit the online store of bible.org to purchase an unlock key: <a href=\"https://store.bible.org/store/product/108\">NET Bible</a>";
@@ -2517,6 +2563,152 @@ mod tests {
             // Removing the directory falls back cleanly to None
             let _ = std::fs::remove_dir_all(&temp);
             assert_eq!(dlg.last_local_module_dir(), None);
+        });
+    }
+
+    #[test]
+    fn test_network_access_permission_flow_and_revocation() {
+        crate::ui::run_gtk_test(|| {
+            let temp = std::env::temp_dir().join(format!(
+                "spatha-network-flow-test-{}-{}",
+                std::process::id(),
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_nanos()
+            ));
+            let cache_path = temp.join("catalog_cache.json");
+
+            let dlg = SpathaModuleManager::default();
+            dlg.set_catalog_cache_path(cache_path.clone());
+            let imp = dlg.imp();
+
+            // Fail closed by default: no network access, no repositories, no catalog rows
+            assert!(!dlg.is_network_access_approved());
+            assert!(!repository::is_network_access_approved());
+            assert_eq!(
+                imp.catalog_stack.visible_child_name().as_deref(),
+                Some("permission")
+            );
+            assert_eq!(
+                imp.sources_stack.visible_child_name().as_deref(),
+                Some("permission")
+            );
+            assert!(imp.available_modules.borrow().is_empty());
+            assert!(imp.remote_modules_list.first_child().is_none());
+            assert!(imp.repositories_list.first_child().is_none());
+
+            // Backend download_bytes must refuse without opening any network connection
+            let blocked_res = glib::MainContext::default().block_on(repository::download_bytes(
+                "https://crosswire.org/ftpmirror/pub/sword/raw/mods.d.tar.gz",
+                |_, _| {},
+            ));
+            assert!(blocked_res.is_err());
+            assert!(blocked_res
+                .unwrap_err()
+                .contains("Network access blocked"));
+
+            // Warning page contains the anti-persecution warning text
+            let status_page = imp
+                .catalog_stack
+                .child_by_name("permission")
+                .and_downcast::<adw::StatusPage>()
+                .expect("permission child should be AdwStatusPage");
+            let warning_text = status_page
+                .description()
+                .unwrap_or_default()
+                .to_string();
+            assert!(warning_text.contains("persecuted country"));
+            assert!(warning_text.contains("should NOT download Bibles/Commentaries"));
+
+            // Clicking "Review Warning in Download Tab" from Repositories jumps to Download tab
+            dlg.show_tab("sources");
+            assert_eq!(dlg.visible_tab_name().as_deref(), Some("sources"));
+            assert_eq!(
+                imp.sources_stack.visible_child_name().as_deref(),
+                Some("permission")
+            );
+            imp.sources_go_download_btn.emit_clicked();
+            assert_eq!(dlg.visible_tab_name().as_deref(), Some("catalog"));
+
+            // Clicking "Stay Offline" keeps permission false and returns to Installed tab
+            imp.network_decline_btn.emit_clicked();
+            assert_eq!(dlg.visible_tab_name().as_deref(), Some("installed"));
+            assert!(!dlg.is_network_access_approved());
+            assert!(!repository::is_network_access_approved());
+            assert!(imp.repositories_list.first_child().is_none());
+
+            // Approving network access persists in GSettings and reveals Download & Repositories
+            // Without any cache or live fetch, no hardcoded Bibles are injected.
+            dlg.set_network_access_approved(true);
+            assert!(dlg.is_network_access_approved());
+            assert!(repository::is_network_access_approved());
+            assert!(imp.settings.boolean("network-access-approved"));
+            assert_eq!(
+                imp.catalog_stack.visible_child_name().as_deref(),
+                Some("content")
+            );
+            assert_eq!(
+                imp.sources_stack.visible_child_name().as_deref(),
+                Some("content")
+            );
+            assert!(imp.available_modules.borrow().is_empty());
+            assert!(imp.repositories_list.first_child().is_some());
+            assert!(imp.remote_modules_list.first_child().is_some()); // status row
+
+            // A new Module Manager instance remembers the approval without showing the warning
+            let dlg2 = SpathaModuleManager::default();
+            dlg2.set_catalog_cache_path(temp.join("catalog_cache_2.json"));
+            assert!(dlg2.is_network_access_approved());
+            assert_eq!(
+                dlg2.imp().catalog_stack.visible_child_name().as_deref(),
+                Some("content")
+            );
+            assert_eq!(
+                dlg2.imp().sources_stack.visible_child_name().as_deref(),
+                Some("content")
+            );
+
+            // Resetting the GSettings key (as Preferences "Show Again" does) immediately revokes,
+            // deletes the cache file, and hides all repositories and catalog entries in open dialogs
+            repository::save_catalog_cache_to(&cache_path, &[]).unwrap();
+            assert!(cache_path.exists());
+            let _ = imp.settings.set_boolean("network-access-approved", false);
+            assert!(!cache_path.exists());
+            assert!(!dlg.is_network_access_approved());
+            assert!(!dlg2.is_network_access_approved());
+            assert!(!repository::is_network_access_approved());
+            assert_eq!(
+                imp.catalog_stack.visible_child_name().as_deref(),
+                Some("permission")
+            );
+            assert_eq!(
+                imp.sources_stack.visible_child_name().as_deref(),
+                Some("permission")
+            );
+            assert!(imp.available_modules.borrow().is_empty());
+            assert!(imp.remote_modules_list.first_child().is_none());
+            assert!(imp.repositories_list.first_child().is_none());
+
+            // Clicking the Allow button directly on the Download tab grants permission
+            // (revoke again immediately before main loop iterates so no socket is opened)
+            dlg.show_tab("catalog");
+            imp.network_allow_btn.emit_clicked();
+            assert!(dlg.is_network_access_approved());
+            assert_eq!(
+                imp.catalog_stack.visible_child_name().as_deref(),
+                Some("content")
+            );
+            let _ = imp.settings.set_boolean("network-access-approved", false);
+            assert!(!repository::is_network_access_approved());
+            let ctx = glib::MainContext::default();
+            while ctx.iteration(false) {}
+            assert_eq!(
+                imp.catalog_stack.visible_child_name().as_deref(),
+                Some("permission")
+            );
+
+            let _ = std::fs::remove_dir_all(&temp);
         });
     }
 }
