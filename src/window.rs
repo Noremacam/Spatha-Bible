@@ -9117,6 +9117,7 @@ mod tests {
                 "en",
             );
             panel.set_installed_commentaries(&[test_mod], Some("TestCom"));
+            *imp.active_commentary.borrow_mut() = "TestCom".to_string();
 
             // 1. Single-pane docked commentary: cross-chapter click updates active_verse and keeps docked sidebar open
             win.set_split_view_enabled(false);
