@@ -517,34 +517,6 @@ pub fn parse_catalog_tar_gz_for_repo(bytes: &[u8], repo_name: &str) -> Result<Ve
     Ok(modules)
 }
 
-/// Merges curated placeholder modules with the official remote server catalog.
-/// Any curated module that does not actually exist on the server is discarded at runtime,
-/// while modules that do exist retain curated priority with official server metadata.
-pub fn merge_remote_catalog(
-    curated: Vec<RemoteModule>,
-    server_mods: Vec<RemoteModule>,
-) -> Vec<RemoteModule> {
-    let mut server_map: std::collections::HashMap<String, RemoteModule> = std::collections::HashMap::new();
-    for m in server_mods {
-        let key = m.name.to_ascii_lowercase();
-        server_map.entry(key).or_insert(m);
-    }
-
-    let mut combined: Vec<RemoteModule> = Vec::new();
-    for c in curated {
-        let key = c.name.to_ascii_lowercase();
-        if let Some(server_mod) = server_map.remove(&key) {
-            combined.push(server_mod);
-        }
-    }
-
-    let mut remaining: Vec<RemoteModule> = server_map.into_values().collect();
-    remaining.sort_by(|a, b| a.name.to_ascii_lowercase().cmp(&b.name.to_ascii_lowercase()));
-    combined.extend(remaining);
-
-    combined
-}
-
 /// Supported local SWORD module archive formats.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum LocalPackageFormat {
@@ -1837,71 +1809,6 @@ mod tests {
         assert!(!is_rtl_language("en"));
         assert!(!is_rtl_language("zh"));
         assert!(!is_rtl_language("hi"));
-    }
-
-    #[test]
-    fn test_merge_remote_catalog_discards_missing_placeholders() {
-        let curated = vec![
-            RemoteModule {
-                name: "WEB".to_string(), // Does not exist on server
-                description: "World English Bible".to_string(),
-                module_type: ModuleType::Bible,
-                language: "en".to_string(),
-                version: "1.0".to_string(),
-                install_size: None,
-                repository: "CrossWire".to_string(),
-                is_locked: false,
-                unlock_info: None,
-            },
-            RemoteModule {
-                name: "KJV".to_string(), // Exists on server
-                description: "King James Version Curated".to_string(),
-                module_type: ModuleType::Bible,
-                language: "en".to_string(),
-                version: "1.0".to_string(),
-                install_size: None,
-                repository: "CrossWire".to_string(),
-                is_locked: false,
-                unlock_info: None,
-            },
-        ];
-
-        let server_mods = vec![
-            RemoteModule {
-                name: "KJV".to_string(),
-                description: "King James Version Official Server".to_string(),
-                module_type: ModuleType::Bible,
-                language: "en".to_string(),
-                version: "2.10".to_string(),
-                install_size: Some(5_000_000),
-                repository: "CrossWire".to_string(),
-                is_locked: false,
-                unlock_info: None,
-            },
-            RemoteModule {
-                name: "ASV".to_string(),
-                description: "American Standard Version Official Server".to_string(),
-                module_type: ModuleType::Bible,
-                language: "en".to_string(),
-                version: "1.4".to_string(),
-                install_size: Some(4_000_000),
-                repository: "CrossWire".to_string(),
-                is_locked: false,
-                unlock_info: None,
-            },
-        ];
-
-        let merged = merge_remote_catalog(curated, server_mods);
-
-        // WEB must be completely removed because it does not exist on the server
-        assert!(!merged.iter().any(|m| m.name == "WEB"));
-        // KJV should be first (curated order) with the server's official metadata
-        assert_eq!(merged[0].name, "KJV");
-        assert_eq!(merged[0].version, "2.10");
-        assert_eq!(merged[0].description, "King James Version Official Server");
-        // ASV should follow from the server catalog
-        assert_eq!(merged[1].name, "ASV");
-        assert_eq!(merged.len(), 2);
     }
 
     #[test]
