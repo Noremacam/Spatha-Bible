@@ -2112,14 +2112,28 @@ impl SpathaWindow {
         if available < Self::MIN_LEFT_SIDEBAR_W {
             (true, true)
         } else if available < Self::MIN_RIGHT_SIDEBAR_W {
-            (false, true)
+            let left_collapse = if left_shown {
+                false
+            } else {
+                imp.split_view.is_collapsed()
+            };
+            (left_collapse, true)
         } else if available < Self::MIN_LEFT_SIDEBAR_W + Self::MIN_RIGHT_SIDEBAR_W {
             if left_docked || (!right_docked && left_shown) {
                 (false, true)
             } else if right_docked || right_shown {
                 (true, false)
             } else {
-                (false, false)
+                let left_collapsed = imp.split_view.is_collapsed();
+                let right_collapsed = imp.commentary_split_view.is_collapsed();
+                if left_collapsed && right_collapsed {
+                    // Widening from Tier 0 into Tier 1: uncollapse the primary left sidebar.
+                    (false, true)
+                } else {
+                    // Keep current collapsed states because AdwOverlaySplitView::set_collapsed(false)
+                    // forces show-sidebar to true, which would reopen the other sidebar.
+                    (left_collapsed, right_collapsed)
+                }
             }
         } else {
             (false, false)
@@ -2278,7 +2292,12 @@ impl SpathaWindow {
                 imp.split_view.set_collapsed(left_collapse);
             }
             if imp.commentary_split_view.is_collapsed() != right_collapse {
+                let was_shown = imp.commentary_split_view.shows_sidebar();
+                let wants_shown = imp.settings.boolean("commentary-sidebar-visible");
                 imp.commentary_split_view.set_collapsed(right_collapse);
+                if !right_collapse && !was_shown && !wants_shown {
+                    imp.commentary_split_view.set_show_sidebar(false);
+                }
             }
             imp.suppress_commentary_collapse_save.set(false);
         }
@@ -8371,6 +8390,21 @@ mod tests {
             assert!(imp.split_view.is_collapsed());
             assert!(!imp.commentary_split_view.is_collapsed());
             assert!(imp.commentary_split_view.shows_sidebar());
+
+            // 3b. Closing the remaining docked right sidebar closes both without reopening left
+            imp.commentary_toggle.set_active(false);
+            assert!(!imp.split_view.shows_sidebar());
+            assert!(!imp.commentary_split_view.shows_sidebar());
+
+            // 3c. Opening left docks it and collapses right; closing left closes both without reopening right
+            imp.sidebar_toggle.set_active(true);
+            assert!(!imp.split_view.is_collapsed());
+            assert!(imp.split_view.shows_sidebar());
+            assert!(imp.commentary_split_view.is_collapsed());
+            assert!(!imp.commentary_split_view.shows_sidebar());
+            imp.sidebar_toggle.set_active(false);
+            assert!(!imp.split_view.shows_sidebar());
+            assert!(!imp.commentary_split_view.shows_sidebar());
 
             // 4. Tier 2 width: enough for both sidebars docked simultaneously (+650px)
             let tier2_w = (min_unlinked + 650.0).ceil() as i32;
