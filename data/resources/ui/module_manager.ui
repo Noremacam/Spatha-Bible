@@ -26,7 +26,9 @@
         </child>
 
         <property name="content">
-          <object class="AdwViewStack" id="mod_stack">
+          <object class="AdwToastOverlay" id="toast_overlay">
+            <property name="child">
+              <object class="AdwViewStack" id="mod_stack">
             <!-- Installed Tab -->
             <child>
               <object class="AdwViewStackPage">
@@ -44,6 +46,31 @@
                         <property name="margin-bottom">16</property>
                         <property name="margin-start">16</property>
                         <property name="margin-end">16</property>
+
+                        <child>
+                          <object class="AdwPreferencesGroup">
+                            <child>
+                              <object class="AdwActionRow" id="install_local_row">
+                                <property name="title" translatable="yes">Install from File…</property>
+                                <property name="subtitle" translatable="yes">Install a Bible or commentary from a local .zip or .tar.gz archive</property>
+                                <property name="icon-name">document-open-symbolic</property>
+                                <property name="activatable">true</property>
+                                <child type="suffix">
+                                  <object class="GtkSpinner" id="install_local_spinner">
+                                    <property name="visible">false</property>
+                                    <property name="valign">center</property>
+                                  </object>
+                                </child>
+                                <child type="suffix">
+                                  <object class="GtkImage" id="install_local_chevron">
+                                    <property name="icon-name">go-next-symbolic</property>
+                                    <property name="valign">center</property>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
 
                         <child>
                           <object class="AdwPreferencesGroup">
@@ -224,6 +251,8 @@
                 </property>
               </object>
             </child>
+          </object>
+            </property>
           </object>
         </property>
       </object>

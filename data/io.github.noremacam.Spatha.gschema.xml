@@ -112,5 +112,10 @@
       <summary>Application accent color</summary>
       <description>Accent color preference: system (follow desktop), blue, teal, green, yellow, orange, red, pink, purple, or slate.</description>
     </key>
+    <key name="last-local-module-dir" type="s">
+      <default>''</default>
+      <summary>Last directory used when installing a local SWORD module</summary>
+      <description>Remembers the folder from which a local .zip or .tar.gz SWORD module archive was last opened.</description>
+    </key>
   </schema>
 </schemalist>

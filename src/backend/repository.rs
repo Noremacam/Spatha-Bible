@@ -451,6 +451,689 @@ pub fn merge_remote_catalog(
     combined
 }
 
+/// Supported local SWORD module archive formats.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum LocalPackageFormat {
+    Zip,
+    TarGz,
+}
+
+/// A validated SWORD module package extracted into a temporary staging directory.
+/// If dropped without being committed, its staging directory is removed automatically.
+pub struct StagedModulePackage {
+    pub module: RemoteModule,
+    pub conf_rel_path: PathBuf,
+    staging_dir: PathBuf,
+    relative_files: Vec<PathBuf>,
+    committed: bool,
+}
+
+impl Drop for StagedModulePackage {
+    fn drop(&mut self) {
+        if !self.committed {
+            let _ = std::fs::remove_dir_all(&self.staging_dir);
+        }
+    }
+}
+
+/// A committed package install that can be rolled back cleanly if post-install indexing fails.
+pub struct CommittedPackage {
+    pub conf_path: PathBuf,
+    dest: PathBuf,
+    backup_dir: Option<PathBuf>,
+    backed_up_files: Vec<PathBuf>,
+    newly_created_files: Vec<PathBuf>,
+    finalized: bool,
+}
+
+impl CommittedPackage {
+    /// Marks the installation as finalized and deletes any temporary backup of overwritten files.
+    pub fn finish(mut self) {
+        self.finalized = true;
+        if let Some(ref backup) = self.backup_dir {
+            let _ = std::fs::remove_dir_all(backup);
+        }
+    }
+
+    /// Reverts the installation, restoring overwritten files and deleting newly created files.
+    pub fn rollback(mut self) {
+        self.rollback_inner();
+    }
+
+    fn rollback_inner(&mut self) {
+        if self.finalized {
+            return;
+        }
+        self.finalized = true;
+
+        for rel in &self.newly_created_files {
+            let path = self.dest.join(rel);
+            let _ = std::fs::remove_file(&path);
+        }
+
+        if let Some(ref backup) = self.backup_dir {
+            for rel in &self.backed_up_files {
+                let backed_up = backup.join(rel);
+                let target = self.dest.join(rel);
+                if let Some(parent) = target.parent() {
+                    let _ = std::fs::create_dir_all(parent);
+                }
+                if std::fs::rename(&backed_up, &target).is_err() {
+                    let _ = std::fs::copy(&backed_up, &target);
+                }
+            }
+            let _ = std::fs::remove_dir_all(backup);
+        }
+    }
+}
+
+impl Drop for CommittedPackage {
+    fn drop(&mut self) {
+        if !self.finalized {
+            self.rollback_inner();
+        }
+    }
+}
+
+static STAGING_COUNTER: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+
+fn unique_temp_dir(dest: &Path, prefix: &str) -> PathBuf {
+    let seq = STAGING_COUNTER.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    let nanos = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_nanos())
+        .unwrap_or(0);
+    dest.join(format!(".{}-{}-{}-{}", prefix, std::process::id(), nanos, seq))
+}
+
+/// Detects the archive format of a local SWORD module package from its filename.
+pub fn detect_local_package_format(path: &Path) -> Result<LocalPackageFormat, String> {
+    let name = path
+        .file_name()
+        .and_then(|n| n.to_str())
+        .unwrap_or("")
+        .to_ascii_lowercase();
+    if name.ends_with(".zip") {
+        Ok(LocalPackageFormat::Zip)
+    } else if name.ends_with(".tar.gz") || name.ends_with(".tgz") {
+        Ok(LocalPackageFormat::TarGz)
+    } else {
+        Err("Unsupported package format. Please select a .zip, .tar.gz, or .tgz SWORD module archive.".to_string())
+    }
+}
+
+/// Normalizes and validates an archive entry path, ensuring it stays strictly under
+/// `mods.d/` or `modules/` without traversal, backslashes, or non-normal components.
+/// Leading `./` prefixes (common in `.tar.gz` archives) are stripped safely.
+/// Returns `Ok(None)` for a bare `.` root directory entry.
+fn normalize_archive_entry_path(raw_name: &str, raw_path: &Path) -> Result<Option<PathBuf>, String> {
+    if raw_name.contains('\0') || raw_name.contains('\\') {
+        return Err(format!(
+            "Security violation: Invalid or unsafe path in package: {:?}",
+            raw_name
+        ));
+    }
+
+    let mut normalized = PathBuf::new();
+    let mut saw_non_curdir = false;
+    for component in raw_path.components() {
+        match component {
+            std::path::Component::CurDir if !saw_non_curdir => {
+                // Allow leading "./" prefix (common in tarballs created with `tar -czf mod.tar.gz .`)
+                continue;
+            }
+            std::path::Component::Normal(s) => {
+                saw_non_curdir = true;
+                let s_str = s.to_string_lossy();
+                if s_str.contains("..") || s_str.contains('\0') {
+                    return Err(format!(
+                        "Security violation: Suspicious path component {:?}",
+                        s
+                    ));
+                }
+                normalized.push(s);
+            }
+            _ => {
+                return Err(format!(
+                    "Security violation: Non-normal path component in {:?}",
+                    raw_path
+                ));
+            }
+        }
+    }
+
+    if normalized.as_os_str().is_empty() {
+        return Ok(None);
+    }
+
+    if !normalized.starts_with("mods.d") && !normalized.starts_with("modules") {
+        return Err(format!(
+            "Security violation: Package contains unauthorized path outside mods.d/modules: {:?}",
+            normalized
+        ));
+    }
+
+    Ok(Some(normalized))
+}
+
+fn validate_conf_data_path(raw_data_path: &str) -> Result<PathBuf, String> {
+    let trimmed = raw_data_path.trim();
+    if trimmed.is_empty() {
+        return Err("Module configuration (.conf) is missing a DataPath entry.".to_string());
+    }
+    if trimmed.contains('\0') || trimmed.contains('\\') {
+        return Err(format!(
+            "Security violation: Invalid DataPath in module configuration: {:?}",
+            trimmed
+        ));
+    }
+
+    let mut normalized = PathBuf::new();
+    let mut saw_non_curdir = false;
+    for component in Path::new(trimmed).components() {
+        match component {
+            std::path::Component::CurDir if !saw_non_curdir => continue,
+            std::path::Component::Normal(s) => {
+                saw_non_curdir = true;
+                let s_str = s.to_string_lossy();
+                if s_str.contains("..") || s_str.contains('\0') {
+                    return Err(format!(
+                        "Security violation: Unsafe DataPath in module configuration: {:?}",
+                        trimmed
+                    ));
+                }
+                normalized.push(s);
+            }
+            _ => {
+                return Err(format!(
+                    "Security violation: Non-relative DataPath in module configuration: {:?}",
+                    trimmed
+                ));
+            }
+        }
+    }
+
+    if !normalized.starts_with("modules") || normalized == Path::new("modules") {
+        return Err(format!(
+            "Security violation: DataPath must point inside modules/: {:?}",
+            trimmed
+        ));
+    }
+
+    Ok(normalized)
+}
+
+fn write_bounded_staged_file<R: Read>(
+    reader: R,
+    staging_dir: &Path,
+    rel: &Path,
+    declared_size: u64,
+    total_uncompressed: &mut u64,
+) -> Result<(), String> {
+    if declared_size > MAX_SINGLE_FILE_SIZE {
+        return Err(format!(
+            "Security violation: File {:?} exceeds max single file limit ({} bytes)",
+            rel, declared_size
+        ));
+    }
+
+    let staging_out = staging_dir.join(rel);
+    if let Some(parent) = staging_out.parent() {
+        std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
+    }
+
+    let mut out = std::fs::File::create(&staging_out).map_err(|e| e.to_string())?;
+    let mut take_reader = std::io::Read::take(reader, MAX_SINGLE_FILE_SIZE + 1);
+    let copied = std::io::copy(&mut take_reader, &mut out).map_err(|e| e.to_string())?;
+
+    if copied > MAX_SINGLE_FILE_SIZE {
+        return Err(format!(
+            "Security violation: Decompression bomb detected in {:?}",
+            rel
+        ));
+    }
+
+    *total_uncompressed += copied;
+    if *total_uncompressed > MAX_TOTAL_UNCOMPRESSED_SIZE {
+        return Err(format!(
+            "Security violation: Cumulative package size exceeded limit ({} MB)",
+            MAX_TOTAL_UNCOMPRESSED_SIZE / (1024 * 1024)
+        ));
+    }
+
+    Ok(())
+}
+
+fn extract_zip_reader_to_staging<R: Read + std::io::Seek>(
+    reader: R,
+    staging_dir: &Path,
+) -> Result<(Vec<PathBuf>, Vec<PathBuf>), String> {
+    let mut archive =
+        zip::ZipArchive::new(reader).map_err(|e| format!("Invalid module package: {}", e))?;
+
+    if archive.len() > MAX_ZIP_ENTRIES {
+        return Err(format!(
+            "Security violation: Package contains too many entries ({} > {})",
+            archive.len(),
+            MAX_ZIP_ENTRIES
+        ));
+    }
+
+    let mut total_uncompressed: u64 = 0;
+    let mut extracted_relative_files: Vec<PathBuf> = Vec::new();
+    let mut conf_rel_paths: Vec<PathBuf> = Vec::new();
+
+    for i in 0..archive.len() {
+        let file = archive
+            .by_index(i)
+            .map_err(|e| format!("Corrupt module package: {}", e))?;
+
+        let raw_name = file.name().to_string();
+        let Some(enclosed) = file.enclosed_name().map(|p| p.to_path_buf()) else {
+            return Err(format!(
+                "Security violation: Invalid or unsafe path in package: {:?}",
+                raw_name
+            ));
+        };
+
+        let Some(rel) = normalize_archive_entry_path(&raw_name, &enclosed)? else {
+            if file.is_dir() {
+                continue;
+            }
+            return Err(format!(
+                "Security violation: Invalid or unsafe path in package: {:?}",
+                raw_name
+            ));
+        };
+
+        // Reject symbolic links and special Unix file types (FIFOs, sockets, devices)
+        if let Some(mode) = file.unix_mode() {
+            let file_type = mode & 0o170000;
+            if file_type == 0o120000 {
+                return Err(format!(
+                    "Security violation: Symbolic link forbidden in package: {:?}",
+                    rel
+                ));
+            }
+            if !file.is_dir() && file_type != 0 && file_type != 0o100000 {
+                return Err(format!(
+                    "Security violation: Special file forbidden in package: {:?}",
+                    rel
+                ));
+            }
+        }
+
+        // Skip directory entries (standard zip directory entries have 0755 permissions).
+        if file.is_dir() {
+            continue;
+        }
+
+        // Reject executable permissions on regular files
+        if let Some(mode) = file.unix_mode() {
+            if mode & 0o111 != 0 {
+                return Err(format!(
+                    "Security violation: Executable permissions forbidden in package: {:?}",
+                    rel
+                ));
+            }
+        }
+
+        if !is_allowed_sword_package_entry(&rel) {
+            let ext = rel.extension().and_then(|e| e.to_str()).unwrap_or("");
+            return Err(format!(
+                "Security violation: Prohibited file extension '.{}' in package: {:?}",
+                ext, rel
+            ));
+        }
+
+        let declared_size = file.size();
+        write_bounded_staged_file(
+            file,
+            staging_dir,
+            &rel,
+            declared_size,
+            &mut total_uncompressed,
+        )?;
+
+        if rel
+            .extension()
+            .map_or(false, |e| e.eq_ignore_ascii_case("conf"))
+        {
+            conf_rel_paths.push(rel.clone());
+        }
+        extracted_relative_files.push(rel);
+    }
+
+    Ok((extracted_relative_files, conf_rel_paths))
+}
+
+fn extract_tar_gz_reader_to_staging<R: Read>(
+    reader: R,
+    staging_dir: &Path,
+) -> Result<(Vec<PathBuf>, Vec<PathBuf>), String> {
+    let gz = flate2::read::GzDecoder::new(reader);
+    let mut archive = tar::Archive::new(gz);
+    let entries = archive
+        .entries()
+        .map_err(|e| format!("Invalid module archive: {}", e))?;
+
+    let mut total_uncompressed: u64 = 0;
+    let mut entry_count: usize = 0;
+    let mut extracted_relative_files: Vec<PathBuf> = Vec::new();
+    let mut conf_rel_paths: Vec<PathBuf> = Vec::new();
+
+    for entry in entries {
+        entry_count += 1;
+        if entry_count > MAX_ZIP_ENTRIES {
+            return Err(format!(
+                "Security violation: Package contains too many entries (> {})",
+                MAX_ZIP_ENTRIES
+            ));
+        }
+
+        let entry = entry.map_err(|e| format!("Corrupt module archive: {}", e))?;
+        let entry_type = entry.header().entry_type();
+
+        let raw_path = entry
+            .path()
+            .map_err(|e| format!("Invalid path in module archive: {}", e))?
+            .to_path_buf();
+        let raw_name = raw_path.to_string_lossy().to_string();
+
+        if entry_type.is_dir() {
+            // Still validate directory path so traversal dirs cannot sneak in
+            let _ = normalize_archive_entry_path(&raw_name, &raw_path)?;
+            continue;
+        }
+
+        if !entry_type.is_file() {
+            return Err(format!(
+                "Security violation: Symlink or special file forbidden in package: {:?}",
+                raw_path
+            ));
+        }
+
+        let Some(rel) = normalize_archive_entry_path(&raw_name, &raw_path)? else {
+            return Err(format!(
+                "Security violation: Invalid or unsafe path in package: {:?}",
+                raw_name
+            ));
+        };
+
+        if let Ok(mode) = entry.header().mode() {
+            if mode & 0o111 != 0 {
+                return Err(format!(
+                    "Security violation: Executable permissions forbidden in package: {:?}",
+                    rel
+                ));
+            }
+        }
+
+        if !is_allowed_sword_package_entry(&rel) {
+            let ext = rel.extension().and_then(|e| e.to_str()).unwrap_or("");
+            return Err(format!(
+                "Security violation: Prohibited file extension '.{}' in package: {:?}",
+                ext, rel
+            ));
+        }
+
+        let declared_size = entry.header().size().unwrap_or(0);
+        write_bounded_staged_file(
+            entry,
+            staging_dir,
+            &rel,
+            declared_size,
+            &mut total_uncompressed,
+        )?;
+
+        if rel
+            .extension()
+            .map_or(false, |e| e.eq_ignore_ascii_case("conf"))
+        {
+            conf_rel_paths.push(rel.clone());
+        }
+        extracted_relative_files.push(rel);
+    }
+
+    Ok((extracted_relative_files, conf_rel_paths))
+}
+
+fn validate_staged_module_metadata(
+    staging_dir: &Path,
+    conf_rel_paths: &[PathBuf],
+    relative_files: &[PathBuf],
+) -> Result<(RemoteModule, PathBuf), String> {
+    let top_level_confs: Vec<&PathBuf> = conf_rel_paths
+        .iter()
+        .filter(|p| p.parent() == Some(Path::new("mods.d")))
+        .collect();
+
+    if top_level_confs.is_empty() {
+        return Err(
+            "Package archive contains no module configuration (.conf) file in mods.d/."
+                .to_string(),
+        );
+    }
+    if top_level_confs.len() > 1 {
+        return Err(format!(
+            "Package contains multiple module configuration (.conf) files ({}). Please install one module at a time.",
+            top_level_confs.len()
+        ));
+    }
+
+    let conf_rel = top_level_confs[0].clone();
+    let conf_abs = staging_dir.join(&conf_rel);
+    let conf_meta = std::fs::metadata(&conf_abs).map_err(|e| e.to_string())?;
+    if conf_meta.len() > MAX_CONF_ENTRY_SIZE {
+        return Err(format!(
+            "Security violation: Configuration file {:?} exceeds maximum size limit ({} KB)",
+            conf_rel,
+            MAX_CONF_ENTRY_SIZE / 1024
+        ));
+    }
+
+    let raw = std::fs::read(&conf_abs).map_err(|e| e.to_string())?;
+    let content = super::bible_db::decode_sword_bytes(&raw);
+    let (name, entries) = parse_conf_entries(&content);
+
+    if !is_valid_sword_module_name(&name) {
+        return Err(format!(
+            "Invalid module name {:?} in configuration file.",
+            name
+        ));
+    }
+
+    let driver = entries
+        .iter()
+        .find(|(k, _)| k.eq_ignore_ascii_case("moddrv"))
+        .map(|(_, v)| v.trim().to_string())
+        .unwrap_or_default();
+    if driver.is_empty() {
+        return Err("Module configuration (.conf) is missing a ModDrv entry.".to_string());
+    }
+
+    let mod_type = module_type_from_driver(&driver).ok_or_else(|| {
+        format!(
+            "Unsupported SWORD module driver '{}'. Only Bible and Commentary modules are supported.",
+            driver
+        )
+    })?;
+    if !matches!(mod_type, ModuleType::Bible | ModuleType::Commentary) {
+        return Err(format!(
+            "Unsupported module type ({:?}). Only Bible and Commentary SWORD modules can be installed.",
+            mod_type
+        ));
+    }
+
+    let data_path_raw = entries
+        .iter()
+        .find(|(k, _)| k.eq_ignore_ascii_case("datapath"))
+        .map(|(_, v)| v.trim().to_string())
+        .unwrap_or_default();
+    let data_path_rel = validate_conf_data_path(&data_path_raw)?;
+
+    let has_matching_data_file = relative_files
+        .iter()
+        .any(|f| f.starts_with(&data_path_rel) || f.parent().map_or(false, |p| p.starts_with(&data_path_rel)));
+    if !has_matching_data_file {
+        return Err(format!(
+            "Package is missing module data files under '{}'.",
+            data_path_rel.display()
+        ));
+    }
+
+    let module = parse_remote_conf_for_repo(&content, "Local").ok_or_else(|| {
+        "Failed to parse module metadata from configuration (.conf) file.".to_string()
+    })?;
+
+    Ok((module, conf_rel))
+}
+
+/// Validates and extracts a local `.zip`, `.tar.gz`, or `.tgz` SWORD Bible or Commentary
+/// archive into a staging directory inside `dest`, without modifying any installed files.
+pub fn stage_local_module_package(
+    archive_path: &Path,
+    dest: &Path,
+) -> Result<StagedModulePackage, String> {
+    let format = detect_local_package_format(archive_path)?;
+
+    let meta = std::fs::metadata(archive_path)
+        .map_err(|e| format!("Could not read package file: {}", e))?;
+    if !meta.is_file() {
+        return Err("Selected path is not a regular file.".to_string());
+    }
+    if meta.len() == 0 {
+        return Err("Selected package file is empty.".to_string());
+    }
+    if meta.len() > MAX_PACKAGE_DOWNLOAD_SIZE {
+        return Err(format!(
+            "Security violation: Package size ({} bytes) exceeds limit ({} MB)",
+            meta.len(),
+            MAX_PACKAGE_DOWNLOAD_SIZE / (1024 * 1024)
+        ));
+    }
+
+    let file = std::fs::File::open(archive_path)
+        .map_err(|e| format!("Could not open package file: {}", e))?;
+    let buf_reader = std::io::BufReader::new(file);
+
+    let staging_dir = unique_temp_dir(dest, "staging-spatha");
+    let _ = std::fs::remove_dir_all(&staging_dir);
+    std::fs::create_dir_all(&staging_dir).map_err(|e| e.to_string())?;
+
+    let extraction = match format {
+        LocalPackageFormat::Zip => extract_zip_reader_to_staging(buf_reader, &staging_dir),
+        LocalPackageFormat::TarGz => extract_tar_gz_reader_to_staging(buf_reader, &staging_dir),
+    };
+
+    let (relative_files, conf_rel_paths) = match extraction {
+        Ok(res) => res,
+        Err(e) => {
+            let _ = std::fs::remove_dir_all(&staging_dir);
+            return Err(e);
+        }
+    };
+
+    let (module, conf_rel_path) =
+        match validate_staged_module_metadata(&staging_dir, &conf_rel_paths, &relative_files) {
+            Ok(res) => res,
+            Err(e) => {
+                let _ = std::fs::remove_dir_all(&staging_dir);
+                return Err(e);
+            }
+        };
+
+    Ok(StagedModulePackage {
+        module,
+        conf_rel_path,
+        staging_dir,
+        relative_files,
+        committed: false,
+    })
+}
+
+/// Moves a validated staged package into `dest`, backing up any overwritten files so the
+/// caller can roll back cleanly if post-install indexing fails.
+pub fn commit_staged_package(
+    mut staged: StagedModulePackage,
+    dest: &Path,
+) -> Result<CommittedPackage, String> {
+    let mut backup_dir: Option<PathBuf> = None;
+    let mut backed_up_files: Vec<PathBuf> = Vec::new();
+    let mut newly_created_files: Vec<PathBuf> = Vec::new();
+
+    for rel in &staged.relative_files {
+        let staged_file = staged.staging_dir.join(rel);
+        let final_dest = dest.join(rel);
+        if let Some(parent) = final_dest.parent() {
+            if let Err(e) = std::fs::create_dir_all(parent) {
+                let mut cp = CommittedPackage {
+                    conf_path: dest.join(&staged.conf_rel_path),
+                    dest: dest.to_path_buf(),
+                    backup_dir,
+                    backed_up_files,
+                    newly_created_files,
+                    finalized: false,
+                };
+                cp.rollback_inner();
+                return Err(format!("Failed to create directory for {:?}: {}", rel, e));
+            }
+        }
+
+        if final_dest.exists() {
+            let bdir = backup_dir.get_or_insert_with(|| unique_temp_dir(dest, "backup-spatha"));
+            let backup_file = bdir.join(rel);
+            if let Some(parent) = backup_file.parent() {
+                let _ = std::fs::create_dir_all(parent);
+            }
+            if std::fs::rename(&final_dest, &backup_file).is_err() {
+                if let Err(e) = std::fs::copy(&final_dest, &backup_file) {
+                    let mut cp = CommittedPackage {
+                        conf_path: dest.join(&staged.conf_rel_path),
+                        dest: dest.to_path_buf(),
+                        backup_dir,
+                        backed_up_files,
+                        newly_created_files,
+                        finalized: false,
+                    };
+                    cp.rollback_inner();
+                    return Err(format!("Failed to back up existing file {:?}: {}", rel, e));
+                }
+            }
+            backed_up_files.push(rel.clone());
+        } else {
+            newly_created_files.push(rel.clone());
+        }
+
+        if let Err(e) = std::fs::rename(&staged_file, &final_dest) {
+            if std::fs::copy(&staged_file, &final_dest).is_err() {
+                let mut cp = CommittedPackage {
+                    conf_path: dest.join(&staged.conf_rel_path),
+                    dest: dest.to_path_buf(),
+                    backup_dir,
+                    backed_up_files,
+                    newly_created_files,
+                    finalized: false,
+                };
+                cp.rollback_inner();
+                return Err(format!("Failed to install module file {:?}: {}", rel, e));
+            }
+        }
+    }
+
+    staged.committed = true;
+    let _ = std::fs::remove_dir_all(&staged.staging_dir);
+
+    Ok(CommittedPackage {
+        conf_path: dest.join(&staged.conf_rel_path),
+        dest: dest.to_path_buf(),
+        backup_dir,
+        backed_up_files,
+        newly_created_files,
+        finalized: false,
+    })
+}
+
 /// Extracts a SWORD module package (.zip) into a SWORD data directory with sandboxing:
 /// - Rejects zip bombs (limits entry count, individual file size, and total uncompressed bytes).
 /// - Rejects path traversal (Zip Slip: rejects `..`, absolute paths, symlinks, and files outside mods.d/ or modules/).
@@ -465,125 +1148,20 @@ pub fn extract_module_zip(bytes: &[u8], dest: &Path) -> Result<Option<PathBuf>, 
         ));
     }
 
-    let reader = std::io::Cursor::new(bytes);
-    let mut archive = zip::ZipArchive::new(reader).map_err(|e| format!("Invalid module package: {}", e))?;
-
-    if archive.len() > MAX_ZIP_ENTRIES {
-        return Err(format!(
-            "Security violation: Package contains too many entries ({} > {})",
-            archive.len(),
-            MAX_ZIP_ENTRIES
-        ));
-    }
-
     // Create a staging directory to prevent leaving partial or malicious files on error
-    let staging_id = format!(".staging-spatha-{}", std::process::id());
-    let staging_dir = dest.join(&staging_id);
+    let staging_dir = unique_temp_dir(dest, "staging-spatha");
     let _ = std::fs::remove_dir_all(&staging_dir);
     std::fs::create_dir_all(&staging_dir).map_err(|e| e.to_string())?;
 
-    let mut total_uncompressed: u64 = 0;
-    let mut extracted_relative_files: Vec<PathBuf> = Vec::new();
-    let mut conf_rel_path: Option<PathBuf> = None;
-
-    let extraction_result = (|| -> Result<(), String> {
-        for i in 0..archive.len() {
-            let mut file = archive.by_index(i).map_err(|e| format!("Corrupt module package: {}", e))?;
-
-            // 1. Path traversal check (Zip Slip)
-            let Some(rel) = file.enclosed_name().map(|p| p.to_path_buf()) else {
-                return Err(format!("Security violation: Invalid or unsafe path in package: {:?}", file.name()));
-            };
-
-            // 2. Strict directory sandboxing: only mods.d and modules trees are allowed
-            if !rel.starts_with("mods.d") && !rel.starts_with("modules") {
-                return Err(format!("Security violation: Package contains unauthorized path outside mods.d/modules: {:?}", rel));
+    let reader = std::io::Cursor::new(bytes);
+    let (extracted_relative_files, conf_rel_paths) =
+        match extract_zip_reader_to_staging(reader, &staging_dir) {
+            Ok(res) => res,
+            Err(e) => {
+                let _ = std::fs::remove_dir_all(&staging_dir);
+                return Err(e);
             }
-
-            for component in rel.components() {
-                match component {
-                    std::path::Component::Normal(s) => {
-                        let s_str = s.to_string_lossy();
-                        if s_str.contains("..") || s_str.contains('\0') {
-                            return Err(format!("Security violation: Suspicious path component {:?}", s));
-                        }
-                    }
-                    _ => return Err(format!("Security violation: Non-normal path component in {:?}", rel)),
-                }
-            }
-
-            // 3. Reject symbolic links
-            if let Some(mode) = file.unix_mode() {
-                // S_IFLNK is 0o120000
-                if (mode & 0o170000) == 0o120000 {
-                    return Err(format!("Security violation: Symbolic link forbidden in package: {:?}", rel));
-                }
-            }
-
-            // Skip directory entries (we create parents as needed for files).
-            // Note: In standard zip archives, directory entries have permission 0755,
-            // so we skip directory entries before checking file permissions and extensions.
-            if file.is_dir() {
-                continue;
-            }
-
-            // Reject executable permissions on regular files
-            if let Some(mode) = file.unix_mode() {
-                if mode & 0o111 != 0 {
-                    return Err(format!("Security violation: Executable permissions forbidden in package: {:?}", rel));
-                }
-            }
-
-            // 4. File extension / extensionless SWORD filename whitelist check
-            if !is_allowed_sword_package_entry(&rel) {
-                let ext = rel.extension().and_then(|e| e.to_str()).unwrap_or("");
-                return Err(format!(
-                    "Security violation: Prohibited file extension '.{}' in package: {:?}",
-                    ext, rel
-                ));
-            }
-
-            // 5. Pre-check declared uncompressed size against single file limit
-            let declared_size = file.size();
-            if declared_size > MAX_SINGLE_FILE_SIZE {
-                return Err(format!("Security violation: File {:?} exceeds max single file limit ({} bytes)", rel, declared_size));
-            }
-
-            let staging_out = staging_dir.join(&rel);
-            if let Some(parent) = staging_out.parent() {
-                std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
-            }
-
-            let mut out = std::fs::File::create(&staging_out).map_err(|e| e.to_string())?;
-
-            // 6. Decompression bomb protection: bounded stream copy
-            let mut take_reader = std::io::Read::take(&mut file, MAX_SINGLE_FILE_SIZE + 1);
-            let copied = std::io::copy(&mut take_reader, &mut out).map_err(|e| e.to_string())?;
-
-            if copied > MAX_SINGLE_FILE_SIZE {
-                return Err(format!("Security violation: Decompression bomb detected in {:?}", rel));
-            }
-
-            total_uncompressed += copied;
-            if total_uncompressed > MAX_TOTAL_UNCOMPRESSED_SIZE {
-                return Err(format!(
-                    "Security violation: Cumulative package size exceeded limit ({} MB)",
-                    MAX_TOTAL_UNCOMPRESSED_SIZE / (1024 * 1024)
-                ));
-            }
-
-            if rel.extension().map_or(false, |e| e.eq_ignore_ascii_case("conf")) {
-                conf_rel_path = Some(rel.clone());
-            }
-            extracted_relative_files.push(rel);
-        }
-        Ok(())
-    })();
-
-    if let Err(e) = extraction_result {
-        let _ = std::fs::remove_dir_all(&staging_dir);
-        return Err(e);
-    }
+        };
 
     // Move validated files from staging to dest atomically
     for rel in extracted_relative_files {
@@ -602,7 +1180,7 @@ pub fn extract_module_zip(bytes: &[u8], dest: &Path) -> Result<Option<PathBuf>, 
     }
 
     let _ = std::fs::remove_dir_all(&staging_dir);
-    Ok(conf_rel_path.map(|r| dest.join(r)))
+    Ok(conf_rel_paths.into_iter().last().map(|r| dest.join(r)))
 }
 
 /// Validates repository URLs to enforce HTTPS and trusted hosts.
@@ -1484,5 +2062,364 @@ About=********************\\par * THIS MODULE IS LOCKED. TO UNLOCK VISIT:\\par *
         assert!(validate_download_url("https://sub.crosswire.org/test.zip").is_ok());
         assert!(validate_download_url("https://ebible.org/test.zip").is_ok());
         assert!(validate_download_url("https://ibt.org.ru/test.zip").is_ok());
+    }
+
+    fn write_test_zip(path: &Path, entries: &[(&str, &[u8], u32)]) {
+        use std::io::Write;
+        let file = std::fs::File::create(path).unwrap();
+        let mut writer = zip::ZipWriter::new(file);
+        for (name, data, mode) in entries {
+            let opts = zip::write::SimpleFileOptions::default().unix_permissions(*mode);
+            writer.start_file(*name, opts).unwrap();
+            writer.write_all(data).unwrap();
+        }
+        writer.finish().unwrap();
+    }
+
+    fn write_test_tar_gz(path: &Path, entries: &[(&str, &[u8], u32)]) {
+        let file = std::fs::File::create(path).unwrap();
+        let enc = flate2::write::GzEncoder::new(file, flate2::Compression::default());
+        let mut builder = tar::Builder::new(enc);
+        for (name, data, mode) in entries {
+            let mut header = tar::Header::new_gnu();
+            header.set_size(data.len() as u64);
+            header.set_mode(*mode);
+            header.set_cksum();
+            builder.append_data(&mut header, *name, *data).unwrap();
+        }
+        let enc = builder.into_inner().unwrap();
+        enc.finish().unwrap();
+    }
+
+    fn unique_test_dir(label: &str) -> PathBuf {
+        let nanos = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let dir = std::env::temp_dir().join(format!(
+            "spatha-local-{}-{}-{}",
+            label,
+            std::process::id(),
+            nanos
+        ));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        dir
+    }
+
+    #[test]
+    fn test_stage_and_commit_local_zip_bible_and_commentary() {
+        let root = unique_test_dir("zip-ok");
+        let dest = root.join("sword");
+        std::fs::create_dir_all(&dest).unwrap();
+
+        let bible_zip = root.join("TestBible.zip");
+        write_test_zip(
+            &bible_zip,
+            &[
+                (
+                    "mods.d/testbible.conf",
+                    b"[TestBible]\nModDrv=zText\nDataPath=./modules/texts/ztext/testbible/\nLang=en\nVersion=1.2\nDescription=Test Bible\n",
+                    0o644,
+                ),
+                ("modules/texts/ztext/testbible/ot.bzs", b"bzs", 0o644),
+            ],
+        );
+        let staged_bible = stage_local_module_package(&bible_zip, &dest).expect("bible zip should stage");
+        assert_eq!(staged_bible.module.name, "TestBible");
+        assert_eq!(staged_bible.module.module_type, ModuleType::Bible);
+        assert_eq!(staged_bible.module.version, "1.2");
+        assert_eq!(staged_bible.module.repository, "Local");
+        let committed = commit_staged_package(staged_bible, &dest).expect("commit bible should succeed");
+        assert!(committed.conf_path.exists());
+        assert!(dest.join("modules/texts/ztext/testbible/ot.bzs").exists());
+        committed.finish();
+
+        let com_zip = root.join("TestCom.zip");
+        write_test_zip(
+            &com_zip,
+            &[
+                (
+                    "mods.d/testcom.conf",
+                    b"[TestCom]\nModDrv=zCom\nDataPath=./modules/comments/zcom/testcom/\nLang=en\nVersion=2.0\nDescription=Test Commentary\n",
+                    0o644,
+                ),
+                ("modules/comments/zcom/testcom/nt.czz", b"czz", 0o644),
+            ],
+        );
+        let staged_com = stage_local_module_package(&com_zip, &dest).expect("commentary zip should stage");
+        assert_eq!(staged_com.module.name, "TestCom");
+        assert_eq!(staged_com.module.module_type, ModuleType::Commentary);
+        let committed_com = commit_staged_package(staged_com, &dest).expect("commit commentary should succeed");
+        assert!(committed_com.conf_path.exists());
+        assert!(dest.join("modules/comments/zcom/testcom/nt.czz").exists());
+        committed_com.finish();
+
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn test_stage_local_tar_gz_and_tgz_with_leading_dot() {
+        let root = unique_test_dir("targz-ok");
+        let dest = root.join("sword");
+        std::fs::create_dir_all(&dest).unwrap();
+
+        let bible_tgz = root.join("MyBible.tar.gz");
+        write_test_tar_gz(
+            &bible_tgz,
+            &[
+                (
+                    "./mods.d/mybible.conf",
+                    b"[MyBible]\nModDrv=RawText\nDataPath=./modules/texts/rawtext/mybible/\nLang=en\nDescription=Raw Bible\n",
+                    0o644,
+                ),
+                ("./modules/texts/rawtext/mybible/ot", b"verses", 0o644),
+                ("./modules/texts/rawtext/mybible/ot.vss", b"index", 0o644),
+            ],
+        );
+        let staged = stage_local_module_package(&bible_tgz, &dest).expect("tar.gz bible should stage");
+        assert_eq!(staged.module.name, "MyBible");
+        assert_eq!(staged.module.module_type, ModuleType::Bible);
+        let staging_dir = staged.staging_dir.clone();
+        // Dropping without committing must remove the staging directory
+        drop(staged);
+        assert!(!staging_dir.exists(), "dropping uncommitted staged package must clean staging dir");
+
+        let com_tgz = root.join("MyCom.tgz");
+        write_test_tar_gz(
+            &com_tgz,
+            &[
+                (
+                    "mods.d/mycom.conf",
+                    b"[MyCom]\nModDrv=RawCom\nDataPath=./modules/comments/rawcom/mycom/\nLang=en\nDescription=Raw Commentary\n",
+                    0o644,
+                ),
+                ("modules/comments/rawcom/mycom/nt", b"notes", 0o644),
+            ],
+        );
+        let staged_com = stage_local_module_package(&com_tgz, &dest).expect(".tgz commentary should stage");
+        assert_eq!(staged_com.module.name, "MyCom");
+        assert_eq!(staged_com.module.module_type, ModuleType::Commentary);
+        drop(staged_com);
+
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn test_stage_local_rejects_unsupported_formats_and_drivers() {
+        let root = unique_test_dir("unsupported");
+        let dest = root.join("sword");
+        std::fs::create_dir_all(&dest).unwrap();
+
+        let txt_file = root.join("bible.txt");
+        std::fs::write(&txt_file, b"hello").unwrap();
+        assert!(stage_local_module_package(&txt_file, &dest).is_err());
+
+        let lex_zip = root.join("Strongs.zip");
+        write_test_zip(
+            &lex_zip,
+            &[
+                (
+                    "mods.d/strongs.conf",
+                    b"[Strongs]\nModDrv=RawLD\nDataPath=./modules/lexdict/rawld/strongs/strongs\nLang=en\nDescription=Lexicon\n",
+                    0o644,
+                ),
+                ("modules/lexdict/rawld/strongs/strongs.dat", b"dat", 0o644),
+            ],
+        );
+        let err = stage_local_module_package(&lex_zip, &dest).err().expect("lexicon must be rejected");
+        assert!(err.contains("Only Bible and Commentary"));
+
+        let genbook_zip = root.join("Book.zip");
+        write_test_zip(
+            &genbook_zip,
+            &[
+                (
+                    "mods.d/book.conf",
+                    b"[Book]\nModDrv=RawGenBook\nDataPath=./modules/genbook/rawgenbook/book/book\nLang=en\nDescription=GenBook\n",
+                    0o644,
+                ),
+                ("modules/genbook/rawgenbook/book/book.bdt", b"bdt", 0o644),
+            ],
+        );
+        assert!(stage_local_module_package(&genbook_zip, &dest).is_err());
+
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn test_stage_local_rejects_invalid_conf_and_missing_data() {
+        let root = unique_test_dir("badconf");
+        let dest = root.join("sword");
+        std::fs::create_dir_all(&dest).unwrap();
+
+        // Missing .conf
+        let no_conf = root.join("noconf.zip");
+        write_test_zip(
+            &no_conf,
+            &[("modules/texts/ztext/foo/ot.bzs", b"data", 0o644)],
+        );
+        assert!(stage_local_module_package(&no_conf, &dest).is_err());
+
+        // Multiple .conf files
+        let two_confs = root.join("twoconfs.zip");
+        write_test_zip(
+            &two_confs,
+            &[
+                ("mods.d/a.conf", b"[A]\nModDrv=zText\nDataPath=./modules/texts/ztext/a/\n", 0o644),
+                ("mods.d/b.conf", b"[B]\nModDrv=zText\nDataPath=./modules/texts/ztext/b/\n", 0o644),
+                ("modules/texts/ztext/a/ot.bzs", b"a", 0o644),
+            ],
+        );
+        let err = stage_local_module_package(&two_confs, &dest).err().expect("multiple confs must fail");
+        assert!(err.contains("multiple"));
+
+        // Invalid module name
+        let bad_name = root.join("badname.zip");
+        write_test_zip(
+            &bad_name,
+            &[
+                ("mods.d/bad.conf", b"[../escape]\nModDrv=zText\nDataPath=./modules/texts/ztext/bad/\n", 0o644),
+                ("modules/texts/ztext/bad/ot.bzs", b"a", 0o644),
+            ],
+        );
+        assert!(stage_local_module_package(&bad_name, &dest).is_err());
+
+        // Escaping DataPath
+        let bad_datapath = root.join("baddatapath.zip");
+        write_test_zip(
+            &bad_datapath,
+            &[
+                ("mods.d/bad.conf", b"[Bad]\nModDrv=zText\nDataPath=../../etc/\n", 0o644),
+                ("modules/texts/ztext/bad/ot.bzs", b"a", 0o644),
+            ],
+        );
+        let err = stage_local_module_package(&bad_datapath, &dest).err().expect("escaping DataPath must fail");
+        assert!(err.contains("Security violation"));
+
+        // Missing data files under DataPath
+        let no_data = root.join("nodata.zip");
+        write_test_zip(
+            &no_data,
+            &[("mods.d/empty.conf", b"[Empty]\nModDrv=zText\nDataPath=./modules/texts/ztext/empty/\n", 0o644)],
+        );
+        let err = stage_local_module_package(&no_data, &dest).err().expect("missing data files must fail");
+        assert!(err.contains("missing module data files"));
+
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn test_stage_local_tar_gz_security_rejections() {
+        let root = unique_test_dir("targz-sec");
+        let dest = root.join("sword");
+        std::fs::create_dir_all(&dest).unwrap();
+
+        // Executable permission
+        let exec_tar = root.join("exec.tar.gz");
+        write_test_tar_gz(
+            &exec_tar,
+            &[(
+                "mods.d/exec.conf",
+                b"[Exec]\nModDrv=zText\nDataPath=./modules/texts/ztext/exec/\n",
+                0o755,
+            )],
+        );
+        let err = stage_local_module_package(&exec_tar, &dest).err().expect("exec bit must fail");
+        assert!(err.to_lowercase().contains("executable permissions"));
+
+        // Disallowed extension
+        let bad_ext = root.join("badext.tar.gz");
+        write_test_tar_gz(
+            &bad_ext,
+            &[("modules/texts/ztext/x/run.sh", b"#!/bin/sh", 0o644)],
+        );
+        let err = stage_local_module_package(&bad_ext, &dest).err().expect("bad ext must fail");
+        assert!(err.contains("Prohibited file extension"));
+
+        // Symlink entry
+        let sym_tar = root.join("sym.tar.gz");
+        {
+            let file = std::fs::File::create(&sym_tar).unwrap();
+            let enc = flate2::write::GzEncoder::new(file, flate2::Compression::default());
+            let mut builder = tar::Builder::new(enc);
+            let mut header = tar::Header::new_gnu();
+            header.set_entry_type(tar::EntryType::Symlink);
+            header.set_size(0);
+            header.set_mode(0o644);
+            header.set_cksum();
+            builder.append_link(&mut header, "mods.d/link.conf", "/etc/passwd").unwrap();
+            builder.into_inner().unwrap().finish().unwrap();
+        }
+        let err = stage_local_module_package(&sym_tar, &dest).err().expect("symlink must fail");
+        assert!(err.contains("Symlink or special file"));
+
+        // Path traversal (write raw tar header because tar::Builder blocks ..)
+        let trav_tar = root.join("trav.tar.gz");
+        {
+            let file = std::fs::File::create(&trav_tar).unwrap();
+            let enc = flate2::write::GzEncoder::new(file, flate2::Compression::default());
+            let mut raw_tar = Vec::new();
+            let mut header = tar::Header::new_gnu();
+            let name = b"mods.d/../../evil.conf";
+            header.as_gnu_mut().unwrap().name[..name.len()].copy_from_slice(name);
+            header.set_size(4);
+            header.set_mode(0o644);
+            header.set_entry_type(tar::EntryType::Regular);
+            header.set_cksum();
+            raw_tar.extend_from_slice(header.as_bytes());
+            raw_tar.extend_from_slice(b"evil");
+            raw_tar.resize(raw_tar.len() + (512 - 4) + 1024, 0);
+            use std::io::Write;
+            let mut enc = enc;
+            enc.write_all(&raw_tar).unwrap();
+            enc.finish().unwrap();
+        }
+        let err = stage_local_module_package(&trav_tar, &dest).err().expect("traversal must fail");
+        assert!(err.contains("Security violation"));
+
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn test_commit_rollback_restores_existing_files() {
+        let root = unique_test_dir("rollback");
+        let dest = root.join("sword");
+        std::fs::create_dir_all(dest.join("mods.d")).unwrap();
+        std::fs::create_dir_all(dest.join("modules/texts/ztext/myb")).unwrap();
+
+        let conf_path = dest.join("mods.d/myb.conf");
+        let data_path = dest.join("modules/texts/ztext/myb/ot.bzs");
+        std::fs::write(&conf_path, b"OLD CONF").unwrap();
+        std::fs::write(&data_path, b"OLD DATA").unwrap();
+
+        let new_zip = root.join("MyB.zip");
+        write_test_zip(
+            &new_zip,
+            &[
+                (
+                    "mods.d/myb.conf",
+                    b"[MyB]\nModDrv=zText\nDataPath=./modules/texts/ztext/myb/\nVersion=2.0\n",
+                    0o644,
+                ),
+                ("modules/texts/ztext/myb/ot.bzs", b"NEW DATA", 0o644),
+                ("modules/texts/ztext/myb/extra.bzv", b"EXTRA", 0o644),
+            ],
+        );
+
+        let staged = stage_local_module_package(&new_zip, &dest).unwrap();
+        let committed = commit_staged_package(staged, &dest).unwrap();
+        assert_eq!(std::fs::read(&data_path).unwrap(), b"NEW DATA");
+        assert!(dest.join("modules/texts/ztext/myb/extra.bzv").exists());
+
+        committed.rollback();
+        assert_eq!(std::fs::read(&conf_path).unwrap(), b"OLD CONF");
+        assert_eq!(std::fs::read(&data_path).unwrap(), b"OLD DATA");
+        assert!(
+            !dest.join("modules/texts/ztext/myb/extra.bzv").exists(),
+            "newly added files must be removed on rollback"
+        );
+
+        let _ = std::fs::remove_dir_all(&root);
     }
 }

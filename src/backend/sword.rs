@@ -453,6 +453,49 @@ impl SwordManager {
         self.modules.get(name)
     }
 
+    pub fn get_module_case_insensitive(&self, name: &str) -> Option<&ModuleInfo> {
+        self.modules
+            .get(name)
+            .or_else(|| self.modules.values().find(|m| m.name.eq_ignore_ascii_case(name)))
+    }
+
+    /// Returns any non-empty `CipherKey` configured for an installed module (either in its
+    /// `.conf` file or in Spatha's fallback `cipher_keys.json` store).
+    pub fn existing_cipher_key(&self, name: &str) -> Option<String> {
+        let canonical = self.get_module_case_insensitive(name)?.name.clone();
+        if let Some(conf_path) = self.conf_paths.get(&canonical) {
+            if let Ok(raw) = fs::read(conf_path) {
+                let content = super::bible_db::decode_sword_bytes(&raw);
+                let (_, entries) = super::repository::parse_conf_entries(&content);
+                if let Some((_, val)) = entries
+                    .into_iter()
+                    .find(|(k, _)| k.eq_ignore_ascii_case("cipherkey"))
+                {
+                    let trimmed = val.trim().to_string();
+                    if !trimmed.is_empty() {
+                        return Some(trimmed);
+                    }
+                }
+            }
+        }
+        Self::load_stored_cipher_key_from(&self.state_dir, &canonical)
+    }
+
+    /// Removes a stale `.conf` path for an old module name inside `user_sword_dir` when a
+    /// replacement package installed its `.conf` under a different filename or name casing.
+    pub fn remove_stale_user_conf(&mut self, old_name: &str, new_name: &str, new_conf_path: &Path) {
+        if let Some(old_conf) = self.conf_paths.get(old_name).cloned() {
+            let user_dir = Self::user_sword_dir();
+            if old_conf != new_conf_path && old_conf.starts_with(&user_dir) {
+                let _ = fs::remove_file(&old_conf);
+            }
+        }
+        if old_name != new_name {
+            self.modules.remove(old_name);
+            self.conf_paths.remove(old_name);
+        }
+    }
+
     pub fn module_language(&self, name: &str) -> String {
         self.modules
             .get(name)

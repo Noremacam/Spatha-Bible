@@ -22,7 +22,7 @@ enum LockDisplay {
 mod imp {
     use super::*;
 
-    #[derive(Debug, Default, CompositeTemplate)]
+    #[derive(Debug, CompositeTemplate)]
     #[template(resource = "/io/github/noremacam/Spatha/ui/module_manager.ui")]
     pub struct SpathaModuleManager {
         #[template_child]
@@ -33,6 +33,14 @@ mod imp {
         pub bottom_view_switcher_bar: TemplateChild<adw::ViewSwitcherBar>,
         #[template_child]
         pub mod_stack: TemplateChild<adw::ViewStack>,
+        #[template_child]
+        pub toast_overlay: TemplateChild<adw::ToastOverlay>,
+        #[template_child]
+        pub install_local_row: TemplateChild<adw::ActionRow>,
+        #[template_child]
+        pub install_local_spinner: TemplateChild<gtk::Spinner>,
+        #[template_child]
+        pub install_local_chevron: TemplateChild<gtk::Image>,
         #[template_child]
         pub installed_bibles_list: TemplateChild<gtk::ListBox>,
         #[template_child]
@@ -66,6 +74,47 @@ mod imp {
         pub catalog_downloaded: RefCell<bool>,
         pub catalog_fetching: RefCell<bool>,
         pub pending_repo_fetches: Cell<usize>,
+        pub installing_local: Cell<bool>,
+        pub settings: gio::Settings,
+    }
+
+    impl Default for SpathaModuleManager {
+        fn default() -> Self {
+            Self {
+                header_bar: Default::default(),
+                header_view_switcher: Default::default(),
+                bottom_view_switcher_bar: Default::default(),
+                mod_stack: Default::default(),
+                toast_overlay: Default::default(),
+                install_local_row: Default::default(),
+                install_local_spinner: Default::default(),
+                install_local_chevron: Default::default(),
+                installed_bibles_list: Default::default(),
+                installed_commentaries_list: Default::default(),
+                download_bibles_btn: Default::default(),
+                download_commentaries_btn: Default::default(),
+                language_combo_row: Default::default(),
+                remote_search_entry: Default::default(),
+                remote_modules_group: Default::default(),
+                remote_modules_list: Default::default(),
+                repositories_list: Default::default(),
+                preferences_page: Default::default(),
+                sword_mgr: Default::default(),
+                available_modules: Default::default(),
+                showing_commentaries: Default::default(),
+                updating_language_combo: Default::default(),
+                available_languages: Default::default(),
+                selected_bible_language: Default::default(),
+                selected_commentary_language: Default::default(),
+                selected_repository: Default::default(),
+                catalog_rows: Default::default(),
+                catalog_downloaded: Default::default(),
+                catalog_fetching: Default::default(),
+                pending_repo_fetches: Default::default(),
+                installing_local: Default::default(),
+                settings: gio::Settings::new(crate::config::BASE_ID),
+            }
+        }
     }
 
     #[glib::object_subclass]
@@ -107,6 +156,7 @@ mod imp {
             self.obj().setup_responsive_breakpoint();
             self.obj().setup_catalog_state();
             self.obj().setup_search();
+            self.obj().setup_local_install();
         }
     }
 
@@ -1551,6 +1601,409 @@ impl SpathaModuleManager {
         unlock_dialog.present(Some(self));
     }
 
+    fn setup_local_install(&self) {
+        let dialog_weak = self.downgrade();
+        self.imp().install_local_row.connect_activated(move |_| {
+            if let Some(dlg) = dialog_weak.upgrade() {
+                dlg.open_local_package_dialog();
+            }
+        });
+    }
+
+    fn local_package_file_filters() -> (gtk::FileFilter, gio::ListStore) {
+        let filter = gtk::FileFilter::new();
+        filter.set_name(Some(&crate::i18n::tr(
+            "SWORD Module Packages (*.zip, *.tar.gz)",
+        )));
+        filter.add_pattern("*.zip");
+        filter.add_pattern("*.tar.gz");
+        filter.add_pattern("*.tgz");
+        filter.add_mime_type("application/zip");
+        filter.add_mime_type("application/x-zip-compressed");
+        filter.add_mime_type("application/gzip");
+        filter.add_mime_type("application/x-gzip");
+        filter.add_mime_type("application/x-compressed-tar");
+        let filters = gio::ListStore::new::<gtk::FileFilter>();
+        filters.append(&filter);
+        (filter, filters)
+    }
+
+    fn set_local_install_busy(&self, busy: bool, status: Option<&str>) {
+        let imp = self.imp();
+        imp.installing_local.set(busy);
+        imp.install_local_row.set_sensitive(!busy);
+        imp.install_local_spinner.set_visible(busy);
+        imp.install_local_spinner.set_spinning(busy);
+        imp.install_local_chevron.set_visible(!busy);
+        if busy {
+            if let Some(msg) = status {
+                imp.install_local_row.set_subtitle(msg);
+            }
+        } else {
+            imp.install_local_row.set_subtitle(&crate::i18n::tr(
+                "Install a Bible or commentary from a local .zip or .tar.gz archive",
+            ));
+        }
+    }
+
+    fn show_toast(&self, message: &str) {
+        let toast = adw::Toast::new(message);
+        self.imp().toast_overlay.add_toast(toast);
+    }
+
+    fn show_local_install_error(&self, heading: &str, body: &str) {
+        let alert = adw::AlertDialog::new(Some(heading), Some(body));
+        alert.add_responses(&[("ok", &crate::i18n::tr("OK"))]);
+        alert.set_default_response(Some("ok"));
+        alert.set_close_response("ok");
+        alert.present(Some(self));
+    }
+
+    fn last_local_module_dir(&self) -> Option<std::path::PathBuf> {
+        let saved = self.imp().settings.string("last-local-module-dir");
+        let trimmed = saved.trim();
+        if trimmed.is_empty() {
+            return None;
+        }
+        let path = std::path::PathBuf::from(trimmed);
+        path.is_dir().then_some(path)
+    }
+
+    fn save_last_local_module_dir(&self, archive_path: &std::path::Path) {
+        if let Some(parent) = archive_path.parent().filter(|p| p.is_dir()) {
+            if let Some(parent_str) = parent.to_str() {
+                let _ = self
+                    .imp()
+                    .settings
+                    .set_string("last-local-module-dir", parent_str);
+            }
+        }
+    }
+
+    pub fn open_local_package_dialog(&self) {
+        if self.imp().installing_local.get() {
+            return;
+        }
+        let (filter, filters) = Self::local_package_file_filters();
+        let file_dialog = gtk::FileDialog::builder()
+            .title(crate::i18n::tr("Install SWORD Module Package"))
+            .modal(true)
+            .filters(&filters)
+            .default_filter(&filter)
+            .build();
+
+        if let Some(folder) = self.last_local_module_dir() {
+            file_dialog.set_initial_folder(Some(&gio::File::for_path(folder)));
+        }
+
+        let parent_win = self.root().and_downcast::<gtk::Window>();
+        let dialog_weak = self.downgrade();
+        file_dialog.open(parent_win.as_ref(), gio::Cancellable::NONE, move |result| {
+            let Ok(file) = result else {
+                return;
+            };
+            let Some(dlg) = dialog_weak.upgrade() else {
+                return;
+            };
+            let Some(path) = file.path() else {
+                dlg.show_local_install_error(
+                    &crate::i18n::tr("Could Not Open Package"),
+                    &crate::i18n::tr("Please select a local file on your computer."),
+                );
+                return;
+            };
+            dlg.save_last_local_module_dir(&path);
+            dlg.handle_local_package_selected(path);
+        });
+    }
+
+    fn handle_local_package_selected(&self, archive_path: std::path::PathBuf) {
+        let user_dir = SwordManager::user_sword_dir();
+        self.set_local_install_busy(
+            true,
+            Some(&crate::i18n::tr("Validating package…")),
+        );
+
+        let dialog_weak = self.downgrade();
+        glib::spawn_future_local(async move {
+            let dest = user_dir.clone();
+            let stage_res = gio::spawn_blocking(move || {
+                if let Err(e) = std::fs::create_dir_all(&dest) {
+                    return Err(format!("Could not create SWORD directory: {}", e));
+                }
+                repository::stage_local_module_package(&archive_path, &dest)
+            })
+            .await;
+
+            let Some(dlg) = dialog_weak.upgrade() else {
+                return;
+            };
+
+            let staged = match stage_res {
+                Ok(Ok(s)) => s,
+                Ok(Err(e)) => {
+                    warn!("Local module validation failed: {}", e);
+                    dlg.set_local_install_busy(false, None);
+                    dlg.show_local_install_error(
+                        &crate::i18n::tr("Invalid Module Package"),
+                        &e,
+                    );
+                    return;
+                }
+                Err(e) => {
+                    warn!("Local module validation task failed: {:?}", e);
+                    dlg.set_local_install_busy(false, None);
+                    dlg.show_local_install_error(
+                        &crate::i18n::tr("Installation Failed"),
+                        &crate::i18n::tr("An unexpected error occurred while reading the package."),
+                    );
+                    return;
+                }
+            };
+
+            let existing = dlg
+                .imp()
+                .sword_mgr
+                .borrow()
+                .as_ref()
+                .and_then(|mgr| {
+                    mgr.borrow()
+                        .get_module_case_insensitive(&staged.module.name)
+                        .cloned()
+                });
+
+            if let Some(existing_mod) = existing {
+                dlg.set_local_install_busy(false, None);
+                dlg.confirm_replace_local_module(staged, existing_mod);
+            } else {
+                dlg.commit_and_index_local_module(staged, None);
+            }
+        });
+    }
+
+    fn module_type_label(module_type: ModuleType) -> String {
+        match module_type {
+            ModuleType::Commentary => crate::i18n::tr("Commentary"),
+            _ => crate::i18n::tr("Bible Translation"),
+        }
+    }
+
+    fn confirm_replace_local_module(
+        &self,
+        staged: repository::StagedModulePackage,
+        existing: ModuleInfo,
+    ) {
+        let incoming = &staged.module;
+        let type_label = Self::module_type_label(incoming.module_type);
+        let heading = crate::i18n::tr_fmt("{} Is Already Installed", &[existing.name.as_str()]);
+
+        let body = if existing.version == incoming.version {
+            crate::i18n::tr_fmt(
+                "This {} (v{}) is already installed. Do you want to replace it with the selected package?",
+                &[type_label.as_str(), existing.version.as_str()],
+            )
+        } else {
+            crate::i18n::tr_fmt(
+                "This {} is already installed (v{}). Do you want to replace it with the selected package (v{})?",
+                &[
+                    type_label.as_str(),
+                    existing.version.as_str(),
+                    incoming.version.as_str(),
+                ],
+            )
+        };
+
+        let alert = adw::AlertDialog::new(Some(&heading), Some(&body));
+        alert.add_responses(&[
+            ("cancel", &crate::i18n::tr("Cancel")),
+            ("replace", &crate::i18n::tr("Replace")),
+        ]);
+        alert.set_response_appearance("replace", adw::ResponseAppearance::Destructive);
+        alert.set_default_response(Some("cancel"));
+        alert.set_close_response("cancel");
+
+        let staged_slot = RefCell::new(Some(staged));
+        let dialog_weak = self.downgrade();
+        alert.connect_response(None, move |_, response| {
+            let staged_opt = staged_slot.borrow_mut().take();
+            if response == "replace" {
+                if let (Some(dlg), Some(staged)) = (dialog_weak.upgrade(), staged_opt) {
+                    dlg.commit_and_index_local_module(staged, Some(existing.clone()));
+                }
+            }
+            // Otherwise `staged_opt` drops here and removes the staging directory automatically.
+        });
+        alert.present(Some(self));
+    }
+
+    fn commit_and_index_local_module(
+        &self,
+        staged: repository::StagedModulePackage,
+        existing: Option<ModuleInfo>,
+    ) {
+        let Some(mgr_rc) = self.imp().sword_mgr.borrow().clone() else {
+            return;
+        };
+
+        let user_dir = SwordManager::user_sword_dir();
+        let target_mod = staged.module.clone();
+        let is_replacement = existing.is_some();
+        let existing_name = existing.as_ref().map(|m| m.name.clone());
+        let preserved_key = if target_mod.is_locked {
+            existing_name
+                .as_deref()
+                .and_then(|name| mgr_rc.borrow().existing_cipher_key(name))
+        } else {
+            None
+        };
+
+        self.set_local_install_busy(
+            true,
+            Some(&crate::i18n::tr_fmt(
+                "Installing {}…",
+                &[target_mod.name.as_str()],
+            )),
+        );
+
+        let committed = match repository::commit_staged_package(staged, &user_dir) {
+            Ok(c) => c,
+            Err(e) => {
+                warn!("Failed to install local module {}: {}", target_mod.name, e);
+                self.set_local_install_busy(false, None);
+                self.show_local_install_error(
+                    &crate::i18n::tr("Installation Failed"),
+                    &e,
+                );
+                return;
+            }
+        };
+
+        if let Some(ref key) = preserved_key {
+            if let Ok(raw) = std::fs::read(&committed.conf_path) {
+                let updated = crate::backend::sword::update_conf_cipher_key_bytes(&raw, key);
+                let _ = std::fs::write(&committed.conf_path, &updated);
+            }
+        }
+
+        let conf_path = committed.conf_path.clone();
+        let requires_unlock = mgr_rc.borrow().conf_requires_unlock(&conf_path);
+        if requires_unlock {
+            let registered_name = {
+                let mut mgr = mgr_rc.borrow_mut();
+                if let Some(ref old_name) = existing_name {
+                    mgr.remove_stale_user_conf(old_name, &target_mod.name, &conf_path);
+                }
+                mgr.register_conf(&conf_path)
+                    .map(|m| m.name)
+                    .unwrap_or_else(|| target_mod.name.clone())
+            };
+            committed.finish();
+            self.set_local_install_busy(false, None);
+            self.refresh_installed_lists();
+            self.populate_remote_catalog();
+            self.emit_by_name::<()>("module-installed", &[&registered_name]);
+            self.present_unlock_dialog(registered_name.clone());
+            info!(
+                "Installed local encrypted module {}; awaiting unlock key",
+                registered_name
+            );
+            return;
+        }
+
+        let mut data_paths = mgr_rc.borrow().data_paths().to_vec();
+        if !data_paths.contains(&user_dir) {
+            data_paths.insert(0, user_dir.clone());
+        }
+
+        let mod_name = target_mod.name.clone();
+        let mod_type = target_mod.module_type;
+        let dialog_weak = self.downgrade();
+
+        glib::spawn_future_local(async move {
+            let idx_name = mod_name.clone();
+            let index_res = gio::spawn_blocking(move || match mod_type {
+                ModuleType::Bible => {
+                    crate::backend::bible_db::BibleDb::reindex_module(&idx_name, &data_paths)
+                }
+                ModuleType::Commentary => {
+                    crate::backend::commentary_db::CommentaryDb::reindex_module(
+                        &idx_name,
+                        &data_paths,
+                    )
+                }
+                _ => Ok(()),
+            })
+            .await;
+
+            let Some(dlg) = dialog_weak.upgrade() else {
+                match index_res {
+                    Ok(Ok(())) => committed.finish(),
+                    _ => committed.rollback(),
+                }
+                return;
+            };
+
+            match index_res {
+                Ok(Ok(())) => {
+                    {
+                        let mut mgr = mgr_rc.borrow_mut();
+                        if let Some(ref old_name) = existing_name {
+                            mgr.remove_stale_user_conf(old_name, &mod_name, &conf_path);
+                        }
+                        mgr.register_conf(&conf_path);
+                    }
+                    committed.finish();
+                    dlg.set_local_install_busy(false, None);
+                    dlg.refresh_installed_lists();
+                    dlg.populate_remote_catalog();
+                    dlg.emit_by_name::<()>("module-installed", &[&mod_name]);
+
+                    let type_label = Self::module_type_label(mod_type);
+                    let toast_msg = if is_replacement {
+                        crate::i18n::tr_fmt(
+                            "Updated {} ({})",
+                            &[mod_name.as_str(), type_label.as_str()],
+                        )
+                    } else {
+                        crate::i18n::tr_fmt(
+                            "Installed {} ({})",
+                            &[mod_name.as_str(), type_label.as_str()],
+                        )
+                    };
+                    dlg.show_toast(&toast_msg);
+                    info!("Successfully installed local module: {} ({:?})", mod_name, mod_type);
+                }
+                Ok(Err(e)) => {
+                    warn!("Indexing failed for local module {}: {}", mod_name, e);
+                    committed.rollback();
+                    dlg.set_local_install_busy(false, None);
+                    let msg = if is_replacement {
+                        crate::i18n::tr_fmt(
+                            "Could not index this package ({}). Your previously installed module was kept.",
+                            &[e.as_str()],
+                        )
+                    } else {
+                        crate::i18n::tr_fmt("Could not index this package: {}", &[e.as_str()])
+                    };
+                    dlg.show_local_install_error(&crate::i18n::tr("Installation Failed"), &msg);
+                }
+                Err(e) => {
+                    warn!("Task error during local module indexing for {}: {:?}", mod_name, e);
+                    committed.rollback();
+                    dlg.set_local_install_busy(false, None);
+                    let msg = if is_replacement {
+                        crate::i18n::tr(
+                            "An unexpected error occurred while indexing. Your previously installed module was kept.",
+                        )
+                    } else {
+                        crate::i18n::tr("An unexpected error occurred while indexing this package.")
+                    };
+                    dlg.show_local_install_error(&crate::i18n::tr("Installation Failed"), &msg);
+                }
+            }
+        });
+    }
+
     fn setup_search(&self) {
         let imp = self.imp();
         let dialog_weak = self.downgrade();
@@ -1817,9 +2270,13 @@ mod tests {
                 "Download Commentaries must no longer be a separate top-level tab"
             );
 
-            // Installed tab contains commentaries list below Bibles list
+            // Installed tab contains commentaries list below Bibles list and a single local install control
             assert!(imp.installed_bibles_list.first_child().is_some());
             assert!(imp.installed_commentaries_list.first_child().is_some());
+            assert!(imp.install_local_row.is_activatable());
+            assert!(imp.install_local_row.title().contains("Install from File"));
+            assert!(imp.install_local_row.subtitle().unwrap_or_default().contains(".zip"));
+            assert!(imp.install_local_row.subtitle().unwrap_or_default().contains(".tar.gz"));
 
             // Switching directly to Commentary Download opens unified Download tab with Commentaries active
             dlg.show_tab("commentaries_catalog");
@@ -2034,6 +2491,32 @@ mod tests {
             );
 
             let _ = std::fs::remove_dir_all(&temp);
+        });
+    }
+
+    #[test]
+    fn test_last_local_module_dir_persistence_and_validation() {
+        crate::ui::run_gtk_test(|| {
+            let dlg = SpathaModuleManager::default();
+            assert_eq!(dlg.last_local_module_dir(), None);
+
+            let temp = std::env::temp_dir().join(format!(
+                "spatha-last-dir-test-{}-{}",
+                std::process::id(),
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_nanos()
+            ));
+            std::fs::create_dir_all(&temp).unwrap();
+            let archive = temp.join("ASV.zip");
+
+            dlg.save_last_local_module_dir(&archive);
+            assert_eq!(dlg.last_local_module_dir().as_deref(), Some(temp.as_path()));
+
+            // Removing the directory falls back cleanly to None
+            let _ = std::fs::remove_dir_all(&temp);
+            assert_eq!(dlg.last_local_module_dir(), None);
         });
     }
 }
