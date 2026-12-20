@@ -52,6 +52,22 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.3.0" date="2026-12-19">
+      <description>
+        <p>Adds font pickers with live previews, offline SWORD module installation, a network safety warning before connecting online, and refreshed toolbar and passage picker designs.</p>
+        <ul>
+          <li>New font dropdown (Aa) in the headerbar and an independent font dropdown in the commentary sidebar, each previewing fonts in their own typeface (including bundled Atkinson Hyperlegible and OpenDyslexic)</li>
+          <li>When the window is narrow, the font size controls move neatly into the main menu with the current font size shown</li>
+          <li>Install Bibles and commentaries offline from local .zip, .tar.gz, or .tgz SWORD archives using "Install from File…" in the Module Manager</li>
+          <li>Network access is now off by default: opening the Download tab shows a safety warning before connecting to online repositories, with an option in Preferences to show it again</li>
+          <li>Remote module catalogs are cached locally after approval and cleared if you turn network access back off</li>
+          <li>Redesigned passage selector capsule and unified rounded button groups across the headerbar, split views, and notes toolbar</li>
+          <li>More compact book selector grid with refined tile styling and clearer active book highlighting in Search</li>
+          <li>Fixed a bug at narrow window widths where closing one sidebar could reopen the other</li>
+          <li>Added an AI disclosure section to the README</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.2.1" date="2026-12-16">
       <description>
         <p>Fixes a rare crash when navigating history.</p>

@@ -1,7 +1,7 @@
 project(
   'spatha',
   'rust',
-  version: '0.2.1',
+  version: '0.3.0',
   meson_version: '>= 0.62.0',
   license: 'GPL-2.0-or-later',
 )
