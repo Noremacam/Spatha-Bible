@@ -52,6 +52,22 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.4.0" date="2026-12-20">
+      <description>
+        <p>Introduces Compact Mode — the first steps toward making Spatha Bible viable on mobile — with a 380px minimum width for edge snapping and narrow screens, a unified passage pill, a floating reader dock, vertical split views, a scrollable translation picker, and a narrow-mode Module Manager hub.</p>
+        <ul>
+          <li>Lowered the minimum window width to 380px across single, linked split, and unlinked split views so side-by-side edge snapping and narrow screens work cleanly</li>
+          <li>Added Compact Mode (at 720sp and narrower): the headerbar simplifies to a unified passage pill showing the full book name, chapter, verse, and active translation, while Back/Forward history moves into the main menu at very narrow widths (580sp and narrower)</li>
+          <li>Added a floating reader dock at the bottom in Compact Mode with Previous/Next chapter, Bookmark, Search, Typography &amp; Font (A-/A+ and live-preview font picker), Split View (plus Link/Unlink when split), Commentary, and matching extra bottom padding so text and prompts clear the dock</li>
+          <li>Added a scrollable translation chip strip with edge fades and a quick Download button inside the Compact Mode passage picker</li>
+          <li>Split views now automatically stack vertically in Compact Mode and whenever side-by-side pane toolbars would otherwise clip (especially unlinked panes)</li>
+          <li>Added a narrow-mode navigation hub in Module Manager (Installed, Download, Repositories, and Preferences) so sections don't crowd the headerbar</li>
+          <li>Kept notification toasts cleanly above the floating reader dock so buttons are never blocked</li>
+          <li>Replaced the main screenshot with an updated modern view and credited the human artist who created the app logo in the README</li>
+          <li>Fixed a commentary navigation test to set the active commentary explicitly</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.3.0" date="2026-12-19">
       <description>
         <p>Adds font pickers with live previews, offline SWORD module installation, a network safety warning before connecting online, and refreshed toolbar and passage picker designs.</p>
