@@ -65,6 +65,10 @@
       <default>'system'</default>
       <summary>Font family for scripture reader: system, serif, classic-serif, sans, atkinson_hyperlegible, or dyslexic</summary>
     </key>
+    <key name="commentary-font-family" type="s">
+      <default>'system'</default>
+      <summary>Font family for the commentary sidebar: system, serif, classic-serif, sans, atkinson_hyperlegible, or dyslexic</summary>
+    </key>
     <key name="active-commentary" type="s">
       <default>''</default>
       <summary>Currently selected SWORD commentary module</summary>

@@ -26,6 +26,16 @@ enum HistoryRecording {
     Skip,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PrimaryMenuFontMode {
+    /// Single view with enough room: font dropdown & size buttons live in the headerbar.
+    None,
+    /// Split view: each pane has its own size buttons, so only the font family submenu is in the menu.
+    FontOnly,
+    /// Narrow single view: both font size buttons and font family submenu move to the menu.
+    FontAndSize,
+}
+
 #[derive(Clone, PartialEq, Debug)]
 pub struct AppStateSnapshot {
     pub window_width: i32,
@@ -42,6 +52,7 @@ pub struct AppStateSnapshot {
     pub commentary_font_scale_bits: u64,
     pub color_scheme: String,
     pub font_family: String,
+    pub commentary_font_family: String,
     pub sidebar_width_fraction_bits: u64,
 }
 
@@ -168,6 +179,8 @@ mod imp {
         #[template_child]
         pub header_font_box: TemplateChild<gtk::Box>,
         #[template_child]
+        pub header_font_button: TemplateChild<gtk::MenuButton>,
+        #[template_child]
         pub font_decrease_button: TemplateChild<gtk::Button>,
         #[template_child]
         pub font_increase_button: TemplateChild<gtk::Button>,
@@ -275,11 +288,19 @@ mod imp {
         pub current_color_scheme: RefCell<ReaderColorScheme>,
         pub current_accent_choice: Cell<AccentChoice>,
         pub theme_selector_items: RefCell<Vec<(ReaderColorScheme, gtk::Button, gtk::Image)>>,
+        pub header_font_picker_items: RefCell<Vec<(&'static str, gtk::Image)>>,
+        pub menu_font_picker_items: RefCell<Vec<(&'static str, gtk::Image)>>,
+        pub primary_menu_font_mode: Cell<PrimaryMenuFontMode>,
+        pub menu_font_decrease_button: RefCell<Option<gtk::Button>>,
+        pub menu_font_increase_button: RefCell<Option<gtk::Button>>,
+        pub menu_font_size_label: RefCell<Option<gtk::Label>>,
+        pub header_font_box_width: Cell<i32>,
         pub current_toast: RefCell<Option<adw::Toast>>,
         pub current_font_size: Cell<u32>,
         pub secondary_font_size: Cell<u32>,
         pub commentary_font_size: Cell<u32>,
         pub current_font_family: RefCell<String>,
+        pub commentary_font_family: RefCell<String>,
         pub last_focused_secondary: Cell<bool>,
         /// Last history swipe targets sent to [primary, secondary] reader, to skip redundant renders.
         pub history_swipe_targets_sent: RefCell<[Option<HistorySwipeTargetsKey>; 2]>,
@@ -315,6 +336,7 @@ mod imp {
                 bookmark_button: TemplateChild::default(),
                 primary_menu_button: TemplateChild::default(),
                 header_font_box: TemplateChild::default(),
+                header_font_button: TemplateChild::default(),
                 font_decrease_button: TemplateChild::default(),
                 font_increase_button: TemplateChild::default(),
                 split_reader_toggle: TemplateChild::default(),
@@ -379,11 +401,19 @@ mod imp {
                 current_color_scheme: RefCell::new(ReaderColorScheme::System),
                 current_accent_choice: Cell::new(AccentChoice::System),
                 theme_selector_items: RefCell::new(Vec::new()),
+                header_font_picker_items: RefCell::new(Vec::new()),
+                menu_font_picker_items: RefCell::new(Vec::new()),
+                primary_menu_font_mode: Cell::new(PrimaryMenuFontMode::None),
+                menu_font_decrease_button: RefCell::new(None),
+                menu_font_increase_button: RefCell::new(None),
+                menu_font_size_label: RefCell::new(None),
+                header_font_box_width: Cell::new(0),
                 current_toast: RefCell::new(None),
                 current_font_size: Cell::new(18),
                 secondary_font_size: Cell::new(18),
                 commentary_font_size: Cell::new(18),
                 current_font_family: RefCell::new("system".to_string()),
+                commentary_font_family: RefCell::new("system".to_string()),
                 last_focused_secondary: Cell::new(false),
                 history_swipe_targets_sent: RefCell::new([None, None]),
                 bookmarks_sort_by_date: Cell::new(false),
@@ -1932,11 +1962,12 @@ impl SpathaWindow {
         let split = imp.split_view_enabled.get();
         let linked = imp.split_view_linked.get();
 
-        // Hide topbar translation selector & topbar font buttons when split view is enabled
+        // Hide topbar translation selector & topbar font controls when split view is enabled
         imp.header_bible_button.set_visible(!split);
-        imp.header_font_box.set_visible(!split);
-
-        if !split {
+        if split {
+            imp.header_font_box.set_visible(false);
+            self.set_primary_menu_font_mode(PrimaryMenuFontMode::FontOnly);
+        } else {
             self.update_header_bible_button_label();
         }
 
@@ -2368,6 +2399,15 @@ impl SpathaWindow {
         imp.font_increase_button.set_sensitive(pri_cur < 36);
         imp.primary_font_decrease_button.set_sensitive(pri_cur > 9);
         imp.primary_font_increase_button.set_sensitive(pri_cur < 36);
+        if let Some(ref btn) = *imp.menu_font_decrease_button.borrow() {
+            btn.set_sensitive(pri_cur > 9);
+        }
+        if let Some(ref btn) = *imp.menu_font_increase_button.borrow() {
+            btn.set_sensitive(pri_cur < 36);
+        }
+        if let Some(ref lbl) = *imp.menu_font_size_label.borrow() {
+            lbl.set_label(&format!("{}pt", pri_cur));
+        }
 
         let sec_cur = imp.secondary_font_size.get();
         imp.secondary_font_decrease_button.set_sensitive(sec_cur > 9);
@@ -2438,6 +2478,11 @@ impl SpathaWindow {
         let win_font = self.clone();
         panel.connect_font_size_step_requested(move |_, delta| {
             win_font.step_commentary_font_size(delta);
+        });
+
+        let win_com_font = self.clone();
+        panel.connect_font_family_selected(move |_, family| {
+            win_com_font.apply_commentary_font_family(family);
         });
 
         // Ctrl + scroll wheel over the commentary adjusts only the commentary text size
@@ -3743,7 +3788,61 @@ impl SpathaWindow {
         button.add_controller(right_click);
     }
 
+    fn build_font_picker_list(&self, is_primary_menu: bool, popover: &gtk::Popover) -> gtk::Box {
+        let imp = self.imp();
+        let current = imp.current_font_family.borrow().clone();
+        let win = self.clone();
+        let (list, items) = crate::ui::build_font_picker_list(&current, popover, move |key| {
+            win.apply_font_family(key);
+        });
+
+        if is_primary_menu {
+            *imp.menu_font_picker_items.borrow_mut() = items;
+        } else {
+            *imp.header_font_picker_items.borrow_mut() = items;
+        }
+
+        list
+    }
+
+    fn update_font_picker_ui(&self) {
+        let imp = self.imp();
+        let current = imp.current_font_family.borrow().clone();
+        for (key, check) in imp.header_font_picker_items.borrow().iter() {
+            check.set_opacity(if current == *key { 1.0 } else { 0.0 });
+        }
+        for (key, check) in imp.menu_font_picker_items.borrow().iter() {
+            check.set_opacity(if current == *key { 1.0 } else { 0.0 });
+        }
+    }
+
     fn setup_primary_menu(&self) {
+        let imp = self.imp();
+        let font_popover = gtk::Popover::new();
+        let font_list = self.build_font_picker_list(false, &font_popover);
+        font_popover.set_child(Some(&font_list));
+        imp.header_font_button.set_popover(Some(&font_popover));
+        imp.header_font_button
+            .update_property(&[gtk::accessible::Property::Label(&tr("Font"))]);
+
+        imp.primary_menu_font_mode.set(PrimaryMenuFontMode::None);
+        self.rebuild_primary_menu(PrimaryMenuFontMode::None);
+    }
+
+    fn set_primary_menu_font_mode(&self, mode: PrimaryMenuFontMode) {
+        let imp = self.imp();
+        if imp.primary_menu_font_mode.get() == mode {
+            return;
+        }
+        imp.primary_menu_font_mode.set(mode);
+        self.rebuild_primary_menu(mode);
+    }
+
+    pub fn primary_menu_font_mode(&self) -> PrimaryMenuFontMode {
+        self.imp().primary_menu_font_mode.get()
+    }
+
+    fn rebuild_primary_menu(&self, mode: PrimaryMenuFontMode) {
         let imp = self.imp();
         let menu = gio::Menu::new();
 
@@ -3752,21 +3851,19 @@ impl SpathaWindow {
         theme_item.set_attribute_value("custom", Some(&"theme_selector".to_variant()));
         appearance_section.append_item(&theme_item);
 
-        let font_menu = gio::Menu::new();
-        let font_options = [
-            ("System Default", "system"),
-            ("Noto Serif (Serif)", "serif"),
-            ("Liberation Serif (Classic)", "classic-serif"),
-            ("Inter (Sans-Serif)", "sans"),
-            ("Atkinson Hyperlegible (Sans-Serif)", "atkinson_hyperlegible"),
-            ("OpenDyslexic (Dyslexia Friendly)", "dyslexic"),
-        ];
-        for (label, key) in font_options {
-            let item = gio::MenuItem::new(Some(&tr(label)), None);
-            item.set_action_and_target_value(Some("win.set-font-family"), Some(&key.to_variant()));
-            font_menu.append_item(&item);
+        if mode == PrimaryMenuFontMode::FontAndSize {
+            let font_size_item = gio::MenuItem::new(None, None);
+            font_size_item.set_attribute_value("custom", Some(&"font_size_selector".to_variant()));
+            appearance_section.append_item(&font_size_item);
         }
-        appearance_section.append_submenu(Some(&tr("Font")), &font_menu);
+
+        if mode != PrimaryMenuFontMode::None {
+            let font_submenu = gio::Menu::new();
+            let font_list_item = gio::MenuItem::new(None, None);
+            font_list_item.set_attribute_value("custom", Some(&"font_picker_list".to_variant()));
+            font_submenu.append_item(&font_list_item);
+            appearance_section.append_submenu(Some(&tr("Font")), &font_submenu);
+        }
 
         menu.append_section(None, &appearance_section);
 
@@ -3787,7 +3884,91 @@ impl SpathaWindow {
         let popover = gtk::PopoverMenu::from_model(Some(&menu));
         let theme_selector = self.build_theme_selector();
         popover.add_child(&theme_selector, "theme_selector");
+
+        if mode == PrimaryMenuFontMode::FontAndSize {
+            let font_size_selector = self.build_menu_font_size_selector();
+            popover.add_child(&font_size_selector, "font_size_selector");
+        } else {
+            *imp.menu_font_decrease_button.borrow_mut() = None;
+            *imp.menu_font_increase_button.borrow_mut() = None;
+            *imp.menu_font_size_label.borrow_mut() = None;
+        }
+
+        if mode != PrimaryMenuFontMode::None {
+            let font_list = self.build_font_picker_list(true, popover.upcast_ref::<gtk::Popover>());
+            popover.add_child(&font_list, "font_picker_list");
+        } else {
+            imp.menu_font_picker_items.borrow_mut().clear();
+        }
+
         imp.primary_menu_button.set_popover(Some(&popover));
+    }
+
+    fn build_menu_font_size_selector(&self) -> gtk::Box {
+        let imp = self.imp();
+        let outer = gtk::Box::builder()
+            .orientation(gtk::Orientation::Horizontal)
+            .build();
+        outer.add_css_class("menu-font-size-box");
+
+        let group = gtk::Box::builder()
+            .orientation(gtk::Orientation::Horizontal)
+            .spacing(2)
+            .hexpand(true)
+            .valign(gtk::Align::Center)
+            .build();
+        group.add_css_class("spatha-control-group");
+
+        let dec_btn = gtk::Button::builder()
+            .label("A−")
+            .tooltip_text(tr("Decrease Font Size (Ctrl+-)"))
+            .hexpand(true)
+            .build();
+        dec_btn.add_css_class("flat");
+        dec_btn.add_css_class("font-size-btn");
+
+        let size_label = gtk::Label::builder()
+            .label(&format!("{}pt", imp.current_font_size.get()))
+            .halign(gtk::Align::Center)
+            .valign(gtk::Align::Center)
+            .build();
+        size_label.add_css_class("menu-font-size-label");
+
+        let inc_btn = gtk::Button::builder()
+            .label("A+")
+            .tooltip_text(tr("Increase Font Size (Ctrl++)"))
+            .hexpand(true)
+            .build();
+        inc_btn.add_css_class("flat");
+        inc_btn.add_css_class("font-size-btn");
+        inc_btn.add_css_class("font-increase-btn");
+
+        let cur = imp.current_font_size.get();
+        dec_btn.set_sensitive(cur > 9);
+        inc_btn.set_sensitive(cur < 36);
+
+        let win_dec = self.clone();
+        dec_btn.connect_clicked(move |_| {
+            win_dec.set_last_focused_secondary(false);
+            win_dec.step_font_size(-1);
+        });
+
+        let win_inc = self.clone();
+        inc_btn.connect_clicked(move |_| {
+            win_inc.set_last_focused_secondary(false);
+            win_inc.step_font_size(1);
+        });
+
+        group.append(&dec_btn);
+        group.append(&size_label);
+        group.append(&inc_btn);
+        outer.append(&group);
+
+        *imp.menu_font_decrease_button.borrow_mut() = Some(dec_btn);
+        *imp.menu_font_increase_button.borrow_mut() = Some(inc_btn);
+        *imp.menu_font_size_label.borrow_mut() = Some(size_label);
+
+        outer
     }
 
     fn build_theme_selector(&self) -> gtk::Box {
@@ -3932,11 +4113,7 @@ impl SpathaWindow {
 
     pub fn apply_font_family(&self, family: &str) {
         let imp = self.imp();
-        let normalized = match family {
-            "serif" | "classic-serif" | "sans" | "atkinson_hyperlegible" | "dyslexic" => family,
-            "atkinson-hyperlegible" => "atkinson_hyperlegible",
-            _ => "system",
-        };
+        let normalized = crate::ui::normalize_font_family(family);
         *imp.current_font_family.borrow_mut() = normalized.to_string();
 
         if let Some(action) = self
@@ -3945,6 +4122,7 @@ impl SpathaWindow {
         {
             action.set_state(&normalized.to_variant());
         }
+        self.update_font_picker_ui();
 
         if let Some(ref reader) = *imp.reader_view.borrow() {
             reader.set_font_family(normalized);
@@ -3952,15 +4130,26 @@ impl SpathaWindow {
         if let Some(ref sec_reader) = *imp.secondary_reader_view.borrow() {
             sec_reader.set_font_family(normalized);
         }
-        if let Some(ref panel) = *imp.commentary_panel.borrow() {
-            panel.set_font_family(normalized);
-        }
         if let Some(votd) = imp.votd_dialog.borrow().as_ref().and_then(|w| w.upgrade()) {
             votd.set_font_family(normalized);
         }
 
         let _ = imp.settings.set_string("font-family", normalized);
         info!("Applied font family: {}", normalized);
+        self.mark_state_changed();
+    }
+
+    pub fn apply_commentary_font_family(&self, family: &str) {
+        let imp = self.imp();
+        let normalized = crate::ui::normalize_font_family(family);
+        *imp.commentary_font_family.borrow_mut() = normalized.to_string();
+
+        if let Some(ref panel) = *imp.commentary_panel.borrow() {
+            panel.set_font_family(normalized);
+        }
+
+        let _ = imp.settings.set_string("commentary-font-family", normalized);
+        info!("Applied commentary font family: {}", normalized);
         self.mark_state_changed();
     }
 
@@ -5077,6 +5266,73 @@ impl SpathaWindow {
         }
     }
 
+    fn header_font_box_natural_width(&self) -> i32 {
+        let imp = self.imp();
+        if imp.header_font_box.property::<bool>("visible") {
+            let (_, w, _, _) = imp.header_font_box.measure(gtk::Orientation::Horizontal, -1);
+            if w > 0 {
+                imp.header_font_box_width.set(w);
+                return w;
+            }
+        }
+        let cached = imp.header_font_box_width.get();
+        if cached > 0 {
+            cached
+        } else {
+            // Fallback before first visible measurement
+            128
+        }
+    }
+
+    fn header_end_width_with_font_box(&self) -> i32 {
+        let imp = self.imp();
+        let mut end_w = self.header_font_box_natural_width() + 6;
+        for w in [
+            imp.search_button.upcast_ref::<gtk::Widget>(),
+            imp.split_reader_toggle.upcast_ref::<gtk::Widget>(),
+            imp.commentary_toggle.upcast_ref::<gtk::Widget>(),
+            imp.primary_menu_button.upcast_ref::<gtk::Widget>(),
+        ] {
+            if w.property::<bool>("visible") {
+                let (_, w_w, _, _) = w.measure(gtk::Orientation::Horizontal, -1);
+                end_w += w_w + 6;
+            }
+        }
+        // Account for window control buttons (close/maximize/minimize) on the right
+        end_w + 40
+    }
+
+    pub fn has_room_for_header_font_box(&self, window_width: i32) -> bool {
+        let imp = self.imp();
+        let current_bible = imp.active_bible.borrow().clone();
+        let test_content = adw::ButtonContent::builder()
+            .icon_name("accessories-dictionary-symbolic")
+            .label(&current_bible)
+            .build();
+        let test_btn = gtk::MenuButton::builder()
+            .always_show_arrow(true)
+            .child(&test_content)
+            .build();
+        let (_, btn_w, _, _) = test_btn.measure(gtk::Orientation::Horizontal, -1);
+
+        let (_, sidebar_w, _, _) = imp.sidebar_toggle.measure(gtk::Orientation::Horizontal, -1);
+        let history_extra = if imp.history_nav_box.property::<bool>("visible") {
+            let (_, hw, _, _) = imp.history_nav_box.measure(gtk::Orientation::Horizontal, -1);
+            hw + 6
+        } else {
+            0
+        };
+        let (_, nav_w, _, _) = imp.header_nav_box.measure(gtk::Orientation::Horizontal, -1);
+
+        let end_w = self.header_end_width_with_font_box();
+        let start_w = sidebar_w + history_extra + btn_w + 12;
+
+        let max_side = start_w.max(end_w);
+        let needed_width = max_side * 2 + nav_w + 24;
+
+        window_width >= needed_width
+    }
+
     pub fn has_room_for_header_bible_label(&self, full_name: &str, window_width: i32) -> bool {
         let imp = self.imp();
         if full_name.is_empty() {
@@ -5095,7 +5351,7 @@ impl SpathaWindow {
         let (_, btn_w, _, _) = test_btn.measure(gtk::Orientation::Horizontal, -1);
 
         let (_, sidebar_w, _, _) = imp.sidebar_toggle.measure(gtk::Orientation::Horizontal, -1);
-        let history_extra = if imp.history_nav_box.is_visible() {
+        let history_extra = if imp.history_nav_box.property::<bool>("visible") {
             let (_, hw, _, _) = imp.history_nav_box.measure(gtk::Orientation::Horizontal, -1);
             hw + 6
         } else {
@@ -5103,21 +5359,7 @@ impl SpathaWindow {
         };
         let (_, nav_w, _, _) = imp.header_nav_box.measure(gtk::Orientation::Horizontal, -1);
 
-        let mut end_w = 0;
-        for w in [
-            imp.search_button.upcast_ref::<gtk::Widget>(),
-            imp.header_font_box.upcast_ref::<gtk::Widget>(),
-            imp.split_reader_toggle.upcast_ref::<gtk::Widget>(),
-            imp.primary_menu_button.upcast_ref::<gtk::Widget>(),
-        ] {
-            if w.is_visible() {
-                let (_, w_w, _, _) = w.measure(gtk::Orientation::Horizontal, -1);
-                end_w += w_w + 6;
-            }
-        }
-        // Account for window control buttons (close/maximize/minimize) on the right
-        end_w += 40;
-
+        let end_w = self.header_end_width_with_font_box();
         let start_w = sidebar_w + history_extra + btn_w + 12;
 
         // In AdwHeaderBar, for header_nav_box to remain centered at window_width / 2,
@@ -5136,8 +5378,24 @@ impl SpathaWindow {
     pub fn update_header_bible_button_label_for_width(&self, width: i32) {
         let imp = self.imp();
         if imp.split_view_enabled.get() {
+            if imp.header_font_box.property::<bool>("visible") {
+                imp.header_font_box.set_visible(false);
+            }
+            self.set_primary_menu_font_mode(PrimaryMenuFontMode::FontOnly);
             return;
         }
+
+        let w = width.max(700);
+        let font_fits = self.has_room_for_header_font_box(w);
+        if imp.header_font_box.property::<bool>("visible") != font_fits {
+            imp.header_font_box.set_visible(font_fits);
+        }
+        let target_menu_mode = if font_fits {
+            PrimaryMenuFontMode::None
+        } else {
+            PrimaryMenuFontMode::FontAndSize
+        };
+        self.set_primary_menu_font_mode(target_menu_mode);
 
         let current_bible = imp.active_bible.borrow().clone();
         let mut full_name = {
@@ -5155,8 +5413,7 @@ impl SpathaWindow {
             full_name = format!("{} with Apocrypha", full_name);
         }
 
-        let w = width.max(700);
-        let has_room = self.has_room_for_header_bible_label(&full_name, w);
+        let has_room = font_fits && self.has_room_for_header_bible_label(&full_name, w);
 
         let target_label = if has_room {
             full_name.as_str()
@@ -5546,6 +5803,9 @@ impl SpathaWindow {
 
         let saved_font = imp.settings.string("font-family");
         self.apply_font_family(&saved_font);
+
+        let saved_com_font = imp.settings.string("commentary-font-family");
+        self.apply_commentary_font_family(&saved_com_font);
 
         let red_letter_enabled = imp.settings.boolean("show-red-letter-words");
         self.apply_red_letter_enabled(red_letter_enabled);
@@ -6185,6 +6445,7 @@ impl SpathaWindow {
             commentary_font_scale_bits: com_font_scale_bits,
             color_scheme: imp.current_color_scheme.borrow().to_str().to_string(),
             font_family: imp.current_font_family.borrow().clone(),
+            commentary_font_family: imp.commentary_font_family.borrow().clone(),
             sidebar_width_fraction_bits: sidebar_frac_bits,
         }
     }
@@ -6273,6 +6534,7 @@ impl SpathaWindow {
         let _ = imp.settings.set_double("commentary-font-scale", imp.commentary_font_size.get() as f64 / 18.0);
         let _ = imp.settings.set_string("color-scheme", &snap.color_scheme);
         let _ = imp.settings.set_string("font-family", &snap.font_family);
+        let _ = imp.settings.set_string("commentary-font-family", &snap.commentary_font_family);
         self.persist_navigation_history_if_enabled();
 
         gio::Settings::sync();
@@ -7367,7 +7629,17 @@ mod tests {
             );
             assert_eq!(SpathaWindow::clean_bible_full_name("SWORD Module"), "");
 
-            // 2. Window in single pane mode
+            // 2. Window in single pane mode (with application CSS loaded before construction,
+            // matching runtime startup so header widget measurements reflect real styling)
+            if let Some(display) = gdk::Display::default() {
+                let provider = gtk::CssProvider::new();
+                provider.load_from_resource("/io/github/noremacam/Spatha/style.css");
+                gtk::style_context_add_provider_for_display(
+                    &display,
+                    &provider,
+                    gtk::STYLE_PROVIDER_PRIORITY_APPLICATION,
+                );
+            }
             let win: SpathaWindow = glib::Object::builder().build();
             let imp = win.imp();
             let kjva_module = crate::backend::module::ModuleInfo::new(
@@ -7407,9 +7679,10 @@ mod tests {
             );
 
             // KJVA testing:
-            // At 1200px, KJVA has room and displays full name with Apocrypha
+            // At 1300px, KJVA has room and displays full name with Apocrypha
+            // (symmetrically centered headerbar needs ~1282px with history & font controls)
             win.set_active_bible("KJVA");
-            win.update_header_bible_button_label_for_width(1200);
+            win.update_header_bible_button_label_for_width(1300);
             assert_eq!(
                 win.header_bible_button_label().as_str(),
                 "King James Version (1769) with Apocrypha"
@@ -7422,9 +7695,15 @@ mod tests {
                 "KJVA"
             );
 
-            // Switching back to KJV at 950px: KJV fits (~872px needed with icon) and displays full name
+            // Switching back to KJV at 950px: full KJV name (~1046px needed centered) collapses to "KJV",
+            // while header font controls (~918px needed centered) remain visible in the headerbar.
             win.set_active_bible("KJV");
             win.update_header_bible_button_label_for_width(950);
+            assert_eq!(win.header_bible_button_label().as_str(), "KJV");
+            assert!(imp.header_font_box.property::<bool>("visible"));
+
+            // At 1080px, KJV full name fits symmetrically alongside header font controls
+            win.update_header_bible_button_label_for_width(1080);
             assert_eq!(
                 win.header_bible_button_label().as_str(),
                 "King James Version (1769)"
@@ -7446,7 +7725,7 @@ mod tests {
                 narrow.update_header_bible_button_label();
                 assert_eq!(narrow.header_bible_button_label().as_str(), "KJV");
 
-                settings.set_int("window-width", 1200).expect("set window-width");
+                settings.set_int("window-width", 1300).expect("set window-width");
                 let wide: SpathaWindow = glib::Object::builder().build();
                 wide.imp()
                     .sword_mgr
@@ -7466,12 +7745,307 @@ mod tests {
             win.set_split_view_enabled(true);
             assert!(!imp.header_bible_button.property::<bool>("visible"));
 
-            // Returning to single view mode restores full name if there is room (1200px)
+            // Returning to single view mode restores full name if there is room (1300px)
             win.set_split_view_enabled(false);
-            win.update_header_bible_button_label_for_width(1200);
+            win.update_header_bible_button_label_for_width(1300);
             assert_eq!(
                 win.header_bible_button_label().as_str(),
                 "King James Version (1769) with Apocrypha"
+            );
+        });
+    }
+
+    #[test]
+    fn test_header_font_button_adaptive_overflow() {
+        crate::ui::run_gtk_test(|| {
+            if let Some(display) = gdk::Display::default() {
+                let provider = gtk::CssProvider::new();
+                provider.load_from_resource("/io/github/noremacam/Spatha/style.css");
+                gtk::style_context_add_provider_for_display(
+                    &display,
+                    &provider,
+                    gtk::STYLE_PROVIDER_PRIORITY_APPLICATION,
+                );
+            }
+            let win: SpathaWindow = glib::Object::builder().build();
+            let imp = win.imp();
+
+            // Helper to check whether the primary menu model contains a "Font" submenu
+            let menu_has_font_submenu = |win: &SpathaWindow| -> bool {
+                let Some(pop) = win
+                    .imp()
+                    .primary_menu_button
+                    .popover()
+                    .and_downcast::<gtk::PopoverMenu>()
+                else {
+                    return false;
+                };
+                let Some(model) = pop.menu_model() else {
+                    return false;
+                };
+                for sec_idx in 0..model.n_items() {
+                    if let Some(sec) = model.item_link(sec_idx, gio::MENU_LINK_SECTION) {
+                        for item_idx in 0..sec.n_items() {
+                            if let Some(label) = sec
+                                .item_attribute_value(item_idx, gio::MENU_ATTRIBUTE_LABEL, None)
+                                .and_then(|v| v.get::<String>())
+                            {
+                                if label == tr("Font") {
+                                    return true;
+                                }
+                            }
+                        }
+                    }
+                }
+                false
+            };
+
+            // Verify header_font_button is inside header_font_box and has a custom-styled font picker popover
+            assert!(imp
+                .header_font_button
+                .is_ancestor(imp.header_font_box.upcast_ref::<gtk::Widget>()));
+            let header_font_pop = imp
+                .header_font_button
+                .popover()
+                .expect("header_font_button should have a popover");
+            let font_list = header_font_pop
+                .child()
+                .and_downcast::<gtk::Box>()
+                .expect("header font popover child should be a GtkBox");
+            assert!(font_list.has_css_class("spatha-font-picker-list"));
+            assert_eq!(imp.header_font_picker_items.borrow().len(), 6);
+
+            // Verify each font option label carries its own font-family CSS class
+            let expected_classes = [
+                "font-opt-system",
+                "font-opt-serif",
+                "font-opt-classic-serif",
+                "font-opt-sans",
+                "font-opt-atkinson",
+                "font-opt-dyslexic",
+            ];
+            let mut opt_child = font_list.first_child();
+            let mut found_classes = Vec::new();
+            while let Some(w) = opt_child {
+                if let Ok(btn) = w.clone().downcast::<gtk::Button>() {
+                    if let Some(row) = btn.child().and_downcast::<gtk::Box>() {
+                        if let Some(lbl) = row.last_child().and_downcast::<gtk::Label>() {
+                            for cls in expected_classes {
+                                if lbl.has_css_class(cls) {
+                                    found_classes.push(cls);
+                                }
+                            }
+                        }
+                    }
+                }
+                opt_child = w.next_sibling();
+            }
+            assert_eq!(found_classes, expected_classes);
+
+            // Verify selecting a font updates checkmarks across the picker
+            win.apply_font_family("dyslexic");
+            for (key, check) in imp.header_font_picker_items.borrow().iter() {
+                assert_eq!(check.opacity(), if *key == "dyslexic" { 1.0 } else { 0.0 });
+            }
+            win.apply_font_family("system");
+
+            win.set_split_view_enabled(false);
+            win.set_active_bible("KJV");
+
+            // Measure the exact threshold where header_font_box overflows
+            let font_threshold = (700..=1400)
+                .find(|&w| win.has_room_for_header_font_box(w))
+                .expect("header_font_box should fit within 1400px");
+            let bible_full_name = "King James Version (1769)";
+            let bible_threshold = (700..=1400)
+                .find(|&w| win.has_room_for_header_bible_label(bible_full_name, w))
+                .expect("full Bible name should fit within 1400px");
+            assert!(
+                font_threshold <= bible_threshold,
+                "Bible full name ({bible_threshold}px) should collapse before header font controls ({font_threshold}px)"
+            );
+
+            // Wide single view: font controls in headerbar, absent from hamburger menu
+            win.update_header_bible_button_label_for_width(1080);
+            assert!(imp.header_font_box.property::<bool>("visible"));
+            assert_eq!(win.primary_menu_font_mode(), PrimaryMenuFontMode::None);
+            assert!(!menu_has_font_submenu(&win));
+            assert!(imp.menu_font_decrease_button.borrow().is_none());
+            assert!(imp.menu_font_increase_button.borrow().is_none());
+
+            // Just below threshold: font controls move to hamburger menu
+            win.update_header_bible_button_label_for_width(font_threshold - 1);
+            assert!(!imp.header_font_box.property::<bool>("visible"));
+            assert_eq!(
+                win.primary_menu_font_mode(),
+                PrimaryMenuFontMode::FontAndSize
+            );
+            assert!(menu_has_font_submenu(&win));
+            assert!(imp.menu_font_decrease_button.borrow().is_some());
+            assert!(imp.menu_font_increase_button.borrow().is_some());
+
+            // Verify menu font submenu also populates all 6 font-styled items and stays synced
+            assert_eq!(imp.menu_font_picker_items.borrow().len(), 6);
+            win.apply_font_family("atkinson_hyperlegible");
+            for (key, check) in imp.menu_font_picker_items.borrow().iter() {
+                assert_eq!(
+                    check.opacity(),
+                    if *key == "atkinson_hyperlegible" { 1.0 } else { 0.0 }
+                );
+            }
+            win.apply_font_family("system");
+
+            // Menu font size buttons drive the real primary font size and stay in sync
+            imp.current_font_size.set(18);
+            win.update_font_buttons_sensitivity();
+            let menu_inc = imp
+                .menu_font_increase_button
+                .borrow()
+                .clone()
+                .expect("menu inc");
+            let menu_dec = imp
+                .menu_font_decrease_button
+                .borrow()
+                .clone()
+                .expect("menu dec");
+            let menu_lbl = imp.menu_font_size_label.borrow().clone().expect("menu lbl");
+            assert_eq!(menu_lbl.label().as_str(), "18pt");
+            menu_inc.emit_clicked();
+            assert_eq!(imp.current_font_size.get(), 19);
+            assert_eq!(menu_lbl.label().as_str(), "19pt");
+            menu_dec.emit_clicked();
+            assert_eq!(imp.current_font_size.get(), 18);
+            assert_eq!(menu_lbl.label().as_str(), "18pt");
+
+            // Narrow startup with saved width 700
+            {
+                let settings = imp.settings.clone();
+                let _restore = RestoreSettingOnDrop::new(&settings, "window-width");
+                settings.set_int("window-width", 700).expect("set window-width");
+                let narrow: SpathaWindow = glib::Object::builder().build();
+                narrow.set_split_view_enabled(false);
+                narrow.set_active_bible("KJV");
+                narrow.update_header_bible_button_label();
+                assert!(!narrow.imp().header_font_box.property::<bool>("visible"));
+                assert_eq!(
+                    narrow.primary_menu_font_mode(),
+                    PrimaryMenuFontMode::FontAndSize
+                );
+                assert!(menu_has_font_submenu(&narrow));
+            }
+
+            // Resizing back to wide restores headerbar font controls and clears hamburger menu
+            win.update_header_bible_button_label_for_width(1080);
+            assert!(imp.header_font_box.property::<bool>("visible"));
+            assert_eq!(win.primary_menu_font_mode(), PrimaryMenuFontMode::None);
+            assert!(!menu_has_font_submenu(&win));
+
+            // Split view: header font box hidden, only font family submenu in hamburger menu
+            win.set_split_view_enabled(true);
+            assert!(!imp.header_font_box.property::<bool>("visible"));
+            assert_eq!(win.primary_menu_font_mode(), PrimaryMenuFontMode::FontOnly);
+            assert!(menu_has_font_submenu(&win));
+            assert!(imp.menu_font_decrease_button.borrow().is_none());
+            assert!(imp.menu_font_increase_button.borrow().is_none());
+
+            // Switching back to single view at wide width restores headerbar font controls
+            win.set_split_view_enabled(false);
+            win.update_header_bible_button_label_for_width(1080);
+            assert!(imp.header_font_box.property::<bool>("visible"));
+            assert_eq!(win.primary_menu_font_mode(), PrimaryMenuFontMode::None);
+            assert!(!menu_has_font_submenu(&win));
+        });
+    }
+
+    #[test]
+    fn test_commentary_font_dropdown_independent_from_reader() {
+        crate::ui::run_gtk_test(|| {
+            let win: SpathaWindow = glib::Object::builder().build();
+            let imp = win.imp();
+            let panel = imp.commentary_panel.borrow().clone().expect("commentary panel");
+            let com_imp = panel.imp();
+
+            // Commentary font dropdown lives inside font_box with the same style class as headerbar
+            assert!(com_imp
+                .font_menu_button
+                .is_ancestor(com_imp.font_box.upcast_ref::<gtk::Widget>()));
+            assert!(com_imp.font_menu_button.has_css_class("spatha-font-menu-btn"));
+            assert_eq!(com_imp.font_picker_items.borrow().len(), 6);
+
+            // Reader and commentary start independent at system
+            win.apply_font_family("system");
+            win.apply_commentary_font_family("system");
+            assert_eq!(*imp.current_font_family.borrow(), "system");
+            assert_eq!(*imp.commentary_font_family.borrow(), "system");
+            assert_eq!(panel.current_font_family(), "system");
+
+            // Changing reader font does not affect commentary font
+            win.apply_font_family("serif");
+            assert_eq!(*imp.current_font_family.borrow(), "serif");
+            assert_eq!(imp.settings.string("font-family").as_str(), "serif");
+            assert_eq!(*imp.commentary_font_family.borrow(), "system");
+            assert_eq!(panel.current_font_family(), "system");
+            assert_eq!(
+                imp.settings.string("commentary-font-family").as_str(),
+                "system"
+            );
+
+            // Changing commentary font via its dropdown emits font-family-selected and leaves reader untouched
+            let pop = com_imp
+                .font_menu_button
+                .popover()
+                .expect("commentary font popover");
+            let list = pop
+                .child()
+                .and_downcast::<gtk::Box>()
+                .expect("commentary font list");
+            let mut dyslexic_btn = None;
+            let mut child = list.first_child();
+            while let Some(w) = child {
+                if let Ok(btn) = w.clone().downcast::<gtk::Button>() {
+                    if let Some(row) = btn.child().and_downcast::<gtk::Box>() {
+                        if let Some(lbl) = row.last_child().and_downcast::<gtk::Label>() {
+                            if lbl.has_css_class("font-opt-dyslexic") {
+                                dyslexic_btn = Some(btn);
+                                break;
+                            }
+                        }
+                    }
+                }
+                child = w.next_sibling();
+            }
+            dyslexic_btn
+                .expect("dyslexic option button in commentary font dropdown")
+                .emit_clicked();
+
+            assert_eq!(*imp.commentary_font_family.borrow(), "dyslexic");
+            assert_eq!(panel.current_font_family(), "dyslexic");
+            assert_eq!(
+                imp.settings.string("commentary-font-family").as_str(),
+                "dyslexic"
+            );
+            for (key, check) in com_imp.font_picker_items.borrow().iter() {
+                assert_eq!(check.opacity(), if *key == "dyslexic" { 1.0 } else { 0.0 });
+            }
+            // Reader font stayed serif!
+            assert_eq!(*imp.current_font_family.borrow(), "serif");
+            assert_eq!(imp.settings.string("font-family").as_str(), "serif");
+
+            // Switching reader font again still leaves commentary font as dyslexic
+            win.apply_font_family("atkinson_hyperlegible");
+            assert_eq!(*imp.current_font_family.borrow(), "atkinson_hyperlegible");
+            assert_eq!(panel.current_font_family(), "dyslexic");
+            assert_eq!(
+                imp.settings.string("commentary-font-family").as_str(),
+                "dyslexic"
+            );
+
+            // Unknown font normalizes to system
+            win.apply_commentary_font_family("unknown-font");
+            assert_eq!(panel.current_font_family(), "system");
+            assert_eq!(
+                imp.settings.string("commentary-font-family").as_str(),
+                "system"
             );
         });
     }

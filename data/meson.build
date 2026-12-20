@@ -72,6 +72,7 @@ gnome.compile_resources(
 )
 
 install_data(
+  'resources/fonts/AtkinsonHyperlegible/AtkinsonHyperlegible-Regular.ttf',
   'resources/fonts/AtkinsonHyperlegible/AtkinsonHyperlegible-Regular.woff2',
   'resources/fonts/AtkinsonHyperlegible/AtkinsonHyperlegible-Bold.woff2',
   'resources/fonts/AtkinsonHyperlegible/AtkinsonHyperlegible-Italic.woff2',

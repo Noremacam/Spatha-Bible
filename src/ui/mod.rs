@@ -38,6 +38,303 @@ pub fn add_close_shortcut(dialog: &impl gtk::prelude::IsA<adw::Dialog>) {
     dialog.as_ref().add_controller(controller);
 }
 
+#[cfg(target_os = "linux")]
+#[link(name = "fontconfig")]
+extern "C" {
+    fn FcConfigGetCurrent() -> *mut std::ffi::c_void;
+    fn FcConfigAppFontAddFile(
+        config: *mut std::ffi::c_void,
+        file: *const std::ffi::c_char,
+    ) -> std::ffi::c_int;
+}
+
+/// Converts a WOFF1 font container into an SFNT (OTF/TTF) font binary so
+/// Fontconfig/Pango can load and render it.
+fn woff1_to_sfnt(data: &[u8]) -> Option<Vec<u8>> {
+    use flate2::read::ZlibDecoder;
+    use std::io::Read;
+
+    if data.len() < 44 || &data[0..4] != b"wOFF" {
+        return None;
+    }
+    let flavor = u32::from_be_bytes(data[4..8].try_into().ok()?);
+    let num_tables = u16::from_be_bytes(data[12..14].try_into().ok()?) as usize;
+    if data.len() < 44 + num_tables * 20 {
+        return None;
+    }
+
+    let mut tables = Vec::with_capacity(num_tables);
+    for i in 0..num_tables {
+        let base = 44 + i * 20;
+        let tag = &data[base..base + 4];
+        let offset = u32::from_be_bytes(data[base + 4..base + 8].try_into().ok()?) as usize;
+        let comp_len = u32::from_be_bytes(data[base + 8..base + 12].try_into().ok()?) as usize;
+        let orig_len = u32::from_be_bytes(data[base + 12..base + 16].try_into().ok()?) as usize;
+        let checksum = u32::from_be_bytes(data[base + 16..base + 20].try_into().ok()?);
+        let end = offset.checked_add(comp_len)?;
+        if end > data.len() {
+            return None;
+        }
+        let raw = if comp_len < orig_len {
+            let mut decoded = Vec::with_capacity(orig_len);
+            ZlibDecoder::new(&data[offset..end])
+                .read_to_end(&mut decoded)
+                .ok()?;
+            decoded
+        } else {
+            data[offset..end].to_vec()
+        };
+        tables.push((tag, checksum, orig_len as u32, raw));
+    }
+
+    let mut entry_selector = 0u16;
+    while (1usize << (entry_selector + 1)) <= num_tables {
+        entry_selector += 1;
+    }
+    let search_range = (1u16 << entry_selector) * 16;
+    let range_shift = (num_tables as u16) * 16 - search_range;
+
+    let body_offset = 12 + num_tables * 16;
+    let mut out = Vec::with_capacity(body_offset + tables.iter().map(|t| t.3.len() + 4).sum::<usize>());
+    out.extend_from_slice(&flavor.to_be_bytes());
+    out.extend_from_slice(&(num_tables as u16).to_be_bytes());
+    out.extend_from_slice(&search_range.to_be_bytes());
+    out.extend_from_slice(&entry_selector.to_be_bytes());
+    out.extend_from_slice(&range_shift.to_be_bytes());
+
+    let mut body = Vec::new();
+    for (tag, checksum, orig_len, raw) in tables {
+        let table_offset = (body_offset + body.len()) as u32;
+        out.extend_from_slice(tag);
+        out.extend_from_slice(&checksum.to_be_bytes());
+        out.extend_from_slice(&table_offset.to_be_bytes());
+        out.extend_from_slice(&orig_len.to_be_bytes());
+        body.extend_from_slice(&raw);
+        let pad = (4 - (raw.len() % 4)) % 4;
+        body.resize(body.len() + pad, 0);
+    }
+    out.extend_from_slice(&body);
+    Some(out)
+}
+
+pub const FONT_OPTIONS: [(&str, &str, &str); 6] = [
+    ("System Default", "system", "font-opt-system"),
+    ("Noto Serif (Serif)", "serif", "font-opt-serif"),
+    ("Liberation Serif (Classic)", "classic-serif", "font-opt-classic-serif"),
+    ("Inter (Sans-Serif)", "sans", "font-opt-sans"),
+    (
+        "Atkinson Hyperlegible (Sans-Serif)",
+        "atkinson_hyperlegible",
+        "font-opt-atkinson",
+    ),
+    (
+        "OpenDyslexic (Dyslexia Friendly)",
+        "dyslexic",
+        "font-opt-dyslexic",
+    ),
+];
+
+pub fn normalize_font_family(family: &str) -> &'static str {
+    match family {
+        "serif" => "serif",
+        "classic-serif" => "classic-serif",
+        "sans" => "sans",
+        "atkinson_hyperlegible" | "atkinson-hyperlegible" => "atkinson_hyperlegible",
+        "dyslexic" => "dyslexic",
+        _ => "system",
+    }
+}
+
+/// Builds a custom vertical list of font options where each option label is
+/// rendered in its own typeface, returning the container and `(key, check_image)`
+/// handles so callers can keep checkmarks synced with state changes.
+pub fn build_font_picker_list<F>(
+    current_font: &str,
+    popover: &gtk::Popover,
+    on_select: F,
+) -> (gtk::Box, Vec<(&'static str, gtk::Image)>)
+where
+    F: Fn(&'static str) + 'static,
+{
+    use adw::prelude::*;
+    use std::rc::Rc;
+
+    let list = gtk::Box::builder()
+        .orientation(gtk::Orientation::Vertical)
+        .spacing(1)
+        .build();
+    list.add_css_class("spatha-font-picker-list");
+
+    let on_select = Rc::new(on_select);
+    let mut items = Vec::with_capacity(FONT_OPTIONS.len());
+
+    for (label, key, css_class) in FONT_OPTIONS {
+        let row = gtk::Box::builder()
+            .orientation(gtk::Orientation::Horizontal)
+            .spacing(8)
+            .valign(gtk::Align::Center)
+            .build();
+
+        let check = gtk::Image::builder()
+            .icon_name("object-select-symbolic")
+            .pixel_size(14)
+            .valign(gtk::Align::Center)
+            .can_target(false)
+            .build();
+        check.add_css_class("spatha-font-option-check");
+        check.set_opacity(if current_font == key { 1.0 } else { 0.0 });
+
+        let text_label = gtk::Label::builder()
+            .label(&crate::i18n::tr(label))
+            .xalign(0.0)
+            .hexpand(true)
+            .valign(gtk::Align::Center)
+            .build();
+        text_label.add_css_class(css_class);
+
+        row.append(&check);
+        row.append(&text_label);
+
+        let btn = gtk::Button::builder().child(&row).build();
+        btn.add_css_class("flat");
+        btn.add_css_class("spatha-font-option-btn");
+
+        let cb = on_select.clone();
+        let pop = popover.clone();
+        btn.connect_clicked(move |_| {
+            cb(key);
+            pop.popdown();
+        });
+
+        items.push((key, check));
+        list.append(&btn);
+    }
+
+    (list, items)
+}
+
+/// Builds the `Aa ▾` button content matching the headerbar and commentary font control groups.
+pub fn build_font_menu_button_content() -> gtk::Box {
+    use adw::prelude::*;
+
+    let content = gtk::Box::builder()
+        .orientation(gtk::Orientation::Horizontal)
+        .spacing(2)
+        .valign(gtk::Align::Center)
+        .halign(gtk::Align::Center)
+        .build();
+
+    let label = gtk::Label::new(Some("Aa"));
+    label.add_css_class("spatha-font-menu-label");
+
+    let arrow = gtk::Image::from_icon_name("pan-down-symbolic");
+    arrow.set_pixel_size(14);
+    arrow.add_css_class("spatha-passage-arrow");
+
+    content.append(&label);
+    content.append(&arrow);
+    content
+}
+
+/// Extracts the embedded OpenDyslexic `@font-face` CSS block from the reader template
+/// so the commentary template can reuse it without duplicating the base64 payload.
+pub fn extract_opendyslexic_font_face_css() -> Option<String> {
+    use gtk::gio;
+
+    let bytes = gio::resources_lookup_data(
+        "/io/github/noremacam/Spatha/reader/template.html",
+        gio::ResourceLookupFlags::NONE,
+    )
+    .ok()?;
+    let html = std::str::from_utf8(&bytes).ok()?;
+    let marker = "font-family: 'OpenDyslexic';";
+    let marker_pos = html.find(marker)?;
+    let start = html[..marker_pos].rfind("@font-face")?;
+    let end = start + html[start..].find('}')? + 1;
+    Some(html[start..end].to_string())
+}
+
+fn extract_opendyslexic_otf() -> Option<Vec<u8>> {
+    use gtk::gio;
+    use gtk::glib;
+
+    let bytes = gio::resources_lookup_data(
+        "/io/github/noremacam/Spatha/reader/template.html",
+        gio::ResourceLookupFlags::NONE,
+    )
+    .ok()?;
+    let html = std::str::from_utf8(&bytes).ok()?;
+    let marker = "data:font/woff;base64,";
+    let start = html.find(marker)? + marker.len();
+    let rest = &html[start..];
+    let end = rest.find('\'')?;
+    let woff_bytes = glib::base64_decode(&rest[..end]);
+    woff1_to_sfnt(&woff_bytes)
+}
+
+/// Registers Spatha's bundled fonts (Atkinson Hyperlegible and OpenDyslexic)
+/// with Fontconfig so GTK/Pango widgets (e.g., the font dropdown and Verse of
+/// the Day dialog) render them in their actual typefaces.
+///
+/// Must be called after registering gresources and before `adw::init()` / `gtk::init()`.
+pub fn register_bundled_fonts() {
+    use std::sync::Once;
+    static REGISTER_ONCE: Once = Once::new();
+
+    REGISTER_ONCE.call_once(|| {
+        #[cfg(target_os = "linux")]
+        {
+            use gtk::{gio, glib};
+            use std::ffi::CString;
+            use std::fs;
+            use std::os::unix::ffi::OsStrExt;
+
+            let cache_dir = glib::user_cache_dir().join("spatha").join("fonts");
+            let dir = if fs::create_dir_all(&cache_dir).is_ok() {
+                cache_dir
+            } else {
+                let fallback = std::env::temp_dir().join("spatha-fonts");
+                if fs::create_dir_all(&fallback).is_err() {
+                    return;
+                }
+                fallback
+            };
+
+            let write_and_register = |filename: &str, bytes: &[u8]| {
+                let path = dir.join(filename);
+                let needs_write = fs::metadata(&path)
+                    .map(|m| m.len() != bytes.len() as u64)
+                    .unwrap_or(true);
+                if needs_write && fs::write(&path, bytes).is_err() {
+                    return;
+                }
+                if let Ok(c_path) = CString::new(path.as_os_str().as_bytes()) {
+                    unsafe {
+                        let cfg = FcConfigGetCurrent();
+                        if !cfg.is_null() {
+                            let ok = FcConfigAppFontAddFile(cfg, c_path.as_ptr());
+                            if ok == 0 {
+                                tracing::warn!("Fontconfig failed to register {}", filename);
+                            }
+                        }
+                    }
+                }
+            };
+
+            if let Ok(bytes) = gio::resources_lookup_data(
+                "/io/github/noremacam/Spatha/fonts/AtkinsonHyperlegible/AtkinsonHyperlegible-Regular.ttf",
+                gio::ResourceLookupFlags::NONE,
+            ) {
+                write_and_register("AtkinsonHyperlegible-Regular.ttf", &bytes);
+            }
+
+            if let Some(otf_bytes) = extract_opendyslexic_otf() {
+                write_and_register("OpenDyslexic-Regular.otf", &otf_bytes);
+            }
+        }
+    });
+}
+
 #[cfg(test)]
 pub fn run_gtk_test<F: FnOnce() + Send + 'static>(f: F) {
     use std::any::Any;
@@ -66,6 +363,7 @@ pub fn run_gtk_test<F: FnOnce() + Send + 'static>(f: F) {
                 std::env::set_var("GSETTINGS_BACKEND", "memory");
             }
             let _ = gtk::gio::resources_register_include!("spatha.gresource");
+            register_bundled_fonts();
             let ctx = gtk::glib::MainContext::default();
             let _guard = ctx.acquire();
             let ready = gtk::init().is_ok() && adw::init().is_ok();
@@ -159,6 +457,30 @@ mod tests {
             while ctx.iteration(false) {}
             assert!(closed.get(), "Ctrl+W action should close the dialog");
             window.destroy();
+        });
+    }
+
+    #[test]
+    fn test_bundled_fonts_resolve_in_pango() {
+        run_gtk_test(|| {
+            use adw::prelude::*;
+
+            let label = gtk::Label::new(Some("Test"));
+            let font_map = label.pango_context().font_map().expect("pango font map");
+            let families: Vec<String> = font_map
+                .list_families()
+                .into_iter()
+                .map(|f| f.name().to_string())
+                .collect();
+
+            assert!(
+                families.iter().any(|f| f == "Atkinson Hyperlegible"),
+                "Pango should resolve bundled Atkinson Hyperlegible font"
+            );
+            assert!(
+                families.iter().any(|f| f == "OpenDyslexic"),
+                "Pango should resolve bundled OpenDyslexic font"
+            );
         });
     }
 }

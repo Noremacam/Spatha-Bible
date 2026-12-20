@@ -12,6 +12,7 @@
     <file compressed="true" preprocess="xml-stripblanks">ui/shortcuts.ui</file>
     <file compressed="true">reader/template.html</file>
     <file compressed="true">reader/commentary_template.html</file>
+    <file compressed="true">fonts/AtkinsonHyperlegible/AtkinsonHyperlegible-Regular.ttf</file>
     <file>fonts/AtkinsonHyperlegible/AtkinsonHyperlegible-Regular.woff2</file>
     <file>fonts/AtkinsonHyperlegible/AtkinsonHyperlegible-Bold.woff2</file>
     <file>fonts/AtkinsonHyperlegible/AtkinsonHyperlegible-Italic.woff2</file>

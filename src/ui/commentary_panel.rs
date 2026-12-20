@@ -50,6 +50,8 @@ mod imp {
         pub selector_popover: gtk::Popover,
         pub popover_download_button: gtk::Button,
         pub font_box: gtk::Box,
+        pub font_menu_button: gtk::MenuButton,
+        pub font_picker_items: RefCell<Vec<(&'static str, gtk::Image)>>,
         pub font_decrease_button: gtk::Button,
         pub font_increase_button: gtk::Button,
         pub web_view: webkit6::WebView,
@@ -172,6 +174,20 @@ mod imp {
                 .tooltip_text(crate::i18n::tr("Select Commentary"))
                 .build();
 
+            let font_menu_button = gtk::MenuButton::builder()
+                .child(&crate::ui::build_font_menu_button_content())
+                .tooltip_text(crate::i18n::tr("Font"))
+                .build();
+            font_menu_button.add_css_class("spatha-font-menu-btn");
+            font_menu_button
+                .update_property(&[gtk::accessible::Property::Label(&crate::i18n::tr("Font"))]);
+
+            let font_sep = gtk::Separator::builder()
+                .orientation(gtk::Orientation::Vertical)
+                .valign(gtk::Align::Center)
+                .build();
+            font_sep.add_css_class("spatha-control-group-sep");
+
             let font_decrease_button = gtk::Button::builder()
                 .label("A−")
                 .tooltip_text(crate::i18n::tr("Decrease Commentary Font Size"))
@@ -191,6 +207,8 @@ mod imp {
             font_box.add_css_class("spatha-control-group");
             font_box.set_valign(gtk::Align::Center);
             font_box.set_visible(false);
+            font_box.append(&font_menu_button);
+            font_box.append(&font_sep);
             font_box.append(&font_decrease_button);
             font_box.append(&font_increase_button);
 
@@ -209,6 +227,8 @@ mod imp {
                 selector_popover,
                 popover_download_button,
                 font_box,
+                font_menu_button,
+                font_picker_items: RefCell::new(Vec::new()),
                 font_decrease_button,
                 font_increase_button,
                 web_view,
@@ -243,6 +263,9 @@ mod imp {
                     glib::subclass::Signal::builder("open-commentary-downloads").build(),
                     glib::subclass::Signal::builder("font-size-step-requested")
                         .param_types([i32::static_type()])
+                        .build(),
+                    glib::subclass::Signal::builder("font-family-selected")
+                        .param_types([String::static_type()])
                         .build(),
                     glib::subclass::Signal::builder("commentary-selected")
                         .param_types([String::static_type()])
@@ -345,7 +368,20 @@ impl SpathaCommentaryPanel {
             .build();
         selector_row.append(&imp.selector_button);
 
-        // Commentary has its own text size, independent of the Bible readers.
+        // Commentary has its own text size & font family, independent of the Bible readers.
+        let font_popover = gtk::Popover::new();
+        let cur_font = imp.current_font_family.borrow().clone();
+        let panel_weak = self.downgrade();
+        let (font_list, font_items) =
+            crate::ui::build_font_picker_list(&cur_font, &font_popover, move |key| {
+                if let Some(panel) = panel_weak.upgrade() {
+                    panel.emit_by_name::<()>("font-family-selected", &[&key]);
+                }
+            });
+        font_popover.set_child(Some(&font_list));
+        imp.font_menu_button.set_popover(Some(&font_popover));
+        *imp.font_picker_items.borrow_mut() = font_items;
+
         let panel_weak = self.downgrade();
         imp.font_decrease_button.connect_clicked(move |_| {
             if let Some(panel) = panel_weak.upgrade() {
@@ -438,7 +474,13 @@ impl SpathaCommentaryPanel {
             let localized_html = crate::i18n::localize_html_template(&raw_html);
             let html_with_theme = localized_html
                 .replace("class=\"theme-light\"", &format!("class=\"{}\"", initial_class));
-            let html_str = SpathaReaderView::resolve_font_assets_in_html(&html_with_theme);
+            let html_with_opendyslexic =
+                if let Some(od_css) = crate::ui::extract_opendyslexic_font_face_css() {
+                    html_with_theme.replace("<style>", &format!("<style>\n{}\n", od_css))
+                } else {
+                    html_with_theme
+                };
+            let html_str = SpathaReaderView::resolve_font_assets_in_html(&html_with_opendyslexic);
             imp.web_view.load_html(&html_str, Some("sword://commentary/"));
         }
     }
@@ -753,14 +795,35 @@ impl SpathaCommentaryPanel {
 
     pub fn set_font_family(&self, font_family: &str) {
         let imp = self.imp();
-        *imp.current_font_family.borrow_mut() = font_family.to_string();
+        let normalized = crate::ui::normalize_font_family(font_family);
+        *imp.current_font_family.borrow_mut() = normalized.to_string();
+        for (key, check) in imp.font_picker_items.borrow().iter() {
+            check.set_opacity(if *key == normalized { 1.0 } else { 0.0 });
+        }
         if !imp.template_loaded.get() {
             return;
         }
-        let escaped = serde_json::to_string(font_family).unwrap_or_else(|_| "\"system\"".to_string());
+        let escaped =
+            serde_json::to_string(normalized).unwrap_or_else(|_| "\"system\"".to_string());
         let script = format!("setFontFamily({});", escaped);
         imp.web_view
             .evaluate_javascript(&script, None, None, gio::Cancellable::NONE, |_| {});
+    }
+
+    pub fn current_font_family(&self) -> String {
+        self.imp().current_font_family.borrow().clone()
+    }
+
+    pub fn connect_font_family_selected<F: Fn(&Self, &str) + 'static>(
+        &self,
+        f: F,
+    ) -> glib::SignalHandlerId {
+        self.connect_local("font-family-selected", false, move |values| {
+            let obj = values[0].get::<Self>().unwrap();
+            let family = values[1].get::<String>().unwrap();
+            f(&obj, &family);
+            None
+        })
     }
 
     pub fn connect_font_size_step_requested<F: Fn(&Self, i32) + 'static>(

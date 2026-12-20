@@ -42,6 +42,11 @@ fn main() -> ExitCode {
     // Load compiled gresources
     gio::resources_register_include!("spatha.gresource").expect("Failed to register gresources");
 
+    // Register bundled fonts (Atkinson Hyperlegible, OpenDyslexic) with Fontconfig
+    // before GTK/Pango initialize their font map so widgets like the font dropdown
+    // and Verse of the Day dialog render them natively.
+    ui::register_bundled_fonts();
+
     // Fallback for uninstalled local development GSettings
     if std::env::var("GSETTINGS_SCHEMA_DIR").is_err() {
         let p = std::path::PathBuf::from("data");

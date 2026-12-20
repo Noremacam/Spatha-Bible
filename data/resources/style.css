@@ -506,6 +506,140 @@ button.flat.spatha-all-books-btn.selected:hover {
   min-width: 32px;
 }
 
+.spatha-control-group button.font-size-btn,
+headerbar .spatha-control-group button.font-size-btn {
+  min-width: 26px;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+.spatha-control-group menubutton.spatha-font-menu-btn,
+headerbar .spatha-control-group menubutton.spatha-font-menu-btn {
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  min-height: 0;
+}
+
+.spatha-control-group menubutton.spatha-font-menu-btn > button,
+headerbar .spatha-control-group menubutton.spatha-font-menu-btn > button {
+  padding: 0 4px 0 7px;
+}
+
+.spatha-control-group menubutton.spatha-font-menu-btn > button:hover,
+.spatha-control-group menubutton.spatha-font-menu-btn > button:checked,
+headerbar .spatha-control-group menubutton.spatha-font-menu-btn > button:hover,
+headerbar .spatha-control-group menubutton.spatha-font-menu-btn > button:checked {
+  background-color: alpha(@theme_fg_color, 0.1);
+}
+
+.spatha-control-group menubutton.spatha-font-menu-btn > button:active,
+headerbar .spatha-control-group menubutton.spatha-font-menu-btn > button:active {
+  background-color: alpha(@theme_fg_color, 0.16);
+}
+
+.amoled-mode .spatha-control-group menubutton.spatha-font-menu-btn > button:hover,
+.amoled-mode .spatha-control-group menubutton.spatha-font-menu-btn > button:checked {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.amoled-mode .spatha-control-group menubutton.spatha-font-menu-btn > button:active {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+.spatha-font-menu-label {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.spatha-control-group separator.spatha-control-group-sep {
+  min-height: 16px;
+  min-width: 1px;
+  margin: 0 1px;
+  background-color: alpha(@theme_fg_color, 0.12);
+}
+
+.amoled-mode .spatha-control-group separator.spatha-control-group-sep {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.menu-font-size-box {
+  padding: 2px 12px 6px 12px;
+}
+
+.menu-font-size-label {
+  font-size: 13px;
+  font-weight: 500;
+  font-feature-settings: "tnum";
+  opacity: 0.85;
+  min-width: 44px;
+}
+
+/* Font picker list with each option rendered in its own typeface */
+.spatha-font-picker-list {
+  padding: 2px;
+}
+
+button.spatha-font-option-btn {
+  border-radius: 6px;
+  padding: 6px 12px 6px 8px;
+  min-height: 32px;
+  font-weight: 400;
+  background-image: none;
+  box-shadow: none;
+  border: none;
+  transition: background-color 120ms ease;
+}
+
+button.spatha-font-option-btn:hover {
+  background-color: alpha(@theme_fg_color, 0.08);
+}
+
+button.spatha-font-option-btn:active {
+  background-color: alpha(@theme_fg_color, 0.14);
+}
+
+.amoled-mode button.spatha-font-option-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.amoled-mode button.spatha-font-option-btn:active {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+.spatha-font-option-check {
+  opacity: 0.85;
+}
+
+.spatha-font-option-btn .font-opt-system {
+  font-size: 15.5px;
+}
+
+.spatha-font-option-btn .font-opt-serif {
+  font-family: "Noto Serif", "Literata", "Georgia", "DejaVu Serif", serif;
+  font-size: 16px;
+}
+
+.spatha-font-option-btn .font-opt-classic-serif {
+  font-family: "Liberation Serif", "Times New Roman", "DejaVu Serif", serif;
+  font-size: 16px;
+}
+
+.spatha-font-option-btn .font-opt-sans {
+  font-family: "Inter", "Roboto", "Adwaita Sans", "Cantarell", sans-serif;
+  font-size: 15.5px;
+}
+
+.spatha-font-option-btn .font-opt-atkinson {
+  font-family: "Atkinson Hyperlegible", sans-serif;
+  font-size: 15.5px;
+}
+
+.spatha-font-option-btn .font-opt-dyslexic {
+  font-family: "OpenDyslexic", "Atkinson Hyperlegible", sans-serif;
+  font-size: 14.5px;
+}
+
 .font-increase-btn,
 #font_increase_button,
 #primary_font_increase_button,

@@ -169,6 +169,48 @@
                       <class name="spatha-control-group"/>
                     </style>
                     <child>
+                      <object class="GtkMenuButton" id="header_font_button">
+                        <property name="tooltip-text" translatable="yes">Font</property>
+                        <style>
+                          <class name="spatha-font-menu-btn"/>
+                        </style>
+                        <property name="child">
+                          <object class="GtkBox">
+                            <property name="orientation">horizontal</property>
+                            <property name="spacing">2</property>
+                            <property name="valign">center</property>
+                            <property name="halign">center</property>
+                            <child>
+                              <object class="GtkLabel">
+                                <property name="label">Aa</property>
+                                <style>
+                                  <class name="spatha-font-menu-label"/>
+                                </style>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkImage">
+                                <property name="icon-name">pan-down-symbolic</property>
+                                <property name="pixel-size">14</property>
+                                <style>
+                                  <class name="spatha-passage-arrow"/>
+                                </style>
+                              </object>
+                            </child>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkSeparator">
+                        <property name="orientation">vertical</property>
+                        <property name="valign">center</property>
+                        <style>
+                          <class name="spatha-control-group-sep"/>
+                        </style>
+                      </object>
+                    </child>
+                    <child>
                       <object class="GtkButton" id="font_decrease_button">
                         <property name="label">A−</property>
                         <property name="tooltip-text" translatable="yes">Decrease Font Size (Ctrl+-)</property>
