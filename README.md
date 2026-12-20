@@ -113,6 +113,8 @@ Spatha Bible was made almost entirely with AI(mostly Gemini Neon). I am a medioc
 
 I understand and sympathize with anti-AI sentiments. Unlike the two dozen AI-made music players, there's really not a large selection of Bible applications available, so I felt this application filled a meaningful gap. If you love the Bible, are a decent programmer, and hate AI, please make a modern Bible application that will render my modest but consistent efforts moot.
 
+*The application logo was created by a compensated human artist.*
+
 ---
 
 ## License
