@@ -307,7 +307,7 @@ msgid "Clean, distraction-free Bible study for GNOME"
 msgstr "GNOME 向けのシンプルで集中できる聖書研究"
 
 msgid "Jump to passage (e.g. Jn 3:16, Ps 23)..."
-msgstr "箇所へジャンプ (例: ヨハネ 3:16, 詩篇 23)..."
+msgstr "箇所へジャンプ (例: ヨハネ 3:16, 詩編 23)..."
 
 msgid "Old Testament"
 msgstr "旧約聖書"
@@ -397,7 +397,7 @@ msgid "Search"
 msgstr "検索"
 
 msgid "Search study notes or verse references (e.g. faith, Matthew 5, grace)..."
-msgstr "スタディノートや聖句参照を検索 (例: 信仰, マタイ 5, 恵み)..."
+msgstr "スタディノートや聖句参照を検索 (例: 信仰, マタイによる福音書 5, 恵み)..."
 
 msgid "Canonical"
 msgstr "聖書順"
@@ -529,7 +529,7 @@ msgid "Loading {}…"
 msgstr "{} を読み込み中…"
 
 msgid "Searching for “{}” in {}…"
-msgstr "{} で「{}」を検索中…"
+msgstr "{2} で「{1}」を検索中…"
 
 msgid "Searching for “{}”…"
 msgstr "「{}」を検索中…"
@@ -706,8 +706,1764 @@ msgid "Passage Unavailable"
 msgstr "箇所を読み込めません"
 
 msgid "Could not load <strong>{} {}</strong> in translation <strong>{}</strong>."
-msgstr "翻訳 <strong>{}</strong> で <strong>{} {}</strong> を読み込めませんでした。"
+msgstr "翻訳 <strong>{3}</strong> で <strong>{1} {2}</strong> を読み込めませんでした。"
 
 msgid "This translation is either not installed or does not contain text for this book and chapter. Please select another translation or install a complete module from the Module Manager."
 msgstr "この翻訳がインストールされていないか、この書と章の本文が含まれていません。別の翻訳を選択するか、モジュールマネージャーから完全なモジュールをインストールしてください。"
 
+msgid "Spatha Bible is an open-source Bible study application designed for GNOME with modern Libadwaita ergonomics. It features multi-translation scripture reading with side-by-side split views, personal study notes and color-coded bookmarks, fast passage search, and customizable fonts with light, dark, and AMOLED themes."
+msgstr "Spatha 聖書は、モダンな Libadwaita デザインで GNOME 向けに作られたオープンソースの聖書学習アプリです。複数の翻訳を並べて読める分割表示、個人用スタディノートと色分けできるブックマーク、高速な箇所検索、ライト・ダーク・AMOLED テーマに対応したカスタマイズ可能なフォントを備えています。"
+
+msgid "Atkinson Hyperlegible Font"
+msgstr "Atkinson Hyperlegible フォント"
+
+msgid "OpenDyslexic Font"
+msgstr "OpenDyslexic フォント"
+
+msgid "Verse of the Day Dataset"
+msgstr "今日の聖句データセット"
+
+msgid "Verse of the Day dataset adapted from AO Lab (MIT License)."
+msgstr "今日の聖句データセットは AO Lab のデータを基にしています (MIT ライセンス)。"
+
+msgid "This file is not a Spatha backup."
+msgstr "このファイルは Spatha のバックアップではありません。"
+
+msgid "This backup was made by a newer version of Spatha. Update Spatha to import it."
+msgstr "このバックアップは新しいバージョンの Spatha で作成されています。インポートするには Spatha を更新してください。"
+
+msgid "This backup file is damaged and could not be imported."
+msgstr "このバックアップファイルは破損しているため、インポートできませんでした。"
+
+msgid "Could not access the file: {}"
+msgstr "ファイルにアクセスできませんでした: {}"
+
+msgid "Could not save to the library: {}"
+msgstr "ライブラリに保存できませんでした: {}"
+
+msgid "Unsupported package format. Please select a .zip, .tar.gz, or .tgz SWORD module archive."
+msgstr "対応していないパッケージ形式です。.zip、.tar.gz、.tgz いずれかの SWORD モジュールアーカイブを選択してください。"
+
+msgid "Invalid module package: {}"
+msgstr "無効なモジュールパッケージ: {}"
+
+msgid "Corrupt module package: {}"
+msgstr "破損したモジュールパッケージ: {}"
+
+msgid "Package archive contains no module configuration (.conf) file in mods.d/."
+msgstr "パッケージの mods.d/ にモジュール設定 (.conf) ファイルがありません。"
+
+msgid "Package contains multiple module configuration (.conf) files ({}). Please install one module at a time."
+msgstr "パッケージに複数のモジュール設定 (.conf) ファイルが含まれています ({} 個)。モジュールは 1 つずつインストールしてください。"
+
+msgid "Unsupported SWORD module driver '{}'. Only Bible and Commentary modules are supported."
+msgstr "対応していない SWORD モジュールドライバー「{}」です。聖書と注解のモジュールのみ対応しています。"
+
+msgid "Unsupported module type ({}). Only Bible and Commentary SWORD modules can be installed."
+msgstr "対応していないモジュールの種類です ({})。インストールできるのは聖書と注解の SWORD モジュールのみです。"
+
+msgid "Package is missing module data files under '{}'."
+msgstr "パッケージの「{}」にモジュールデータファイルがありません。"
+
+msgid "Could not read package file: {}"
+msgstr "パッケージファイルを読み込めませんでした: {}"
+
+msgid "Selected path is not a regular file."
+msgstr "選択したパスは通常のファイルではありません。"
+
+msgid "Selected package file is empty."
+msgstr "選択したパッケージファイルは空です。"
+
+msgid "Could not open package file: {}"
+msgstr "パッケージファイルを開けませんでした: {}"
+
+msgid "Network error: {}"
+msgstr "ネットワークエラー: {}"
+
+msgid "Server returned HTTP {} for {}"
+msgstr "サーバーが {2} に対して HTTP {1} を返しました"
+
+msgid "Download interrupted: {}"
+msgstr "ダウンロードが中断されました: {}"
+
+msgid "Security violation: {}"
+msgstr "セキュリティ違反: {}"
+
+msgid "Module Locked"
+msgstr "モジュールはロックされています"
+
+msgid "<strong>{}</strong> is an encrypted module and requires an unlock key."
+msgstr "<strong>{}</strong> は暗号化されたモジュールで、解除キーが必要です。"
+
+msgid "Open the Module Manager to enter your unlock key for {}."
+msgstr "モジュールマネージャーを開いて {} の解除キーを入力してください。"
+
+msgid "{month} {year}"
+msgstr "{year}年{month}"
+
+msgid "{weekday}, {month} {day}, {year}"
+msgstr "{year}年{month}{day}日 {weekday}"
+
+msgid "{month} {day}, {year}"
+msgstr "{year}年{month}{day}日"
+
+msgid "Commentary"
+msgstr "注解"
+
+msgid "No commentaries are installed."
+msgstr "注解がインストールされていません。"
+
+msgid "Download Commentaries"
+msgstr "注解をダウンロード"
+
+msgid "Download Additional Commentaries…"
+msgstr "注解をさらにダウンロード…"
+
+msgid "Select Commentary"
+msgstr "注解を選択"
+
+msgid "Decrease Commentary Font Size"
+msgstr "注解のフォントサイズを縮小"
+
+msgid "Increase Commentary Font Size"
+msgstr "注解のフォントサイズを拡大"
+
+msgid "Locked — open Module Manager to unlock"
+msgstr "ロック中 — 解除するにはモジュールマネージャーを開いてください"
+
+msgid "\"{}\"{} Open the Module Manager to enter your unlock key."
+msgstr "「{}」{} モジュールマネージャーを開いて解除キーを入力してください。"
+
+msgid "Encrypted module"
+msgstr "暗号化モジュール"
+
+msgid "Chapter Overview"
+msgstr "章の概要"
+
+msgid "Verse {}"
+msgstr "{} 節"
+
+msgid "Verses {}–{}"
+msgstr "{}–{} 節"
+
+msgid "No commentary available for {} {} in {}."
+msgstr "{3} には {1} {2} の注解がありません。"
+
+msgid "1 Bible"
+msgstr "聖書 1 件"
+
+msgid "{} Bibles"
+msgstr "聖書 {} 件"
+
+msgid "1 Commentary"
+msgstr "注解 1 件"
+
+msgid "{} Commentaries"
+msgstr "注解 {} 件"
+
+msgid "Browse online catalog"
+msgstr "オンラインカタログを見る"
+
+msgid "Safety warning required"
+msgstr "安全に関する警告の確認が必要です"
+
+msgid "Locked until approved"
+msgstr "承認されるまでロックされています"
+
+msgid "Filter available commentaries by language"
+msgstr "利用可能な注解を言語で絞り込む"
+
+msgid "Search available commentaries..."
+msgstr "利用可能な注解を検索..."
+
+msgid "Available Commentaries"
+msgstr "利用可能な注解"
+
+msgid "SWORD commentary modules ready to download and install (padlock indicates an unlock key is required)"
+msgstr "ダウンロードしてインストールできる SWORD 注解モジュール (南京錠は解除キーが必要なことを示します)"
+
+msgid "SWORD Bible modules ready to download and install (padlock indicates an unlock key is required)"
+msgstr "ダウンロードしてインストールできる SWORD 聖書モジュール (南京錠は解除キーが必要なことを示します)"
+
+msgid "No commentaries installed"
+msgstr "注解がインストールされていません"
+
+msgid "Browse available commentaries in the Download tab"
+msgstr "「ダウンロード」タブで利用可能な注解を参照してください"
+
+msgid "Encrypted module — requires an unlock key"
+msgstr "暗号化モジュール — 解除キーが必要です"
+
+msgid "Encrypted module (unlocked)"
+msgstr "暗号化モジュール (解除済み)"
+
+msgid "Unlock"
+msgstr "ロック解除"
+
+msgid "Enter unlock key"
+msgstr "解除キーを入力"
+
+msgid "Update unlock key"
+msgstr "解除キーを更新"
+
+msgid "Loading commentaries…"
+msgstr "注解を読み込み中…"
+
+msgid "Fetching available SWORD commentary catalogs from repositories"
+msgstr "リポジトリから利用可能な SWORD 注解カタログを取得しています"
+
+msgid "No commentaries available"
+msgstr "利用可能な注解はありません"
+
+msgid "Connect to the internet or select another repository in the Repositories tab"
+msgstr "インターネットに接続するか、「リポジトリ」タブで別のリポジトリを選択してください"
+
+msgid "No commentaries match the selected language"
+msgstr "選択した言語の注解はありません"
+
+msgid "Choose another language above to browse available commentaries"
+msgstr "利用可能な注解を見るには、上で別の言語を選択してください"
+
+msgid "Loading Bible translations…"
+msgstr "聖書翻訳を読み込み中…"
+
+msgid "Fetching available SWORD Bible catalogs from repositories"
+msgstr "リポジトリから利用可能な SWORD 聖書カタログを取得しています"
+
+msgid "No Bible translations available"
+msgstr "利用可能な聖書翻訳はありません"
+
+msgid "No Bible translations match the selected language"
+msgstr "選択した言語の聖書翻訳はありません"
+
+msgid "Choose another language above to browse available Bible translations"
+msgstr "利用可能な聖書翻訳を見るには、上で別の言語を選択してください"
+
+msgid "Download and unlock module"
+msgstr "モジュールをダウンロードしてロック解除"
+
+msgid "Network access has not been approved."
+msgstr "ネットワークアクセスが承認されていません。"
+
+msgid "Installation failed: {}"
+msgstr "インストール失敗: {}"
+
+msgid "Indexing failed: {}"
+msgstr "索引の作成に失敗しました: {}"
+
+msgid "Unlock {}"
+msgstr "{} のロックを解除"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Enter your unlock key to decrypt and use this module."
+msgstr "このモジュールを復号して使用するには、解除キーを入力してください。"
+
+msgid "Get Unlock Key"
+msgstr "解除キーを入手"
+
+msgid "Unlock Key"
+msgstr "解除キー"
+
+msgid "Verifying unlock key…"
+msgstr "解除キーを確認中…"
+
+msgid "Invalid unlock key. Please check your key and try again."
+msgstr "解除キーが無効です。キーを確認してもう一度お試しください。"
+
+msgid "Failed to save key: {}"
+msgstr "キーを保存できませんでした: {}"
+
+msgid "Indexing module…"
+msgstr "モジュールの索引を作成中…"
+
+msgid "SWORD Module Packages (*.zip, *.tar.gz)"
+msgstr "SWORD モジュールパッケージ (*.zip, *.tar.gz)"
+
+msgid "Install a Bible or commentary from a local .zip or .tar.gz archive"
+msgstr "ローカルの .zip または .tar.gz アーカイブから聖書や注解をインストール"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Install SWORD Module Package"
+msgstr "SWORD モジュールパッケージのインストール"
+
+msgid "Could Not Open Package"
+msgstr "パッケージを開けませんでした"
+
+msgid "Please select a local file on your computer."
+msgstr "お使いのコンピューター上のローカルファイルを選択してください。"
+
+msgid "Validating package…"
+msgstr "パッケージを検証中…"
+
+msgid "Could not create SWORD directory: {}"
+msgstr "SWORD ディレクトリを作成できませんでした: {}"
+
+msgid "Invalid Module Package"
+msgstr "無効なモジュールパッケージ"
+
+msgid "Installation Failed"
+msgstr "インストール失敗"
+
+msgid "An unexpected error occurred while reading the package."
+msgstr "パッケージの読み込み中に予期しないエラーが発生しました。"
+
+msgid "{} Is Already Installed"
+msgstr "{} はすでにインストールされています"
+
+msgid "This {} (v{}) is already installed. Do you want to replace it with the selected package?"
+msgstr "このモジュール ({}、v{}) はすでにインストールされています。選択したパッケージで置き換えますか？"
+
+msgid "This {} is already installed (v{}). Do you want to replace it with the selected package (v{})?"
+msgstr "このモジュール ({}) はすでにインストールされています (v{})。選択したパッケージ (v{}) で置き換えますか？"
+
+msgid "Replace"
+msgstr "置き換える"
+
+msgid "Installing {}…"
+msgstr "{} をインストール中…"
+
+msgid "Updated {} ({})"
+msgstr "{} を更新しました ({})"
+
+msgid "Installed {} ({})"
+msgstr "{} をインストールしました ({})"
+
+msgid "Could not index this package ({}). Your previously installed module was kept."
+msgstr "このパッケージの索引を作成できませんでした ({})。以前にインストールしたモジュールは保持されています。"
+
+msgid "Could not index this package: {}"
+msgstr "このパッケージの索引を作成できませんでした: {}"
+
+msgid "An unexpected error occurred while indexing. Your previously installed module was kept."
+msgstr "索引の作成中に予期しないエラーが発生しました。以前にインストールしたモジュールは保持されています。"
+
+msgid "An unexpected error occurred while indexing this package."
+msgstr "このパッケージの索引の作成中に予期しないエラーが発生しました。"
+
+msgid "Verse of the Day"
+msgstr "今日の聖句"
+
+msgid "Copy"
+msgstr "コピー"
+
+msgid "Don't show on startup"
+msgstr "起動時に表示しない"
+
+msgid "Close"
+msgstr "閉じる"
+
+msgid "Verse text is unavailable in the currently installed translations."
+msgstr "現在インストールされている翻訳には、この聖句がありません。"
+
+msgid "Open in Reader"
+msgstr "リーダーで開く"
+
+msgid "{} is not available in {} — showing {} instead."
+msgstr "{1} は {2} では利用できないため、{3} を表示しています。"
+
+msgid "Copied"
+msgstr "コピーしました"
+
+msgid "Copy Verses"
+msgstr "選択した節をコピー"
+
+msgid "\"{}\" downloaded — enter unlock key to read"
+msgstr "「{}」をダウンロードしました — 読むには解除キーを入力してください"
+
+msgid "Startup"
+msgstr "起動"
+
+msgid "Show Verse of the Day on startup"
+msgstr "起動時に今日の聖句を表示"
+
+msgid "Display the daily verse dialog automatically when the application launches."
+msgstr "アプリの起動時に今日の聖句を自動的に表示します。"
+
+msgid "Accent Color"
+msgstr "アクセントカラー"
+
+msgid "Use in reader and commentary"
+msgstr "リーダーと注解で使用"
+
+msgid "Apply the accent color to verse highlights, chapter navigation buttons, and commentary text."
+msgstr "アクセントカラーを節の強調表示、章の移動ボタン、注解の本文に適用します。"
+
+msgid "Reading"
+msgstr "読書"
+
+msgid "Words of Christ in red"
+msgstr "キリストの言葉を赤字で表示"
+
+msgid "Highlight the words of Jesus in red when supported by the translation."
+msgstr "翻訳が対応している場合、イエスの言葉を赤で強調表示します。"
+
+msgid "Keep poetry formatting when copying"
+msgstr "コピー時に詩の書式を保持"
+
+msgid "Copy poetic passages with their line breaks, indentation and stanza breaks."
+msgstr "詩の箇所を改行、字下げ、連の区切りを保ったままコピーします。"
+
+msgid "Remember navigation history"
+msgstr "移動履歴を記憶"
+
+msgid "Keep Back and Forward passage history across application restarts."
+msgstr "アプリを再起動しても「戻る」「進む」の箇所履歴を保持します。"
+
+msgid "Two-finger swipe"
+msgstr "2 本指スワイプ"
+
+msgid "Swipe left or right to go through your history or to change chapters."
+msgstr "左右にスワイプして、履歴の移動または章の切り替えを行います。"
+
+msgid "History"
+msgstr "履歴"
+
+msgid "Network Safety"
+msgstr "ネットワークの安全性"
+
+msgid "Network safety warning"
+msgstr "ネットワークの安全に関する警告"
+
+msgid "Show Again"
+msgstr "再表示"
+
+msgid "Warning dismissed. Online repository access is currently allowed."
+msgstr "警告は解除されています。現在、オンラインリポジトリへのアクセスは許可されています。"
+
+msgid "Warning active. Repositories are hidden and network connections are blocked until approved in the Download tab."
+msgstr "警告が有効です。「ダウンロード」タブで承認されるまで、リポジトリは非表示になり、ネットワーク接続は遮断されます。"
+
+msgid "Backup"
+msgstr "バックアップ"
+
+msgid "Save your bookmarks and study notes to a file, or bring them in from one."
+msgstr "ブックマークとスタディノートをファイルに保存、またはファイルから取り込みます。"
+
+msgid "Export Bookmarks & Notes…"
+msgstr "ブックマークとノートをエクスポート…"
+
+msgid "Save all bookmarks and study notes to a single file."
+msgstr "すべてのブックマークとスタディノートを 1 つのファイルに保存します。"
+
+msgid "Import Bookmarks & Notes…"
+msgstr "ブックマークとノートをインポート…"
+
+msgid "Add bookmarks and study notes from a backup file."
+msgstr "バックアップファイルからブックマークとスタディノートを追加します。"
+
+msgid "Spatha Backup"
+msgstr "Spatha バックアップ"
+
+msgid "Export Bookmarks & Notes"
+msgstr "ブックマークとノートをエクスポート"
+
+msgid "Exported {} bookmarks and {} notes"
+msgstr "ブックマーク {} 件とノート {} 件をエクスポートしました"
+
+msgid "Import Bookmarks & Notes"
+msgstr "ブックマークとノートをインポート"
+
+msgid "Replace Existing Items?"
+msgstr "既存の項目を置き換えますか？"
+
+msgid "{} imported items would replace your bookmarks or notes on the same verses. Everything else will be added."
+msgstr "インポートする {} 件の項目は、同じ節にあるブックマークやノートを置き換えます。それ以外はすべて追加されます。"
+
+msgid "Keep Mine"
+msgstr "自分のものを残す"
+
+msgid "Replace Mine"
+msgstr "自分のものを置き換える"
+
+msgid "Nothing new to import"
+msgstr "新しくインポートするものはありません"
+
+msgid "Imported {} bookmarks and {} notes"
+msgstr "ブックマーク {} 件とノート {} 件をインポートしました"
+
+msgid "Typography & Font"
+msgstr "タイポグラフィとフォント"
+
+msgid "Preferences"
+msgstr "設定"
+
+msgid "Go Back"
+msgstr "戻る"
+
+msgid "Back"
+msgstr "戻る"
+
+msgid "Go Forward"
+msgstr "進む"
+
+msgid "Forward"
+msgstr "進む"
+
+msgid "\"{}\" is locked — open Module Manager to unlock"
+msgstr "「{}」はロックされています — 解除するにはモジュールマネージャーを開いてください"
+
+msgid "Ctrl+J"
+msgstr "Ctrl+J"
+
+msgid "Right Pane"
+msgstr "右ペイン"
+
+msgid "Left Pane"
+msgstr "左ペイン"
+
+msgid "Back to {} — {} (Hold for history)"
+msgstr "{} に戻る — {} (長押しで履歴)"
+
+msgid "Back to {} (Hold for history)"
+msgstr "{} に戻る (長押しで履歴)"
+
+msgid "No Back History"
+msgstr "戻る履歴はありません"
+
+msgid "Forward to {} — {} (Hold for history)"
+msgstr "{} に進む — {} (長押しで履歴)"
+
+msgid "Forward to {} (Hold for history)"
+msgstr "{} に進む (長押しで履歴)"
+
+msgid "No Forward History"
+msgstr "進む履歴はありません"
+
+msgid "Forward History"
+msgstr "進む履歴"
+
+msgid "Recent Passages"
+msgstr "最近の箇所"
+
+msgid "Startup, appearance, reading, and backup"
+msgstr "起動、外観、読書、バックアップ"
+
+msgid "Install from File…"
+msgstr "ファイルからインストール…"
+
+msgid "Installed Commentaries"
+msgstr "インストール済みの注解"
+
+msgid "Commentary modules currently available on your local system"
+msgstr "ローカルシステムで現在利用可能な注解モジュール"
+
+msgid "Safety Warning"
+msgstr "安全に関する警告"
+
+msgid "If you live in a persecuted country and do not wish to risk detection, you should NOT download Bibles/Commentaries through the application!"
+msgstr "信仰への迫害がある国にお住まいで、発見される危険を避けたい場合は、このアプリで聖書や注解をダウンロードしないでください！"
+
+msgid "Continuing will allow Spatha to connect to online repositories to browse and download Bibles and commentaries. You can show this warning again anytime in Preferences."
+msgstr "続行すると、Spatha がオンラインリポジトリに接続し、聖書や注解の閲覧とダウンロードができるようになります。この警告は「設定」からいつでも再表示できます。"
+
+msgid "Stay Offline"
+msgstr "オフラインのままにする"
+
+msgid "Allow Network Access"
+msgstr "ネットワークアクセスを許可"
+
+msgid "Bibles"
+msgstr "聖書"
+
+msgid "Commentaries"
+msgstr "注解"
+
+msgid "Network Access Required"
+msgstr "ネットワークアクセスが必要です"
+
+msgid "Repositories are hidden until you approve network access in the Download tab."
+msgstr "「ダウンロード」タブでネットワークアクセスを承認するまで、リポジトリは表示されません。"
+
+msgid "Review Warning in Download Tab"
+msgstr "「ダウンロード」タブで警告を確認"
+
+msgid "Navigate Back"
+msgstr "前に戻る"
+
+msgid "Navigate Forward"
+msgstr "次に進む"
+
+msgid "Toggle Commentary Sidebar"
+msgstr "注解サイドバーの切り替え"
+
+msgid "Toggle Commentary Sidebar (Ctrl+Shift+C)"
+msgstr "注解サイドバーの切り替え (Ctrl+Shift+C)"
+
+msgid "Follow Desktop"
+msgstr "デスクトップに合わせる"
+
+msgid "Blue"
+msgstr "青"
+
+msgid "Teal"
+msgstr "青緑"
+
+msgid "Orange"
+msgstr "オレンジ"
+
+msgid "Pink"
+msgstr "ピンク"
+
+msgid "Slate"
+msgstr "スレート"
+
+msgid "Main Repository"
+msgstr "メインリポジトリ"
+
+msgid "1,500+ Global Translations"
+msgstr "世界の 1,500 以上の翻訳"
+
+msgid "NET Bible & Study Notes"
+msgstr "NET Bible とスタディノート"
+
+msgid "Wycliffe Translations"
+msgstr "ウィクリフ翻訳"
+
+msgid "Scholarly & German Texts"
+msgstr "学術テキストとドイツ語テキスト"
+
+msgid "Pre-Release & Testing Modules"
+msgstr "プレリリースとテスト用モジュール"
+
+msgid "Languages of Eastern Europe & Central Asia"
+msgstr "東ヨーロッパと中央アジアの言語"
+
+msgid "Chinese (Simplified)"
+msgstr "中国語 (簡体字)"
+
+msgid "Chinese (Traditional)"
+msgstr "中国語 (繁体字)"
+
+msgid "Read, study, and research the Bible"
+msgstr "聖書を読み、学び、探究する"
+
+msgid "New Window"
+msgstr "新しいウィンドウ"
+
+msgid "Clean, focused Bible reading and study for GNOME"
+msgstr "GNOME のためのシンプルで集中できる聖書通読・学習"
+
+msgid "Comfort"
+msgstr "慰め"
+
+msgid "Courage"
+msgstr "勇気"
+
+msgid "Faith"
+msgstr "信仰"
+
+msgid "Forgiveness"
+msgstr "赦し"
+
+msgid "Gratitude"
+msgstr "感謝"
+
+msgid "Guidance"
+msgstr "導き"
+
+msgid "Hope"
+msgstr "希望"
+
+msgid "Inspiration"
+msgstr "励まし"
+
+msgid "Joy"
+msgstr "喜び"
+
+msgid "Love"
+msgstr "愛"
+
+msgid "Peace"
+msgstr "平安"
+
+msgid "Praise"
+msgstr "賛美"
+
+msgid "Prayer"
+msgstr "祈り"
+
+msgid "Provision"
+msgstr "備え"
+
+msgid "Salvation"
+msgstr "救い"
+
+msgid "Strength"
+msgstr "力"
+
+msgid "Wisdom"
+msgstr "知恵"
+
+msgid "Palm Sunday"
+msgstr "棕櫚の主日"
+
+msgid "The Sunday before Easter. Jesus' triumphal entry into Jerusalem."
+msgstr "イースター前の日曜日。イエスのエルサレム入城。"
+
+msgid "Maundy Thursday"
+msgstr "洗足木曜日"
+
+msgid "The Thursday before Easter. The Last Supper and the new commandment to love."
+msgstr "イースター前の木曜日。最後の晩餐と、愛し合いなさいという新しい戒め。"
+
+msgid "Good Friday"
+msgstr "聖金曜日"
+
+msgid "The Friday before Easter. Remembering the crucifixion and sacrifice of Christ."
+msgstr "イースター前の金曜日。キリストの十字架と犠牲を覚えます。"
+
+msgid "Holy Saturday"
+msgstr "聖土曜日"
+
+msgid "The quiet vigil between Good Friday and Easter, waiting in hope for the Resurrection."
+msgstr "聖金曜日とイースターの間、復活の希望を抱いて待つ静かな時。"
+
+msgid "Easter Sunday"
+msgstr "イースター"
+
+msgid "Resurrection Sunday. Celebrating the triumph of the risen Christ."
+msgstr "復活の主日。よみがえられたキリストの勝利を祝います。"
+
+msgid "Easter Week"
+msgstr "イースター週間"
+
+msgid "The days following Easter. The risen Jesus appearing to His disciples."
+msgstr "イースターに続く日々。復活したイエスが弟子たちに現れました。"
+
+msgid "Divine Mercy Sunday"
+msgstr "神のいつくしみの主日"
+
+msgid "The Second Sunday of Easter, celebrating the boundless mercy of the risen Lord."
+msgstr "復活節第二主日。復活の主の限りないいつくしみを祝います。"
+
+msgid "Ash Wednesday"
+msgstr "灰の水曜日"
+
+msgid "The beginning of Lent, 46 days before Easter. Repentance, humility, and renewal."
+msgstr "イースターの 46 日前、四旬節の始まり。悔い改め、謙遜、刷新。"
+
+msgid "Ascension Day"
+msgstr "昇天日"
+
+msgid "Forty days of Eastertide. Christ's ascension into heaven and promise to return."
+msgstr "復活節の四十日目。キリストの昇天と再臨の約束。"
+
+msgid "Pentecost"
+msgstr "ペンテコステ"
+
+msgid "Fifty days after Easter. The outpouring of the Holy Spirit upon the Church."
+msgstr "イースターから五十日目。教会に聖霊が注がれました。"
+
+msgid "Trinity Sunday"
+msgstr "三位一体主日"
+
+msgid "The Sunday after Pentecost. Worshiping the one God—Father, Son, and Holy Spirit."
+msgstr "ペンテコステの次の日曜日。父・子・聖霊なる唯一の神を礼拝します。"
+
+msgid "Corpus Christi"
+msgstr "キリストの聖体"
+
+msgid "Feast of the Body and Blood of Christ, celebrating the Bread of Life."
+msgstr "キリストの体と血の祭日。いのちのパンを祝います。"
+
+msgid "Christ the King Sunday"
+msgstr "王であるキリストの主日"
+
+msgid "The final Sunday of the church year, proclaiming Christ's eternal reign."
+msgstr "教会暦の最後の日曜日。キリストの永遠の統治を告げ知らせます。"
+
+msgid "First Sunday of Advent"
+msgstr "待降節第一主日"
+
+msgid "The fourth Sunday before Christmas. Preparing with watchfulness for the coming of Christ."
+msgstr "クリスマス前の第四日曜日。目を覚ましてキリストの来臨に備えます。"
+
+msgid "Baptism of the Lord"
+msgstr "主の洗礼"
+
+msgid "The Sunday after Epiphany, commemorating Jesus' baptism in the Jordan."
+msgstr "公現日の次の日曜日。ヨルダン川でのイエスの洗礼を記念します。"
+
+msgid "Solemnity of Mary & New Year"
+msgstr "神の母マリアの祭日と新年"
+
+msgid "January 1st. Seeking God's blessing for the new year and pondering His Word."
+msgstr "1月1日。新しい年に神の祝福を求め、みことばを思い巡らします。"
+
+msgid "Epiphany"
+msgstr "公現日"
+
+msgid "January 6th. The visit of the Magi and Christ revealed as light to all nations."
+msgstr "1月6日。東方の博士たちの訪問と、すべての国民の光として現されたキリスト。"
+
+msgid "Presentation of the Lord"
+msgstr "主の奉献"
+
+msgid "February 2nd (Candlemas). Simeon's song welcoming Christ, the Light of the Gentiles."
+msgstr "2月2日。異邦人を照らす光であるキリストを迎えるシメオンの賛歌。"
+
+msgid "Annunciation of the Lord"
+msgstr "受胎告知"
+
+msgid "March 25th. Gabriel's announcement to Mary and her faithful yes to God's promise."
+msgstr "3月25日。ガブリエルのマリアへの告知と、神の約束に信仰をもって応えたマリア。"
+
+msgid "Transfiguration of the Lord"
+msgstr "主の変容"
+
+msgid "August 6th. The glory of Christ revealed upon the mountain."
+msgstr "8月6日。山の上で現されたキリストの栄光。"
+
+msgid "Assumption of Mary"
+msgstr "聖母の被昇天"
+
+msgid "August 15th. The Magnificat and the promise of resurrection life in Christ."
+msgstr "8月15日。マリアの賛歌と、キリストにある復活のいのちの約束。"
+
+msgid "Reformation Day & All Hallows' Eve"
+msgstr "宗教改革記念日と諸聖人の日の前夜"
+
+msgid "October 31st. Grace through faith, the authority of Scripture, and Christ's light over darkness."
+msgstr "10月31日。信仰による恵み、聖書の権威、そして闇に勝るキリストの光。"
+
+msgid "All Saints' Day"
+msgstr "諸聖人の日"
+
+msgid "November 1st. Honoring the great cloud of witnesses and the blessed in Christ."
+msgstr "11月1日。雲のように多くの証人たちと、キリストにあって祝福された人々を覚えます。"
+
+msgid "All Souls' Day"
+msgstr "死者の日"
+
+msgid "November 2nd. Remembering the faithful departed in the hope of the Resurrection."
+msgstr "11月2日。復活の希望のうちに、世を去った信徒を偲びます。"
+
+msgid "Immaculate Conception"
+msgstr "無原罪の聖マリア"
+
+msgid "December 8th. God's redeeming grace prepared from the beginning."
+msgstr "12月8日。初めから備えられていた神の贖いの恵み。"
+
+msgid "Christmas Eve"
+msgstr "クリスマスイブ"
+
+msgid "December 24th. The prophetic promises of the Savior's birth."
+msgstr "12月24日。救い主の誕生についての預言の約束。"
+
+msgid "Christmas Day"
+msgstr "クリスマス"
+
+msgid "December 25th. Celebrating the incarnation and birth of Jesus Christ."
+msgstr "12月25日。イエス・キリストの受肉と誕生を祝います。"
+
+msgctxt "date"
+msgid "Sunday"
+msgstr "日曜日"
+
+msgctxt "date"
+msgid "Monday"
+msgstr "月曜日"
+
+msgctxt "date"
+msgid "Tuesday"
+msgstr "火曜日"
+
+msgctxt "date"
+msgid "Wednesday"
+msgstr "水曜日"
+
+msgctxt "date"
+msgid "Thursday"
+msgstr "木曜日"
+
+msgctxt "date"
+msgid "Friday"
+msgstr "金曜日"
+
+msgctxt "date"
+msgid "Saturday"
+msgstr "土曜日"
+
+msgctxt "date"
+msgid "January"
+msgstr "1月"
+
+msgctxt "date"
+msgid "February"
+msgstr "2月"
+
+msgctxt "date"
+msgid "March"
+msgstr "3月"
+
+msgctxt "date"
+msgid "April"
+msgstr "4月"
+
+msgctxt "date"
+msgid "May"
+msgstr "5月"
+
+msgctxt "date"
+msgid "June"
+msgstr "6月"
+
+msgctxt "date"
+msgid "July"
+msgstr "7月"
+
+msgctxt "date"
+msgid "August"
+msgstr "8月"
+
+msgctxt "date"
+msgid "September"
+msgstr "9月"
+
+msgctxt "date"
+msgid "October"
+msgstr "10月"
+
+msgctxt "date"
+msgid "November"
+msgstr "11月"
+
+msgctxt "date"
+msgid "December"
+msgstr "12月"
+
+msgctxt "book"
+msgid "Genesis"
+msgstr "創世記"
+
+msgctxt "book"
+msgid "Exodus"
+msgstr "出エジプト記"
+
+msgctxt "book"
+msgid "Leviticus"
+msgstr "レビ記"
+
+msgctxt "book"
+msgid "Numbers"
+msgstr "民数記"
+
+msgctxt "book"
+msgid "Deuteronomy"
+msgstr "申命記"
+
+msgctxt "book"
+msgid "Joshua"
+msgstr "ヨシュア記"
+
+msgctxt "book"
+msgid "Judges"
+msgstr "士師記"
+
+msgctxt "book"
+msgid "Ruth"
+msgstr "ルツ記"
+
+msgctxt "book"
+msgid "1 Samuel"
+msgstr "サムエル記上"
+
+msgctxt "book"
+msgid "2 Samuel"
+msgstr "サムエル記下"
+
+msgctxt "book"
+msgid "1 Kings"
+msgstr "列王記上"
+
+msgctxt "book"
+msgid "2 Kings"
+msgstr "列王記下"
+
+msgctxt "book"
+msgid "1 Chronicles"
+msgstr "歴代誌上"
+
+msgctxt "book"
+msgid "2 Chronicles"
+msgstr "歴代誌下"
+
+msgctxt "book"
+msgid "Ezra"
+msgstr "エズラ記"
+
+msgctxt "book"
+msgid "Nehemiah"
+msgstr "ネヘミヤ記"
+
+msgctxt "book"
+msgid "Esther"
+msgstr "エステル記"
+
+msgctxt "book"
+msgid "Job"
+msgstr "ヨブ記"
+
+msgctxt "book"
+msgid "Psalms"
+msgstr "詩編"
+
+msgctxt "book"
+msgid "Proverbs"
+msgstr "箴言"
+
+msgctxt "book"
+msgid "Ecclesiastes"
+msgstr "コヘレトの言葉"
+
+msgctxt "book"
+msgid "Song of Solomon"
+msgstr "雅歌"
+
+msgctxt "book"
+msgid "Isaiah"
+msgstr "イザヤ書"
+
+msgctxt "book"
+msgid "Jeremiah"
+msgstr "エレミヤ書"
+
+msgctxt "book"
+msgid "Lamentations"
+msgstr "哀歌"
+
+msgctxt "book"
+msgid "Ezekiel"
+msgstr "エゼキエル書"
+
+msgctxt "book"
+msgid "Daniel"
+msgstr "ダニエル書"
+
+msgctxt "book"
+msgid "Hosea"
+msgstr "ホセア書"
+
+msgctxt "book"
+msgid "Joel"
+msgstr "ヨエル書"
+
+msgctxt "book"
+msgid "Amos"
+msgstr "アモス書"
+
+msgctxt "book"
+msgid "Obadiah"
+msgstr "オバデヤ書"
+
+msgctxt "book"
+msgid "Jonah"
+msgstr "ヨナ書"
+
+msgctxt "book"
+msgid "Micah"
+msgstr "ミカ書"
+
+msgctxt "book"
+msgid "Nahum"
+msgstr "ナホム書"
+
+msgctxt "book"
+msgid "Habakkuk"
+msgstr "ハバクク書"
+
+msgctxt "book"
+msgid "Zephaniah"
+msgstr "ゼファニヤ書"
+
+msgctxt "book"
+msgid "Haggai"
+msgstr "ハガイ書"
+
+msgctxt "book"
+msgid "Zechariah"
+msgstr "ゼカリヤ書"
+
+msgctxt "book"
+msgid "Malachi"
+msgstr "マラキ書"
+
+msgctxt "book"
+msgid "Matthew"
+msgstr "マタイによる福音書"
+
+msgctxt "book"
+msgid "Mark"
+msgstr "マルコによる福音書"
+
+msgctxt "book"
+msgid "Luke"
+msgstr "ルカによる福音書"
+
+msgctxt "book"
+msgid "John"
+msgstr "ヨハネによる福音書"
+
+msgctxt "book"
+msgid "Acts"
+msgstr "使徒言行録"
+
+msgctxt "book"
+msgid "Romans"
+msgstr "ローマの信徒への手紙"
+
+msgctxt "book"
+msgid "1 Corinthians"
+msgstr "コリントの信徒への手紙一"
+
+msgctxt "book"
+msgid "2 Corinthians"
+msgstr "コリントの信徒への手紙二"
+
+msgctxt "book"
+msgid "Galatians"
+msgstr "ガラテヤの信徒への手紙"
+
+msgctxt "book"
+msgid "Ephesians"
+msgstr "エフェソの信徒への手紙"
+
+msgctxt "book"
+msgid "Philippians"
+msgstr "フィリピの信徒への手紙"
+
+msgctxt "book"
+msgid "Colossians"
+msgstr "コロサイの信徒への手紙"
+
+msgctxt "book"
+msgid "1 Thessalonians"
+msgstr "テサロニケの信徒への手紙一"
+
+msgctxt "book"
+msgid "2 Thessalonians"
+msgstr "テサロニケの信徒への手紙二"
+
+msgctxt "book"
+msgid "1 Timothy"
+msgstr "テモテへの手紙一"
+
+msgctxt "book"
+msgid "2 Timothy"
+msgstr "テモテへの手紙二"
+
+msgctxt "book"
+msgid "Titus"
+msgstr "テトスへの手紙"
+
+msgctxt "book"
+msgid "Philemon"
+msgstr "フィレモンへの手紙"
+
+msgctxt "book"
+msgid "Hebrews"
+msgstr "ヘブライ人への手紙"
+
+msgctxt "book"
+msgid "James"
+msgstr "ヤコブの手紙"
+
+msgctxt "book"
+msgid "1 Peter"
+msgstr "ペトロの手紙一"
+
+msgctxt "book"
+msgid "2 Peter"
+msgstr "ペトロの手紙二"
+
+msgctxt "book"
+msgid "1 John"
+msgstr "ヨハネの手紙一"
+
+msgctxt "book"
+msgid "2 John"
+msgstr "ヨハネの手紙二"
+
+msgctxt "book"
+msgid "3 John"
+msgstr "ヨハネの手紙三"
+
+msgctxt "book"
+msgid "Jude"
+msgstr "ユダの手紙"
+
+msgctxt "book"
+msgid "Revelation"
+msgstr "ヨハネの黙示録"
+
+msgctxt "book"
+msgid "1 Esdras"
+msgstr "エズラ記（ギリシア語）"
+
+msgctxt "book"
+msgid "2 Esdras"
+msgstr "エズラ記（ラテン語）"
+
+msgctxt "book"
+msgid "Tobit"
+msgstr "トビト記"
+
+msgctxt "book"
+msgid "Judith"
+msgstr "ユディト記"
+
+msgctxt "book"
+msgid "Additions to Esther"
+msgstr "エステル記補遺"
+
+msgctxt "book"
+msgid "Wisdom"
+msgstr "知恵の書"
+
+msgctxt "book"
+msgid "Sirach"
+msgstr "シラ書"
+
+msgctxt "book"
+msgid "Baruch"
+msgstr "バルク書"
+
+msgctxt "book"
+msgid "Prayer of Azariah"
+msgstr "アザルヤの祈り"
+
+msgctxt "book"
+msgid "Susanna"
+msgstr "スザンナ"
+
+msgctxt "book"
+msgid "Bel and the Dragon"
+msgstr "ベルと竜"
+
+msgctxt "book"
+msgid "Prayer of Manasses"
+msgstr "マナセの祈り"
+
+msgctxt "book"
+msgid "1 Maccabees"
+msgstr "マカバイ記一"
+
+msgctxt "book"
+msgid "2 Maccabees"
+msgstr "マカバイ記二"
+
+msgctxt "book"
+msgid "Esther (Greek)"
+msgstr "エステル記（ギリシア語）"
+
+msgctxt "book"
+msgid "Letter of Jeremiah"
+msgstr "エレミヤの手紙"
+
+msgctxt "book"
+msgid "Additions to Daniel"
+msgstr "ダニエル書補遺"
+
+msgctxt "book"
+msgid "3 Maccabees"
+msgstr "マカバイ記三"
+
+msgctxt "book"
+msgid "4 Maccabees"
+msgstr "マカバイ記四"
+
+msgctxt "book"
+msgid "Psalm 151"
+msgstr "詩編 151"
+
+msgctxt "book"
+msgid "Laodiceans"
+msgstr "ラオディキアの信徒への手紙"
+
+msgctxt "book"
+msgid "Psalms of Solomon"
+msgstr "ソロモンの詩編"
+
+msgctxt "book"
+msgid "Odes"
+msgstr "頌歌"
+
+msgctxt "book"
+msgid "1 Enoch"
+msgstr "エノク書一"
+
+msgctxt "book"
+msgid "Fourteenth Vision of Daniel"
+msgstr "ダニエルの第十四の幻"
+
+msgctxt "book abbreviation"
+msgid "Gen"
+msgstr "創"
+
+msgctxt "book abbreviation"
+msgid "Exod"
+msgstr "出"
+
+msgctxt "book abbreviation"
+msgid "Lev"
+msgstr "レビ"
+
+msgctxt "book abbreviation"
+msgid "Num"
+msgstr "民"
+
+msgctxt "book abbreviation"
+msgid "Deut"
+msgstr "申"
+
+msgctxt "book abbreviation"
+msgid "Josh"
+msgstr "ヨシュ"
+
+msgctxt "book abbreviation"
+msgid "Judg"
+msgstr "士"
+
+msgctxt "book abbreviation"
+msgid "Ruth"
+msgstr "ルツ"
+
+msgctxt "book abbreviation"
+msgid "1Sam"
+msgstr "サム上"
+
+msgctxt "book abbreviation"
+msgid "2Sam"
+msgstr "サム下"
+
+msgctxt "book abbreviation"
+msgid "1Kgs"
+msgstr "王上"
+
+msgctxt "book abbreviation"
+msgid "2Kgs"
+msgstr "王下"
+
+msgctxt "book abbreviation"
+msgid "1Chr"
+msgstr "代上"
+
+msgctxt "book abbreviation"
+msgid "2Chr"
+msgstr "代下"
+
+msgctxt "book abbreviation"
+msgid "Ezra"
+msgstr "エズ"
+
+msgctxt "book abbreviation"
+msgid "Neh"
+msgstr "ネヘ"
+
+msgctxt "book abbreviation"
+msgid "Esth"
+msgstr "エス"
+
+msgctxt "book abbreviation"
+msgid "Job"
+msgstr "ヨブ"
+
+msgctxt "book abbreviation"
+msgid "Ps"
+msgstr "詩"
+
+msgctxt "book abbreviation"
+msgid "Prov"
+msgstr "箴"
+
+msgctxt "book abbreviation"
+msgid "Eccl"
+msgstr "コヘ"
+
+msgctxt "book abbreviation"
+msgid "Song"
+msgstr "雅"
+
+msgctxt "book abbreviation"
+msgid "Isa"
+msgstr "イザ"
+
+msgctxt "book abbreviation"
+msgid "Jer"
+msgstr "エレ"
+
+msgctxt "book abbreviation"
+msgid "Lam"
+msgstr "哀"
+
+msgctxt "book abbreviation"
+msgid "Ezek"
+msgstr "エゼ"
+
+msgctxt "book abbreviation"
+msgid "Dan"
+msgstr "ダニ"
+
+msgctxt "book abbreviation"
+msgid "Hos"
+msgstr "ホセ"
+
+msgctxt "book abbreviation"
+msgid "Joel"
+msgstr "ヨエ"
+
+msgctxt "book abbreviation"
+msgid "Amos"
+msgstr "アモ"
+
+msgctxt "book abbreviation"
+msgid "Obad"
+msgstr "オバ"
+
+msgctxt "book abbreviation"
+msgid "Jonah"
+msgstr "ヨナ"
+
+msgctxt "book abbreviation"
+msgid "Mic"
+msgstr "ミカ"
+
+msgctxt "book abbreviation"
+msgid "Nah"
+msgstr "ナホ"
+
+msgctxt "book abbreviation"
+msgid "Hab"
+msgstr "ハバ"
+
+msgctxt "book abbreviation"
+msgid "Zeph"
+msgstr "ゼファ"
+
+msgctxt "book abbreviation"
+msgid "Hag"
+msgstr "ハガ"
+
+msgctxt "book abbreviation"
+msgid "Zech"
+msgstr "ゼカ"
+
+msgctxt "book abbreviation"
+msgid "Mal"
+msgstr "マラ"
+
+msgctxt "book abbreviation"
+msgid "Matt"
+msgstr "マタ"
+
+msgctxt "book abbreviation"
+msgid "Mark"
+msgstr "マコ"
+
+msgctxt "book abbreviation"
+msgid "Luke"
+msgstr "ルカ"
+
+msgctxt "book abbreviation"
+msgid "John"
+msgstr "ヨハネ"
+
+msgctxt "book abbreviation"
+msgid "Acts"
+msgstr "使"
+
+msgctxt "book abbreviation"
+msgid "Rom"
+msgstr "ロマ"
+
+msgctxt "book abbreviation"
+msgid "1Cor"
+msgstr "一コリ"
+
+msgctxt "book abbreviation"
+msgid "2Cor"
+msgstr "二コリ"
+
+msgctxt "book abbreviation"
+msgid "Gal"
+msgstr "ガラ"
+
+msgctxt "book abbreviation"
+msgid "Eph"
+msgstr "エフェ"
+
+msgctxt "book abbreviation"
+msgid "Phil"
+msgstr "フィリ"
+
+msgctxt "book abbreviation"
+msgid "Col"
+msgstr "コロ"
+
+msgctxt "book abbreviation"
+msgid "1Thess"
+msgstr "一テサ"
+
+msgctxt "book abbreviation"
+msgid "2Thess"
+msgstr "二テサ"
+
+msgctxt "book abbreviation"
+msgid "1Tim"
+msgstr "一テモ"
+
+msgctxt "book abbreviation"
+msgid "2Tim"
+msgstr "二テモ"
+
+msgctxt "book abbreviation"
+msgid "Titus"
+msgstr "テト"
+
+msgctxt "book abbreviation"
+msgid "Phlm"
+msgstr "フィレ"
+
+msgctxt "book abbreviation"
+msgid "Heb"
+msgstr "ヘブ"
+
+msgctxt "book abbreviation"
+msgid "Jas"
+msgstr "ヤコ"
+
+msgctxt "book abbreviation"
+msgid "1Pet"
+msgstr "一ペト"
+
+msgctxt "book abbreviation"
+msgid "2Pet"
+msgstr "二ペト"
+
+msgctxt "book abbreviation"
+msgid "1John"
+msgstr "一ヨハ"
+
+msgctxt "book abbreviation"
+msgid "2John"
+msgstr "二ヨハ"
+
+msgctxt "book abbreviation"
+msgid "3John"
+msgstr "三ヨハ"
+
+msgctxt "book abbreviation"
+msgid "Jude"
+msgstr "ユダ"
+
+msgctxt "book abbreviation"
+msgid "Rev"
+msgstr "黙"
+
+msgctxt "book abbreviation"
+msgid "1Esd"
+msgstr "エズギ"
+
+msgctxt "book abbreviation"
+msgid "2Esd"
+msgstr "エズラ"
+
+msgctxt "book abbreviation"
+msgid "Tob"
+msgstr "トビ"
+
+msgctxt "book abbreviation"
+msgid "Jdt"
+msgstr "ユディ"
+
+msgctxt "book abbreviation"
+msgid "AddEsth"
+msgstr "エス補"
+
+msgctxt "book abbreviation"
+msgid "Wis"
+msgstr "知"
+
+msgctxt "book abbreviation"
+msgid "Sir"
+msgstr "シラ"
+
+msgctxt "book abbreviation"
+msgid "Bar"
+msgstr "バル"
+
+msgctxt "book abbreviation"
+msgid "PrAzar"
+msgstr "アザ"
+
+msgctxt "book abbreviation"
+msgid "Sus"
+msgstr "スザ"
+
+msgctxt "book abbreviation"
+msgid "Bel"
+msgstr "ベル"
+
+msgctxt "book abbreviation"
+msgid "PrMan"
+msgstr "マナ"
+
+msgctxt "book abbreviation"
+msgid "1Macc"
+msgstr "一マカ"
+
+msgctxt "book abbreviation"
+msgid "2Macc"
+msgstr "二マカ"
+
+msgctxt "book abbreviation"
+msgid "EsthGr"
+msgstr "エスギ"
+
+msgctxt "book abbreviation"
+msgid "EpJer"
+msgstr "エレ手"
+
+msgctxt "book abbreviation"
+msgid "AddDan"
+msgstr "ダニ補"
+
+msgctxt "book abbreviation"
+msgid "3Macc"
+msgstr "三マカ"
+
+msgctxt "book abbreviation"
+msgid "4Macc"
+msgstr "四マカ"
+
+msgctxt "book abbreviation"
+msgid "AddPs"
+msgstr "詩151"
+
+msgctxt "book abbreviation"
+msgid "EpLao"
+msgstr "ラオ"
+
+msgctxt "book abbreviation"
+msgid "PssSol"
+msgstr "ソロ詩"
+
+msgctxt "book abbreviation"
+msgid "Odes"
+msgstr "頌"
+
+msgctxt "book abbreviation"
+msgid "1En"
+msgstr "一エノ"
+
+msgctxt "book abbreviation"
+msgid "FVD"
+msgstr "ダニ幻"
+
+msgid "Restart to Change the Language?"
+msgstr "再起動して言語を変更しますか？"
+
+msgid "Spatha will use the new language after it restarts. Your bookmarks, notes, and place in the text are saved."
+msgstr "再起動後に新しい言語が使用されます。ブックマーク、ノート、読書位置は保存されます。"
+
+msgid "Later"
+msgstr "後で"
+
+msgid "Restart Now"
+msgstr "今すぐ再起動"
+
+msgctxt "language"
+msgid "English"
+msgstr "英語"
+
+msgctxt "language"
+msgid "Spanish"
+msgstr "スペイン語"
+
+msgctxt "language"
+msgid "French"
+msgstr "フランス語"
+
+msgctxt "language"
+msgid "German"
+msgstr "ドイツ語"
+
+msgctxt "language"
+msgid "Portuguese"
+msgstr "ポルトガル語"
+
+msgctxt "language"
+msgid "Brazilian Portuguese"
+msgstr "ポルトガル語 (ブラジル)"
+
+msgctxt "language"
+msgid "Italian"
+msgstr "イタリア語"
+
+msgctxt "language"
+msgid "Russian"
+msgstr "ロシア語"
+
+msgctxt "language"
+msgid "Turkish"
+msgstr "トルコ語"
+
+msgctxt "language"
+msgid "Indonesian"
+msgstr "インドネシア語"
+
+msgctxt "language"
+msgid "Vietnamese"
+msgstr "ベトナム語"
+
+msgctxt "language"
+msgid "Swahili"
+msgstr "スワヒリ語"
+
+msgctxt "language"
+msgid "Simplified Chinese"
+msgstr "簡体中国語"
+
+msgctxt "language"
+msgid "Traditional Chinese"
+msgstr "繁体中国語"
+
+msgctxt "language"
+msgid "Japanese"
+msgstr "日本語"
+
+msgctxt "language"
+msgid "Korean"
+msgstr "韓国語"
+
+msgctxt "language"
+msgid "Arabic"
+msgstr "アラビア語"
+
+msgctxt "language"
+msgid "Urdu"
+msgstr "ウルドゥー語"
+
+msgctxt "language"
+msgid "Hindi"
+msgstr "ヒンディー語"
+
+msgctxt "language"
+msgid "Bengali"
+msgstr "ベンガル語"
+
+msgctxt "language"
+msgid "Marathi"
+msgstr "マラーティー語"
+
+msgctxt "language"
+msgid "Telugu"
+msgstr "テルグ語"
+
+msgctxt "language"
+msgid "Tamil"
+msgstr "タミル語"

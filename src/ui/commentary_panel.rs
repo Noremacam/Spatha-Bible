@@ -628,7 +628,8 @@ impl SpathaCommentaryPanel {
         empty_message_override: Option<String>,
     ) {
         let imp = self.imp();
-        let chapter_title = format!("{} {}", book, chapter);
+        let display_book = crate::i18n::book_name(book);
+        let chapter_title = format!("{} {}", display_book, chapter);
         imp.last_scrolled_verse.set(selected_verse);
         *imp.current_book.borrow_mut() = book.to_string();
         imp.current_chapter.set(chapter);
@@ -672,7 +673,7 @@ impl SpathaCommentaryPanel {
         let empty_msg = empty_message_override.unwrap_or_else(|| {
             crate::i18n::tr_fmt(
                 "No commentary available for {} {} in {}.",
-                &[book, &chapter.to_string(), module_name],
+                &[&display_book, &chapter.to_string(), module_name],
             )
         });
         let bcp47_lang = crate::backend::repository::normalize_bcp47_lang(language);

@@ -711,3 +711,1759 @@ msgstr "تعذر تحميل <strong>{} {}</strong> في الترجمة <strong>{
 msgid "This translation is either not installed or does not contain text for this book and chapter. Please select another translation or install a complete module from the Module Manager."
 msgstr "هذه الترجمة إما غير مثبتة أو لا تحتوي على نص لهذا السفر والأصحاح. يرجى اختيار ترجمة أخرى أو تثبيت وحدة كاملة من مدير الوحدات."
 
+msgid "Spatha Bible is an open-source Bible study application designed for GNOME with modern Libadwaita ergonomics. It features multi-translation scripture reading with side-by-side split views, personal study notes and color-coded bookmarks, fast passage search, and customizable fonts with light, dark, and AMOLED themes."
+msgstr "Spatha تطبيق مفتوح المصدر لدراسة الكتاب المقدس صُمم لبيئة GNOME بواجهة Libadwaita الحديثة. يوفر قراءة الكتاب المقدس بعدة ترجمات مع عرض مقسم جنباً إلى جنب، وملاحظات دراسة شخصية وإشارات مرجعية ملونة، وبحثاً سريعاً عن المقاطع، وخطوطاً قابلة للتخصيص مع سمات فاتحة وداكنة وAMOLED."
+
+msgid "Atkinson Hyperlegible Font"
+msgstr "خط Atkinson Hyperlegible"
+
+msgid "OpenDyslexic Font"
+msgstr "خط OpenDyslexic"
+
+msgid "Verse of the Day Dataset"
+msgstr "بيانات آية اليوم"
+
+msgid "Verse of the Day dataset adapted from AO Lab (MIT License)."
+msgstr "بيانات آية اليوم مقتبسة من AO Lab (رخصة MIT)."
+
+msgid "This file is not a Spatha backup."
+msgstr "هذا الملف ليس نسخة احتياطية من Spatha."
+
+msgid "This backup was made by a newer version of Spatha. Update Spatha to import it."
+msgstr "أُنشئت هذه النسخة الاحتياطية بإصدار أحدث من Spatha. حدّث Spatha لاستيرادها."
+
+msgid "This backup file is damaged and could not be imported."
+msgstr "ملف النسخة الاحتياطية هذا تالف وتعذر استيراده."
+
+msgid "Could not access the file: {}"
+msgstr "تعذر الوصول إلى الملف: {}"
+
+msgid "Could not save to the library: {}"
+msgstr "تعذر الحفظ في المكتبة: {}"
+
+msgid "Unsupported package format. Please select a .zip, .tar.gz, or .tgz SWORD module archive."
+msgstr "تنسيق الحزمة غير مدعوم. يرجى اختيار أرشيف وحدة SWORD بصيغة .zip أو .tar.gz أو .tgz."
+
+msgid "Invalid module package: {}"
+msgstr "حزمة وحدة غير صالحة: {}"
+
+msgid "Corrupt module package: {}"
+msgstr "حزمة وحدة تالفة: {}"
+
+msgid "Package archive contains no module configuration (.conf) file in mods.d/."
+msgstr "لا يحتوي أرشيف الحزمة على ملف إعداد وحدة (.conf) في mods.d/."
+
+msgid "Package contains multiple module configuration (.conf) files ({}). Please install one module at a time."
+msgstr "تحتوي الحزمة على عدة ملفات إعداد وحدات (.conf) ({}). يرجى تثبيت وحدة واحدة في كل مرة."
+
+msgid "Unsupported SWORD module driver '{}'. Only Bible and Commentary modules are supported."
+msgstr "مشغّل وحدة SWORD غير مدعوم \"{}\". وحدات الكتاب المقدس والتفسير فقط مدعومة."
+
+msgid "Unsupported module type ({}). Only Bible and Commentary SWORD modules can be installed."
+msgstr "نوع الوحدة غير مدعوم ({}). يمكن تثبيت وحدات SWORD للكتاب المقدس والتفسير فقط."
+
+msgid "Package is missing module data files under '{}'."
+msgstr "تفتقد الحزمة ملفات بيانات الوحدة ضمن \"{}\"."
+
+msgid "Could not read package file: {}"
+msgstr "تعذرت قراءة ملف الحزمة: {}"
+
+msgid "Selected path is not a regular file."
+msgstr "المسار المحدد ليس ملفاً عادياً."
+
+msgid "Selected package file is empty."
+msgstr "ملف الحزمة المحدد فارغ."
+
+msgid "Could not open package file: {}"
+msgstr "تعذر فتح ملف الحزمة: {}"
+
+msgid "Network error: {}"
+msgstr "خطأ في الشبكة: {}"
+
+msgid "Server returned HTTP {} for {}"
+msgstr "أعاد الخادم HTTP {} لـ {}"
+
+msgid "Download interrupted: {}"
+msgstr "انقطع التنزيل: {}"
+
+msgid "Security violation: {}"
+msgstr "انتهاك أمني: {}"
+
+msgid "Module Locked"
+msgstr "الوحدة مقفلة"
+
+msgid "<strong>{}</strong> is an encrypted module and requires an unlock key."
+msgstr "<strong>{}</strong> وحدة مشفرة وتتطلب مفتاح فتح."
+
+msgid "Open the Module Manager to enter your unlock key for {}."
+msgstr "افتح مدير الوحدات لإدخال مفتاح الفتح الخاص بـ {}."
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "{weekday}, {month} {day}, {year}"
+msgstr "{weekday}، {day} {month} {year}"
+
+msgid "{month} {day}, {year}"
+msgstr "{day} {month} {year}"
+
+msgid "Commentary"
+msgstr "التفسير"
+
+msgid "No commentaries are installed."
+msgstr "لا توجد تفاسير مثبتة."
+
+msgid "Download Commentaries"
+msgstr "تنزيل التفاسير"
+
+msgid "Download Additional Commentaries…"
+msgstr "تنزيل تفاسير إضافية…"
+
+msgid "Select Commentary"
+msgstr "اختر التفسير"
+
+msgid "Decrease Commentary Font Size"
+msgstr "تصغير حجم خط التفسير"
+
+msgid "Increase Commentary Font Size"
+msgstr "تكبير حجم خط التفسير"
+
+msgid "Locked — open Module Manager to unlock"
+msgstr "مقفل — افتح مدير الوحدات لفتح القفل"
+
+msgid "\"{}\"{} Open the Module Manager to enter your unlock key."
+msgstr "\"{}\"{} افتح مدير الوحدات لإدخال مفتاح الفتح."
+
+msgid "Encrypted module"
+msgstr "وحدة مشفرة"
+
+msgid "Chapter Overview"
+msgstr "نظرة عامة على الأصحاح"
+
+msgid "Verse {}"
+msgstr "الآية {}"
+
+msgid "Verses {}–{}"
+msgstr "الآيات {}–{}"
+
+msgid "No commentary available for {} {} in {}."
+msgstr "لا يتوفر تفسير لـ {} {} في {}."
+
+msgid "1 Bible"
+msgstr "كتاب مقدس واحد"
+
+msgid "{} Bibles"
+msgstr "الكتب المقدسة: {}"
+
+msgid "1 Commentary"
+msgstr "تفسير واحد"
+
+msgid "{} Commentaries"
+msgstr "التفاسير: {}"
+
+msgid "Browse online catalog"
+msgstr "تصفح الفهرس عبر الإنترنت"
+
+msgid "Safety warning required"
+msgstr "يلزم تأكيد تحذير السلامة"
+
+msgid "Locked until approved"
+msgstr "مقفل حتى الموافقة"
+
+msgid "Filter available commentaries by language"
+msgstr "تصفية التفاسير المتاحة حسب اللغة"
+
+msgid "Search available commentaries..."
+msgstr "البحث في التفاسير المتاحة..."
+
+msgid "Available Commentaries"
+msgstr "التفاسير المتاحة"
+
+msgid "SWORD commentary modules ready to download and install (padlock indicates an unlock key is required)"
+msgstr "وحدات تفسير SWORD جاهزة للتنزيل والتثبيت (يشير القفل إلى الحاجة إلى مفتاح فتح)"
+
+msgid "SWORD Bible modules ready to download and install (padlock indicates an unlock key is required)"
+msgstr "وحدات الكتاب المقدس من SWORD جاهزة للتنزيل والتثبيت (يشير القفل إلى الحاجة إلى مفتاح فتح)"
+
+msgid "No commentaries installed"
+msgstr "لا توجد تفاسير مثبتة"
+
+msgid "Browse available commentaries in the Download tab"
+msgstr "تصفح التفاسير المتاحة في علامة التبويب \"تنزيل\""
+
+msgid "Encrypted module — requires an unlock key"
+msgstr "وحدة مشفرة — تتطلب مفتاح فتح"
+
+msgid "Encrypted module (unlocked)"
+msgstr "وحدة مشفرة (مفتوحة)"
+
+msgid "Unlock"
+msgstr "فتح القفل"
+
+msgid "Enter unlock key"
+msgstr "إدخال مفتاح الفتح"
+
+msgid "Update unlock key"
+msgstr "تحديث مفتاح الفتح"
+
+msgid "Loading commentaries…"
+msgstr "جارٍ تحميل التفاسير…"
+
+msgid "Fetching available SWORD commentary catalogs from repositories"
+msgstr "جارٍ جلب فهارس تفاسير SWORD المتاحة من المستودعات"
+
+msgid "No commentaries available"
+msgstr "لا توجد تفاسير متاحة"
+
+msgid "Connect to the internet or select another repository in the Repositories tab"
+msgstr "اتصل بالإنترنت أو اختر مستودعاً آخر في علامة التبويب \"المستودعات\""
+
+msgid "No commentaries match the selected language"
+msgstr "لا توجد تفاسير باللغة المحددة"
+
+msgid "Choose another language above to browse available commentaries"
+msgstr "اختر لغة أخرى أعلاه لتصفح التفاسير المتاحة"
+
+msgid "Loading Bible translations…"
+msgstr "جارٍ تحميل ترجمات الكتاب المقدس…"
+
+msgid "Fetching available SWORD Bible catalogs from repositories"
+msgstr "جارٍ جلب فهارس SWORD للكتاب المقدس من المستودعات"
+
+msgid "No Bible translations available"
+msgstr "لا توجد ترجمات متاحة للكتاب المقدس"
+
+msgid "No Bible translations match the selected language"
+msgstr "لا توجد ترجمات للكتاب المقدس باللغة المحددة"
+
+msgid "Choose another language above to browse available Bible translations"
+msgstr "اختر لغة أخرى أعلاه لتصفح ترجمات الكتاب المقدس المتاحة"
+
+msgid "Download and unlock module"
+msgstr "تنزيل الوحدة وفتح قفلها"
+
+msgid "Network access has not been approved."
+msgstr "لم تتم الموافقة على الوصول إلى الشبكة."
+
+msgid "Installation failed: {}"
+msgstr "فشل التثبيت: {}"
+
+msgid "Indexing failed: {}"
+msgstr "فشلت الفهرسة: {}"
+
+msgid "Unlock {}"
+msgstr "فتح قفل {}"
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "Enter your unlock key to decrypt and use this module."
+msgstr "أدخل مفتاح الفتح لفك تشفير هذه الوحدة واستخدامها."
+
+msgid "Get Unlock Key"
+msgstr "الحصول على مفتاح الفتح"
+
+msgid "Unlock Key"
+msgstr "مفتاح الفتح"
+
+msgid "Verifying unlock key…"
+msgstr "جارٍ التحقق من مفتاح الفتح…"
+
+msgid "Invalid unlock key. Please check your key and try again."
+msgstr "مفتاح الفتح غير صالح. يرجى التحقق من المفتاح والمحاولة مجدداً."
+
+msgid "Failed to save key: {}"
+msgstr "فشل حفظ المفتاح: {}"
+
+msgid "Indexing module…"
+msgstr "جارٍ فهرسة الوحدة…"
+
+msgid "SWORD Module Packages (*.zip, *.tar.gz)"
+msgstr "حزم وحدات SWORD (*.zip, *.tar.gz)"
+
+msgid "Install a Bible or commentary from a local .zip or .tar.gz archive"
+msgstr "ثبّت كتاباً مقدساً أو تفسيراً من أرشيف .zip أو .tar.gz محلي"
+
+msgid "OK"
+msgstr "حسناً"
+
+msgid "Install SWORD Module Package"
+msgstr "تثبيت حزمة وحدة SWORD"
+
+msgid "Could Not Open Package"
+msgstr "تعذر فتح الحزمة"
+
+msgid "Please select a local file on your computer."
+msgstr "يرجى اختيار ملف محلي على حاسوبك."
+
+msgid "Validating package…"
+msgstr "جارٍ التحقق من الحزمة…"
+
+msgid "Could not create SWORD directory: {}"
+msgstr "تعذر إنشاء مجلد SWORD: {}"
+
+msgid "Invalid Module Package"
+msgstr "حزمة وحدة غير صالحة"
+
+msgid "Installation Failed"
+msgstr "فشل التثبيت"
+
+msgid "An unexpected error occurred while reading the package."
+msgstr "حدث خطأ غير متوقع أثناء قراءة الحزمة."
+
+msgid "{} Is Already Installed"
+msgstr "{} مثبت بالفعل"
+
+msgid "This {} (v{}) is already installed. Do you want to replace it with the selected package?"
+msgstr "هذه الوحدة ({}، v{}) مثبتة بالفعل. هل تريد استبدالها بالحزمة المحددة؟"
+
+msgid "This {} is already installed (v{}). Do you want to replace it with the selected package (v{})?"
+msgstr "هذه الوحدة ({}) مثبتة بالفعل (v{}). هل تريد استبدالها بالحزمة المحددة (v{})؟"
+
+msgid "Replace"
+msgstr "استبدال"
+
+msgid "Installing {}…"
+msgstr "جارٍ تثبيت {}…"
+
+msgid "Updated {} ({})"
+msgstr "تم تحديث {} ({})"
+
+msgid "Installed {} ({})"
+msgstr "تم تثبيت {} ({})"
+
+msgid "Could not index this package ({}). Your previously installed module was kept."
+msgstr "تعذرت فهرسة هذه الحزمة ({}). تم الاحتفاظ بالوحدة المثبتة سابقاً."
+
+msgid "Could not index this package: {}"
+msgstr "تعذرت فهرسة هذه الحزمة: {}"
+
+msgid "An unexpected error occurred while indexing. Your previously installed module was kept."
+msgstr "حدث خطأ غير متوقع أثناء الفهرسة. تم الاحتفاظ بالوحدة المثبتة سابقاً."
+
+msgid "An unexpected error occurred while indexing this package."
+msgstr "حدث خطأ غير متوقع أثناء فهرسة هذه الحزمة."
+
+msgid "Verse of the Day"
+msgstr "آية اليوم"
+
+msgid "Copy"
+msgstr "نسخ"
+
+msgid "Don't show on startup"
+msgstr "عدم العرض عند بدء التشغيل"
+
+msgid "Close"
+msgstr "إغلاق"
+
+msgid "Verse text is unavailable in the currently installed translations."
+msgstr "نص الآية غير متوفر في الترجمات المثبتة حالياً."
+
+msgid "Open in Reader"
+msgstr "فتح في القارئ"
+
+msgid "{} is not available in {} — showing {} instead."
+msgstr "{} غير متوفر في {} — يُعرض {} بدلاً منه."
+
+msgid "Copied"
+msgstr "تم النسخ"
+
+msgid "Copy Verses"
+msgstr "نسخ الآيات"
+
+msgid "\"{}\" downloaded — enter unlock key to read"
+msgstr "تم تنزيل \"{}\" — أدخل مفتاح الفتح للقراءة"
+
+msgid "Startup"
+msgstr "بدء التشغيل"
+
+msgid "Show Verse of the Day on startup"
+msgstr "عرض آية اليوم عند بدء التشغيل"
+
+msgid "Display the daily verse dialog automatically when the application launches."
+msgstr "عرض نافذة آية اليوم تلقائياً عند تشغيل التطبيق."
+
+msgid "Accent Color"
+msgstr "لون التمييز"
+
+msgid "Use in reader and commentary"
+msgstr "الاستخدام في القارئ والتفسير"
+
+msgid "Apply the accent color to verse highlights, chapter navigation buttons, and commentary text."
+msgstr "تطبيق لون التمييز على الآيات المميزة وأزرار التنقل بين الأصحاحات ونص التفسير."
+
+msgid "Reading"
+msgstr "القراءة"
+
+msgid "Words of Christ in red"
+msgstr "كلمات المسيح بالأحمر"
+
+msgid "Highlight the words of Jesus in red when supported by the translation."
+msgstr "تمييز كلمات يسوع باللون الأحمر عندما تدعم الترجمة ذلك."
+
+msgid "Keep poetry formatting when copying"
+msgstr "الاحتفاظ بتنسيق الشعر عند النسخ"
+
+msgid "Copy poetic passages with their line breaks, indentation and stanza breaks."
+msgstr "نسخ المقاطع الشعرية مع فواصل الأسطر والمسافات البادئة وفواصل المقاطع."
+
+msgid "Remember navigation history"
+msgstr "تذكر سجل التنقل"
+
+msgid "Keep Back and Forward passage history across application restarts."
+msgstr "الاحتفاظ بسجل مقاطع \"رجوع\" و\"تقدم\" بعد إعادة تشغيل التطبيق."
+
+msgid "Two-finger swipe"
+msgstr "السحب بإصبعين"
+
+msgid "Swipe left or right to go through your history or to change chapters."
+msgstr "اسحب يساراً أو يميناً للتنقل في السجل أو تغيير الأصحاح."
+
+msgid "History"
+msgstr "السجل"
+
+msgid "Network Safety"
+msgstr "سلامة الشبكة"
+
+msgid "Network safety warning"
+msgstr "تحذير سلامة الشبكة"
+
+msgid "Show Again"
+msgstr "عرض مجدداً"
+
+msgid "Warning dismissed. Online repository access is currently allowed."
+msgstr "تم تجاوز التحذير. الوصول إلى المستودعات عبر الإنترنت مسموح به حالياً."
+
+msgid "Warning active. Repositories are hidden and network connections are blocked until approved in the Download tab."
+msgstr "التحذير نشط. المستودعات مخفية واتصالات الشبكة محظورة حتى تتم الموافقة في علامة التبويب \"تنزيل\"."
+
+msgid "Backup"
+msgstr "النسخ الاحتياطي"
+
+msgid "Save your bookmarks and study notes to a file, or bring them in from one."
+msgstr "احفظ إشاراتك المرجعية وملاحظات الدراسة في ملف، أو استوردها من ملف."
+
+msgid "Export Bookmarks & Notes…"
+msgstr "تصدير الإشارات المرجعية والملاحظات…"
+
+msgid "Save all bookmarks and study notes to a single file."
+msgstr "حفظ جميع الإشارات المرجعية وملاحظات الدراسة في ملف واحد."
+
+msgid "Import Bookmarks & Notes…"
+msgstr "استيراد الإشارات المرجعية والملاحظات…"
+
+msgid "Add bookmarks and study notes from a backup file."
+msgstr "إضافة إشارات مرجعية وملاحظات دراسة من ملف نسخة احتياطية."
+
+msgid "Spatha Backup"
+msgstr "نسخة Spatha الاحتياطية"
+
+msgid "Export Bookmarks & Notes"
+msgstr "تصدير الإشارات المرجعية والملاحظات"
+
+msgid "Exported {} bookmarks and {} notes"
+msgstr "تم تصدير الإشارات المرجعية: {} والملاحظات: {}"
+
+msgid "Import Bookmarks & Notes"
+msgstr "استيراد الإشارات المرجعية والملاحظات"
+
+msgid "Replace Existing Items?"
+msgstr "استبدال العناصر الموجودة؟"
+
+msgid "{} imported items would replace your bookmarks or notes on the same verses. Everything else will be added."
+msgstr "ستحل العناصر المستوردة ({}) محل إشاراتك المرجعية أو ملاحظاتك على الآيات نفسها. وسيُضاف كل ما عدا ذلك."
+
+msgid "Keep Mine"
+msgstr "الاحتفاظ بعناصري"
+
+msgid "Replace Mine"
+msgstr "استبدال عناصري"
+
+msgid "Nothing new to import"
+msgstr "لا يوجد جديد لاستيراده"
+
+msgid "Imported {} bookmarks and {} notes"
+msgstr "تم استيراد الإشارات المرجعية: {} والملاحظات: {}"
+
+msgid "Typography & Font"
+msgstr "الطباعة والخط"
+
+msgid "Preferences"
+msgstr "التفضيلات"
+
+msgid "Go Back"
+msgstr "الرجوع"
+
+msgid "Back"
+msgstr "رجوع"
+
+msgid "Go Forward"
+msgstr "التقدم"
+
+msgid "Forward"
+msgstr "تقدم"
+
+msgid "\"{}\" is locked — open Module Manager to unlock"
+msgstr "\"{}\" مقفل — افتح مدير الوحدات لفتح القفل"
+
+msgid "Ctrl+J"
+msgstr "Ctrl+J"
+
+msgid "Right Pane"
+msgstr "الجزء الأيمن"
+
+msgid "Left Pane"
+msgstr "الجزء الأيسر"
+
+msgid "Back to {} — {} (Hold for history)"
+msgstr "الرجوع إلى {} — {} (اضغط مطولاً لعرض السجل)"
+
+msgid "Back to {} (Hold for history)"
+msgstr "الرجوع إلى {} (اضغط مطولاً لعرض السجل)"
+
+msgid "No Back History"
+msgstr "لا يوجد سجل للرجوع"
+
+msgid "Forward to {} — {} (Hold for history)"
+msgstr "التقدم إلى {} — {} (اضغط مطولاً لعرض السجل)"
+
+msgid "Forward to {} (Hold for history)"
+msgstr "التقدم إلى {} (اضغط مطولاً لعرض السجل)"
+
+msgid "No Forward History"
+msgstr "لا يوجد سجل للتقدم"
+
+msgid "Forward History"
+msgstr "سجل التقدم"
+
+msgid "Recent Passages"
+msgstr "المقاطع الأخيرة"
+
+msgid "Startup, appearance, reading, and backup"
+msgstr "بدء التشغيل والمظهر والقراءة والنسخ الاحتياطي"
+
+msgid "Install from File…"
+msgstr "التثبيت من ملف…"
+
+msgid "Installed Commentaries"
+msgstr "التفاسير المثبتة"
+
+msgid "Commentary modules currently available on your local system"
+msgstr "وحدات التفسير المتاحة حالياً على نظامك المحلي"
+
+msgid "Safety Warning"
+msgstr "تحذير السلامة"
+
+msgid "If you live in a persecuted country and do not wish to risk detection, you should NOT download Bibles/Commentaries through the application!"
+msgstr "إذا كنت تعيش في بلد يتعرض فيه المؤمنون للاضطهاد ولا ترغب في المخاطرة باكتشاف أمرك، فلا تقم بتنزيل الكتب المقدسة أو التفاسير من خلال هذا التطبيق!"
+
+msgid "Continuing will allow Spatha to connect to online repositories to browse and download Bibles and commentaries. You can show this warning again anytime in Preferences."
+msgstr "ستسمح المتابعة لـ Spatha بالاتصال بالمستودعات عبر الإنترنت لتصفح وتنزيل الكتب المقدسة والتفاسير. يمكنك عرض هذا التحذير مجدداً في أي وقت من التفضيلات."
+
+msgid "Stay Offline"
+msgstr "البقاء دون اتصال"
+
+msgid "Allow Network Access"
+msgstr "السماح بالوصول إلى الشبكة"
+
+msgid "Bibles"
+msgstr "الكتب المقدسة"
+
+msgid "Commentaries"
+msgstr "التفاسير"
+
+msgid "Network Access Required"
+msgstr "يلزم الوصول إلى الشبكة"
+
+msgid "Repositories are hidden until you approve network access in the Download tab."
+msgstr "تبقى المستودعات مخفية حتى توافق على الوصول إلى الشبكة في علامة التبويب \"تنزيل\"."
+
+msgid "Review Warning in Download Tab"
+msgstr "مراجعة التحذير في علامة التبويب \"تنزيل\""
+
+msgid "Navigate Back"
+msgstr "التنقل للخلف"
+
+msgid "Navigate Forward"
+msgstr "التنقل للأمام"
+
+msgid "Toggle Commentary Sidebar"
+msgstr "تبديل الشريط الجانبي للتفسير"
+
+msgid "Toggle Commentary Sidebar (Ctrl+Shift+C)"
+msgstr "تبديل الشريط الجانبي للتفسير (Ctrl+Shift+C)"
+
+msgid "Follow Desktop"
+msgstr "اتباع سطح المكتب"
+
+msgid "Blue"
+msgstr "أزرق"
+
+msgid "Teal"
+msgstr "أزرق مخضر"
+
+msgid "Orange"
+msgstr "برتقالي"
+
+msgid "Pink"
+msgstr "وردي"
+
+msgid "Slate"
+msgstr "رمادي أردوازي"
+
+msgid "Main Repository"
+msgstr "المستودع الرئيسي"
+
+msgid "1,500+ Global Translations"
+msgstr "أكثر من 1500 ترجمة عالمية"
+
+msgid "NET Bible & Study Notes"
+msgstr "NET Bible وملاحظات الدراسة"
+
+msgid "Wycliffe Translations"
+msgstr "ترجمات ويكليف"
+
+msgid "Scholarly & German Texts"
+msgstr "نصوص أكاديمية وألمانية"
+
+msgid "Pre-Release & Testing Modules"
+msgstr "وحدات تجريبية وقيد الاختبار"
+
+msgid "Languages of Eastern Europe & Central Asia"
+msgstr "لغات أوروبا الشرقية وآسيا الوسطى"
+
+msgid "Chinese (Simplified)"
+msgstr "الصينية (المبسطة)"
+
+msgid "Chinese (Traditional)"
+msgstr "الصينية (التقليدية)"
+
+msgid "Read, study, and research the Bible"
+msgstr "اقرأ الكتاب المقدس وادرسه وابحث فيه"
+
+msgid "New Window"
+msgstr "نافذة جديدة"
+
+msgid "Clean, focused Bible reading and study for GNOME"
+msgstr "قراءة ودراسة الكتاب المقدس ببساطة وتركيز لبيئة GNOME"
+
+msgid "Comfort"
+msgstr "تعزية"
+
+msgid "Courage"
+msgstr "شجاعة"
+
+msgid "Faith"
+msgstr "إيمان"
+
+msgid "Forgiveness"
+msgstr "غفران"
+
+msgid "Gratitude"
+msgstr "امتنان"
+
+msgid "Guidance"
+msgstr "إرشاد"
+
+msgid "Hope"
+msgstr "رجاء"
+
+msgid "Inspiration"
+msgstr "إلهام"
+
+msgid "Joy"
+msgstr "فرح"
+
+msgid "Love"
+msgstr "محبة"
+
+msgid "Peace"
+msgstr "سلام"
+
+msgid "Praise"
+msgstr "تسبيح"
+
+msgid "Prayer"
+msgstr "صلاة"
+
+msgid "Provision"
+msgstr "تدبير"
+
+msgid "Salvation"
+msgstr "خلاص"
+
+msgid "Strength"
+msgstr "قوة"
+
+msgid "Wisdom"
+msgstr "حكمة"
+
+msgid "Palm Sunday"
+msgstr "أحد الشعانين"
+
+msgid "The Sunday before Easter. Jesus' triumphal entry into Jerusalem."
+msgstr "الأحد السابق لعيد القيامة. دخول يسوع الظافر إلى أورشليم."
+
+msgid "Maundy Thursday"
+msgstr "خميس العهد"
+
+msgid "The Thursday before Easter. The Last Supper and the new commandment to love."
+msgstr "الخميس السابق لعيد القيامة. العشاء الأخير ووصية المحبة الجديدة."
+
+msgid "Good Friday"
+msgstr "الجمعة العظيمة"
+
+msgid "The Friday before Easter. Remembering the crucifixion and sacrifice of Christ."
+msgstr "الجمعة السابقة لعيد القيامة. تذكار صلب المسيح وذبيحته."
+
+msgid "Holy Saturday"
+msgstr "سبت النور"
+
+msgid "The quiet vigil between Good Friday and Easter, waiting in hope for the Resurrection."
+msgstr "السهر الهادئ بين الجمعة العظيمة وعيد القيامة، في انتظار القيامة برجاء."
+
+msgid "Easter Sunday"
+msgstr "أحد القيامة"
+
+msgid "Resurrection Sunday. Celebrating the triumph of the risen Christ."
+msgstr "عيد القيامة. الاحتفال بانتصار المسيح القائم من الأموات."
+
+msgid "Easter Week"
+msgstr "أسبوع القيامة"
+
+msgid "The days following Easter. The risen Jesus appearing to His disciples."
+msgstr "الأيام التي تلي عيد القيامة. ظهور يسوع القائم لتلاميذه."
+
+msgid "Divine Mercy Sunday"
+msgstr "أحد الرحمة الإلهية"
+
+msgid "The Second Sunday of Easter, celebrating the boundless mercy of the risen Lord."
+msgstr "الأحد الثاني من زمن القيامة، احتفالاً برحمة الرب القائم التي لا حد لها."
+
+msgid "Ash Wednesday"
+msgstr "أربعاء الرماد"
+
+msgid "The beginning of Lent, 46 days before Easter. Repentance, humility, and renewal."
+msgstr "بداية الصوم الكبير، قبل عيد القيامة بـ 46 يوماً. توبة وتواضع وتجديد."
+
+msgid "Ascension Day"
+msgstr "عيد الصعود"
+
+msgid "Forty days of Eastertide. Christ's ascension into heaven and promise to return."
+msgstr "أربعون يوماً من زمن القيامة. صعود المسيح إلى السماء ووعده بالعودة."
+
+msgid "Pentecost"
+msgstr "يوم الخمسين"
+
+msgid "Fifty days after Easter. The outpouring of the Holy Spirit upon the Church."
+msgstr "خمسون يوماً بعد القيامة. انسكاب الروح القدس على الكنيسة."
+
+msgid "Trinity Sunday"
+msgstr "أحد الثالوث الأقدس"
+
+msgid "The Sunday after Pentecost. Worshiping the one God—Father, Son, and Holy Spirit."
+msgstr "الأحد الذي يلي يوم الخمسين. عبادة الإله الواحد: الآب والابن والروح القدس."
+
+msgid "Corpus Christi"
+msgstr "عيد الجسد الإلهي"
+
+msgid "Feast of the Body and Blood of Christ, celebrating the Bread of Life."
+msgstr "عيد جسد المسيح ودمه، احتفالاً بخبز الحياة."
+
+msgid "Christ the King Sunday"
+msgstr "أحد المسيح الملك"
+
+msgid "The final Sunday of the church year, proclaiming Christ's eternal reign."
+msgstr "الأحد الأخير من السنة الكنسية، إعلاناً لملك المسيح الأبدي."
+
+msgid "First Sunday of Advent"
+msgstr "الأحد الأول من زمن المجيء"
+
+msgid "The fourth Sunday before Christmas. Preparing with watchfulness for the coming of Christ."
+msgstr "الأحد الرابع قبل عيد الميلاد. الاستعداد بسهر لمجيء المسيح."
+
+msgid "Baptism of the Lord"
+msgstr "معمودية الرب"
+
+msgid "The Sunday after Epiphany, commemorating Jesus' baptism in the Jordan."
+msgstr "الأحد الذي يلي عيد الظهور الإلهي، تذكاراً لمعمودية يسوع في نهر الأردن."
+
+msgid "Solemnity of Mary & New Year"
+msgstr "عيد مريم ورأس السنة"
+
+msgid "January 1st. Seeking God's blessing for the new year and pondering His Word."
+msgstr "1 يناير. طلب بركة الله للسنة الجديدة والتأمل في كلمته."
+
+msgid "Epiphany"
+msgstr "عيد الظهور الإلهي"
+
+msgid "January 6th. The visit of the Magi and Christ revealed as light to all nations."
+msgstr "6 يناير. زيارة المجوس وإعلان المسيح نوراً لجميع الأمم."
+
+msgid "Presentation of the Lord"
+msgstr "تقديم الرب إلى الهيكل"
+
+msgid "February 2nd (Candlemas). Simeon's song welcoming Christ, the Light of the Gentiles."
+msgstr "2 فبراير. تسبحة سمعان مرحباً بالمسيح، نور الأمم."
+
+msgid "Annunciation of the Lord"
+msgstr "عيد البشارة"
+
+msgid "March 25th. Gabriel's announcement to Mary and her faithful yes to God's promise."
+msgstr "25 مارس. بشارة جبرائيل لمريم وقبولها الأمين لوعد الله."
+
+msgid "Transfiguration of the Lord"
+msgstr "تجلي الرب"
+
+msgid "August 6th. The glory of Christ revealed upon the mountain."
+msgstr "6 أغسطس. مجد المسيح المعلن على الجبل."
+
+msgid "Assumption of Mary"
+msgstr "انتقال مريم إلى السماء"
+
+msgid "August 15th. The Magnificat and the promise of resurrection life in Christ."
+msgstr "15 أغسطس. تسبحة مريم ووعد حياة القيامة في المسيح."
+
+msgid "Reformation Day & All Hallows' Eve"
+msgstr "يوم الإصلاح وعشية عيد جميع القديسين"
+
+msgid "October 31st. Grace through faith, the authority of Scripture, and Christ's light over darkness."
+msgstr "31 أكتوبر. النعمة بالإيمان، وسلطان الكتاب المقدس، ونور المسيح على الظلمة."
+
+msgid "All Saints' Day"
+msgstr "عيد جميع القديسين"
+
+msgid "November 1st. Honoring the great cloud of witnesses and the blessed in Christ."
+msgstr "1 نوفمبر. تكريم سحابة الشهود العظيمة والمطوبين في المسيح."
+
+msgid "All Souls' Day"
+msgstr "تذكار الموتى المؤمنين"
+
+msgid "November 2nd. Remembering the faithful departed in the hope of the Resurrection."
+msgstr "2 نوفمبر. تذكر المؤمنين الراقدين على رجاء القيامة."
+
+msgid "Immaculate Conception"
+msgstr "عيد الحبل بلا دنس"
+
+msgid "December 8th. God's redeeming grace prepared from the beginning."
+msgstr "8 ديسمبر. نعمة الله الفادية المعدة منذ البدء."
+
+msgid "Christmas Eve"
+msgstr "ليلة عيد الميلاد"
+
+msgid "December 24th. The prophetic promises of the Savior's birth."
+msgstr "24 ديسمبر. الوعود النبوية بميلاد المخلص."
+
+msgid "Christmas Day"
+msgstr "عيد الميلاد"
+
+msgid "December 25th. Celebrating the incarnation and birth of Jesus Christ."
+msgstr "25 ديسمبر. الاحتفال بتجسد يسوع المسيح وميلاده."
+
+msgctxt "date"
+msgid "Sunday"
+msgstr "الأحد"
+
+msgctxt "date"
+msgid "Monday"
+msgstr "الاثنين"
+
+msgctxt "date"
+msgid "Tuesday"
+msgstr "الثلاثاء"
+
+msgctxt "date"
+msgid "Wednesday"
+msgstr "الأربعاء"
+
+msgctxt "date"
+msgid "Thursday"
+msgstr "الخميس"
+
+msgctxt "date"
+msgid "Friday"
+msgstr "الجمعة"
+
+msgctxt "date"
+msgid "Saturday"
+msgstr "السبت"
+
+msgctxt "date"
+msgid "January"
+msgstr "يناير"
+
+msgctxt "date"
+msgid "February"
+msgstr "فبراير"
+
+msgctxt "date"
+msgid "March"
+msgstr "مارس"
+
+msgctxt "date"
+msgid "April"
+msgstr "أبريل"
+
+msgctxt "date"
+msgid "May"
+msgstr "مايو"
+
+msgctxt "date"
+msgid "June"
+msgstr "يونيو"
+
+msgctxt "date"
+msgid "July"
+msgstr "يوليو"
+
+msgctxt "date"
+msgid "August"
+msgstr "أغسطس"
+
+msgctxt "date"
+msgid "September"
+msgstr "سبتمبر"
+
+msgctxt "date"
+msgid "October"
+msgstr "أكتوبر"
+
+msgctxt "date"
+msgid "November"
+msgstr "نوفمبر"
+
+msgctxt "date"
+msgid "December"
+msgstr "ديسمبر"
+
+msgctxt "book"
+msgid "Genesis"
+msgstr "التكوين"
+
+msgctxt "book"
+msgid "Exodus"
+msgstr "الخروج"
+
+msgctxt "book"
+msgid "Leviticus"
+msgstr "اللاويين"
+
+msgctxt "book"
+msgid "Numbers"
+msgstr "العدد"
+
+msgctxt "book"
+msgid "Deuteronomy"
+msgstr "التثنية"
+
+msgctxt "book"
+msgid "Joshua"
+msgstr "يشوع"
+
+msgctxt "book"
+msgid "Judges"
+msgstr "القضاة"
+
+msgctxt "book"
+msgid "Ruth"
+msgstr "راعوث"
+
+msgctxt "book"
+msgid "1 Samuel"
+msgstr "1 صموئيل"
+
+msgctxt "book"
+msgid "2 Samuel"
+msgstr "2 صموئيل"
+
+msgctxt "book"
+msgid "1 Kings"
+msgstr "1 الملوك"
+
+msgctxt "book"
+msgid "2 Kings"
+msgstr "2 الملوك"
+
+msgctxt "book"
+msgid "1 Chronicles"
+msgstr "1 أخبار الأيام"
+
+msgctxt "book"
+msgid "2 Chronicles"
+msgstr "2 أخبار الأيام"
+
+msgctxt "book"
+msgid "Ezra"
+msgstr "عزرا"
+
+msgctxt "book"
+msgid "Nehemiah"
+msgstr "نحميا"
+
+msgctxt "book"
+msgid "Esther"
+msgstr "أستير"
+
+msgctxt "book"
+msgid "Job"
+msgstr "أيوب"
+
+msgctxt "book"
+msgid "Psalms"
+msgstr "المزامير"
+
+msgctxt "book"
+msgid "Proverbs"
+msgstr "الأمثال"
+
+msgctxt "book"
+msgid "Ecclesiastes"
+msgstr "الجامعة"
+
+msgctxt "book"
+msgid "Song of Solomon"
+msgstr "نشيد الأنشاد"
+
+msgctxt "book"
+msgid "Isaiah"
+msgstr "إشعياء"
+
+msgctxt "book"
+msgid "Jeremiah"
+msgstr "إرميا"
+
+msgctxt "book"
+msgid "Lamentations"
+msgstr "مراثي إرميا"
+
+msgctxt "book"
+msgid "Ezekiel"
+msgstr "حزقيال"
+
+msgctxt "book"
+msgid "Daniel"
+msgstr "دانيال"
+
+msgctxt "book"
+msgid "Hosea"
+msgstr "هوشع"
+
+msgctxt "book"
+msgid "Joel"
+msgstr "يوئيل"
+
+msgctxt "book"
+msgid "Amos"
+msgstr "عاموس"
+
+msgctxt "book"
+msgid "Obadiah"
+msgstr "عوبديا"
+
+msgctxt "book"
+msgid "Jonah"
+msgstr "يونان"
+
+msgctxt "book"
+msgid "Micah"
+msgstr "ميخا"
+
+msgctxt "book"
+msgid "Nahum"
+msgstr "ناحوم"
+
+msgctxt "book"
+msgid "Habakkuk"
+msgstr "حبقوق"
+
+msgctxt "book"
+msgid "Zephaniah"
+msgstr "صفنيا"
+
+msgctxt "book"
+msgid "Haggai"
+msgstr "حجي"
+
+msgctxt "book"
+msgid "Zechariah"
+msgstr "زكريا"
+
+msgctxt "book"
+msgid "Malachi"
+msgstr "ملاخي"
+
+msgctxt "book"
+msgid "Matthew"
+msgstr "متى"
+
+msgctxt "book"
+msgid "Mark"
+msgstr "مرقس"
+
+msgctxt "book"
+msgid "Luke"
+msgstr "لوقا"
+
+msgctxt "book"
+msgid "John"
+msgstr "يوحنا"
+
+msgctxt "book"
+msgid "Acts"
+msgstr "أعمال الرسل"
+
+msgctxt "book"
+msgid "Romans"
+msgstr "رومية"
+
+msgctxt "book"
+msgid "1 Corinthians"
+msgstr "1 كورنثوس"
+
+msgctxt "book"
+msgid "2 Corinthians"
+msgstr "2 كورنثوس"
+
+msgctxt "book"
+msgid "Galatians"
+msgstr "غلاطية"
+
+msgctxt "book"
+msgid "Ephesians"
+msgstr "أفسس"
+
+msgctxt "book"
+msgid "Philippians"
+msgstr "فيلبي"
+
+msgctxt "book"
+msgid "Colossians"
+msgstr "كولوسي"
+
+msgctxt "book"
+msgid "1 Thessalonians"
+msgstr "1 تسالونيكي"
+
+msgctxt "book"
+msgid "2 Thessalonians"
+msgstr "2 تسالونيكي"
+
+msgctxt "book"
+msgid "1 Timothy"
+msgstr "1 تيموثاوس"
+
+msgctxt "book"
+msgid "2 Timothy"
+msgstr "2 تيموثاوس"
+
+msgctxt "book"
+msgid "Titus"
+msgstr "تيطس"
+
+msgctxt "book"
+msgid "Philemon"
+msgstr "فليمون"
+
+msgctxt "book"
+msgid "Hebrews"
+msgstr "العبرانيين"
+
+msgctxt "book"
+msgid "James"
+msgstr "يعقوب"
+
+msgctxt "book"
+msgid "1 Peter"
+msgstr "1 بطرس"
+
+msgctxt "book"
+msgid "2 Peter"
+msgstr "2 بطرس"
+
+msgctxt "book"
+msgid "1 John"
+msgstr "1 يوحنا"
+
+msgctxt "book"
+msgid "2 John"
+msgstr "2 يوحنا"
+
+msgctxt "book"
+msgid "3 John"
+msgstr "3 يوحنا"
+
+msgctxt "book"
+msgid "Jude"
+msgstr "يهوذا"
+
+msgctxt "book"
+msgid "Revelation"
+msgstr "الرؤيا"
+
+msgctxt "book"
+msgid "1 Esdras"
+msgstr "1 عزدراس"
+
+msgctxt "book"
+msgid "2 Esdras"
+msgstr "2 عزدراس"
+
+msgctxt "book"
+msgid "Tobit"
+msgstr "طوبيا"
+
+msgctxt "book"
+msgid "Judith"
+msgstr "يهوديت"
+
+msgctxt "book"
+msgid "Additions to Esther"
+msgstr "تتمة أستير"
+
+msgctxt "book"
+msgid "Wisdom"
+msgstr "الحكمة"
+
+msgctxt "book"
+msgid "Sirach"
+msgstr "يشوع بن سيراخ"
+
+msgctxt "book"
+msgid "Baruch"
+msgstr "باروخ"
+
+msgctxt "book"
+msgid "Prayer of Azariah"
+msgstr "صلاة عزريا"
+
+msgctxt "book"
+msgid "Susanna"
+msgstr "سوسنة"
+
+msgctxt "book"
+msgid "Bel and the Dragon"
+msgstr "بال والتنين"
+
+msgctxt "book"
+msgid "Prayer of Manasses"
+msgstr "صلاة منسى"
+
+msgctxt "book"
+msgid "1 Maccabees"
+msgstr "1 المكابيين"
+
+msgctxt "book"
+msgid "2 Maccabees"
+msgstr "2 المكابيين"
+
+msgctxt "book"
+msgid "Esther (Greek)"
+msgstr "أستير (اليونانية)"
+
+msgctxt "book"
+msgid "Letter of Jeremiah"
+msgstr "رسالة إرميا"
+
+msgctxt "book"
+msgid "Additions to Daniel"
+msgstr "تتمة دانيال"
+
+msgctxt "book"
+msgid "3 Maccabees"
+msgstr "3 المكابيين"
+
+msgctxt "book"
+msgid "4 Maccabees"
+msgstr "4 المكابيين"
+
+msgctxt "book"
+msgid "Psalm 151"
+msgstr "المزمور 151"
+
+msgctxt "book"
+msgid "Laodiceans"
+msgstr "لاودكية"
+
+msgctxt "book"
+msgid "Psalms of Solomon"
+msgstr "مزامير سليمان"
+
+msgctxt "book"
+msgid "Odes"
+msgstr "التسابيح"
+
+msgctxt "book"
+msgid "1 Enoch"
+msgstr "1 أخنوخ"
+
+msgctxt "book"
+msgid "Fourteenth Vision of Daniel"
+msgstr "الرؤيا الرابعة عشرة لدانيال"
+
+msgctxt "book abbreviation"
+msgid "Gen"
+msgstr "تك"
+
+msgctxt "book abbreviation"
+msgid "Exod"
+msgstr "خر"
+
+msgctxt "book abbreviation"
+msgid "Lev"
+msgstr "لا"
+
+msgctxt "book abbreviation"
+msgid "Num"
+msgstr "عد"
+
+msgctxt "book abbreviation"
+msgid "Deut"
+msgstr "تث"
+
+msgctxt "book abbreviation"
+msgid "Josh"
+msgstr "يش"
+
+msgctxt "book abbreviation"
+msgid "Judg"
+msgstr "قض"
+
+msgctxt "book abbreviation"
+msgid "Ruth"
+msgstr "را"
+
+msgctxt "book abbreviation"
+msgid "1Sam"
+msgstr "1صم"
+
+msgctxt "book abbreviation"
+msgid "2Sam"
+msgstr "2صم"
+
+msgctxt "book abbreviation"
+msgid "1Kgs"
+msgstr "1مل"
+
+msgctxt "book abbreviation"
+msgid "2Kgs"
+msgstr "2مل"
+
+msgctxt "book abbreviation"
+msgid "1Chr"
+msgstr "1أخ"
+
+msgctxt "book abbreviation"
+msgid "2Chr"
+msgstr "2أخ"
+
+msgctxt "book abbreviation"
+msgid "Ezra"
+msgstr "عز"
+
+msgctxt "book abbreviation"
+msgid "Neh"
+msgstr "نح"
+
+msgctxt "book abbreviation"
+msgid "Esth"
+msgstr "أس"
+
+msgctxt "book abbreviation"
+msgid "Job"
+msgstr "أي"
+
+msgctxt "book abbreviation"
+msgid "Ps"
+msgstr "مز"
+
+msgctxt "book abbreviation"
+msgid "Prov"
+msgstr "أم"
+
+msgctxt "book abbreviation"
+msgid "Eccl"
+msgstr "جا"
+
+msgctxt "book abbreviation"
+msgid "Song"
+msgstr "نش"
+
+msgctxt "book abbreviation"
+msgid "Isa"
+msgstr "إش"
+
+msgctxt "book abbreviation"
+msgid "Jer"
+msgstr "إر"
+
+msgctxt "book abbreviation"
+msgid "Lam"
+msgstr "مرا"
+
+msgctxt "book abbreviation"
+msgid "Ezek"
+msgstr "حز"
+
+msgctxt "book abbreviation"
+msgid "Dan"
+msgstr "دا"
+
+msgctxt "book abbreviation"
+msgid "Hos"
+msgstr "هو"
+
+msgctxt "book abbreviation"
+msgid "Joel"
+msgstr "يوء"
+
+msgctxt "book abbreviation"
+msgid "Amos"
+msgstr "عا"
+
+msgctxt "book abbreviation"
+msgid "Obad"
+msgstr "عو"
+
+msgctxt "book abbreviation"
+msgid "Jonah"
+msgstr "يون"
+
+msgctxt "book abbreviation"
+msgid "Mic"
+msgstr "مي"
+
+msgctxt "book abbreviation"
+msgid "Nah"
+msgstr "نا"
+
+msgctxt "book abbreviation"
+msgid "Hab"
+msgstr "حب"
+
+msgctxt "book abbreviation"
+msgid "Zeph"
+msgstr "صف"
+
+msgctxt "book abbreviation"
+msgid "Hag"
+msgstr "حج"
+
+msgctxt "book abbreviation"
+msgid "Zech"
+msgstr "زك"
+
+msgctxt "book abbreviation"
+msgid "Mal"
+msgstr "ملا"
+
+msgctxt "book abbreviation"
+msgid "Matt"
+msgstr "مت"
+
+msgctxt "book abbreviation"
+msgid "Mark"
+msgstr "مر"
+
+msgctxt "book abbreviation"
+msgid "Luke"
+msgstr "لو"
+
+msgctxt "book abbreviation"
+msgid "John"
+msgstr "يو"
+
+msgctxt "book abbreviation"
+msgid "Acts"
+msgstr "أع"
+
+msgctxt "book abbreviation"
+msgid "Rom"
+msgstr "رو"
+
+msgctxt "book abbreviation"
+msgid "1Cor"
+msgstr "1كو"
+
+msgctxt "book abbreviation"
+msgid "2Cor"
+msgstr "2كو"
+
+msgctxt "book abbreviation"
+msgid "Gal"
+msgstr "غل"
+
+msgctxt "book abbreviation"
+msgid "Eph"
+msgstr "أف"
+
+msgctxt "book abbreviation"
+msgid "Phil"
+msgstr "في"
+
+msgctxt "book abbreviation"
+msgid "Col"
+msgstr "كو"
+
+msgctxt "book abbreviation"
+msgid "1Thess"
+msgstr "1تس"
+
+msgctxt "book abbreviation"
+msgid "2Thess"
+msgstr "2تس"
+
+msgctxt "book abbreviation"
+msgid "1Tim"
+msgstr "1تي"
+
+msgctxt "book abbreviation"
+msgid "2Tim"
+msgstr "2تي"
+
+msgctxt "book abbreviation"
+msgid "Titus"
+msgstr "تي"
+
+msgctxt "book abbreviation"
+msgid "Phlm"
+msgstr "فل"
+
+msgctxt "book abbreviation"
+msgid "Heb"
+msgstr "عب"
+
+msgctxt "book abbreviation"
+msgid "Jas"
+msgstr "يع"
+
+msgctxt "book abbreviation"
+msgid "1Pet"
+msgstr "1بط"
+
+msgctxt "book abbreviation"
+msgid "2Pet"
+msgstr "2بط"
+
+msgctxt "book abbreviation"
+msgid "1John"
+msgstr "1يو"
+
+msgctxt "book abbreviation"
+msgid "2John"
+msgstr "2يو"
+
+msgctxt "book abbreviation"
+msgid "3John"
+msgstr "3يو"
+
+msgctxt "book abbreviation"
+msgid "Jude"
+msgstr "يه"
+
+msgctxt "book abbreviation"
+msgid "Rev"
+msgstr "رؤ"
+
+msgctxt "book abbreviation"
+msgid "1Esd"
+msgstr "1عزد"
+
+msgctxt "book abbreviation"
+msgid "2Esd"
+msgstr "2عزد"
+
+msgctxt "book abbreviation"
+msgid "Tob"
+msgstr "طو"
+
+msgctxt "book abbreviation"
+msgid "Jdt"
+msgstr "يهو"
+
+msgctxt "book abbreviation"
+msgid "AddEsth"
+msgstr "تأس"
+
+msgctxt "book abbreviation"
+msgid "Wis"
+msgstr "حك"
+
+msgctxt "book abbreviation"
+msgid "Sir"
+msgstr "سي"
+
+msgctxt "book abbreviation"
+msgid "Bar"
+msgstr "با"
+
+msgctxt "book abbreviation"
+msgid "PrAzar"
+msgstr "صعز"
+
+msgctxt "book abbreviation"
+msgid "Sus"
+msgstr "سو"
+
+msgctxt "book abbreviation"
+msgid "Bel"
+msgstr "بال"
+
+msgctxt "book abbreviation"
+msgid "PrMan"
+msgstr "صمن"
+
+msgctxt "book abbreviation"
+msgid "1Macc"
+msgstr "1مك"
+
+msgctxt "book abbreviation"
+msgid "2Macc"
+msgstr "2مك"
+
+msgctxt "book abbreviation"
+msgid "EsthGr"
+msgstr "أسي"
+
+msgctxt "book abbreviation"
+msgid "EpJer"
+msgstr "رإر"
+
+msgctxt "book abbreviation"
+msgid "AddDan"
+msgstr "تدا"
+
+msgctxt "book abbreviation"
+msgid "3Macc"
+msgstr "3مك"
+
+msgctxt "book abbreviation"
+msgid "4Macc"
+msgstr "4مك"
+
+msgctxt "book abbreviation"
+msgid "AddPs"
+msgstr "مز151"
+
+msgctxt "book abbreviation"
+msgid "EpLao"
+msgstr "لاو"
+
+msgctxt "book abbreviation"
+msgid "PssSol"
+msgstr "مزس"
+
+msgctxt "book abbreviation"
+msgid "Odes"
+msgstr "تس"
+
+msgctxt "book abbreviation"
+msgid "1En"
+msgstr "1أخن"
+
+msgctxt "book abbreviation"
+msgid "FVD"
+msgstr "14دا"
+
+msgid "Restart to Change the Language?"
+msgstr "إعادة التشغيل لتغيير اللغة؟"
+
+msgid "Spatha will use the new language after it restarts. Your bookmarks, notes, and place in the text are saved."
+msgstr "سيستخدم Spatha اللغة الجديدة بعد إعادة تشغيله. تُحفظ إشاراتك المرجعية وملاحظاتك وموضعك في النص."
+
+msgid "Later"
+msgstr "لاحقاً"
+
+msgid "Restart Now"
+msgstr "إعادة التشغيل الآن"
+
+msgctxt "language"
+msgid "English"
+msgstr "الإنجليزية"
+
+msgctxt "language"
+msgid "Spanish"
+msgstr "الإسبانية"
+
+msgctxt "language"
+msgid "French"
+msgstr "الفرنسية"
+
+msgctxt "language"
+msgid "German"
+msgstr "الألمانية"
+
+msgctxt "language"
+msgid "Portuguese"
+msgstr "البرتغالية"
+
+msgctxt "language"
+msgid "Brazilian Portuguese"
+msgstr "البرتغالية البرازيلية"
+
+msgctxt "language"
+msgid "Italian"
+msgstr "الإيطالية"
+
+msgctxt "language"
+msgid "Russian"
+msgstr "الروسية"
+
+msgctxt "language"
+msgid "Turkish"
+msgstr "التركية"
+
+msgctxt "language"
+msgid "Indonesian"
+msgstr "الإندونيسية"
+
+msgctxt "language"
+msgid "Vietnamese"
+msgstr "الفيتنامية"
+
+msgctxt "language"
+msgid "Swahili"
+msgstr "السواحلية"
+
+msgctxt "language"
+msgid "Simplified Chinese"
+msgstr "الصينية المبسطة"
+
+msgctxt "language"
+msgid "Traditional Chinese"
+msgstr "الصينية التقليدية"
+
+msgctxt "language"
+msgid "Japanese"
+msgstr "اليابانية"
+
+msgctxt "language"
+msgid "Korean"
+msgstr "الكورية"
+
+msgctxt "language"
+msgid "Arabic"
+msgstr "العربية"
+
+msgctxt "language"
+msgid "Urdu"
+msgstr "الأوردية"
+
+msgctxt "language"
+msgid "Hindi"
+msgstr "الهندية"
+
+msgctxt "language"
+msgid "Bengali"
+msgstr "البنغالية"
+
+msgctxt "language"
+msgid "Marathi"
+msgstr "الماراثية"
+
+msgctxt "language"
+msgid "Telugu"
+msgstr "التيلوغوية"
+
+msgctxt "language"
+msgid "Tamil"
+msgstr "التاميلية"

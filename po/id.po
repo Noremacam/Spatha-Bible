@@ -711,3 +711,1759 @@ msgstr "Tidak dapat memuat <strong>{} {}</strong> dalam terjemahan <strong>{}</s
 msgid "This translation is either not installed or does not contain text for this book and chapter. Please select another translation or install a complete module from the Module Manager."
 msgstr "Terjemahan ini belum terpasang atau tidak berisi teks untuk kitab dan pasal ini. Silakan pilih terjemahan lain atau pasang modul lengkap dari Manajer Modul."
 
+msgid "Spatha Bible is an open-source Bible study application designed for GNOME with modern Libadwaita ergonomics. It features multi-translation scripture reading with side-by-side split views, personal study notes and color-coded bookmarks, fast passage search, and customizable fonts with light, dark, and AMOLED themes."
+msgstr "Alkitab Spatha adalah aplikasi pendalaman Alkitab sumber terbuka yang dirancang untuk GNOME dengan ergonomi modern Libadwaita. Aplikasi ini menyediakan pembacaan Alkitab multi-terjemahan dengan tampilan terbagi berdampingan, catatan studi pribadi dan penanda berwarna, pencarian bagian yang cepat, serta huruf yang dapat disesuaikan dengan tema terang, gelap, dan AMOLED."
+
+msgid "Atkinson Hyperlegible Font"
+msgstr "Huruf Atkinson Hyperlegible"
+
+msgid "OpenDyslexic Font"
+msgstr "Huruf OpenDyslexic"
+
+msgid "Verse of the Day Dataset"
+msgstr "Kumpulan Data Ayat Hari Ini"
+
+msgid "Verse of the Day dataset adapted from AO Lab (MIT License)."
+msgstr "Kumpulan data Ayat Hari Ini diadaptasi dari AO Lab (Lisensi MIT)."
+
+msgid "This file is not a Spatha backup."
+msgstr "Berkas ini bukan cadangan Spatha."
+
+msgid "This backup was made by a newer version of Spatha. Update Spatha to import it."
+msgstr "Cadangan ini dibuat oleh versi Spatha yang lebih baru. Perbarui Spatha untuk mengimpornya."
+
+msgid "This backup file is damaged and could not be imported."
+msgstr "Berkas cadangan ini rusak dan tidak dapat diimpor."
+
+msgid "Could not access the file: {}"
+msgstr "Tidak dapat mengakses berkas: {}"
+
+msgid "Could not save to the library: {}"
+msgstr "Tidak dapat menyimpan ke pustaka: {}"
+
+msgid "Unsupported package format. Please select a .zip, .tar.gz, or .tgz SWORD module archive."
+msgstr "Format paket tidak didukung. Pilih arsip modul SWORD .zip, .tar.gz, atau .tgz."
+
+msgid "Invalid module package: {}"
+msgstr "Paket modul tidak valid: {}"
+
+msgid "Corrupt module package: {}"
+msgstr "Paket modul rusak: {}"
+
+msgid "Package archive contains no module configuration (.conf) file in mods.d/."
+msgstr "Arsip paket tidak memuat berkas konfigurasi modul (.conf) di mods.d/."
+
+msgid "Package contains multiple module configuration (.conf) files ({}). Please install one module at a time."
+msgstr "Paket memuat beberapa berkas konfigurasi modul (.conf) ({}). Pasang satu modul setiap kali."
+
+msgid "Unsupported SWORD module driver '{}'. Only Bible and Commentary modules are supported."
+msgstr "Driver modul SWORD '{}' tidak didukung. Hanya modul Alkitab dan Tafsiran yang didukung."
+
+msgid "Unsupported module type ({}). Only Bible and Commentary SWORD modules can be installed."
+msgstr "Jenis modul tidak didukung ({}). Hanya modul SWORD Alkitab dan Tafsiran yang dapat dipasang."
+
+msgid "Package is missing module data files under '{}'."
+msgstr "Paket tidak memiliki berkas data modul di '{}'."
+
+msgid "Could not read package file: {}"
+msgstr "Tidak dapat membaca berkas paket: {}"
+
+msgid "Selected path is not a regular file."
+msgstr "Jalur yang dipilih bukan berkas biasa."
+
+msgid "Selected package file is empty."
+msgstr "Berkas paket yang dipilih kosong."
+
+msgid "Could not open package file: {}"
+msgstr "Tidak dapat membuka berkas paket: {}"
+
+msgid "Network error: {}"
+msgstr "Kesalahan jaringan: {}"
+
+msgid "Server returned HTTP {} for {}"
+msgstr "Server mengembalikan HTTP {} untuk {}"
+
+msgid "Download interrupted: {}"
+msgstr "Unduhan terputus: {}"
+
+msgid "Security violation: {}"
+msgstr "Pelanggaran keamanan: {}"
+
+msgid "Module Locked"
+msgstr "Modul Terkunci"
+
+msgid "<strong>{}</strong> is an encrypted module and requires an unlock key."
+msgstr "<strong>{}</strong> adalah modul terenkripsi dan memerlukan kunci pembuka."
+
+msgid "Open the Module Manager to enter your unlock key for {}."
+msgstr "Buka Manajer Modul untuk memasukkan kunci pembuka bagi {}."
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "{weekday}, {month} {day}, {year}"
+msgstr "{weekday}, {day} {month} {year}"
+
+msgid "{month} {day}, {year}"
+msgstr "{day} {month} {year}"
+
+msgid "Commentary"
+msgstr "Tafsiran"
+
+msgid "No commentaries are installed."
+msgstr "Tidak ada tafsiran yang terpasang."
+
+msgid "Download Commentaries"
+msgstr "Unduh Tafsiran"
+
+msgid "Download Additional Commentaries…"
+msgstr "Unduh Tafsiran Lainnya…"
+
+msgid "Select Commentary"
+msgstr "Pilih Tafsiran"
+
+msgid "Decrease Commentary Font Size"
+msgstr "Perkecil Ukuran Huruf Tafsiran"
+
+msgid "Increase Commentary Font Size"
+msgstr "Perbesar Ukuran Huruf Tafsiran"
+
+msgid "Locked — open Module Manager to unlock"
+msgstr "Terkunci — buka Manajer Modul untuk membukanya"
+
+msgid "\"{}\"{} Open the Module Manager to enter your unlock key."
+msgstr "\"{}\"{} Buka Manajer Modul untuk memasukkan kunci pembuka Anda."
+
+msgid "Encrypted module"
+msgstr "Modul terenkripsi"
+
+msgid "Chapter Overview"
+msgstr "Ikhtisar Pasal"
+
+msgid "Verse {}"
+msgstr "Ayat {}"
+
+msgid "Verses {}–{}"
+msgstr "Ayat {}–{}"
+
+msgid "No commentary available for {} {} in {}."
+msgstr "Tidak ada tafsiran untuk {} {} dalam {}."
+
+msgid "1 Bible"
+msgstr "1 Alkitab"
+
+msgid "{} Bibles"
+msgstr "{} Alkitab"
+
+msgid "1 Commentary"
+msgstr "1 Tafsiran"
+
+msgid "{} Commentaries"
+msgstr "{} Tafsiran"
+
+msgid "Browse online catalog"
+msgstr "Jelajahi katalog daring"
+
+msgid "Safety warning required"
+msgstr "Perlu persetujuan peringatan keamanan"
+
+msgid "Locked until approved"
+msgstr "Terkunci sampai disetujui"
+
+msgid "Filter available commentaries by language"
+msgstr "Saring tafsiran yang tersedia berdasarkan bahasa"
+
+msgid "Search available commentaries..."
+msgstr "Cari tafsiran yang tersedia..."
+
+msgid "Available Commentaries"
+msgstr "Tafsiran Tersedia"
+
+msgid "SWORD commentary modules ready to download and install (padlock indicates an unlock key is required)"
+msgstr "Modul tafsiran SWORD yang siap diunduh dan dipasang (gembok menandakan bahwa kunci pembuka diperlukan)"
+
+msgid "SWORD Bible modules ready to download and install (padlock indicates an unlock key is required)"
+msgstr "Modul Alkitab SWORD yang siap diunduh dan dipasang (gembok menandakan bahwa kunci pembuka diperlukan)"
+
+msgid "No commentaries installed"
+msgstr "Tidak ada tafsiran terpasang"
+
+msgid "Browse available commentaries in the Download tab"
+msgstr "Jelajahi tafsiran yang tersedia di tab Unduh"
+
+msgid "Encrypted module — requires an unlock key"
+msgstr "Modul terenkripsi — memerlukan kunci pembuka"
+
+msgid "Encrypted module (unlocked)"
+msgstr "Modul terenkripsi (sudah dibuka)"
+
+msgid "Unlock"
+msgstr "Buka Kunci"
+
+msgid "Enter unlock key"
+msgstr "Masukkan kunci pembuka"
+
+msgid "Update unlock key"
+msgstr "Perbarui kunci pembuka"
+
+msgid "Loading commentaries…"
+msgstr "Memuat tafsiran…"
+
+msgid "Fetching available SWORD commentary catalogs from repositories"
+msgstr "Mengambil katalog tafsiran SWORD yang tersedia dari repositori"
+
+msgid "No commentaries available"
+msgstr "Tidak ada tafsiran yang tersedia"
+
+msgid "Connect to the internet or select another repository in the Repositories tab"
+msgstr "Sambungkan ke internet atau pilih repositori lain di tab Repositori"
+
+msgid "No commentaries match the selected language"
+msgstr "Tidak ada tafsiran dalam bahasa yang dipilih"
+
+msgid "Choose another language above to browse available commentaries"
+msgstr "Pilih bahasa lain di atas untuk menjelajahi tafsiran yang tersedia"
+
+msgid "Loading Bible translations…"
+msgstr "Memuat terjemahan Alkitab…"
+
+msgid "Fetching available SWORD Bible catalogs from repositories"
+msgstr "Mengambil katalog Alkitab SWORD yang tersedia dari repositori"
+
+msgid "No Bible translations available"
+msgstr "Tidak ada terjemahan Alkitab yang tersedia"
+
+msgid "No Bible translations match the selected language"
+msgstr "Tidak ada terjemahan Alkitab dalam bahasa yang dipilih"
+
+msgid "Choose another language above to browse available Bible translations"
+msgstr "Pilih bahasa lain di atas untuk menjelajahi terjemahan Alkitab yang tersedia"
+
+msgid "Download and unlock module"
+msgstr "Unduh dan buka kunci modul"
+
+msgid "Network access has not been approved."
+msgstr "Akses jaringan belum disetujui."
+
+msgid "Installation failed: {}"
+msgstr "Pemasangan gagal: {}"
+
+msgid "Indexing failed: {}"
+msgstr "Pengindeksan gagal: {}"
+
+msgid "Unlock {}"
+msgstr "Buka Kunci {}"
+
+msgid "Cancel"
+msgstr "Batal"
+
+msgid "Enter your unlock key to decrypt and use this module."
+msgstr "Masukkan kunci pembuka Anda untuk mendekripsi dan menggunakan modul ini."
+
+msgid "Get Unlock Key"
+msgstr "Dapatkan Kunci Pembuka"
+
+msgid "Unlock Key"
+msgstr "Kunci Pembuka"
+
+msgid "Verifying unlock key…"
+msgstr "Memverifikasi kunci pembuka…"
+
+msgid "Invalid unlock key. Please check your key and try again."
+msgstr "Kunci pembuka tidak valid. Periksa kunci Anda dan coba lagi."
+
+msgid "Failed to save key: {}"
+msgstr "Gagal menyimpan kunci: {}"
+
+msgid "Indexing module…"
+msgstr "Mengindeks modul…"
+
+msgid "SWORD Module Packages (*.zip, *.tar.gz)"
+msgstr "Paket Modul SWORD (*.zip, *.tar.gz)"
+
+msgid "Install a Bible or commentary from a local .zip or .tar.gz archive"
+msgstr "Pasang Alkitab atau tafsiran dari arsip .zip atau .tar.gz lokal"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Install SWORD Module Package"
+msgstr "Pasang Paket Modul SWORD"
+
+msgid "Could Not Open Package"
+msgstr "Tidak Dapat Membuka Paket"
+
+msgid "Please select a local file on your computer."
+msgstr "Pilih berkas lokal di komputer Anda."
+
+msgid "Validating package…"
+msgstr "Memvalidasi paket…"
+
+msgid "Could not create SWORD directory: {}"
+msgstr "Tidak dapat membuat direktori SWORD: {}"
+
+msgid "Invalid Module Package"
+msgstr "Paket Modul Tidak Valid"
+
+msgid "Installation Failed"
+msgstr "Pemasangan Gagal"
+
+msgid "An unexpected error occurred while reading the package."
+msgstr "Terjadi kesalahan tak terduga saat membaca paket."
+
+msgid "{} Is Already Installed"
+msgstr "{} Sudah Terpasang"
+
+msgid "This {} (v{}) is already installed. Do you want to replace it with the selected package?"
+msgstr "Modul ini ({}, v{}) sudah terpasang. Apakah Anda ingin menggantinya dengan paket yang dipilih?"
+
+msgid "This {} is already installed (v{}). Do you want to replace it with the selected package (v{})?"
+msgstr "Modul ini ({}) sudah terpasang (v{}). Apakah Anda ingin menggantinya dengan paket yang dipilih (v{})?"
+
+msgid "Replace"
+msgstr "Ganti"
+
+msgid "Installing {}…"
+msgstr "Memasang {}…"
+
+msgid "Updated {} ({})"
+msgstr "{} diperbarui ({})"
+
+msgid "Installed {} ({})"
+msgstr "{} terpasang ({})"
+
+msgid "Could not index this package ({}). Your previously installed module was kept."
+msgstr "Tidak dapat mengindeks paket ini ({}). Modul yang terpasang sebelumnya dipertahankan."
+
+msgid "Could not index this package: {}"
+msgstr "Tidak dapat mengindeks paket ini: {}"
+
+msgid "An unexpected error occurred while indexing. Your previously installed module was kept."
+msgstr "Terjadi kesalahan tak terduga saat mengindeks. Modul yang terpasang sebelumnya dipertahankan."
+
+msgid "An unexpected error occurred while indexing this package."
+msgstr "Terjadi kesalahan tak terduga saat mengindeks paket ini."
+
+msgid "Verse of the Day"
+msgstr "Ayat Hari Ini"
+
+msgid "Copy"
+msgstr "Salin"
+
+msgid "Don't show on startup"
+msgstr "Jangan tampilkan saat memulai"
+
+msgid "Close"
+msgstr "Tutup"
+
+msgid "Verse text is unavailable in the currently installed translations."
+msgstr "Teks ayat tidak tersedia dalam terjemahan yang terpasang saat ini."
+
+msgid "Open in Reader"
+msgstr "Buka di Pembaca"
+
+msgid "{} is not available in {} — showing {} instead."
+msgstr "{} tidak tersedia dalam {} — menampilkan {} sebagai gantinya."
+
+msgid "Copied"
+msgstr "Tersalin"
+
+msgid "Copy Verses"
+msgstr "Salin Ayat-Ayat"
+
+msgid "\"{}\" downloaded — enter unlock key to read"
+msgstr "\"{}\" telah diunduh — masukkan kunci pembuka untuk membaca"
+
+msgid "Startup"
+msgstr "Saat Memulai"
+
+msgid "Show Verse of the Day on startup"
+msgstr "Tampilkan Ayat Hari Ini saat memulai"
+
+msgid "Display the daily verse dialog automatically when the application launches."
+msgstr "Menampilkan dialog ayat harian secara otomatis saat aplikasi dijalankan."
+
+msgid "Accent Color"
+msgstr "Warna Aksen"
+
+msgid "Use in reader and commentary"
+msgstr "Gunakan di pembaca dan tafsiran"
+
+msgid "Apply the accent color to verse highlights, chapter navigation buttons, and commentary text."
+msgstr "Terapkan warna aksen pada sorotan ayat, tombol navigasi pasal, dan teks tafsiran."
+
+msgid "Reading"
+msgstr "Membaca"
+
+msgid "Words of Christ in red"
+msgstr "Perkataan Kristus berwarna merah"
+
+msgid "Highlight the words of Jesus in red when supported by the translation."
+msgstr "Sorot perkataan Yesus dengan warna merah bila didukung oleh terjemahan."
+
+msgid "Keep poetry formatting when copying"
+msgstr "Pertahankan format puisi saat menyalin"
+
+msgid "Copy poetic passages with their line breaks, indentation and stanza breaks."
+msgstr "Salin bagian puitis beserta pemisah baris, indentasi, dan jeda baitnya."
+
+msgid "Remember navigation history"
+msgstr "Ingat riwayat navigasi"
+
+msgid "Keep Back and Forward passage history across application restarts."
+msgstr "Pertahankan riwayat bagian Mundur dan Maju setelah aplikasi dimulai ulang."
+
+msgid "Two-finger swipe"
+msgstr "Usap dua jari"
+
+msgid "Swipe left or right to go through your history or to change chapters."
+msgstr "Usap ke kiri atau kanan untuk menelusuri riwayat atau berganti pasal."
+
+msgid "History"
+msgstr "Riwayat"
+
+msgid "Network Safety"
+msgstr "Keamanan Jaringan"
+
+msgid "Network safety warning"
+msgstr "Peringatan keamanan jaringan"
+
+msgid "Show Again"
+msgstr "Tampilkan Lagi"
+
+msgid "Warning dismissed. Online repository access is currently allowed."
+msgstr "Peringatan ditutup. Akses ke repositori daring saat ini diizinkan."
+
+msgid "Warning active. Repositories are hidden and network connections are blocked until approved in the Download tab."
+msgstr "Peringatan aktif. Repositori disembunyikan dan koneksi jaringan diblokir sampai disetujui di tab Unduh."
+
+msgid "Backup"
+msgstr "Cadangan"
+
+msgid "Save your bookmarks and study notes to a file, or bring them in from one."
+msgstr "Simpan penanda dan catatan studi Anda ke berkas, atau impor dari berkas."
+
+msgid "Export Bookmarks & Notes…"
+msgstr "Ekspor Penanda & Catatan…"
+
+msgid "Save all bookmarks and study notes to a single file."
+msgstr "Simpan semua penanda dan catatan studi ke satu berkas."
+
+msgid "Import Bookmarks & Notes…"
+msgstr "Impor Penanda & Catatan…"
+
+msgid "Add bookmarks and study notes from a backup file."
+msgstr "Tambahkan penanda dan catatan studi dari berkas cadangan."
+
+msgid "Spatha Backup"
+msgstr "Cadangan Spatha"
+
+msgid "Export Bookmarks & Notes"
+msgstr "Ekspor Penanda & Catatan"
+
+msgid "Exported {} bookmarks and {} notes"
+msgstr "{} penanda dan {} catatan diekspor"
+
+msgid "Import Bookmarks & Notes"
+msgstr "Impor Penanda & Catatan"
+
+msgid "Replace Existing Items?"
+msgstr "Ganti Item yang Ada?"
+
+msgid "{} imported items would replace your bookmarks or notes on the same verses. Everything else will be added."
+msgstr "{} item yang diimpor akan menggantikan penanda atau catatan Anda pada ayat yang sama. Semua yang lain akan ditambahkan."
+
+msgid "Keep Mine"
+msgstr "Pertahankan Milik Saya"
+
+msgid "Replace Mine"
+msgstr "Ganti Milik Saya"
+
+msgid "Nothing new to import"
+msgstr "Tidak ada yang baru untuk diimpor"
+
+msgid "Imported {} bookmarks and {} notes"
+msgstr "{} penanda dan {} catatan diimpor"
+
+msgid "Typography & Font"
+msgstr "Tipografi & Huruf"
+
+msgid "Preferences"
+msgstr "Preferensi"
+
+msgid "Go Back"
+msgstr "Mundur"
+
+msgid "Back"
+msgstr "Mundur"
+
+msgid "Go Forward"
+msgstr "Maju"
+
+msgid "Forward"
+msgstr "Maju"
+
+msgid "\"{}\" is locked — open Module Manager to unlock"
+msgstr "\"{}\" terkunci — buka Manajer Modul untuk membukanya"
+
+msgid "Ctrl+J"
+msgstr "Ctrl+J"
+
+msgid "Right Pane"
+msgstr "Panel Kanan"
+
+msgid "Left Pane"
+msgstr "Panel Kiri"
+
+msgid "Back to {} — {} (Hold for history)"
+msgstr "Kembali ke {} — {} (Tahan untuk riwayat)"
+
+msgid "Back to {} (Hold for history)"
+msgstr "Kembali ke {} (Tahan untuk riwayat)"
+
+msgid "No Back History"
+msgstr "Tidak Ada Riwayat Mundur"
+
+msgid "Forward to {} — {} (Hold for history)"
+msgstr "Maju ke {} — {} (Tahan untuk riwayat)"
+
+msgid "Forward to {} (Hold for history)"
+msgstr "Maju ke {} (Tahan untuk riwayat)"
+
+msgid "No Forward History"
+msgstr "Tidak Ada Riwayat Maju"
+
+msgid "Forward History"
+msgstr "Riwayat Maju"
+
+msgid "Recent Passages"
+msgstr "Bagian Terbaru"
+
+msgid "Startup, appearance, reading, and backup"
+msgstr "Saat memulai, tampilan, membaca, dan cadangan"
+
+msgid "Install from File…"
+msgstr "Pasang dari Berkas…"
+
+msgid "Installed Commentaries"
+msgstr "Tafsiran Terpasang"
+
+msgid "Commentary modules currently available on your local system"
+msgstr "Modul tafsiran yang saat ini tersedia di sistem lokal Anda"
+
+msgid "Safety Warning"
+msgstr "Peringatan Keamanan"
+
+msgid "If you live in a persecuted country and do not wish to risk detection, you should NOT download Bibles/Commentaries through the application!"
+msgstr "Jika Anda tinggal di negara yang menganiaya orang percaya dan tidak ingin mengambil risiko terdeteksi, JANGAN mengunduh Alkitab/Tafsiran melalui aplikasi ini!"
+
+msgid "Continuing will allow Spatha to connect to online repositories to browse and download Bibles and commentaries. You can show this warning again anytime in Preferences."
+msgstr "Jika Anda melanjutkan, Spatha akan diizinkan terhubung ke repositori daring untuk menjelajahi dan mengunduh Alkitab serta tafsiran. Anda dapat menampilkan peringatan ini lagi kapan saja di Preferensi."
+
+msgid "Stay Offline"
+msgstr "Tetap Luring"
+
+msgid "Allow Network Access"
+msgstr "Izinkan Akses Jaringan"
+
+msgid "Bibles"
+msgstr "Alkitab"
+
+msgid "Commentaries"
+msgstr "Tafsiran"
+
+msgid "Network Access Required"
+msgstr "Akses Jaringan Diperlukan"
+
+msgid "Repositories are hidden until you approve network access in the Download tab."
+msgstr "Repositori disembunyikan sampai Anda menyetujui akses jaringan di tab Unduh."
+
+msgid "Review Warning in Download Tab"
+msgstr "Tinjau Peringatan di Tab Unduh"
+
+msgid "Navigate Back"
+msgstr "Navigasi Mundur"
+
+msgid "Navigate Forward"
+msgstr "Navigasi Maju"
+
+msgid "Toggle Commentary Sidebar"
+msgstr "Alihkan Bilah Sisi Tafsiran"
+
+msgid "Toggle Commentary Sidebar (Ctrl+Shift+C)"
+msgstr "Alihkan Bilah Sisi Tafsiran (Ctrl+Shift+C)"
+
+msgid "Follow Desktop"
+msgstr "Ikuti Desktop"
+
+msgid "Blue"
+msgstr "Biru"
+
+msgid "Teal"
+msgstr "Hijau Kebiruan"
+
+msgid "Orange"
+msgstr "Oranye"
+
+msgid "Pink"
+msgstr "Merah Muda"
+
+msgid "Slate"
+msgstr "Abu-Abu Batu"
+
+msgid "Main Repository"
+msgstr "Repositori Utama"
+
+msgid "1,500+ Global Translations"
+msgstr "1.500+ Terjemahan dari Seluruh Dunia"
+
+msgid "NET Bible & Study Notes"
+msgstr "NET Bible & Catatan Studi"
+
+msgid "Wycliffe Translations"
+msgstr "Terjemahan Wycliffe"
+
+msgid "Scholarly & German Texts"
+msgstr "Teks Akademis & Jerman"
+
+msgid "Pre-Release & Testing Modules"
+msgstr "Modul Prarilis & Uji Coba"
+
+msgid "Languages of Eastern Europe & Central Asia"
+msgstr "Bahasa Eropa Timur & Asia Tengah"
+
+msgid "Chinese (Simplified)"
+msgstr "Tionghoa (Sederhana)"
+
+msgid "Chinese (Traditional)"
+msgstr "Tionghoa (Tradisional)"
+
+msgid "Read, study, and research the Bible"
+msgstr "Baca, pelajari, dan selidiki Alkitab"
+
+msgid "New Window"
+msgstr "Jendela Baru"
+
+msgid "Clean, focused Bible reading and study for GNOME"
+msgstr "Membaca dan mempelajari Alkitab dengan bersih dan fokus untuk GNOME"
+
+msgid "Comfort"
+msgstr "Penghiburan"
+
+msgid "Courage"
+msgstr "Keberanian"
+
+msgid "Faith"
+msgstr "Iman"
+
+msgid "Forgiveness"
+msgstr "Pengampunan"
+
+msgid "Gratitude"
+msgstr "Rasa Syukur"
+
+msgid "Guidance"
+msgstr "Bimbingan"
+
+msgid "Hope"
+msgstr "Pengharapan"
+
+msgid "Inspiration"
+msgstr "Inspirasi"
+
+msgid "Joy"
+msgstr "Sukacita"
+
+msgid "Love"
+msgstr "Kasih"
+
+msgid "Peace"
+msgstr "Damai Sejahtera"
+
+msgid "Praise"
+msgstr "Pujian"
+
+msgid "Prayer"
+msgstr "Doa"
+
+msgid "Provision"
+msgstr "Pemeliharaan"
+
+msgid "Salvation"
+msgstr "Keselamatan"
+
+msgid "Strength"
+msgstr "Kekuatan"
+
+msgid "Wisdom"
+msgstr "Hikmat"
+
+msgid "Palm Sunday"
+msgstr "Minggu Palma"
+
+msgid "The Sunday before Easter. Jesus' triumphal entry into Jerusalem."
+msgstr "Hari Minggu sebelum Paskah. Yesus masuk ke Yerusalem dengan kemenangan."
+
+msgid "Maundy Thursday"
+msgstr "Kamis Putih"
+
+msgid "The Thursday before Easter. The Last Supper and the new commandment to love."
+msgstr "Hari Kamis sebelum Paskah. Perjamuan Terakhir dan perintah baru untuk mengasihi."
+
+msgid "Good Friday"
+msgstr "Jumat Agung"
+
+msgid "The Friday before Easter. Remembering the crucifixion and sacrifice of Christ."
+msgstr "Hari Jumat sebelum Paskah. Mengenang penyaliban dan pengorbanan Kristus."
+
+msgid "Holy Saturday"
+msgstr "Sabtu Suci"
+
+msgid "The quiet vigil between Good Friday and Easter, waiting in hope for the Resurrection."
+msgstr "Penantian hening antara Jumat Agung dan Paskah, dalam pengharapan akan Kebangkitan."
+
+msgid "Easter Sunday"
+msgstr "Minggu Paskah"
+
+msgid "Resurrection Sunday. Celebrating the triumph of the risen Christ."
+msgstr "Minggu Kebangkitan. Merayakan kemenangan Kristus yang bangkit."
+
+msgid "Easter Week"
+msgstr "Pekan Paskah"
+
+msgid "The days following Easter. The risen Jesus appearing to His disciples."
+msgstr "Hari-hari setelah Paskah. Yesus yang bangkit menampakkan diri kepada murid-murid-Nya."
+
+msgid "Divine Mercy Sunday"
+msgstr "Minggu Kerahiman Ilahi"
+
+msgid "The Second Sunday of Easter, celebrating the boundless mercy of the risen Lord."
+msgstr "Minggu Paskah Kedua, merayakan belas kasihan tak terbatas dari Tuhan yang bangkit."
+
+msgid "Ash Wednesday"
+msgstr "Rabu Abu"
+
+msgid "The beginning of Lent, 46 days before Easter. Repentance, humility, and renewal."
+msgstr "Awal Masa Prapaskah, 46 hari sebelum Paskah. Pertobatan, kerendahan hati, dan pembaruan."
+
+msgid "Ascension Day"
+msgstr "Hari Kenaikan"
+
+msgid "Forty days of Eastertide. Christ's ascension into heaven and promise to return."
+msgstr "Empat puluh hari masa Paskah. Kenaikan Kristus ke surga dan janji kedatangan-Nya kembali."
+
+msgid "Pentecost"
+msgstr "Pentakosta"
+
+msgid "Fifty days after Easter. The outpouring of the Holy Spirit upon the Church."
+msgstr "Lima puluh hari setelah Paskah. Pencurahan Roh Kudus atas Gereja."
+
+msgid "Trinity Sunday"
+msgstr "Minggu Trinitas"
+
+msgid "The Sunday after Pentecost. Worshiping the one God—Father, Son, and Holy Spirit."
+msgstr "Hari Minggu setelah Pentakosta. Menyembah Allah yang esa—Bapa, Anak, dan Roh Kudus."
+
+msgid "Corpus Christi"
+msgstr "Hari Raya Tubuh dan Darah Kristus"
+
+msgid "Feast of the Body and Blood of Christ, celebrating the Bread of Life."
+msgstr "Perayaan Tubuh dan Darah Kristus, merayakan Roti Hidup."
+
+msgid "Christ the King Sunday"
+msgstr "Minggu Kristus Raja"
+
+msgid "The final Sunday of the church year, proclaiming Christ's eternal reign."
+msgstr "Minggu terakhir tahun gerejawi, mewartakan pemerintahan Kristus yang kekal."
+
+msgid "First Sunday of Advent"
+msgstr "Minggu Adven Pertama"
+
+msgid "The fourth Sunday before Christmas. Preparing with watchfulness for the coming of Christ."
+msgstr "Minggu keempat sebelum Natal. Bersiap dengan berjaga-jaga menyambut kedatangan Kristus."
+
+msgid "Baptism of the Lord"
+msgstr "Pembaptisan Tuhan"
+
+msgid "The Sunday after Epiphany, commemorating Jesus' baptism in the Jordan."
+msgstr "Hari Minggu setelah Epifani, memperingati pembaptisan Yesus di Sungai Yordan."
+
+msgid "Solemnity of Mary & New Year"
+msgstr "Hari Raya Maria & Tahun Baru"
+
+msgid "January 1st. Seeking God's blessing for the new year and pondering His Word."
+msgstr "1 Januari. Memohon berkat Allah untuk tahun yang baru dan merenungkan Firman-Nya."
+
+msgid "Epiphany"
+msgstr "Epifani"
+
+msgid "January 6th. The visit of the Magi and Christ revealed as light to all nations."
+msgstr "6 Januari. Kunjungan orang Majus dan Kristus dinyatakan sebagai terang bagi segala bangsa."
+
+msgid "Presentation of the Lord"
+msgstr "Yesus Dipersembahkan di Bait Allah"
+
+msgid "February 2nd (Candlemas). Simeon's song welcoming Christ, the Light of the Gentiles."
+msgstr "2 Februari. Nyanyian Simeon menyambut Kristus, Terang bagi bangsa-bangsa."
+
+msgid "Annunciation of the Lord"
+msgstr "Hari Raya Kabar Sukacita"
+
+msgid "March 25th. Gabriel's announcement to Mary and her faithful yes to God's promise."
+msgstr "25 Maret. Pemberitahuan Gabriel kepada Maria dan jawaban ya yang setia atas janji Allah."
+
+msgid "Transfiguration of the Lord"
+msgstr "Yesus Menampakkan Kemuliaan-Nya"
+
+msgid "August 6th. The glory of Christ revealed upon the mountain."
+msgstr "6 Agustus. Kemuliaan Kristus dinyatakan di atas gunung."
+
+msgid "Assumption of Mary"
+msgstr "Maria Diangkat ke Surga"
+
+msgid "August 15th. The Magnificat and the promise of resurrection life in Christ."
+msgstr "15 Agustus. Nyanyian Pujian Maria dan janji hidup kebangkitan dalam Kristus."
+
+msgid "Reformation Day & All Hallows' Eve"
+msgstr "Hari Reformasi & Malam Hari Semua Orang Kudus"
+
+msgid "October 31st. Grace through faith, the authority of Scripture, and Christ's light over darkness."
+msgstr "31 Oktober. Anugerah melalui iman, otoritas Kitab Suci, dan terang Kristus atas kegelapan."
+
+msgid "All Saints' Day"
+msgstr "Hari Semua Orang Kudus"
+
+msgid "November 1st. Honoring the great cloud of witnesses and the blessed in Christ."
+msgstr "1 November. Menghormati awan saksi yang besar dan mereka yang berbahagia dalam Kristus."
+
+msgid "All Souls' Day"
+msgstr "Hari Arwah Semua Orang Beriman"
+
+msgid "November 2nd. Remembering the faithful departed in the hope of the Resurrection."
+msgstr "2 November. Mengenang orang beriman yang telah berpulang dalam pengharapan akan Kebangkitan."
+
+msgid "Immaculate Conception"
+msgstr "Maria Dikandung Tanpa Noda"
+
+msgid "December 8th. God's redeeming grace prepared from the beginning."
+msgstr "8 Desember. Anugerah penebusan Allah yang disiapkan sejak semula."
+
+msgid "Christmas Eve"
+msgstr "Malam Natal"
+
+msgid "December 24th. The prophetic promises of the Savior's birth."
+msgstr "24 Desember. Janji-janji nubuat tentang kelahiran Juru Selamat."
+
+msgid "Christmas Day"
+msgstr "Hari Natal"
+
+msgid "December 25th. Celebrating the incarnation and birth of Jesus Christ."
+msgstr "25 Desember. Merayakan inkarnasi dan kelahiran Yesus Kristus."
+
+msgctxt "date"
+msgid "Sunday"
+msgstr "Minggu"
+
+msgctxt "date"
+msgid "Monday"
+msgstr "Senin"
+
+msgctxt "date"
+msgid "Tuesday"
+msgstr "Selasa"
+
+msgctxt "date"
+msgid "Wednesday"
+msgstr "Rabu"
+
+msgctxt "date"
+msgid "Thursday"
+msgstr "Kamis"
+
+msgctxt "date"
+msgid "Friday"
+msgstr "Jumat"
+
+msgctxt "date"
+msgid "Saturday"
+msgstr "Sabtu"
+
+msgctxt "date"
+msgid "January"
+msgstr "Januari"
+
+msgctxt "date"
+msgid "February"
+msgstr "Februari"
+
+msgctxt "date"
+msgid "March"
+msgstr "Maret"
+
+msgctxt "date"
+msgid "April"
+msgstr "April"
+
+msgctxt "date"
+msgid "May"
+msgstr "Mei"
+
+msgctxt "date"
+msgid "June"
+msgstr "Juni"
+
+msgctxt "date"
+msgid "July"
+msgstr "Juli"
+
+msgctxt "date"
+msgid "August"
+msgstr "Agustus"
+
+msgctxt "date"
+msgid "September"
+msgstr "September"
+
+msgctxt "date"
+msgid "October"
+msgstr "Oktober"
+
+msgctxt "date"
+msgid "November"
+msgstr "November"
+
+msgctxt "date"
+msgid "December"
+msgstr "Desember"
+
+msgctxt "book"
+msgid "Genesis"
+msgstr "Kejadian"
+
+msgctxt "book"
+msgid "Exodus"
+msgstr "Keluaran"
+
+msgctxt "book"
+msgid "Leviticus"
+msgstr "Imamat"
+
+msgctxt "book"
+msgid "Numbers"
+msgstr "Bilangan"
+
+msgctxt "book"
+msgid "Deuteronomy"
+msgstr "Ulangan"
+
+msgctxt "book"
+msgid "Joshua"
+msgstr "Yosua"
+
+msgctxt "book"
+msgid "Judges"
+msgstr "Hakim-hakim"
+
+msgctxt "book"
+msgid "Ruth"
+msgstr "Rut"
+
+msgctxt "book"
+msgid "1 Samuel"
+msgstr "1 Samuel"
+
+msgctxt "book"
+msgid "2 Samuel"
+msgstr "2 Samuel"
+
+msgctxt "book"
+msgid "1 Kings"
+msgstr "1 Raja-raja"
+
+msgctxt "book"
+msgid "2 Kings"
+msgstr "2 Raja-raja"
+
+msgctxt "book"
+msgid "1 Chronicles"
+msgstr "1 Tawarikh"
+
+msgctxt "book"
+msgid "2 Chronicles"
+msgstr "2 Tawarikh"
+
+msgctxt "book"
+msgid "Ezra"
+msgstr "Ezra"
+
+msgctxt "book"
+msgid "Nehemiah"
+msgstr "Nehemia"
+
+msgctxt "book"
+msgid "Esther"
+msgstr "Ester"
+
+msgctxt "book"
+msgid "Job"
+msgstr "Ayub"
+
+msgctxt "book"
+msgid "Psalms"
+msgstr "Mazmur"
+
+msgctxt "book"
+msgid "Proverbs"
+msgstr "Amsal"
+
+msgctxt "book"
+msgid "Ecclesiastes"
+msgstr "Pengkhotbah"
+
+msgctxt "book"
+msgid "Song of Solomon"
+msgstr "Kidung Agung"
+
+msgctxt "book"
+msgid "Isaiah"
+msgstr "Yesaya"
+
+msgctxt "book"
+msgid "Jeremiah"
+msgstr "Yeremia"
+
+msgctxt "book"
+msgid "Lamentations"
+msgstr "Ratapan"
+
+msgctxt "book"
+msgid "Ezekiel"
+msgstr "Yehezkiel"
+
+msgctxt "book"
+msgid "Daniel"
+msgstr "Daniel"
+
+msgctxt "book"
+msgid "Hosea"
+msgstr "Hosea"
+
+msgctxt "book"
+msgid "Joel"
+msgstr "Yoel"
+
+msgctxt "book"
+msgid "Amos"
+msgstr "Amos"
+
+msgctxt "book"
+msgid "Obadiah"
+msgstr "Obaja"
+
+msgctxt "book"
+msgid "Jonah"
+msgstr "Yunus"
+
+msgctxt "book"
+msgid "Micah"
+msgstr "Mikha"
+
+msgctxt "book"
+msgid "Nahum"
+msgstr "Nahum"
+
+msgctxt "book"
+msgid "Habakkuk"
+msgstr "Habakuk"
+
+msgctxt "book"
+msgid "Zephaniah"
+msgstr "Zefanya"
+
+msgctxt "book"
+msgid "Haggai"
+msgstr "Hagai"
+
+msgctxt "book"
+msgid "Zechariah"
+msgstr "Zakharia"
+
+msgctxt "book"
+msgid "Malachi"
+msgstr "Maleakhi"
+
+msgctxt "book"
+msgid "Matthew"
+msgstr "Matius"
+
+msgctxt "book"
+msgid "Mark"
+msgstr "Markus"
+
+msgctxt "book"
+msgid "Luke"
+msgstr "Lukas"
+
+msgctxt "book"
+msgid "John"
+msgstr "Yohanes"
+
+msgctxt "book"
+msgid "Acts"
+msgstr "Kisah Para Rasul"
+
+msgctxt "book"
+msgid "Romans"
+msgstr "Roma"
+
+msgctxt "book"
+msgid "1 Corinthians"
+msgstr "1 Korintus"
+
+msgctxt "book"
+msgid "2 Corinthians"
+msgstr "2 Korintus"
+
+msgctxt "book"
+msgid "Galatians"
+msgstr "Galatia"
+
+msgctxt "book"
+msgid "Ephesians"
+msgstr "Efesus"
+
+msgctxt "book"
+msgid "Philippians"
+msgstr "Filipi"
+
+msgctxt "book"
+msgid "Colossians"
+msgstr "Kolose"
+
+msgctxt "book"
+msgid "1 Thessalonians"
+msgstr "1 Tesalonika"
+
+msgctxt "book"
+msgid "2 Thessalonians"
+msgstr "2 Tesalonika"
+
+msgctxt "book"
+msgid "1 Timothy"
+msgstr "1 Timotius"
+
+msgctxt "book"
+msgid "2 Timothy"
+msgstr "2 Timotius"
+
+msgctxt "book"
+msgid "Titus"
+msgstr "Titus"
+
+msgctxt "book"
+msgid "Philemon"
+msgstr "Filemon"
+
+msgctxt "book"
+msgid "Hebrews"
+msgstr "Ibrani"
+
+msgctxt "book"
+msgid "James"
+msgstr "Yakobus"
+
+msgctxt "book"
+msgid "1 Peter"
+msgstr "1 Petrus"
+
+msgctxt "book"
+msgid "2 Peter"
+msgstr "2 Petrus"
+
+msgctxt "book"
+msgid "1 John"
+msgstr "1 Yohanes"
+
+msgctxt "book"
+msgid "2 John"
+msgstr "2 Yohanes"
+
+msgctxt "book"
+msgid "3 John"
+msgstr "3 Yohanes"
+
+msgctxt "book"
+msgid "Jude"
+msgstr "Yudas"
+
+msgctxt "book"
+msgid "Revelation"
+msgstr "Wahyu"
+
+msgctxt "book"
+msgid "1 Esdras"
+msgstr "1 Esdras"
+
+msgctxt "book"
+msgid "2 Esdras"
+msgstr "2 Esdras"
+
+msgctxt "book"
+msgid "Tobit"
+msgstr "Tobit"
+
+msgctxt "book"
+msgid "Judith"
+msgstr "Yudit"
+
+msgctxt "book"
+msgid "Additions to Esther"
+msgstr "Tambahan Ester"
+
+msgctxt "book"
+msgid "Wisdom"
+msgstr "Kebijaksanaan Salomo"
+
+msgctxt "book"
+msgid "Sirach"
+msgstr "Sirakh"
+
+msgctxt "book"
+msgid "Baruch"
+msgstr "Barukh"
+
+msgctxt "book"
+msgid "Prayer of Azariah"
+msgstr "Doa Azarya"
+
+msgctxt "book"
+msgid "Susanna"
+msgstr "Susana"
+
+msgctxt "book"
+msgid "Bel and the Dragon"
+msgstr "Bel dan Naga"
+
+msgctxt "book"
+msgid "Prayer of Manasses"
+msgstr "Doa Manasye"
+
+msgctxt "book"
+msgid "1 Maccabees"
+msgstr "1 Makabe"
+
+msgctxt "book"
+msgid "2 Maccabees"
+msgstr "2 Makabe"
+
+msgctxt "book"
+msgid "Esther (Greek)"
+msgstr "Ester (Yunani)"
+
+msgctxt "book"
+msgid "Letter of Jeremiah"
+msgstr "Surat Yeremia"
+
+msgctxt "book"
+msgid "Additions to Daniel"
+msgstr "Tambahan Daniel"
+
+msgctxt "book"
+msgid "3 Maccabees"
+msgstr "3 Makabe"
+
+msgctxt "book"
+msgid "4 Maccabees"
+msgstr "4 Makabe"
+
+msgctxt "book"
+msgid "Psalm 151"
+msgstr "Mazmur 151"
+
+msgctxt "book"
+msgid "Laodiceans"
+msgstr "Laodikia"
+
+msgctxt "book"
+msgid "Psalms of Solomon"
+msgstr "Mazmur Salomo"
+
+msgctxt "book"
+msgid "Odes"
+msgstr "Kidung-kidung (Odes)"
+
+msgctxt "book"
+msgid "1 Enoch"
+msgstr "1 Henokh"
+
+msgctxt "book"
+msgid "Fourteenth Vision of Daniel"
+msgstr "Penglihatan Daniel Keempat Belas"
+
+msgctxt "book abbreviation"
+msgid "Gen"
+msgstr "Kej"
+
+msgctxt "book abbreviation"
+msgid "Exod"
+msgstr "Kel"
+
+msgctxt "book abbreviation"
+msgid "Lev"
+msgstr "Im"
+
+msgctxt "book abbreviation"
+msgid "Num"
+msgstr "Bil"
+
+msgctxt "book abbreviation"
+msgid "Deut"
+msgstr "Ul"
+
+msgctxt "book abbreviation"
+msgid "Josh"
+msgstr "Yos"
+
+msgctxt "book abbreviation"
+msgid "Judg"
+msgstr "Hak"
+
+msgctxt "book abbreviation"
+msgid "Ruth"
+msgstr "Rut"
+
+msgctxt "book abbreviation"
+msgid "1Sam"
+msgstr "1Sam"
+
+msgctxt "book abbreviation"
+msgid "2Sam"
+msgstr "2Sam"
+
+msgctxt "book abbreviation"
+msgid "1Kgs"
+msgstr "1Raj"
+
+msgctxt "book abbreviation"
+msgid "2Kgs"
+msgstr "2Raj"
+
+msgctxt "book abbreviation"
+msgid "1Chr"
+msgstr "1Taw"
+
+msgctxt "book abbreviation"
+msgid "2Chr"
+msgstr "2Taw"
+
+msgctxt "book abbreviation"
+msgid "Ezra"
+msgstr "Ezr"
+
+msgctxt "book abbreviation"
+msgid "Neh"
+msgstr "Neh"
+
+msgctxt "book abbreviation"
+msgid "Esth"
+msgstr "Est"
+
+msgctxt "book abbreviation"
+msgid "Job"
+msgstr "Ayb"
+
+msgctxt "book abbreviation"
+msgid "Ps"
+msgstr "Mzm"
+
+msgctxt "book abbreviation"
+msgid "Prov"
+msgstr "Ams"
+
+msgctxt "book abbreviation"
+msgid "Eccl"
+msgstr "Pkh"
+
+msgctxt "book abbreviation"
+msgid "Song"
+msgstr "Kid"
+
+msgctxt "book abbreviation"
+msgid "Isa"
+msgstr "Yes"
+
+msgctxt "book abbreviation"
+msgid "Jer"
+msgstr "Yer"
+
+msgctxt "book abbreviation"
+msgid "Lam"
+msgstr "Rat"
+
+msgctxt "book abbreviation"
+msgid "Ezek"
+msgstr "Yeh"
+
+msgctxt "book abbreviation"
+msgid "Dan"
+msgstr "Dan"
+
+msgctxt "book abbreviation"
+msgid "Hos"
+msgstr "Hos"
+
+msgctxt "book abbreviation"
+msgid "Joel"
+msgstr "Yl"
+
+msgctxt "book abbreviation"
+msgid "Amos"
+msgstr "Am"
+
+msgctxt "book abbreviation"
+msgid "Obad"
+msgstr "Ob"
+
+msgctxt "book abbreviation"
+msgid "Jonah"
+msgstr "Yun"
+
+msgctxt "book abbreviation"
+msgid "Mic"
+msgstr "Mi"
+
+msgctxt "book abbreviation"
+msgid "Nah"
+msgstr "Nah"
+
+msgctxt "book abbreviation"
+msgid "Hab"
+msgstr "Hab"
+
+msgctxt "book abbreviation"
+msgid "Zeph"
+msgstr "Zef"
+
+msgctxt "book abbreviation"
+msgid "Hag"
+msgstr "Hag"
+
+msgctxt "book abbreviation"
+msgid "Zech"
+msgstr "Za"
+
+msgctxt "book abbreviation"
+msgid "Mal"
+msgstr "Mal"
+
+msgctxt "book abbreviation"
+msgid "Matt"
+msgstr "Mat"
+
+msgctxt "book abbreviation"
+msgid "Mark"
+msgstr "Mrk"
+
+msgctxt "book abbreviation"
+msgid "Luke"
+msgstr "Luk"
+
+msgctxt "book abbreviation"
+msgid "John"
+msgstr "Yoh"
+
+msgctxt "book abbreviation"
+msgid "Acts"
+msgstr "Kis"
+
+msgctxt "book abbreviation"
+msgid "Rom"
+msgstr "Rm"
+
+msgctxt "book abbreviation"
+msgid "1Cor"
+msgstr "1Kor"
+
+msgctxt "book abbreviation"
+msgid "2Cor"
+msgstr "2Kor"
+
+msgctxt "book abbreviation"
+msgid "Gal"
+msgstr "Gal"
+
+msgctxt "book abbreviation"
+msgid "Eph"
+msgstr "Ef"
+
+msgctxt "book abbreviation"
+msgid "Phil"
+msgstr "Flp"
+
+msgctxt "book abbreviation"
+msgid "Col"
+msgstr "Kol"
+
+msgctxt "book abbreviation"
+msgid "1Thess"
+msgstr "1Tes"
+
+msgctxt "book abbreviation"
+msgid "2Thess"
+msgstr "2Tes"
+
+msgctxt "book abbreviation"
+msgid "1Tim"
+msgstr "1Tim"
+
+msgctxt "book abbreviation"
+msgid "2Tim"
+msgstr "2Tim"
+
+msgctxt "book abbreviation"
+msgid "Titus"
+msgstr "Tit"
+
+msgctxt "book abbreviation"
+msgid "Phlm"
+msgstr "Flm"
+
+msgctxt "book abbreviation"
+msgid "Heb"
+msgstr "Ibr"
+
+msgctxt "book abbreviation"
+msgid "Jas"
+msgstr "Yak"
+
+msgctxt "book abbreviation"
+msgid "1Pet"
+msgstr "1Ptr"
+
+msgctxt "book abbreviation"
+msgid "2Pet"
+msgstr "2Ptr"
+
+msgctxt "book abbreviation"
+msgid "1John"
+msgstr "1Yoh"
+
+msgctxt "book abbreviation"
+msgid "2John"
+msgstr "2Yoh"
+
+msgctxt "book abbreviation"
+msgid "3John"
+msgstr "3Yoh"
+
+msgctxt "book abbreviation"
+msgid "Jude"
+msgstr "Yud"
+
+msgctxt "book abbreviation"
+msgid "Rev"
+msgstr "Why"
+
+msgctxt "book abbreviation"
+msgid "1Esd"
+msgstr "1Esd"
+
+msgctxt "book abbreviation"
+msgid "2Esd"
+msgstr "2Esd"
+
+msgctxt "book abbreviation"
+msgid "Tob"
+msgstr "Tob"
+
+msgctxt "book abbreviation"
+msgid "Jdt"
+msgstr "Ydt"
+
+msgctxt "book abbreviation"
+msgid "AddEsth"
+msgstr "TEst"
+
+msgctxt "book abbreviation"
+msgid "Wis"
+msgstr "Keb"
+
+msgctxt "book abbreviation"
+msgid "Sir"
+msgstr "Sir"
+
+msgctxt "book abbreviation"
+msgid "Bar"
+msgstr "Bar"
+
+msgctxt "book abbreviation"
+msgid "PrAzar"
+msgstr "DAza"
+
+msgctxt "book abbreviation"
+msgid "Sus"
+msgstr "Sus"
+
+msgctxt "book abbreviation"
+msgid "Bel"
+msgstr "Bel"
+
+msgctxt "book abbreviation"
+msgid "PrMan"
+msgstr "DMan"
+
+msgctxt "book abbreviation"
+msgid "1Macc"
+msgstr "1Mak"
+
+msgctxt "book abbreviation"
+msgid "2Macc"
+msgstr "2Mak"
+
+msgctxt "book abbreviation"
+msgid "EsthGr"
+msgstr "EstYn"
+
+msgctxt "book abbreviation"
+msgid "EpJer"
+msgstr "SYer"
+
+msgctxt "book abbreviation"
+msgid "AddDan"
+msgstr "TDan"
+
+msgctxt "book abbreviation"
+msgid "3Macc"
+msgstr "3Mak"
+
+msgctxt "book abbreviation"
+msgid "4Macc"
+msgstr "4Mak"
+
+msgctxt "book abbreviation"
+msgid "AddPs"
+msgstr "Mzm151"
+
+msgctxt "book abbreviation"
+msgid "EpLao"
+msgstr "Lao"
+
+msgctxt "book abbreviation"
+msgid "PssSol"
+msgstr "MzmSal"
+
+msgctxt "book abbreviation"
+msgid "Odes"
+msgstr "Ode"
+
+msgctxt "book abbreviation"
+msgid "1En"
+msgstr "1Hen"
+
+msgctxt "book abbreviation"
+msgid "FVD"
+msgstr "14Dan"
+
+msgid "Restart to Change the Language?"
+msgstr "Mulai Ulang untuk Mengubah Bahasa?"
+
+msgid "Spatha will use the new language after it restarts. Your bookmarks, notes, and place in the text are saved."
+msgstr "Spatha akan memakai bahasa baru setelah dimulai ulang. Penanda, catatan, dan posisi bacaan Anda disimpan."
+
+msgid "Later"
+msgstr "Nanti"
+
+msgid "Restart Now"
+msgstr "Mulai Ulang Sekarang"
+
+msgctxt "language"
+msgid "English"
+msgstr "Inggris"
+
+msgctxt "language"
+msgid "Spanish"
+msgstr "Spanyol"
+
+msgctxt "language"
+msgid "French"
+msgstr "Prancis"
+
+msgctxt "language"
+msgid "German"
+msgstr "Jerman"
+
+msgctxt "language"
+msgid "Portuguese"
+msgstr "Portugis"
+
+msgctxt "language"
+msgid "Brazilian Portuguese"
+msgstr "Portugis (Brasil)"
+
+msgctxt "language"
+msgid "Italian"
+msgstr "Italia"
+
+msgctxt "language"
+msgid "Russian"
+msgstr "Rusia"
+
+msgctxt "language"
+msgid "Turkish"
+msgstr "Turki"
+
+msgctxt "language"
+msgid "Indonesian"
+msgstr "Indonesia"
+
+msgctxt "language"
+msgid "Vietnamese"
+msgstr "Vietnam"
+
+msgctxt "language"
+msgid "Swahili"
+msgstr "Swahili"
+
+msgctxt "language"
+msgid "Simplified Chinese"
+msgstr "Tionghoa (Sederhana)"
+
+msgctxt "language"
+msgid "Traditional Chinese"
+msgstr "Tionghoa (Tradisional)"
+
+msgctxt "language"
+msgid "Japanese"
+msgstr "Jepang"
+
+msgctxt "language"
+msgid "Korean"
+msgstr "Korea"
+
+msgctxt "language"
+msgid "Arabic"
+msgstr "Arab"
+
+msgctxt "language"
+msgid "Urdu"
+msgstr "Urdu"
+
+msgctxt "language"
+msgid "Hindi"
+msgstr "Hindi"
+
+msgctxt "language"
+msgid "Bengali"
+msgstr "Bengali"
+
+msgctxt "language"
+msgid "Marathi"
+msgstr "Marathi"
+
+msgctxt "language"
+msgid "Telugu"
+msgstr "Telugu"
+
+msgctxt "language"
+msgid "Tamil"
+msgstr "Tamil"

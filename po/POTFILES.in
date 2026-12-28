@@ -19,3 +19,11 @@ src/ui/study_panel.rs
 src/ui/search_dialog.rs
 src/ui/module_manager.rs
 src/ui/notes_manager_dialog.rs
+src/backend/repository.rs
+src/backend/backup.rs
+src/backend/verse_of_the_day.rs
+src/ui/mod.rs
+src/ui/accent.rs
+src/ui/commentary_panel.rs
+src/ui/verse_of_the_day_dialog.rs
+src/ui/language_row.rs

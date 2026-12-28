@@ -529,7 +529,7 @@ msgid "Loading {}…"
 msgstr "{} लोड करत आहे…"
 
 msgid "Searching for “{}” in {}…"
-msgstr "{} मध्ये “{}” शोधत आहे…"
+msgstr "{2} मध्ये “{1}” शोधत आहे…"
 
 msgid "Searching for “{}”…"
 msgstr "“{}” शोधत आहे…"
@@ -706,8 +706,1764 @@ msgid "Passage Unavailable"
 msgstr "उतारा अनुपलब्ध"
 
 msgid "Could not load <strong>{} {}</strong> in translation <strong>{}</strong>."
-msgstr "<strong>{}</strong> भाषांतरात <strong>{} {}</strong> लोड करता आले नाही."
+msgstr "<strong>{3}</strong> भाषांतरात <strong>{1} {2}</strong> लोड करता आले नाही."
 
 msgid "This translation is either not installed or does not contain text for this book and chapter. Please select another translation or install a complete module from the Module Manager."
 msgstr "हे भाषांतर एकतर इन्स्टॉल केलेले नाही किंवा त्यात या पुस्तकाचा आणि अध्यायाचा मजकूर नाही. कृपया दुसरे भाषांतर निवडा किंवा मॉड्यूल व्यवस्थापकामधून पूर्ण मॉड्यूल इन्स्टॉल करा."
 
+msgid "Spatha Bible is an open-source Bible study application designed for GNOME with modern Libadwaita ergonomics. It features multi-translation scripture reading with side-by-side split views, personal study notes and color-coded bookmarks, fast passage search, and customizable fonts with light, dark, and AMOLED themes."
+msgstr "Spatha बायबल हे आधुनिक Libadwaita रचनेसह GNOME साठी तयार केलेले मुक्त-स्रोत बायबल अभ्यास अॅप्लिकेशन आहे. यात शेजारी-शेजारी विभाजित दृश्यासह अनेक भाषांतरांमध्ये पवित्र शास्त्र वाचन, वैयक्तिक अभ्यास टिपा आणि रंगीत बुकमार्क्स, जलद उतारा शोध, तसेच लाइट, डार्क आणि AMOLED थीमसह सानुकूल फॉन्ट आहेत."
+
+msgid "Atkinson Hyperlegible Font"
+msgstr "Atkinson Hyperlegible फॉन्ट"
+
+msgid "OpenDyslexic Font"
+msgstr "OpenDyslexic फॉन्ट"
+
+msgid "Verse of the Day Dataset"
+msgstr "आजचे वचन डेटासेट"
+
+msgid "Verse of the Day dataset adapted from AO Lab (MIT License)."
+msgstr "आजचे वचन डेटासेट AO Lab वरून रूपांतरित केला आहे (MIT परवाना)."
+
+msgid "This file is not a Spatha backup."
+msgstr "ही फाइल Spatha बॅकअप नाही."
+
+msgid "This backup was made by a newer version of Spatha. Update Spatha to import it."
+msgstr "हा बॅकअप Spatha च्या नवीन आवृत्तीने तयार केला आहे. तो आयात करण्यासाठी Spatha अपडेट करा."
+
+msgid "This backup file is damaged and could not be imported."
+msgstr "ही बॅकअप फाइल खराब झाली आहे आणि आयात करता आली नाही."
+
+msgid "Could not access the file: {}"
+msgstr "फाइलमध्ये प्रवेश करता आला नाही: {}"
+
+msgid "Could not save to the library: {}"
+msgstr "लायब्ररीमध्ये जतन करता आले नाही: {}"
+
+msgid "Unsupported package format. Please select a .zip, .tar.gz, or .tgz SWORD module archive."
+msgstr "असमर्थित पॅकेज स्वरूप. कृपया .zip, .tar.gz किंवा .tgz SWORD मॉड्यूल संग्रह निवडा."
+
+msgid "Invalid module package: {}"
+msgstr "अवैध मॉड्यूल पॅकेज: {}"
+
+msgid "Corrupt module package: {}"
+msgstr "खराब झालेले मॉड्यूल पॅकेज: {}"
+
+msgid "Package archive contains no module configuration (.conf) file in mods.d/."
+msgstr "पॅकेजच्या mods.d/ मध्ये मॉड्यूल कॉन्फिगरेशन (.conf) फाइल नाही."
+
+msgid "Package contains multiple module configuration (.conf) files ({}). Please install one module at a time."
+msgstr "पॅकेजमध्ये अनेक मॉड्यूल कॉन्फिगरेशन (.conf) फाइल्स आहेत ({}). कृपया एका वेळी एकच मॉड्यूल इन्स्टॉल करा."
+
+msgid "Unsupported SWORD module driver '{}'. Only Bible and Commentary modules are supported."
+msgstr "असमर्थित SWORD मॉड्यूल ड्रायव्हर '{}'. फक्त बायबल आणि भाष्य मॉड्यूल्स समर्थित आहेत."
+
+msgid "Unsupported module type ({}). Only Bible and Commentary SWORD modules can be installed."
+msgstr "असमर्थित मॉड्यूल प्रकार ({}). फक्त बायबल आणि भाष्य SWORD मॉड्यूल्स इन्स्टॉल करता येतात."
+
+msgid "Package is missing module data files under '{}'."
+msgstr "पॅकेजमध्ये '{}' अंतर्गत मॉड्यूल डेटा फाइल्स नाहीत."
+
+msgid "Could not read package file: {}"
+msgstr "पॅकेज फाइल वाचता आली नाही: {}"
+
+msgid "Selected path is not a regular file."
+msgstr "निवडलेला मार्ग सामान्य फाइल नाही."
+
+msgid "Selected package file is empty."
+msgstr "निवडलेली पॅकेज फाइल रिकामी आहे."
+
+msgid "Could not open package file: {}"
+msgstr "पॅकेज फाइल उघडता आली नाही: {}"
+
+msgid "Network error: {}"
+msgstr "नेटवर्क त्रुटी: {}"
+
+msgid "Server returned HTTP {} for {}"
+msgstr "सर्व्हरने {2} साठी HTTP {1} परत केले"
+
+msgid "Download interrupted: {}"
+msgstr "डाउनलोडमध्ये व्यत्यय: {}"
+
+msgid "Security violation: {}"
+msgstr "सुरक्षा उल्लंघन: {}"
+
+msgid "Module Locked"
+msgstr "मॉड्यूल लॉक आहे"
+
+msgid "<strong>{}</strong> is an encrypted module and requires an unlock key."
+msgstr "<strong>{}</strong> हे एन्क्रिप्टेड मॉड्यूल आहे आणि त्यासाठी अनलॉक की आवश्यक आहे."
+
+msgid "Open the Module Manager to enter your unlock key for {}."
+msgstr "{} साठी अनलॉक की प्रविष्ट करण्यासाठी मॉड्यूल व्यवस्थापक उघडा."
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "{weekday}, {month} {day}, {year}"
+msgstr "{weekday}, {day} {month} {year}"
+
+msgid "{month} {day}, {year}"
+msgstr "{day} {month} {year}"
+
+msgid "Commentary"
+msgstr "भाष्य"
+
+msgid "No commentaries are installed."
+msgstr "कोणतेही भाष्य इन्स्टॉल केलेले नाही."
+
+msgid "Download Commentaries"
+msgstr "भाष्ये डाउनलोड करा"
+
+msgid "Download Additional Commentaries…"
+msgstr "आणखी भाष्ये डाउनलोड करा…"
+
+msgid "Select Commentary"
+msgstr "भाष्य निवडा"
+
+msgid "Decrease Commentary Font Size"
+msgstr "भाष्याचा फॉन्ट आकार कमी करा"
+
+msgid "Increase Commentary Font Size"
+msgstr "भाष्याचा फॉन्ट आकार वाढवा"
+
+msgid "Locked — open Module Manager to unlock"
+msgstr "लॉक आहे — अनलॉक करण्यासाठी मॉड्यूल व्यवस्थापक उघडा"
+
+msgid "\"{}\"{} Open the Module Manager to enter your unlock key."
+msgstr "\"{}\"{} तुमची अनलॉक की प्रविष्ट करण्यासाठी मॉड्यूल व्यवस्थापक उघडा."
+
+msgid "Encrypted module"
+msgstr "एन्क्रिप्टेड मॉड्यूल"
+
+msgid "Chapter Overview"
+msgstr "अध्यायाचा आढावा"
+
+msgid "Verse {}"
+msgstr "वचन {}"
+
+msgid "Verses {}–{}"
+msgstr "वचने {}–{}"
+
+msgid "No commentary available for {} {} in {}."
+msgstr "{3} मध्ये {1} {2} साठी भाष्य उपलब्ध नाही."
+
+msgid "1 Bible"
+msgstr "1 बायबल"
+
+msgid "{} Bibles"
+msgstr "{} बायबल"
+
+msgid "1 Commentary"
+msgstr "1 भाष्य"
+
+msgid "{} Commentaries"
+msgstr "{} भाष्ये"
+
+msgid "Browse online catalog"
+msgstr "ऑनलाइन कॅटलॉग पहा"
+
+msgid "Safety warning required"
+msgstr "सुरक्षा इशाऱ्याला मान्यता आवश्यक"
+
+msgid "Locked until approved"
+msgstr "मान्यता मिळेपर्यंत लॉक"
+
+msgid "Filter available commentaries by language"
+msgstr "भाषेनुसार उपलब्ध भाष्ये फिल्टर करा"
+
+msgid "Search available commentaries..."
+msgstr "उपलब्ध भाष्ये शोधा..."
+
+msgid "Available Commentaries"
+msgstr "उपलब्ध भाष्ये"
+
+msgid "SWORD commentary modules ready to download and install (padlock indicates an unlock key is required)"
+msgstr "डाउनलोड आणि इन्स्टॉल करण्यासाठी तयार SWORD भाष्य मॉड्यूल्स (कुलूप म्हणजे अनलॉक की आवश्यक आहे)"
+
+msgid "SWORD Bible modules ready to download and install (padlock indicates an unlock key is required)"
+msgstr "डाउनलोड आणि इन्स्टॉल करण्यासाठी तयार SWORD बायबल मॉड्यूल्स (कुलूप म्हणजे अनलॉक की आवश्यक आहे)"
+
+msgid "No commentaries installed"
+msgstr "कोणतेही भाष्य इन्स्टॉल केलेले नाही"
+
+msgid "Browse available commentaries in the Download tab"
+msgstr "डाउनलोड टॅबमध्ये उपलब्ध भाष्ये पहा"
+
+msgid "Encrypted module — requires an unlock key"
+msgstr "एन्क्रिप्टेड मॉड्यूल — अनलॉक की आवश्यक"
+
+msgid "Encrypted module (unlocked)"
+msgstr "एन्क्रिप्टेड मॉड्यूल (अनलॉक केलेले)"
+
+msgid "Unlock"
+msgstr "अनलॉक करा"
+
+msgid "Enter unlock key"
+msgstr "अनलॉक की प्रविष्ट करा"
+
+msgid "Update unlock key"
+msgstr "अनलॉक की अपडेट करा"
+
+msgid "Loading commentaries…"
+msgstr "भाष्ये लोड होत आहेत…"
+
+msgid "Fetching available SWORD commentary catalogs from repositories"
+msgstr "रिपॉझिटरीजमधून उपलब्ध SWORD भाष्य कॅटलॉग आणत आहे"
+
+msgid "No commentaries available"
+msgstr "कोणतीही भाष्ये उपलब्ध नाहीत"
+
+msgid "Connect to the internet or select another repository in the Repositories tab"
+msgstr "इंटरनेटशी कनेक्ट करा किंवा रिपॉझिटरीज टॅबमध्ये दुसरी रिपॉझिटरी निवडा"
+
+msgid "No commentaries match the selected language"
+msgstr "निवडलेल्या भाषेत कोणतीही भाष्ये नाहीत"
+
+msgid "Choose another language above to browse available commentaries"
+msgstr "उपलब्ध भाष्ये पाहण्यासाठी वर दुसरी भाषा निवडा"
+
+msgid "Loading Bible translations…"
+msgstr "बायबल भाषांतरे लोड होत आहेत…"
+
+msgid "Fetching available SWORD Bible catalogs from repositories"
+msgstr "रिपॉझिटरीजमधून उपलब्ध SWORD बायबल कॅटलॉग आणत आहे"
+
+msgid "No Bible translations available"
+msgstr "कोणतीही बायबल भाषांतरे उपलब्ध नाहीत"
+
+msgid "No Bible translations match the selected language"
+msgstr "निवडलेल्या भाषेत कोणतीही बायबल भाषांतरे नाहीत"
+
+msgid "Choose another language above to browse available Bible translations"
+msgstr "उपलब्ध बायबल भाषांतरे पाहण्यासाठी वर दुसरी भाषा निवडा"
+
+msgid "Download and unlock module"
+msgstr "मॉड्यूल डाउनलोड आणि अनलॉक करा"
+
+msgid "Network access has not been approved."
+msgstr "नेटवर्क प्रवेशाला मान्यता दिलेली नाही."
+
+msgid "Installation failed: {}"
+msgstr "इन्स्टॉलेशन अयशस्वी: {}"
+
+msgid "Indexing failed: {}"
+msgstr "इंडेक्सिंग अयशस्वी: {}"
+
+msgid "Unlock {}"
+msgstr "{} अनलॉक करा"
+
+msgid "Cancel"
+msgstr "रद्द करा"
+
+msgid "Enter your unlock key to decrypt and use this module."
+msgstr "हे मॉड्यूल डिक्रिप्ट करून वापरण्यासाठी तुमची अनलॉक की प्रविष्ट करा."
+
+msgid "Get Unlock Key"
+msgstr "अनलॉक की मिळवा"
+
+msgid "Unlock Key"
+msgstr "अनलॉक की"
+
+msgid "Verifying unlock key…"
+msgstr "अनलॉक की पडताळत आहे…"
+
+msgid "Invalid unlock key. Please check your key and try again."
+msgstr "अवैध अनलॉक की. कृपया तुमची की तपासा आणि पुन्हा प्रयत्न करा."
+
+msgid "Failed to save key: {}"
+msgstr "की जतन करता आली नाही: {}"
+
+msgid "Indexing module…"
+msgstr "मॉड्यूल इंडेक्स होत आहे…"
+
+msgid "SWORD Module Packages (*.zip, *.tar.gz)"
+msgstr "SWORD मॉड्यूल पॅकेजेस (*.zip, *.tar.gz)"
+
+msgid "Install a Bible or commentary from a local .zip or .tar.gz archive"
+msgstr "स्थानिक .zip किंवा .tar.gz संग्रहातून बायबल किंवा भाष्य इन्स्टॉल करा"
+
+msgid "OK"
+msgstr "ठीक आहे"
+
+msgid "Install SWORD Module Package"
+msgstr "SWORD मॉड्यूल पॅकेज इन्स्टॉल करा"
+
+msgid "Could Not Open Package"
+msgstr "पॅकेज उघडता आले नाही"
+
+msgid "Please select a local file on your computer."
+msgstr "कृपया तुमच्या संगणकावरील स्थानिक फाइल निवडा."
+
+msgid "Validating package…"
+msgstr "पॅकेज तपासत आहे…"
+
+msgid "Could not create SWORD directory: {}"
+msgstr "SWORD निर्देशिका तयार करता आली नाही: {}"
+
+msgid "Invalid Module Package"
+msgstr "अवैध मॉड्यूल पॅकेज"
+
+msgid "Installation Failed"
+msgstr "इन्स्टॉलेशन अयशस्वी"
+
+msgid "An unexpected error occurred while reading the package."
+msgstr "पॅकेज वाचताना अनपेक्षित त्रुटी आली."
+
+msgid "{} Is Already Installed"
+msgstr "{} आधीच इन्स्टॉल केलेले आहे"
+
+msgid "This {} (v{}) is already installed. Do you want to replace it with the selected package?"
+msgstr "हे मॉड्यूल ({}, v{}) आधीच इन्स्टॉल केलेले आहे. तुम्हाला ते निवडलेल्या पॅकेजने बदलायचे आहे का?"
+
+msgid "This {} is already installed (v{}). Do you want to replace it with the selected package (v{})?"
+msgstr "हे मॉड्यूल ({}) आधीच इन्स्टॉल केलेले आहे (v{}). तुम्हाला ते निवडलेल्या पॅकेजने (v{}) बदलायचे आहे का?"
+
+msgid "Replace"
+msgstr "बदला"
+
+msgid "Installing {}…"
+msgstr "{} इन्स्टॉल होत आहे…"
+
+msgid "Updated {} ({})"
+msgstr "{} अपडेट केले ({})"
+
+msgid "Installed {} ({})"
+msgstr "{} इन्स्टॉल केले ({})"
+
+msgid "Could not index this package ({}). Your previously installed module was kept."
+msgstr "हे पॅकेज इंडेक्स करता आले नाही ({}). तुमचे आधी इन्स्टॉल केलेले मॉड्यूल कायम ठेवले आहे."
+
+msgid "Could not index this package: {}"
+msgstr "हे पॅकेज इंडेक्स करता आले नाही: {}"
+
+msgid "An unexpected error occurred while indexing. Your previously installed module was kept."
+msgstr "इंडेक्सिंग करताना अनपेक्षित त्रुटी आली. तुमचे आधी इन्स्टॉल केलेले मॉड्यूल कायम ठेवले आहे."
+
+msgid "An unexpected error occurred while indexing this package."
+msgstr "हे पॅकेज इंडेक्स करताना अनपेक्षित त्रुटी आली."
+
+msgid "Verse of the Day"
+msgstr "आजचे वचन"
+
+msgid "Copy"
+msgstr "कॉपी करा"
+
+msgid "Don't show on startup"
+msgstr "सुरू होताना दाखवू नका"
+
+msgid "Close"
+msgstr "बंद करा"
+
+msgid "Verse text is unavailable in the currently installed translations."
+msgstr "सध्या इन्स्टॉल केलेल्या भाषांतरांमध्ये या वचनाचा मजकूर उपलब्ध नाही."
+
+msgid "Open in Reader"
+msgstr "रीडरमध्ये उघडा"
+
+msgid "{} is not available in {} — showing {} instead."
+msgstr "{1} {2} मध्ये उपलब्ध नाही — त्याऐवजी {3} दाखवत आहे."
+
+msgid "Copied"
+msgstr "कॉपी केले"
+
+msgid "Copy Verses"
+msgstr "वचने कॉपी करा"
+
+msgid "\"{}\" downloaded — enter unlock key to read"
+msgstr "\"{}\" डाउनलोड झाले — वाचण्यासाठी अनलॉक की प्रविष्ट करा"
+
+msgid "Startup"
+msgstr "सुरुवात"
+
+msgid "Show Verse of the Day on startup"
+msgstr "सुरू होताना आजचे वचन दाखवा"
+
+msgid "Display the daily verse dialog automatically when the application launches."
+msgstr "अॅप्लिकेशन सुरू झाल्यावर दैनिक वचन संवाद आपोआप दाखवा."
+
+msgid "Accent Color"
+msgstr "अॅक्सेंट रंग"
+
+msgid "Use in reader and commentary"
+msgstr "रीडर आणि भाष्यात वापरा"
+
+msgid "Apply the accent color to verse highlights, chapter navigation buttons, and commentary text."
+msgstr "वचन हायलाइट, अध्याय नेव्हिगेशन बटणे आणि भाष्याच्या मजकुराला अॅक्सेंट रंग लागू करा."
+
+msgid "Reading"
+msgstr "वाचन"
+
+msgid "Words of Christ in red"
+msgstr "ख्रिस्ताचे शब्द लाल रंगात"
+
+msgid "Highlight the words of Jesus in red when supported by the translation."
+msgstr "भाषांतर समर्थन देत असल्यास येशूचे शब्द लाल रंगात हायलाइट करा."
+
+msgid "Keep poetry formatting when copying"
+msgstr "कॉपी करताना काव्य स्वरूप कायम ठेवा"
+
+msgid "Copy poetic passages with their line breaks, indentation and stanza breaks."
+msgstr "काव्यमय उतारे ओळींचे खंड, समास आणि कडव्यांच्या खंडांसह कॉपी करा."
+
+msgid "Remember navigation history"
+msgstr "नेव्हिगेशन इतिहास लक्षात ठेवा"
+
+msgid "Keep Back and Forward passage history across application restarts."
+msgstr "अॅप्लिकेशन पुन्हा सुरू केल्यावरही मागे आणि पुढे उताऱ्यांचा इतिहास कायम ठेवा."
+
+msgid "Two-finger swipe"
+msgstr "दोन बोटांनी स्वाइप"
+
+msgid "Swipe left or right to go through your history or to change chapters."
+msgstr "इतिहासातून जाण्यासाठी किंवा अध्याय बदलण्यासाठी डावीकडे किंवा उजवीकडे स्वाइप करा."
+
+msgid "History"
+msgstr "इतिहास"
+
+msgid "Network Safety"
+msgstr "नेटवर्क सुरक्षा"
+
+msgid "Network safety warning"
+msgstr "नेटवर्क सुरक्षा इशारा"
+
+msgid "Show Again"
+msgstr "पुन्हा दाखवा"
+
+msgid "Warning dismissed. Online repository access is currently allowed."
+msgstr "इशारा बंद केला आहे. ऑनलाइन रिपॉझिटरीजमध्ये प्रवेशाला सध्या परवानगी आहे."
+
+msgid "Warning active. Repositories are hidden and network connections are blocked until approved in the Download tab."
+msgstr "इशारा सक्रिय आहे. डाउनलोड टॅबमध्ये मान्यता मिळेपर्यंत रिपॉझिटरीज लपवलेल्या आणि नेटवर्क कनेक्शन अवरोधित राहतील."
+
+msgid "Backup"
+msgstr "बॅकअप"
+
+msgid "Save your bookmarks and study notes to a file, or bring them in from one."
+msgstr "तुमचे बुकमार्क्स आणि अभ्यास टिपा फाइलमध्ये जतन करा, किंवा फाइलमधून आणा."
+
+msgid "Export Bookmarks & Notes…"
+msgstr "बुकमार्क्स आणि टिपा निर्यात करा…"
+
+msgid "Save all bookmarks and study notes to a single file."
+msgstr "सर्व बुकमार्क्स आणि अभ्यास टिपा एकाच फाइलमध्ये जतन करा."
+
+msgid "Import Bookmarks & Notes…"
+msgstr "बुकमार्क्स आणि टिपा आयात करा…"
+
+msgid "Add bookmarks and study notes from a backup file."
+msgstr "बॅकअप फाइलमधून बुकमार्क्स आणि अभ्यास टिपा जोडा."
+
+msgid "Spatha Backup"
+msgstr "Spatha बॅकअप"
+
+msgid "Export Bookmarks & Notes"
+msgstr "बुकमार्क्स आणि टिपा निर्यात करा"
+
+msgid "Exported {} bookmarks and {} notes"
+msgstr "{} बुकमार्क्स आणि {} टिपा निर्यात केल्या"
+
+msgid "Import Bookmarks & Notes"
+msgstr "बुकमार्क्स आणि टिपा आयात करा"
+
+msgid "Replace Existing Items?"
+msgstr "विद्यमान आयटम बदलायचे?"
+
+msgid "{} imported items would replace your bookmarks or notes on the same verses. Everything else will be added."
+msgstr "आयात केलेले {} आयटम त्याच वचनांवरील तुमचे बुकमार्क्स किंवा टिपा बदलतील. बाकी सर्व काही जोडले जाईल."
+
+msgid "Keep Mine"
+msgstr "माझे ठेवा"
+
+msgid "Replace Mine"
+msgstr "माझे बदला"
+
+msgid "Nothing new to import"
+msgstr "आयात करण्यासाठी नवीन काही नाही"
+
+msgid "Imported {} bookmarks and {} notes"
+msgstr "{} बुकमार्क्स आणि {} टिपा आयात केल्या"
+
+msgid "Typography & Font"
+msgstr "टायपोग्राफी आणि फॉन्ट"
+
+msgid "Preferences"
+msgstr "प्राधान्ये"
+
+msgid "Go Back"
+msgstr "मागे जा"
+
+msgid "Back"
+msgstr "मागे"
+
+msgid "Go Forward"
+msgstr "पुढे जा"
+
+msgid "Forward"
+msgstr "पुढे"
+
+msgid "\"{}\" is locked — open Module Manager to unlock"
+msgstr "\"{}\" लॉक आहे — अनलॉक करण्यासाठी मॉड्यूल व्यवस्थापक उघडा"
+
+msgid "Ctrl+J"
+msgstr "Ctrl+J"
+
+msgid "Right Pane"
+msgstr "उजवे पटल"
+
+msgid "Left Pane"
+msgstr "डावे पटल"
+
+msgid "Back to {} — {} (Hold for history)"
+msgstr "{} वर परत — {} (इतिहासासाठी दाबून ठेवा)"
+
+msgid "Back to {} (Hold for history)"
+msgstr "{} वर परत (इतिहासासाठी दाबून ठेवा)"
+
+msgid "No Back History"
+msgstr "मागील इतिहास नाही"
+
+msgid "Forward to {} — {} (Hold for history)"
+msgstr "{} वर पुढे — {} (इतिहासासाठी दाबून ठेवा)"
+
+msgid "Forward to {} (Hold for history)"
+msgstr "{} वर पुढे (इतिहासासाठी दाबून ठेवा)"
+
+msgid "No Forward History"
+msgstr "पुढील इतिहास नाही"
+
+msgid "Forward History"
+msgstr "पुढील इतिहास"
+
+msgid "Recent Passages"
+msgstr "अलीकडील उतारे"
+
+msgid "Startup, appearance, reading, and backup"
+msgstr "सुरुवात, स्वरूप, वाचन आणि बॅकअप"
+
+msgid "Install from File…"
+msgstr "फाइलमधून इन्स्टॉल करा…"
+
+msgid "Installed Commentaries"
+msgstr "इन्स्टॉल केलेली भाष्ये"
+
+msgid "Commentary modules currently available on your local system"
+msgstr "तुमच्या स्थानिक सिस्टमवर सध्या उपलब्ध असलेली भाष्य मॉड्यूल्स"
+
+msgid "Safety Warning"
+msgstr "सुरक्षा इशारा"
+
+msgid "If you live in a persecuted country and do not wish to risk detection, you should NOT download Bibles/Commentaries through the application!"
+msgstr "तुम्ही अशा देशात राहत असाल जिथे विश्वासणाऱ्यांचा छळ होतो आणि तुम्हाला ओळखले जाण्याचा धोका पत्करायचा नसेल, तर या अॅप्लिकेशनद्वारे बायबल/भाष्ये डाउनलोड करू नका!"
+
+msgid "Continuing will allow Spatha to connect to online repositories to browse and download Bibles and commentaries. You can show this warning again anytime in Preferences."
+msgstr "पुढे गेल्यास Spatha ला बायबल आणि भाष्ये पाहण्यासाठी व डाउनलोड करण्यासाठी ऑनलाइन रिपॉझिटरीजशी कनेक्ट होण्याची परवानगी मिळेल. हा इशारा तुम्ही प्राधान्यांमध्ये कधीही पुन्हा दाखवू शकता."
+
+msgid "Stay Offline"
+msgstr "ऑफलाइन राहा"
+
+msgid "Allow Network Access"
+msgstr "नेटवर्क प्रवेशाला परवानगी द्या"
+
+msgid "Bibles"
+msgstr "बायबल"
+
+msgid "Commentaries"
+msgstr "भाष्ये"
+
+msgid "Network Access Required"
+msgstr "नेटवर्क प्रवेश आवश्यक"
+
+msgid "Repositories are hidden until you approve network access in the Download tab."
+msgstr "डाउनलोड टॅबमध्ये नेटवर्क प्रवेशाला मान्यता देईपर्यंत रिपॉझिटरीज लपवलेल्या राहतील."
+
+msgid "Review Warning in Download Tab"
+msgstr "डाउनलोड टॅबमध्ये इशारा पहा"
+
+msgid "Navigate Back"
+msgstr "मागे नेव्हिगेट करा"
+
+msgid "Navigate Forward"
+msgstr "पुढे नेव्हिगेट करा"
+
+msgid "Toggle Commentary Sidebar"
+msgstr "भाष्य साइडबार टॉगल करा"
+
+msgid "Toggle Commentary Sidebar (Ctrl+Shift+C)"
+msgstr "भाष्य साइडबार टॉगल करा (Ctrl+Shift+C)"
+
+msgid "Follow Desktop"
+msgstr "डेस्कटॉपनुसार"
+
+msgid "Blue"
+msgstr "निळा"
+
+msgid "Teal"
+msgstr "निळसर हिरवा"
+
+msgid "Orange"
+msgstr "नारिंगी"
+
+msgid "Pink"
+msgstr "गुलाबी"
+
+msgid "Slate"
+msgstr "स्लेट"
+
+msgid "Main Repository"
+msgstr "मुख्य रिपॉझिटरी"
+
+msgid "1,500+ Global Translations"
+msgstr "1,500+ जागतिक भाषांतरे"
+
+msgid "NET Bible & Study Notes"
+msgstr "NET Bible आणि अभ्यास टिपा"
+
+msgid "Wycliffe Translations"
+msgstr "विक्लिफ भाषांतरे"
+
+msgid "Scholarly & German Texts"
+msgstr "विद्वत्तापूर्ण आणि जर्मन मजकूर"
+
+msgid "Pre-Release & Testing Modules"
+msgstr "प्रकाशनपूर्व आणि चाचणी मॉड्यूल्स"
+
+msgid "Languages of Eastern Europe & Central Asia"
+msgstr "पूर्व युरोप आणि मध्य आशियातील भाषा"
+
+msgid "Chinese (Simplified)"
+msgstr "चीनी (सरलीकृत)"
+
+msgid "Chinese (Traditional)"
+msgstr "चीनी (पारंपरिक)"
+
+msgid "Read, study, and research the Bible"
+msgstr "बायबल वाचा, अभ्यास करा आणि संशोधन करा"
+
+msgid "New Window"
+msgstr "नवीन विंडो"
+
+msgid "Clean, focused Bible reading and study for GNOME"
+msgstr "GNOME साठी स्वच्छ आणि एकाग्र बायबल वाचन व अभ्यास"
+
+msgid "Comfort"
+msgstr "सांत्वन"
+
+msgid "Courage"
+msgstr "धैर्य"
+
+msgid "Faith"
+msgstr "विश्वास"
+
+msgid "Forgiveness"
+msgstr "क्षमा"
+
+msgid "Gratitude"
+msgstr "कृतज्ञता"
+
+msgid "Guidance"
+msgstr "मार्गदर्शन"
+
+msgid "Hope"
+msgstr "आशा"
+
+msgid "Inspiration"
+msgstr "प्रेरणा"
+
+msgid "Joy"
+msgstr "आनंद"
+
+msgid "Love"
+msgstr "प्रीती"
+
+msgid "Peace"
+msgstr "शांती"
+
+msgid "Praise"
+msgstr "स्तुती"
+
+msgid "Prayer"
+msgstr "प्रार्थना"
+
+msgid "Provision"
+msgstr "पुरवठा"
+
+msgid "Salvation"
+msgstr "तारण"
+
+msgid "Strength"
+msgstr "सामर्थ्य"
+
+msgid "Wisdom"
+msgstr "ज्ञान"
+
+msgid "Palm Sunday"
+msgstr "झावळ्यांचा रविवार"
+
+msgid "The Sunday before Easter. Jesus' triumphal entry into Jerusalem."
+msgstr "ईस्टरपूर्वीचा रविवार. येशूचा यरुशलेमेत विजयी प्रवेश."
+
+msgid "Maundy Thursday"
+msgstr "पवित्र गुरुवार"
+
+msgid "The Thursday before Easter. The Last Supper and the new commandment to love."
+msgstr "ईस्टरपूर्वीचा गुरुवार. शेवटचे भोजन आणि प्रीतीची नवी आज्ञा."
+
+msgid "Good Friday"
+msgstr "शुभ शुक्रवार"
+
+msgid "The Friday before Easter. Remembering the crucifixion and sacrifice of Christ."
+msgstr "ईस्टरपूर्वीचा शुक्रवार. ख्रिस्ताच्या वधस्तंभावरील मरणाचे आणि बलिदानाचे स्मरण."
+
+msgid "Holy Saturday"
+msgstr "पवित्र शनिवार"
+
+msgid "The quiet vigil between Good Friday and Easter, waiting in hope for the Resurrection."
+msgstr "शुभ शुक्रवार आणि ईस्टर यांमधील शांत जागरण, पुनरुत्थानाच्या आशेने प्रतीक्षा."
+
+msgid "Easter Sunday"
+msgstr "ईस्टर रविवार"
+
+msgid "Resurrection Sunday. Celebrating the triumph of the risen Christ."
+msgstr "पुनरुत्थान रविवार. उठलेल्या ख्रिस्ताच्या विजयाचा उत्सव."
+
+msgid "Easter Week"
+msgstr "ईस्टर सप्ताह"
+
+msgid "The days following Easter. The risen Jesus appearing to His disciples."
+msgstr "ईस्टरनंतरचे दिवस. उठलेला येशू आपल्या शिष्यांना दर्शन देतो."
+
+msgid "Divine Mercy Sunday"
+msgstr "दैवी दयेचा रविवार"
+
+msgid "The Second Sunday of Easter, celebrating the boundless mercy of the risen Lord."
+msgstr "ईस्टरचा दुसरा रविवार, उठलेल्या प्रभूच्या अमर्याद दयेचा उत्सव."
+
+msgid "Ash Wednesday"
+msgstr "राखेचा बुधवार"
+
+msgid "The beginning of Lent, 46 days before Easter. Repentance, humility, and renewal."
+msgstr "उपवासकाळाची सुरुवात, ईस्टरच्या 46 दिवस आधी. पश्चात्ताप, नम्रता आणि नवीकरण."
+
+msgid "Ascension Day"
+msgstr "स्वर्गारोहण दिन"
+
+msgid "Forty days of Eastertide. Christ's ascension into heaven and promise to return."
+msgstr "ईस्टरकाळाचे चाळीस दिवस. ख्रिस्ताचे स्वर्गारोहण आणि परत येण्याचे वचन."
+
+msgid "Pentecost"
+msgstr "पेन्टेकॉस्ट"
+
+msgid "Fifty days after Easter. The outpouring of the Holy Spirit upon the Church."
+msgstr "ईस्टरनंतर पन्नास दिवसांनी. मंडळीवर पवित्र आत्म्याचा वर्षाव."
+
+msgid "Trinity Sunday"
+msgstr "त्रैक्य रविवार"
+
+msgid "The Sunday after Pentecost. Worshiping the one God—Father, Son, and Holy Spirit."
+msgstr "पेन्टेकॉस्टनंतरचा रविवार. पिता, पुत्र आणि पवित्र आत्मा या एकाच देवाची उपासना."
+
+msgid "Corpus Christi"
+msgstr "ख्रिस्त शरीर सण"
+
+msgid "Feast of the Body and Blood of Christ, celebrating the Bread of Life."
+msgstr "ख्रिस्ताच्या शरीराचा आणि रक्ताचा सण, जीवनाच्या भाकरीचा उत्सव."
+
+msgid "Christ the King Sunday"
+msgstr "ख्रिस्त राजा रविवार"
+
+msgid "The final Sunday of the church year, proclaiming Christ's eternal reign."
+msgstr "मंडळीच्या वर्षातील शेवटचा रविवार, ख्रिस्ताच्या सार्वकालिक राज्याची घोषणा."
+
+msgid "First Sunday of Advent"
+msgstr "आगमनकाळाचा पहिला रविवार"
+
+msgid "The fourth Sunday before Christmas. Preparing with watchfulness for the coming of Christ."
+msgstr "नाताळपूर्वीचा चौथा रविवार. ख्रिस्ताच्या आगमनासाठी सावधपणे तयारी."
+
+msgid "Baptism of the Lord"
+msgstr "प्रभूचा बाप्तिस्मा"
+
+msgid "The Sunday after Epiphany, commemorating Jesus' baptism in the Jordan."
+msgstr "एपिफनीनंतरचा रविवार, यार्देनेत येशूच्या बाप्तिस्म्याचे स्मरण."
+
+msgid "Solemnity of Mary & New Year"
+msgstr "मरीयेचा महोत्सव आणि नववर्ष"
+
+msgid "January 1st. Seeking God's blessing for the new year and pondering His Word."
+msgstr "1 जानेवारी. नव्या वर्षासाठी देवाचा आशीर्वाद मागणे आणि त्याच्या वचनाचे मनन."
+
+msgid "Epiphany"
+msgstr "एपिफनी"
+
+msgid "January 6th. The visit of the Magi and Christ revealed as light to all nations."
+msgstr "6 जानेवारी. मागी लोकांची भेट आणि सर्व राष्ट्रांसाठी प्रकाश म्हणून ख्रिस्ताचे प्रकटीकरण."
+
+msgid "Presentation of the Lord"
+msgstr "प्रभूचे मंदिरात समर्पण"
+
+msgid "February 2nd (Candlemas). Simeon's song welcoming Christ, the Light of the Gentiles."
+msgstr "2 फेब्रुवारी. परराष्ट्रीयांचा प्रकाश असलेल्या ख्रिस्ताचे स्वागत करणारे शिमोनाचे गीत."
+
+msgid "Annunciation of the Lord"
+msgstr "प्रभूच्या जन्माची घोषणा"
+
+msgid "March 25th. Gabriel's announcement to Mary and her faithful yes to God's promise."
+msgstr "25 मार्च. गब्रिएलाची मरीयेला घोषणा आणि देवाच्या वचनाला तिचा विश्वासू होकार."
+
+msgid "Transfiguration of the Lord"
+msgstr "प्रभूचे रूपांतर"
+
+msgid "August 6th. The glory of Christ revealed upon the mountain."
+msgstr "6 ऑगस्ट. डोंगरावर प्रकट झालेले ख्रिस्ताचे गौरव."
+
+msgid "Assumption of Mary"
+msgstr "मरीयेचे स्वर्गोन्नयन"
+
+msgid "August 15th. The Magnificat and the promise of resurrection life in Christ."
+msgstr "15 ऑगस्ट. मरीयेचे स्तोत्र आणि ख्रिस्तामधील पुनरुत्थित जीवनाचे वचन."
+
+msgid "Reformation Day & All Hallows' Eve"
+msgstr "सुधारणा दिन आणि सर्व संत दिनाची पूर्वसंध्या"
+
+msgid "October 31st. Grace through faith, the authority of Scripture, and Christ's light over darkness."
+msgstr "31 ऑक्टोबर. विश्वासाद्वारे कृपा, पवित्र शास्त्राचा अधिकार आणि अंधारावर ख्रिस्ताचा प्रकाश."
+
+msgid "All Saints' Day"
+msgstr "सर्व संत दिन"
+
+msgid "November 1st. Honoring the great cloud of witnesses and the blessed in Christ."
+msgstr "1 नोव्हेंबर. साक्षीदारांच्या मोठ्या मेघाचा आणि ख्रिस्तामध्ये धन्य झालेल्यांचा सन्मान."
+
+msgid "All Souls' Day"
+msgstr "सर्व आत्म्यांचा दिन"
+
+msgid "November 2nd. Remembering the faithful departed in the hope of the Resurrection."
+msgstr "2 नोव्हेंबर. पुनरुत्थानाच्या आशेने निवर्तलेल्या विश्वासणाऱ्यांचे स्मरण."
+
+msgid "Immaculate Conception"
+msgstr "मरीयेचे निष्कलंक गर्भधारण"
+
+msgid "December 8th. God's redeeming grace prepared from the beginning."
+msgstr "8 डिसेंबर. आरंभापासून सिद्ध केलेली देवाची तारणदायी कृपा."
+
+msgid "Christmas Eve"
+msgstr "नाताळची पूर्वसंध्या"
+
+msgid "December 24th. The prophetic promises of the Savior's birth."
+msgstr "24 डिसेंबर. तारणाऱ्याच्या जन्माची भविष्यवाणीतील वचने."
+
+msgid "Christmas Day"
+msgstr "नाताळ"
+
+msgid "December 25th. Celebrating the incarnation and birth of Jesus Christ."
+msgstr "25 डिसेंबर. येशू ख्रिस्ताच्या देहधारणाचा आणि जन्माचा उत्सव."
+
+msgctxt "date"
+msgid "Sunday"
+msgstr "रविवार"
+
+msgctxt "date"
+msgid "Monday"
+msgstr "सोमवार"
+
+msgctxt "date"
+msgid "Tuesday"
+msgstr "मंगळवार"
+
+msgctxt "date"
+msgid "Wednesday"
+msgstr "बुधवार"
+
+msgctxt "date"
+msgid "Thursday"
+msgstr "गुरुवार"
+
+msgctxt "date"
+msgid "Friday"
+msgstr "शुक्रवार"
+
+msgctxt "date"
+msgid "Saturday"
+msgstr "शनिवार"
+
+msgctxt "date"
+msgid "January"
+msgstr "जानेवारी"
+
+msgctxt "date"
+msgid "February"
+msgstr "फेब्रुवारी"
+
+msgctxt "date"
+msgid "March"
+msgstr "मार्च"
+
+msgctxt "date"
+msgid "April"
+msgstr "एप्रिल"
+
+msgctxt "date"
+msgid "May"
+msgstr "मे"
+
+msgctxt "date"
+msgid "June"
+msgstr "जून"
+
+msgctxt "date"
+msgid "July"
+msgstr "जुलै"
+
+msgctxt "date"
+msgid "August"
+msgstr "ऑगस्ट"
+
+msgctxt "date"
+msgid "September"
+msgstr "सप्टेंबर"
+
+msgctxt "date"
+msgid "October"
+msgstr "ऑक्टोबर"
+
+msgctxt "date"
+msgid "November"
+msgstr "नोव्हेंबर"
+
+msgctxt "date"
+msgid "December"
+msgstr "डिसेंबर"
+
+msgctxt "book"
+msgid "Genesis"
+msgstr "उत्पत्ती"
+
+msgctxt "book"
+msgid "Exodus"
+msgstr "निर्गम"
+
+msgctxt "book"
+msgid "Leviticus"
+msgstr "लेवीय"
+
+msgctxt "book"
+msgid "Numbers"
+msgstr "गणना"
+
+msgctxt "book"
+msgid "Deuteronomy"
+msgstr "अनुवाद"
+
+msgctxt "book"
+msgid "Joshua"
+msgstr "यहोशवा"
+
+msgctxt "book"
+msgid "Judges"
+msgstr "शास्ते"
+
+msgctxt "book"
+msgid "Ruth"
+msgstr "रूथ"
+
+msgctxt "book"
+msgid "1 Samuel"
+msgstr "1 शमुवेल"
+
+msgctxt "book"
+msgid "2 Samuel"
+msgstr "2 शमुवेल"
+
+msgctxt "book"
+msgid "1 Kings"
+msgstr "1 राजे"
+
+msgctxt "book"
+msgid "2 Kings"
+msgstr "2 राजे"
+
+msgctxt "book"
+msgid "1 Chronicles"
+msgstr "1 इतिहास"
+
+msgctxt "book"
+msgid "2 Chronicles"
+msgstr "2 इतिहास"
+
+msgctxt "book"
+msgid "Ezra"
+msgstr "एज्रा"
+
+msgctxt "book"
+msgid "Nehemiah"
+msgstr "नहेम्या"
+
+msgctxt "book"
+msgid "Esther"
+msgstr "एस्तेर"
+
+msgctxt "book"
+msgid "Job"
+msgstr "ईयोब"
+
+msgctxt "book"
+msgid "Psalms"
+msgstr "स्तोत्रसंहिता"
+
+msgctxt "book"
+msgid "Proverbs"
+msgstr "नीतिसूत्रे"
+
+msgctxt "book"
+msgid "Ecclesiastes"
+msgstr "उपदेशक"
+
+msgctxt "book"
+msgid "Song of Solomon"
+msgstr "गीतरत्न"
+
+msgctxt "book"
+msgid "Isaiah"
+msgstr "यशया"
+
+msgctxt "book"
+msgid "Jeremiah"
+msgstr "यिर्मया"
+
+msgctxt "book"
+msgid "Lamentations"
+msgstr "विलापगीत"
+
+msgctxt "book"
+msgid "Ezekiel"
+msgstr "यहेज्केल"
+
+msgctxt "book"
+msgid "Daniel"
+msgstr "दानीएल"
+
+msgctxt "book"
+msgid "Hosea"
+msgstr "होशेय"
+
+msgctxt "book"
+msgid "Joel"
+msgstr "योएल"
+
+msgctxt "book"
+msgid "Amos"
+msgstr "आमोस"
+
+msgctxt "book"
+msgid "Obadiah"
+msgstr "ओबद्या"
+
+msgctxt "book"
+msgid "Jonah"
+msgstr "योना"
+
+msgctxt "book"
+msgid "Micah"
+msgstr "मीखा"
+
+msgctxt "book"
+msgid "Nahum"
+msgstr "नहूम"
+
+msgctxt "book"
+msgid "Habakkuk"
+msgstr "हबक्कूक"
+
+msgctxt "book"
+msgid "Zephaniah"
+msgstr "सफन्या"
+
+msgctxt "book"
+msgid "Haggai"
+msgstr "हाग्गय"
+
+msgctxt "book"
+msgid "Zechariah"
+msgstr "जखऱ्या"
+
+msgctxt "book"
+msgid "Malachi"
+msgstr "मलाखी"
+
+msgctxt "book"
+msgid "Matthew"
+msgstr "मत्तय"
+
+msgctxt "book"
+msgid "Mark"
+msgstr "मार्क"
+
+msgctxt "book"
+msgid "Luke"
+msgstr "लूक"
+
+msgctxt "book"
+msgid "John"
+msgstr "योहान"
+
+msgctxt "book"
+msgid "Acts"
+msgstr "प्रेषितांची कृत्ये"
+
+msgctxt "book"
+msgid "Romans"
+msgstr "रोमकरांस"
+
+msgctxt "book"
+msgid "1 Corinthians"
+msgstr "1 करिंथकरांस"
+
+msgctxt "book"
+msgid "2 Corinthians"
+msgstr "2 करिंथकरांस"
+
+msgctxt "book"
+msgid "Galatians"
+msgstr "गलतीकरांस"
+
+msgctxt "book"
+msgid "Ephesians"
+msgstr "इफिसकरांस"
+
+msgctxt "book"
+msgid "Philippians"
+msgstr "फिलिप्पैकरांस"
+
+msgctxt "book"
+msgid "Colossians"
+msgstr "कलस्सैकरांस"
+
+msgctxt "book"
+msgid "1 Thessalonians"
+msgstr "1 थेस्सलनीकाकरांस"
+
+msgctxt "book"
+msgid "2 Thessalonians"
+msgstr "2 थेस्सलनीकाकरांस"
+
+msgctxt "book"
+msgid "1 Timothy"
+msgstr "1 तीमथ्य"
+
+msgctxt "book"
+msgid "2 Timothy"
+msgstr "2 तीमथ्य"
+
+msgctxt "book"
+msgid "Titus"
+msgstr "तीत"
+
+msgctxt "book"
+msgid "Philemon"
+msgstr "फिलेमोन"
+
+msgctxt "book"
+msgid "Hebrews"
+msgstr "इब्री लोकांस"
+
+msgctxt "book"
+msgid "James"
+msgstr "याकोब"
+
+msgctxt "book"
+msgid "1 Peter"
+msgstr "1 पेत्र"
+
+msgctxt "book"
+msgid "2 Peter"
+msgstr "2 पेत्र"
+
+msgctxt "book"
+msgid "1 John"
+msgstr "1 योहान"
+
+msgctxt "book"
+msgid "2 John"
+msgstr "2 योहान"
+
+msgctxt "book"
+msgid "3 John"
+msgstr "3 योहान"
+
+msgctxt "book"
+msgid "Jude"
+msgstr "यहूदा"
+
+msgctxt "book"
+msgid "Revelation"
+msgstr "प्रकटीकरण"
+
+msgctxt "book"
+msgid "1 Esdras"
+msgstr "1 एस्द्रास"
+
+msgctxt "book"
+msgid "2 Esdras"
+msgstr "2 एस्द्रास"
+
+msgctxt "book"
+msgid "Tobit"
+msgstr "तोबीत"
+
+msgctxt "book"
+msgid "Judith"
+msgstr "यूदीथ"
+
+msgctxt "book"
+msgid "Additions to Esther"
+msgstr "एस्तेरची परिशिष्टे"
+
+msgctxt "book"
+msgid "Wisdom"
+msgstr "ज्ञानग्रंथ"
+
+msgctxt "book"
+msgid "Sirach"
+msgstr "सिराख"
+
+msgctxt "book"
+msgid "Baruch"
+msgstr "बारूख"
+
+msgctxt "book"
+msgid "Prayer of Azariah"
+msgstr "अजऱ्याची प्रार्थना"
+
+msgctxt "book"
+msgid "Susanna"
+msgstr "सुसान्ना"
+
+msgctxt "book"
+msgid "Bel and the Dragon"
+msgstr "बेल आणि अजगर"
+
+msgctxt "book"
+msgid "Prayer of Manasses"
+msgstr "मनश्शेची प्रार्थना"
+
+msgctxt "book"
+msgid "1 Maccabees"
+msgstr "1 मक्काबी"
+
+msgctxt "book"
+msgid "2 Maccabees"
+msgstr "2 मक्काबी"
+
+msgctxt "book"
+msgid "Esther (Greek)"
+msgstr "एस्तेर (ग्रीक)"
+
+msgctxt "book"
+msgid "Letter of Jeremiah"
+msgstr "यिर्मयाचे पत्र"
+
+msgctxt "book"
+msgid "Additions to Daniel"
+msgstr "दानीएलची परिशिष्टे"
+
+msgctxt "book"
+msgid "3 Maccabees"
+msgstr "3 मक्काबी"
+
+msgctxt "book"
+msgid "4 Maccabees"
+msgstr "4 मक्काबी"
+
+msgctxt "book"
+msgid "Psalm 151"
+msgstr "स्तोत्र 151"
+
+msgctxt "book"
+msgid "Laodiceans"
+msgstr "लावदिकीयाकरांस"
+
+msgctxt "book"
+msgid "Psalms of Solomon"
+msgstr "शलमोनाची स्तोत्रे"
+
+msgctxt "book"
+msgid "Odes"
+msgstr "स्तुतिगीते"
+
+msgctxt "book"
+msgid "1 Enoch"
+msgstr "1 हनोख"
+
+msgctxt "book"
+msgid "Fourteenth Vision of Daniel"
+msgstr "दानीएलचा चौदावा दृष्टान्त"
+
+msgctxt "book abbreviation"
+msgid "Gen"
+msgstr "उत्प"
+
+msgctxt "book abbreviation"
+msgid "Exod"
+msgstr "निर्ग"
+
+msgctxt "book abbreviation"
+msgid "Lev"
+msgstr "लेवी"
+
+msgctxt "book abbreviation"
+msgid "Num"
+msgstr "गण"
+
+msgctxt "book abbreviation"
+msgid "Deut"
+msgstr "अनु"
+
+msgctxt "book abbreviation"
+msgid "Josh"
+msgstr "यहो"
+
+msgctxt "book abbreviation"
+msgid "Judg"
+msgstr "शास्ते"
+
+msgctxt "book abbreviation"
+msgid "Ruth"
+msgstr "रूथ"
+
+msgctxt "book abbreviation"
+msgid "1Sam"
+msgstr "1शमु"
+
+msgctxt "book abbreviation"
+msgid "2Sam"
+msgstr "2शमु"
+
+msgctxt "book abbreviation"
+msgid "1Kgs"
+msgstr "1राजे"
+
+msgctxt "book abbreviation"
+msgid "2Kgs"
+msgstr "2राजे"
+
+msgctxt "book abbreviation"
+msgid "1Chr"
+msgstr "1इति"
+
+msgctxt "book abbreviation"
+msgid "2Chr"
+msgstr "2इति"
+
+msgctxt "book abbreviation"
+msgid "Ezra"
+msgstr "एज्रा"
+
+msgctxt "book abbreviation"
+msgid "Neh"
+msgstr "नहे"
+
+msgctxt "book abbreviation"
+msgid "Esth"
+msgstr "एस्ते"
+
+msgctxt "book abbreviation"
+msgid "Job"
+msgstr "ईयो"
+
+msgctxt "book abbreviation"
+msgid "Ps"
+msgstr "स्तोत्र"
+
+msgctxt "book abbreviation"
+msgid "Prov"
+msgstr "नीति"
+
+msgctxt "book abbreviation"
+msgid "Eccl"
+msgstr "उप"
+
+msgctxt "book abbreviation"
+msgid "Song"
+msgstr "गीत"
+
+msgctxt "book abbreviation"
+msgid "Isa"
+msgstr "यश"
+
+msgctxt "book abbreviation"
+msgid "Jer"
+msgstr "यिर्म"
+
+msgctxt "book abbreviation"
+msgid "Lam"
+msgstr "विला"
+
+msgctxt "book abbreviation"
+msgid "Ezek"
+msgstr "यहे"
+
+msgctxt "book abbreviation"
+msgid "Dan"
+msgstr "दानी"
+
+msgctxt "book abbreviation"
+msgid "Hos"
+msgstr "होशे"
+
+msgctxt "book abbreviation"
+msgid "Joel"
+msgstr "योए"
+
+msgctxt "book abbreviation"
+msgid "Amos"
+msgstr "आमो"
+
+msgctxt "book abbreviation"
+msgid "Obad"
+msgstr "ओब"
+
+msgctxt "book abbreviation"
+msgid "Jonah"
+msgstr "योना"
+
+msgctxt "book abbreviation"
+msgid "Mic"
+msgstr "मीखा"
+
+msgctxt "book abbreviation"
+msgid "Nah"
+msgstr "नहू"
+
+msgctxt "book abbreviation"
+msgid "Hab"
+msgstr "हब"
+
+msgctxt "book abbreviation"
+msgid "Zeph"
+msgstr "सफ"
+
+msgctxt "book abbreviation"
+msgid "Hag"
+msgstr "हाग्ग"
+
+msgctxt "book abbreviation"
+msgid "Zech"
+msgstr "जख"
+
+msgctxt "book abbreviation"
+msgid "Mal"
+msgstr "मला"
+
+msgctxt "book abbreviation"
+msgid "Matt"
+msgstr "मत्त"
+
+msgctxt "book abbreviation"
+msgid "Mark"
+msgstr "मार्क"
+
+msgctxt "book abbreviation"
+msgid "Luke"
+msgstr "लूक"
+
+msgctxt "book abbreviation"
+msgid "John"
+msgstr "योहा"
+
+msgctxt "book abbreviation"
+msgid "Acts"
+msgstr "प्रेषि"
+
+msgctxt "book abbreviation"
+msgid "Rom"
+msgstr "रोम"
+
+msgctxt "book abbreviation"
+msgid "1Cor"
+msgstr "1करिं"
+
+msgctxt "book abbreviation"
+msgid "2Cor"
+msgstr "2करिं"
+
+msgctxt "book abbreviation"
+msgid "Gal"
+msgstr "गल"
+
+msgctxt "book abbreviation"
+msgid "Eph"
+msgstr "इफि"
+
+msgctxt "book abbreviation"
+msgid "Phil"
+msgstr "फिलि"
+
+msgctxt "book abbreviation"
+msgid "Col"
+msgstr "कल"
+
+msgctxt "book abbreviation"
+msgid "1Thess"
+msgstr "1थेस्स"
+
+msgctxt "book abbreviation"
+msgid "2Thess"
+msgstr "2थेस्स"
+
+msgctxt "book abbreviation"
+msgid "1Tim"
+msgstr "1तीम"
+
+msgctxt "book abbreviation"
+msgid "2Tim"
+msgstr "2तीम"
+
+msgctxt "book abbreviation"
+msgid "Titus"
+msgstr "तीत"
+
+msgctxt "book abbreviation"
+msgid "Phlm"
+msgstr "फिले"
+
+msgctxt "book abbreviation"
+msgid "Heb"
+msgstr "इब्री"
+
+msgctxt "book abbreviation"
+msgid "Jas"
+msgstr "याको"
+
+msgctxt "book abbreviation"
+msgid "1Pet"
+msgstr "1पेत्र"
+
+msgctxt "book abbreviation"
+msgid "2Pet"
+msgstr "2पेत्र"
+
+msgctxt "book abbreviation"
+msgid "1John"
+msgstr "1योहा"
+
+msgctxt "book abbreviation"
+msgid "2John"
+msgstr "2योहा"
+
+msgctxt "book abbreviation"
+msgid "3John"
+msgstr "3योहा"
+
+msgctxt "book abbreviation"
+msgid "Jude"
+msgstr "यहू"
+
+msgctxt "book abbreviation"
+msgid "Rev"
+msgstr "प्रक"
+
+msgctxt "book abbreviation"
+msgid "1Esd"
+msgstr "1एस्द्र"
+
+msgctxt "book abbreviation"
+msgid "2Esd"
+msgstr "2एस्द्र"
+
+msgctxt "book abbreviation"
+msgid "Tob"
+msgstr "तोबी"
+
+msgctxt "book abbreviation"
+msgid "Jdt"
+msgstr "यूदी"
+
+msgctxt "book abbreviation"
+msgid "AddEsth"
+msgstr "एस्तेप"
+
+msgctxt "book abbreviation"
+msgid "Wis"
+msgstr "ज्ञान"
+
+msgctxt "book abbreviation"
+msgid "Sir"
+msgstr "सिरा"
+
+msgctxt "book abbreviation"
+msgid "Bar"
+msgstr "बारू"
+
+msgctxt "book abbreviation"
+msgid "PrAzar"
+msgstr "अजप्र"
+
+msgctxt "book abbreviation"
+msgid "Sus"
+msgstr "सुसा"
+
+msgctxt "book abbreviation"
+msgid "Bel"
+msgstr "बेल"
+
+msgctxt "book abbreviation"
+msgid "PrMan"
+msgstr "मनप्र"
+
+msgctxt "book abbreviation"
+msgid "1Macc"
+msgstr "1मक्का"
+
+msgctxt "book abbreviation"
+msgid "2Macc"
+msgstr "2मक्का"
+
+msgctxt "book abbreviation"
+msgid "EsthGr"
+msgstr "एस्तेग्री"
+
+msgctxt "book abbreviation"
+msgid "EpJer"
+msgstr "यिर्मप"
+
+msgctxt "book abbreviation"
+msgid "AddDan"
+msgstr "दानीप"
+
+msgctxt "book abbreviation"
+msgid "3Macc"
+msgstr "3मक्का"
+
+msgctxt "book abbreviation"
+msgid "4Macc"
+msgstr "4मक्का"
+
+msgctxt "book abbreviation"
+msgid "AddPs"
+msgstr "स्तोत्र151"
+
+msgctxt "book abbreviation"
+msgid "EpLao"
+msgstr "लाव"
+
+msgctxt "book abbreviation"
+msgid "PssSol"
+msgstr "शलमो"
+
+msgctxt "book abbreviation"
+msgid "Odes"
+msgstr "स्तुति"
+
+msgctxt "book abbreviation"
+msgid "1En"
+msgstr "1हनो"
+
+msgctxt "book abbreviation"
+msgid "FVD"
+msgstr "दानीद"
+
+msgid "Restart to Change the Language?"
+msgstr "भाषा बदलण्यासाठी पुन्हा सुरू करायचे?"
+
+msgid "Spatha will use the new language after it restarts. Your bookmarks, notes, and place in the text are saved."
+msgstr "पुन्हा सुरू झाल्यावर Spatha नवीन भाषा वापरेल. तुमचे बुकमार्क्स, टिपा आणि मजकुरातील तुमचे स्थान जतन केले जाते."
+
+msgid "Later"
+msgstr "नंतर"
+
+msgid "Restart Now"
+msgstr "आता पुन्हा सुरू करा"
+
+msgctxt "language"
+msgid "English"
+msgstr "इंग्रजी"
+
+msgctxt "language"
+msgid "Spanish"
+msgstr "स्पॅनिश"
+
+msgctxt "language"
+msgid "French"
+msgstr "फ्रेंच"
+
+msgctxt "language"
+msgid "German"
+msgstr "जर्मन"
+
+msgctxt "language"
+msgid "Portuguese"
+msgstr "पोर्तुगीज"
+
+msgctxt "language"
+msgid "Brazilian Portuguese"
+msgstr "ब्राझिलियन पोर्तुगीज"
+
+msgctxt "language"
+msgid "Italian"
+msgstr "इटालियन"
+
+msgctxt "language"
+msgid "Russian"
+msgstr "रशियन"
+
+msgctxt "language"
+msgid "Turkish"
+msgstr "तुर्की"
+
+msgctxt "language"
+msgid "Indonesian"
+msgstr "इंडोनेशियन"
+
+msgctxt "language"
+msgid "Vietnamese"
+msgstr "व्हिएतनामी"
+
+msgctxt "language"
+msgid "Swahili"
+msgstr "स्वाहिली"
+
+msgctxt "language"
+msgid "Simplified Chinese"
+msgstr "सरलीकृत चीनी"
+
+msgctxt "language"
+msgid "Traditional Chinese"
+msgstr "पारंपारिक चीनी"
+
+msgctxt "language"
+msgid "Japanese"
+msgstr "जपानी"
+
+msgctxt "language"
+msgid "Korean"
+msgstr "कोरियन"
+
+msgctxt "language"
+msgid "Arabic"
+msgstr "अरबी"
+
+msgctxt "language"
+msgid "Urdu"
+msgstr "उर्दू"
+
+msgctxt "language"
+msgid "Hindi"
+msgstr "हिंदी"
+
+msgctxt "language"
+msgid "Bengali"
+msgstr "बंगाली"
+
+msgctxt "language"
+msgid "Marathi"
+msgstr "मराठी"
+
+msgctxt "language"
+msgid "Telugu"
+msgstr "तेलगू"
+
+msgctxt "language"
+msgid "Tamil"
+msgstr "तामिळ"

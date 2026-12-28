@@ -278,7 +278,7 @@ impl SpathaPassagePicker {
         let picker_clone3 = self.clone();
         imp.search_entry.connect_activate(move |entry| {
             let text = entry.text();
-            if let Some(vk) = VerseKey::parse(&text) {
+            if let Some(vk) = VerseKey::parse_user_input(&text) {
                 info!("Quick-jump to passage: {}", vk);
                 picker_clone3.emit_passage_selected(&vk.book, vk.chapter, vk.verse);
                 picker_clone3.popdown();
@@ -291,7 +291,7 @@ impl SpathaPassagePicker {
         let nt_fb = imp.nt_flowbox.clone();
         let books_bin = imp.books_page_bin.clone();
         imp.search_entry.connect_search_changed(move |entry| {
-            let query = entry.text().trim().to_lowercase();
+            let query = crate::i18n::fold_for_match(&entry.text());
             books_bin.set_filtered(!query.is_empty());
             Self::filter_flowbox(&ot_fb, &query);
             Self::filter_flowbox(&apo_fb, &query);
@@ -493,9 +493,15 @@ impl SpathaPassagePicker {
         while let Some(widget) = child {
             if let Some(btn) = widget.downcast_ref::<gtk::FlowBoxChild>() {
                 if let Some(button) = btn.child().and_then(|w| w.downcast::<gtk::Button>().ok()) {
-                    let label = button.label().unwrap_or_default().to_lowercase();
-                    let tooltip = button.tooltip_text().unwrap_or_default().to_lowercase();
-                    let visible = query.is_empty() || label.contains(query) || tooltip.contains(query);
+                    // The widget name holds the English book name, so that works in any UI language.
+                    let visible = query.is_empty()
+                        || [
+                            button.label().unwrap_or_default(),
+                            button.tooltip_text().unwrap_or_default(),
+                            button.widget_name(),
+                        ]
+                        .iter()
+                        .any(|text| crate::i18n::fold_for_match(text).contains(query));
                     btn.set_visible(visible);
                 }
             }
@@ -505,8 +511,9 @@ impl SpathaPassagePicker {
 
     fn create_book_button(&self, book: &'static BibleBook) -> gtk::Button {
         let btn = gtk::Button::builder()
-            .label(book.osis_name)
-            .tooltip_text(book.name)
+            .name(book.name)
+            .label(crate::i18n::book_abbreviation(book.osis_name))
+            .tooltip_text(crate::i18n::book_name(book.name))
             .hexpand(true)
             .build();
         btn.add_css_class("flat");
@@ -525,7 +532,7 @@ impl SpathaPassagePicker {
         *imp.selected_book.borrow_mut() = Some(book);
 
         imp.chapter_title_label
-            .set_label(&crate::i18n::tr_fmt("{} - Select Chapter", &[book.name]));
+            .set_label(&crate::i18n::tr_fmt("{} - Select Chapter", &[&crate::i18n::book_name(book.name)]));
 
         // Clear existing chapter buttons
         while let Some(child) = imp.chapters_flowbox.first_child() {
@@ -567,7 +574,7 @@ impl SpathaPassagePicker {
         let ch_str = chapter.to_string();
         imp.verse_title_label.set_label(&crate::i18n::tr_fmt(
             "{} {} - Select Verse",
-            &[book_name, ch_str.as_str()],
+            &[&crate::i18n::book_name(book_name), ch_str.as_str()],
         ));
 
         // Clear existing verse buttons
@@ -931,6 +938,75 @@ mod tests {
                 restored_sw_nat_h,
                 restored_bb_nat_h
             );
+        });
+    }
+
+    #[test]
+    fn test_download_button_lines_up_with_translation_chips() {
+        crate::ui::run_gtk_test(|| {
+            let provider = gtk::CssProvider::new();
+            provider.load_from_resource("/io/github/noremacam/Spatha/style.css");
+            gtk::style_context_add_provider_for_display(
+                &gtk::gdk::Display::default().expect("display"),
+                &provider,
+                gtk::STYLE_PROVIDER_PRIORITY_APPLICATION,
+            );
+            // Few chips fit without a scrollbar; many overflow and show one
+            let mut names = vec!["ASV", "KJV"];
+            names.extend(["NASB1995"; 30]);
+            for count in [2, names.len()] {
+                let anchor = gtk::MenuButton::new();
+                let picker = SpathaPassagePicker::new();
+                anchor.set_popover(Some(&picker));
+                let win = gtk::Window::builder()
+                    .default_width(420)
+                    .default_height(700)
+                    .child(&anchor)
+                    .build();
+                win.present();
+                picker.set_translation_strip_visible(true);
+                picker.set_compact_width(Some(336));
+                let imp = picker.imp();
+
+                let bibles: Vec<_> = names[..count]
+                    .iter()
+                    .map(|n| {
+                        crate::backend::module::ModuleInfo::new(
+                            n,
+                            n,
+                            crate::backend::module::ModuleType::Bible,
+                            "en",
+                        )
+                    })
+                    .collect();
+                picker.set_translations(&bibles, "KJV");
+                picker.popup();
+                let ctx = glib::MainContext::default();
+                let hadj = imp.translation_strip_scrolled.hadjustment();
+                let end = std::time::Instant::now() + std::time::Duration::from_secs(10);
+                while std::time::Instant::now() < end
+                    && (hadj.page_size() <= 0.0
+                        || (hadj.upper() > hadj.page_size() + 1.0) != (count > 2))
+                {
+                    ctx.iteration(false);
+                    std::thread::sleep(std::time::Duration::from_millis(2));
+                }
+
+                assert!(hadj.page_size() > 0.0, "strip was never laid out");
+                assert_eq!(hadj.upper() > hadj.page_size() + 1.0, count > 2);
+                let center = |w: &gtk::Widget| {
+                    let b = w.compute_bounds(&*imp.translation_strip_container).unwrap();
+                    b.y() + b.height() / 2.0
+                };
+                let chip = center(&imp.translation_chips_box.first_child().unwrap());
+                let dl = center(imp.download_translations_btn.upcast_ref());
+                assert!(
+                    (chip - dl).abs() <= 0.5,
+                    "{count} chips: chip center {chip} vs download center {dl}"
+                );
+                picker.popdown();
+                win.destroy();
+            }
         });
     }
 

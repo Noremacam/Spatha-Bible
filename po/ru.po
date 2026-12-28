@@ -711,3 +711,1759 @@ msgstr "Не удалось загрузить <strong>{} {}</strong> в пер�
 msgid "This translation is either not installed or does not contain text for this book and chapter. Please select another translation or install a complete module from the Module Manager."
 msgstr "Этот перевод не установлен или не содержит текста для данной книги и главы. Выберите другой перевод или установите полный модуль через Менеджер модулей."
 
+msgid "Spatha Bible is an open-source Bible study application designed for GNOME with modern Libadwaita ergonomics. It features multi-translation scripture reading with side-by-side split views, personal study notes and color-coded bookmarks, fast passage search, and customizable fonts with light, dark, and AMOLED themes."
+msgstr "Библия Spatha — приложение с открытым исходным кодом для изучения Библии, созданное для GNOME с современной эргономикой Libadwaita. Оно предлагает чтение Писания в нескольких переводах с разделённым экраном, личные заметки и цветные закладки, быстрый поиск отрывков, а также настраиваемые шрифты со светлой, тёмной и AMOLED-темами."
+
+msgid "Atkinson Hyperlegible Font"
+msgstr "Шрифт Atkinson Hyperlegible"
+
+msgid "OpenDyslexic Font"
+msgstr "Шрифт OpenDyslexic"
+
+msgid "Verse of the Day Dataset"
+msgstr "Набор данных «Стих дня»"
+
+msgid "Verse of the Day dataset adapted from AO Lab (MIT License)."
+msgstr "Набор данных «Стих дня» адаптирован из материалов AO Lab (лицензия MIT)."
+
+msgid "This file is not a Spatha backup."
+msgstr "Этот файл не является резервной копией Spatha."
+
+msgid "This backup was made by a newer version of Spatha. Update Spatha to import it."
+msgstr "Эта резервная копия создана в более новой версии Spatha. Обновите Spatha, чтобы импортировать её."
+
+msgid "This backup file is damaged and could not be imported."
+msgstr "Файл резервной копии повреждён, импортировать его не удалось."
+
+msgid "Could not access the file: {}"
+msgstr "Не удалось получить доступ к файлу: {}"
+
+msgid "Could not save to the library: {}"
+msgstr "Не удалось сохранить в библиотеку: {}"
+
+msgid "Unsupported package format. Please select a .zip, .tar.gz, or .tgz SWORD module archive."
+msgstr "Неподдерживаемый формат пакета. Выберите архив модуля SWORD в формате .zip, .tar.gz или .tgz."
+
+msgid "Invalid module package: {}"
+msgstr "Недопустимый пакет модуля: {}"
+
+msgid "Corrupt module package: {}"
+msgstr "Повреждённый пакет модуля: {}"
+
+msgid "Package archive contains no module configuration (.conf) file in mods.d/."
+msgstr "В архиве пакета нет файла конфигурации модуля (.conf) в каталоге mods.d/."
+
+msgid "Package contains multiple module configuration (.conf) files ({}). Please install one module at a time."
+msgstr "Пакет содержит несколько файлов конфигурации модулей (.conf) ({}). Устанавливайте модули по одному."
+
+msgid "Unsupported SWORD module driver '{}'. Only Bible and Commentary modules are supported."
+msgstr "Неподдерживаемый драйвер модуля SWORD «{}». Поддерживаются только модули Библии и комментариев."
+
+msgid "Unsupported module type ({}). Only Bible and Commentary SWORD modules can be installed."
+msgstr "Неподдерживаемый тип модуля ({}). Можно устанавливать только модули Библии и комментариев SWORD."
+
+msgid "Package is missing module data files under '{}'."
+msgstr "В пакете отсутствуют файлы данных модуля в «{}»."
+
+msgid "Could not read package file: {}"
+msgstr "Не удалось прочитать файл пакета: {}"
+
+msgid "Selected path is not a regular file."
+msgstr "Выбранный путь не является обычным файлом."
+
+msgid "Selected package file is empty."
+msgstr "Выбранный файл пакета пуст."
+
+msgid "Could not open package file: {}"
+msgstr "Не удалось открыть файл пакета: {}"
+
+msgid "Network error: {}"
+msgstr "Ошибка сети: {}"
+
+msgid "Server returned HTTP {} for {}"
+msgstr "Сервер вернул HTTP {} для {}"
+
+msgid "Download interrupted: {}"
+msgstr "Загрузка прервана: {}"
+
+msgid "Security violation: {}"
+msgstr "Нарушение безопасности: {}"
+
+msgid "Module Locked"
+msgstr "Модуль заблокирован"
+
+msgid "<strong>{}</strong> is an encrypted module and requires an unlock key."
+msgstr "<strong>{}</strong> — зашифрованный модуль, для него требуется ключ разблокировки."
+
+msgid "Open the Module Manager to enter your unlock key for {}."
+msgstr "Откройте Менеджер модулей, чтобы ввести ключ разблокировки для {}."
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "{weekday}, {month} {day}, {year}"
+msgstr "{weekday}, {day} {month} {year} г."
+
+msgid "{month} {day}, {year}"
+msgstr "{day} {month} {year}"
+
+msgid "Commentary"
+msgstr "Комментарий"
+
+msgid "No commentaries are installed."
+msgstr "Комментарии не установлены."
+
+msgid "Download Commentaries"
+msgstr "Скачать комментарии"
+
+msgid "Download Additional Commentaries…"
+msgstr "Скачать другие комментарии…"
+
+msgid "Select Commentary"
+msgstr "Выбрать комментарий"
+
+msgid "Decrease Commentary Font Size"
+msgstr "Уменьшить шрифт комментария"
+
+msgid "Increase Commentary Font Size"
+msgstr "Увеличить шрифт комментария"
+
+msgid "Locked — open Module Manager to unlock"
+msgstr "Заблокировано — откройте Менеджер модулей для разблокировки"
+
+msgid "\"{}\"{} Open the Module Manager to enter your unlock key."
+msgstr "«{}»{} Откройте Менеджер модулей, чтобы ввести ключ разблокировки."
+
+msgid "Encrypted module"
+msgstr "Зашифрованный модуль"
+
+msgid "Chapter Overview"
+msgstr "Обзор главы"
+
+msgid "Verse {}"
+msgstr "Стих {}"
+
+msgid "Verses {}–{}"
+msgstr "Стихи {}–{}"
+
+msgid "No commentary available for {} {} in {}."
+msgstr "Нет комментария к {} {} в {}."
+
+msgid "1 Bible"
+msgstr "1 Библия"
+
+msgid "{} Bibles"
+msgstr "Библий: {}"
+
+msgid "1 Commentary"
+msgstr "1 комментарий"
+
+msgid "{} Commentaries"
+msgstr "Комментариев: {}"
+
+msgid "Browse online catalog"
+msgstr "Просмотреть онлайн-каталог"
+
+msgid "Safety warning required"
+msgstr "Требуется подтвердить предупреждение"
+
+msgid "Locked until approved"
+msgstr "Заблокировано до подтверждения"
+
+msgid "Filter available commentaries by language"
+msgstr "Фильтровать доступные комментарии по языку"
+
+msgid "Search available commentaries..."
+msgstr "Поиск доступных комментариев..."
+
+msgid "Available Commentaries"
+msgstr "Доступные комментарии"
+
+msgid "SWORD commentary modules ready to download and install (padlock indicates an unlock key is required)"
+msgstr "Модули комментариев SWORD для загрузки и установки (замок означает, что требуется ключ разблокировки)"
+
+msgid "SWORD Bible modules ready to download and install (padlock indicates an unlock key is required)"
+msgstr "Модули Библии SWORD для загрузки и установки (замок означает, что требуется ключ разблокировки)"
+
+msgid "No commentaries installed"
+msgstr "Комментарии не установлены"
+
+msgid "Browse available commentaries in the Download tab"
+msgstr "Просмотрите доступные комментарии на вкладке «Скачать»"
+
+msgid "Encrypted module — requires an unlock key"
+msgstr "Зашифрованный модуль — требуется ключ разблокировки"
+
+msgid "Encrypted module (unlocked)"
+msgstr "Зашифрованный модуль (разблокирован)"
+
+msgid "Unlock"
+msgstr "Разблокировать"
+
+msgid "Enter unlock key"
+msgstr "Ввести ключ разблокировки"
+
+msgid "Update unlock key"
+msgstr "Обновить ключ разблокировки"
+
+msgid "Loading commentaries…"
+msgstr "Загрузка комментариев…"
+
+msgid "Fetching available SWORD commentary catalogs from repositories"
+msgstr "Получение каталогов комментариев SWORD из репозиториев"
+
+msgid "No commentaries available"
+msgstr "Нет доступных комментариев"
+
+msgid "Connect to the internet or select another repository in the Repositories tab"
+msgstr "Подключитесь к интернету или выберите другой репозиторий на вкладке «Репозитории»"
+
+msgid "No commentaries match the selected language"
+msgstr "Нет комментариев на выбранном языке"
+
+msgid "Choose another language above to browse available commentaries"
+msgstr "Выберите выше другой язык, чтобы просмотреть доступные комментарии"
+
+msgid "Loading Bible translations…"
+msgstr "Загрузка переводов Библии…"
+
+msgid "Fetching available SWORD Bible catalogs from repositories"
+msgstr "Получение каталогов Библий SWORD из репозиториев"
+
+msgid "No Bible translations available"
+msgstr "Нет доступных переводов Библии"
+
+msgid "No Bible translations match the selected language"
+msgstr "Нет переводов Библии на выбранном языке"
+
+msgid "Choose another language above to browse available Bible translations"
+msgstr "Выберите выше другой язык, чтобы просмотреть доступные переводы Библии"
+
+msgid "Download and unlock module"
+msgstr "Скачать и разблокировать модуль"
+
+msgid "Network access has not been approved."
+msgstr "Доступ к сети не был разрешён."
+
+msgid "Installation failed: {}"
+msgstr "Ошибка установки: {}"
+
+msgid "Indexing failed: {}"
+msgstr "Ошибка индексации: {}"
+
+msgid "Unlock {}"
+msgstr "Разблокировать {}"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Enter your unlock key to decrypt and use this module."
+msgstr "Введите ключ разблокировки, чтобы расшифровать и использовать этот модуль."
+
+msgid "Get Unlock Key"
+msgstr "Получить ключ разблокировки"
+
+msgid "Unlock Key"
+msgstr "Ключ разблокировки"
+
+msgid "Verifying unlock key…"
+msgstr "Проверка ключа разблокировки…"
+
+msgid "Invalid unlock key. Please check your key and try again."
+msgstr "Неверный ключ разблокировки. Проверьте ключ и повторите попытку."
+
+msgid "Failed to save key: {}"
+msgstr "Не удалось сохранить ключ: {}"
+
+msgid "Indexing module…"
+msgstr "Индексация модуля…"
+
+msgid "SWORD Module Packages (*.zip, *.tar.gz)"
+msgstr "Пакеты модулей SWORD (*.zip, *.tar.gz)"
+
+msgid "Install a Bible or commentary from a local .zip or .tar.gz archive"
+msgstr "Установить Библию или комментарий из локального архива .zip или .tar.gz"
+
+msgid "OK"
+msgstr "ОК"
+
+msgid "Install SWORD Module Package"
+msgstr "Установка пакета модуля SWORD"
+
+msgid "Could Not Open Package"
+msgstr "Не удалось открыть пакет"
+
+msgid "Please select a local file on your computer."
+msgstr "Выберите локальный файл на своём компьютере."
+
+msgid "Validating package…"
+msgstr "Проверка пакета…"
+
+msgid "Could not create SWORD directory: {}"
+msgstr "Не удалось создать каталог SWORD: {}"
+
+msgid "Invalid Module Package"
+msgstr "Недопустимый пакет модуля"
+
+msgid "Installation Failed"
+msgstr "Ошибка установки"
+
+msgid "An unexpected error occurred while reading the package."
+msgstr "При чтении пакета произошла непредвиденная ошибка."
+
+msgid "{} Is Already Installed"
+msgstr "{} уже установлен"
+
+msgid "This {} (v{}) is already installed. Do you want to replace it with the selected package?"
+msgstr "Этот модуль ({}, v{}) уже установлен. Заменить его выбранным пакетом?"
+
+msgid "This {} is already installed (v{}). Do you want to replace it with the selected package (v{})?"
+msgstr "Этот модуль ({}) уже установлен (v{}). Заменить его выбранным пакетом (v{})?"
+
+msgid "Replace"
+msgstr "Заменить"
+
+msgid "Installing {}…"
+msgstr "Установка {}…"
+
+msgid "Updated {} ({})"
+msgstr "{} обновлён ({})"
+
+msgid "Installed {} ({})"
+msgstr "{} установлен ({})"
+
+msgid "Could not index this package ({}). Your previously installed module was kept."
+msgstr "Не удалось проиндексировать этот пакет ({}). Ранее установленный модуль сохранён."
+
+msgid "Could not index this package: {}"
+msgstr "Не удалось проиндексировать этот пакет: {}"
+
+msgid "An unexpected error occurred while indexing. Your previously installed module was kept."
+msgstr "При индексации произошла непредвиденная ошибка. Ранее установленный модуль сохранён."
+
+msgid "An unexpected error occurred while indexing this package."
+msgstr "При индексации этого пакета произошла непредвиденная ошибка."
+
+msgid "Verse of the Day"
+msgstr "Стих дня"
+
+msgid "Copy"
+msgstr "Копировать"
+
+msgid "Don't show on startup"
+msgstr "Не показывать при запуске"
+
+msgid "Close"
+msgstr "Закрыть"
+
+msgid "Verse text is unavailable in the currently installed translations."
+msgstr "Текст стиха недоступен в установленных переводах."
+
+msgid "Open in Reader"
+msgstr "Открыть для чтения"
+
+msgid "{} is not available in {} — showing {} instead."
+msgstr "{} отсутствует в {} — вместо этого показан {}."
+
+msgid "Copied"
+msgstr "Скопировано"
+
+msgid "Copy Verses"
+msgstr "Копировать стихи"
+
+msgid "\"{}\" downloaded — enter unlock key to read"
+msgstr "«{}» скачан — введите ключ разблокировки, чтобы читать"
+
+msgid "Startup"
+msgstr "Запуск"
+
+msgid "Show Verse of the Day on startup"
+msgstr "Показывать стих дня при запуске"
+
+msgid "Display the daily verse dialog automatically when the application launches."
+msgstr "Автоматически показывать окно со стихом дня при запуске приложения."
+
+msgid "Accent Color"
+msgstr "Акцентный цвет"
+
+msgid "Use in reader and commentary"
+msgstr "Использовать в тексте и комментарии"
+
+msgid "Apply the accent color to verse highlights, chapter navigation buttons, and commentary text."
+msgstr "Применять акцентный цвет к выделению стихов, кнопкам перехода между главами и тексту комментария."
+
+msgid "Reading"
+msgstr "Чтение"
+
+msgid "Words of Christ in red"
+msgstr "Слова Христа красным"
+
+msgid "Highlight the words of Jesus in red when supported by the translation."
+msgstr "Выделять слова Иисуса красным, если перевод это поддерживает."
+
+msgid "Keep poetry formatting when copying"
+msgstr "Сохранять поэтическое форматирование при копировании"
+
+msgid "Copy poetic passages with their line breaks, indentation and stanza breaks."
+msgstr "Копировать поэтические отрывки с переносами строк, отступами и разделением строф."
+
+msgid "Remember navigation history"
+msgstr "Запоминать историю навигации"
+
+msgid "Keep Back and Forward passage history across application restarts."
+msgstr "Сохранять историю отрывков «Назад» и «Вперёд» между запусками приложения."
+
+msgid "Two-finger swipe"
+msgstr "Жест двумя пальцами"
+
+msgid "Swipe left or right to go through your history or to change chapters."
+msgstr "Проведите влево или вправо, чтобы перемещаться по истории или менять главы."
+
+msgid "History"
+msgstr "История"
+
+msgid "Network Safety"
+msgstr "Сетевая безопасность"
+
+msgid "Network safety warning"
+msgstr "Предупреждение о сетевой безопасности"
+
+msgid "Show Again"
+msgstr "Показать снова"
+
+msgid "Warning dismissed. Online repository access is currently allowed."
+msgstr "Предупреждение закрыто. Доступ к онлайн-репозиториям сейчас разрешён."
+
+msgid "Warning active. Repositories are hidden and network connections are blocked until approved in the Download tab."
+msgstr "Предупреждение активно. Репозитории скрыты, а сетевые подключения заблокированы, пока вы не разрешите их на вкладке «Скачать»."
+
+msgid "Backup"
+msgstr "Резервная копия"
+
+msgid "Save your bookmarks and study notes to a file, or bring them in from one."
+msgstr "Сохраните закладки и заметки в файл или загрузите их из файла."
+
+msgid "Export Bookmarks & Notes…"
+msgstr "Экспорт закладок и заметок…"
+
+msgid "Save all bookmarks and study notes to a single file."
+msgstr "Сохранить все закладки и заметки в один файл."
+
+msgid "Import Bookmarks & Notes…"
+msgstr "Импорт закладок и заметок…"
+
+msgid "Add bookmarks and study notes from a backup file."
+msgstr "Добавить закладки и заметки из файла резервной копии."
+
+msgid "Spatha Backup"
+msgstr "Резервная копия Spatha"
+
+msgid "Export Bookmarks & Notes"
+msgstr "Экспорт закладок и заметок"
+
+msgid "Exported {} bookmarks and {} notes"
+msgstr "Экспортировано закладок: {}, заметок: {}"
+
+msgid "Import Bookmarks & Notes"
+msgstr "Импорт закладок и заметок"
+
+msgid "Replace Existing Items?"
+msgstr "Заменить существующие элементы?"
+
+msgid "{} imported items would replace your bookmarks or notes on the same verses. Everything else will be added."
+msgstr "Импортируемые элементы ({}) заменят ваши закладки или заметки к тем же стихам. Всё остальное будет добавлено."
+
+msgid "Keep Mine"
+msgstr "Оставить мои"
+
+msgid "Replace Mine"
+msgstr "Заменить мои"
+
+msgid "Nothing new to import"
+msgstr "Нет ничего нового для импорта"
+
+msgid "Imported {} bookmarks and {} notes"
+msgstr "Импортировано закладок: {}, заметок: {}"
+
+msgid "Typography & Font"
+msgstr "Типографика и шрифт"
+
+msgid "Preferences"
+msgstr "Настройки"
+
+msgid "Go Back"
+msgstr "Перейти назад"
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "Go Forward"
+msgstr "Перейти вперёд"
+
+msgid "Forward"
+msgstr "Вперёд"
+
+msgid "\"{}\" is locked — open Module Manager to unlock"
+msgstr "«{}» заблокирован — откройте Менеджер модулей для разблокировки"
+
+msgid "Ctrl+J"
+msgstr "Ctrl+J"
+
+msgid "Right Pane"
+msgstr "Правая панель"
+
+msgid "Left Pane"
+msgstr "Левая панель"
+
+msgid "Back to {} — {} (Hold for history)"
+msgstr "Назад к {} — {} (удерживайте для истории)"
+
+msgid "Back to {} (Hold for history)"
+msgstr "Назад к {} (удерживайте для истории)"
+
+msgid "No Back History"
+msgstr "Нет истории назад"
+
+msgid "Forward to {} — {} (Hold for history)"
+msgstr "Вперёд к {} — {} (удерживайте для истории)"
+
+msgid "Forward to {} (Hold for history)"
+msgstr "Вперёд к {} (удерживайте для истории)"
+
+msgid "No Forward History"
+msgstr "Нет истории вперёд"
+
+msgid "Forward History"
+msgstr "История вперёд"
+
+msgid "Recent Passages"
+msgstr "Недавние отрывки"
+
+msgid "Startup, appearance, reading, and backup"
+msgstr "Запуск, оформление, чтение и резервное копирование"
+
+msgid "Install from File…"
+msgstr "Установить из файла…"
+
+msgid "Installed Commentaries"
+msgstr "Установленные комментарии"
+
+msgid "Commentary modules currently available on your local system"
+msgstr "Модули комментариев, доступные на вашем компьютере"
+
+msgid "Safety Warning"
+msgstr "Предупреждение о безопасности"
+
+msgid "If you live in a persecuted country and do not wish to risk detection, you should NOT download Bibles/Commentaries through the application!"
+msgstr "Если вы живёте в стране, где преследуют верующих, и не хотите рисковать быть обнаруженным, НЕ скачивайте Библии и комментарии через приложение!"
+
+msgid "Continuing will allow Spatha to connect to online repositories to browse and download Bibles and commentaries. You can show this warning again anytime in Preferences."
+msgstr "Если вы продолжите, Spatha сможет подключаться к онлайн-репозиториям для просмотра и загрузки Библий и комментариев. Это предупреждение можно снова показать в любое время в Настройках."
+
+msgid "Stay Offline"
+msgstr "Остаться офлайн"
+
+msgid "Allow Network Access"
+msgstr "Разрешить доступ к сети"
+
+msgid "Bibles"
+msgstr "Библии"
+
+msgid "Commentaries"
+msgstr "Комментарии"
+
+msgid "Network Access Required"
+msgstr "Требуется доступ к сети"
+
+msgid "Repositories are hidden until you approve network access in the Download tab."
+msgstr "Репозитории скрыты, пока вы не разрешите доступ к сети на вкладке «Скачать»."
+
+msgid "Review Warning in Download Tab"
+msgstr "Открыть предупреждение на вкладке «Скачать»"
+
+msgid "Navigate Back"
+msgstr "Назад по истории"
+
+msgid "Navigate Forward"
+msgstr "Вперёд по истории"
+
+msgid "Toggle Commentary Sidebar"
+msgstr "Переключить панель комментариев"
+
+msgid "Toggle Commentary Sidebar (Ctrl+Shift+C)"
+msgstr "Переключить панель комментариев (Ctrl+Shift+C)"
+
+msgid "Follow Desktop"
+msgstr "Как в системе"
+
+msgid "Blue"
+msgstr "Синий"
+
+msgid "Teal"
+msgstr "Бирюзовый"
+
+msgid "Orange"
+msgstr "Оранжевый"
+
+msgid "Pink"
+msgstr "Розовый"
+
+msgid "Slate"
+msgstr "Серо-синий"
+
+msgid "Main Repository"
+msgstr "Основной репозиторий"
+
+msgid "1,500+ Global Translations"
+msgstr "Более 1500 переводов со всего мира"
+
+msgid "NET Bible & Study Notes"
+msgstr "NET Bible и учебные примечания"
+
+msgid "Wycliffe Translations"
+msgstr "Переводы Wycliffe"
+
+msgid "Scholarly & German Texts"
+msgstr "Научные и немецкие тексты"
+
+msgid "Pre-Release & Testing Modules"
+msgstr "Предварительные и тестовые модули"
+
+msgid "Languages of Eastern Europe & Central Asia"
+msgstr "Языки Восточной Европы и Центральной Азии"
+
+msgid "Chinese (Simplified)"
+msgstr "Китайский (упрощённый)"
+
+msgid "Chinese (Traditional)"
+msgstr "Китайский (традиционный)"
+
+msgid "Read, study, and research the Bible"
+msgstr "Читайте, изучайте и исследуйте Библию"
+
+msgid "New Window"
+msgstr "Новое окно"
+
+msgid "Clean, focused Bible reading and study for GNOME"
+msgstr "Чтение и изучение Библии без отвлечений для GNOME"
+
+msgid "Comfort"
+msgstr "Утешение"
+
+msgid "Courage"
+msgstr "Мужество"
+
+msgid "Faith"
+msgstr "Вера"
+
+msgid "Forgiveness"
+msgstr "Прощение"
+
+msgid "Gratitude"
+msgstr "Благодарность"
+
+msgid "Guidance"
+msgstr "Водительство"
+
+msgid "Hope"
+msgstr "Надежда"
+
+msgid "Inspiration"
+msgstr "Вдохновение"
+
+msgid "Joy"
+msgstr "Радость"
+
+msgid "Love"
+msgstr "Любовь"
+
+msgid "Peace"
+msgstr "Мир"
+
+msgid "Praise"
+msgstr "Хвала"
+
+msgid "Prayer"
+msgstr "Молитва"
+
+msgid "Provision"
+msgstr "Обеспечение"
+
+msgid "Salvation"
+msgstr "Спасение"
+
+msgid "Strength"
+msgstr "Сила"
+
+msgid "Wisdom"
+msgstr "Мудрость"
+
+msgid "Palm Sunday"
+msgstr "Вербное воскресенье"
+
+msgid "The Sunday before Easter. Jesus' triumphal entry into Jerusalem."
+msgstr "Воскресенье перед Пасхой. Торжественный вход Иисуса в Иерусалим."
+
+msgid "Maundy Thursday"
+msgstr "Великий четверг"
+
+msgid "The Thursday before Easter. The Last Supper and the new commandment to love."
+msgstr "Четверг перед Пасхой. Тайная вечеря и новая заповедь о любви."
+
+msgid "Good Friday"
+msgstr "Страстная пятница"
+
+msgid "The Friday before Easter. Remembering the crucifixion and sacrifice of Christ."
+msgstr "Пятница перед Пасхой. Воспоминание распятия и жертвы Христа."
+
+msgid "Holy Saturday"
+msgstr "Великая суббота"
+
+msgid "The quiet vigil between Good Friday and Easter, waiting in hope for the Resurrection."
+msgstr "Тихое бдение между Страстной пятницей и Пасхой в надежде на Воскресение."
+
+msgid "Easter Sunday"
+msgstr "Пасхальное воскресенье"
+
+msgid "Resurrection Sunday. Celebrating the triumph of the risen Christ."
+msgstr "Воскресение Христово. Празднование победы воскресшего Христа."
+
+msgid "Easter Week"
+msgstr "Пасхальная неделя"
+
+msgid "The days following Easter. The risen Jesus appearing to His disciples."
+msgstr "Дни после Пасхи. Воскресший Иисус является Своим ученикам."
+
+msgid "Divine Mercy Sunday"
+msgstr "Воскресенье Божьего милосердия"
+
+msgid "The Second Sunday of Easter, celebrating the boundless mercy of the risen Lord."
+msgstr "Второе воскресенье Пасхи, прославляющее безграничное милосердие воскресшего Господа."
+
+msgid "Ash Wednesday"
+msgstr "Пепельная среда"
+
+msgid "The beginning of Lent, 46 days before Easter. Repentance, humility, and renewal."
+msgstr "Начало Великого поста, за 46 дней до Пасхи. Покаяние, смирение и обновление."
+
+msgid "Ascension Day"
+msgstr "Вознесение Господне"
+
+msgid "Forty days of Eastertide. Christ's ascension into heaven and promise to return."
+msgstr "Сорок дней пасхального времени. Вознесение Христа на небеса и обещание вернуться."
+
+msgid "Pentecost"
+msgstr "Пятидесятница"
+
+msgid "Fifty days after Easter. The outpouring of the Holy Spirit upon the Church."
+msgstr "Пятьдесят дней после Пасхи. Излияние Святого Духа на Церковь."
+
+msgid "Trinity Sunday"
+msgstr "Воскресенье Святой Троицы"
+
+msgid "The Sunday after Pentecost. Worshiping the one God—Father, Son, and Holy Spirit."
+msgstr "Воскресенье после Пятидесятницы. Поклонение единому Богу — Отцу, Сыну и Святому Духу."
+
+msgid "Corpus Christi"
+msgstr "Праздник Тела и Крови Христовых"
+
+msgid "Feast of the Body and Blood of Christ, celebrating the Bread of Life."
+msgstr "Праздник Тела и Крови Христа, прославляющий Хлеб Жизни."
+
+msgid "Christ the King Sunday"
+msgstr "Воскресенье Христа Царя"
+
+msgid "The final Sunday of the church year, proclaiming Christ's eternal reign."
+msgstr "Последнее воскресенье церковного года, возвещающее вечное царствование Христа."
+
+msgid "First Sunday of Advent"
+msgstr "Первое воскресенье Адвента"
+
+msgid "The fourth Sunday before Christmas. Preparing with watchfulness for the coming of Christ."
+msgstr "Четвёртое воскресенье перед Рождеством. Бодрствование в ожидании пришествия Христа."
+
+msgid "Baptism of the Lord"
+msgstr "Крещение Господне"
+
+msgid "The Sunday after Epiphany, commemorating Jesus' baptism in the Jordan."
+msgstr "Воскресенье после Богоявления в память о крещении Иисуса в Иордане."
+
+msgid "Solemnity of Mary & New Year"
+msgstr "Торжество Пресвятой Богородицы и Новый год"
+
+msgid "January 1st. Seeking God's blessing for the new year and pondering His Word."
+msgstr "1 января. Просим Божьего благословения на новый год и размышляем над Его Словом."
+
+msgid "Epiphany"
+msgstr "Богоявление"
+
+msgid "January 6th. The visit of the Magi and Christ revealed as light to all nations."
+msgstr "6 января. Поклонение волхвов и Христос, явленный как свет всем народам."
+
+msgid "Presentation of the Lord"
+msgstr "Сретение Господне"
+
+msgid "February 2nd (Candlemas). Simeon's song welcoming Christ, the Light of the Gentiles."
+msgstr "2 февраля. Песнь Симеона, встречающего Христа — Свет к просвещению язычников."
+
+msgid "Annunciation of the Lord"
+msgstr "Благовещение Господне"
+
+msgid "March 25th. Gabriel's announcement to Mary and her faithful yes to God's promise."
+msgstr "25 марта. Весть Гавриила Марии и её верное «да» Божьему обещанию."
+
+msgid "Transfiguration of the Lord"
+msgstr "Преображение Господне"
+
+msgid "August 6th. The glory of Christ revealed upon the mountain."
+msgstr "6 августа. Слава Христа, явленная на горе."
+
+msgid "Assumption of Mary"
+msgstr "Успение (Взятие на небо) Марии"
+
+msgid "August 15th. The Magnificat and the promise of resurrection life in Christ."
+msgstr "15 августа. Песнь Марии и обещание воскресения к жизни во Христе."
+
+msgid "Reformation Day & All Hallows' Eve"
+msgstr "День Реформации и канун Дня всех святых"
+
+msgid "October 31st. Grace through faith, the authority of Scripture, and Christ's light over darkness."
+msgstr "31 октября. Благодать через веру, авторитет Писания и свет Христа над тьмой."
+
+msgid "All Saints' Day"
+msgstr "День всех святых"
+
+msgid "November 1st. Honoring the great cloud of witnesses and the blessed in Christ."
+msgstr "1 ноября. Почитание великого облака свидетелей и блаженных во Христе."
+
+msgid "All Souls' Day"
+msgstr "День поминовения усопших"
+
+msgid "November 2nd. Remembering the faithful departed in the hope of the Resurrection."
+msgstr "2 ноября. Поминовение усопших верующих в надежде на Воскресение."
+
+msgid "Immaculate Conception"
+msgstr "Непорочное зачатие Марии"
+
+msgid "December 8th. God's redeeming grace prepared from the beginning."
+msgstr "8 декабря. Искупительная благодать Божья, приготовленная от начала."
+
+msgid "Christmas Eve"
+msgstr "Рождественский сочельник"
+
+msgid "December 24th. The prophetic promises of the Savior's birth."
+msgstr "24 декабря. Пророческие обещания о рождении Спасителя."
+
+msgid "Christmas Day"
+msgstr "Рождество Христово"
+
+msgid "December 25th. Celebrating the incarnation and birth of Jesus Christ."
+msgstr "25 декабря. Празднование воплощения и рождения Иисуса Христа."
+
+msgctxt "date"
+msgid "Sunday"
+msgstr "воскресенье"
+
+msgctxt "date"
+msgid "Monday"
+msgstr "понедельник"
+
+msgctxt "date"
+msgid "Tuesday"
+msgstr "вторник"
+
+msgctxt "date"
+msgid "Wednesday"
+msgstr "среда"
+
+msgctxt "date"
+msgid "Thursday"
+msgstr "четверг"
+
+msgctxt "date"
+msgid "Friday"
+msgstr "пятница"
+
+msgctxt "date"
+msgid "Saturday"
+msgstr "суббота"
+
+msgctxt "date"
+msgid "January"
+msgstr "января"
+
+msgctxt "date"
+msgid "February"
+msgstr "февраля"
+
+msgctxt "date"
+msgid "March"
+msgstr "марта"
+
+msgctxt "date"
+msgid "April"
+msgstr "апреля"
+
+msgctxt "date"
+msgid "May"
+msgstr "мая"
+
+msgctxt "date"
+msgid "June"
+msgstr "июня"
+
+msgctxt "date"
+msgid "July"
+msgstr "июля"
+
+msgctxt "date"
+msgid "August"
+msgstr "августа"
+
+msgctxt "date"
+msgid "September"
+msgstr "сентября"
+
+msgctxt "date"
+msgid "October"
+msgstr "октября"
+
+msgctxt "date"
+msgid "November"
+msgstr "ноября"
+
+msgctxt "date"
+msgid "December"
+msgstr "декабря"
+
+msgctxt "book"
+msgid "Genesis"
+msgstr "Бытие"
+
+msgctxt "book"
+msgid "Exodus"
+msgstr "Исход"
+
+msgctxt "book"
+msgid "Leviticus"
+msgstr "Левит"
+
+msgctxt "book"
+msgid "Numbers"
+msgstr "Числа"
+
+msgctxt "book"
+msgid "Deuteronomy"
+msgstr "Второзаконие"
+
+msgctxt "book"
+msgid "Joshua"
+msgstr "Иисус Навин"
+
+msgctxt "book"
+msgid "Judges"
+msgstr "Судей"
+
+msgctxt "book"
+msgid "Ruth"
+msgstr "Руфь"
+
+msgctxt "book"
+msgid "1 Samuel"
+msgstr "1 Царств"
+
+msgctxt "book"
+msgid "2 Samuel"
+msgstr "2 Царств"
+
+msgctxt "book"
+msgid "1 Kings"
+msgstr "3 Царств"
+
+msgctxt "book"
+msgid "2 Kings"
+msgstr "4 Царств"
+
+msgctxt "book"
+msgid "1 Chronicles"
+msgstr "1 Паралипоменон"
+
+msgctxt "book"
+msgid "2 Chronicles"
+msgstr "2 Паралипоменон"
+
+msgctxt "book"
+msgid "Ezra"
+msgstr "Ездра"
+
+msgctxt "book"
+msgid "Nehemiah"
+msgstr "Неемия"
+
+msgctxt "book"
+msgid "Esther"
+msgstr "Есфирь"
+
+msgctxt "book"
+msgid "Job"
+msgstr "Иов"
+
+msgctxt "book"
+msgid "Psalms"
+msgstr "Псалтирь"
+
+msgctxt "book"
+msgid "Proverbs"
+msgstr "Притчи"
+
+msgctxt "book"
+msgid "Ecclesiastes"
+msgstr "Екклесиаст"
+
+msgctxt "book"
+msgid "Song of Solomon"
+msgstr "Песнь Песней"
+
+msgctxt "book"
+msgid "Isaiah"
+msgstr "Исаия"
+
+msgctxt "book"
+msgid "Jeremiah"
+msgstr "Иеремия"
+
+msgctxt "book"
+msgid "Lamentations"
+msgstr "Плач Иеремии"
+
+msgctxt "book"
+msgid "Ezekiel"
+msgstr "Иезекииль"
+
+msgctxt "book"
+msgid "Daniel"
+msgstr "Даниил"
+
+msgctxt "book"
+msgid "Hosea"
+msgstr "Осия"
+
+msgctxt "book"
+msgid "Joel"
+msgstr "Иоиль"
+
+msgctxt "book"
+msgid "Amos"
+msgstr "Амос"
+
+msgctxt "book"
+msgid "Obadiah"
+msgstr "Авдий"
+
+msgctxt "book"
+msgid "Jonah"
+msgstr "Иона"
+
+msgctxt "book"
+msgid "Micah"
+msgstr "Михей"
+
+msgctxt "book"
+msgid "Nahum"
+msgstr "Наум"
+
+msgctxt "book"
+msgid "Habakkuk"
+msgstr "Аввакум"
+
+msgctxt "book"
+msgid "Zephaniah"
+msgstr "Софония"
+
+msgctxt "book"
+msgid "Haggai"
+msgstr "Аггей"
+
+msgctxt "book"
+msgid "Zechariah"
+msgstr "Захария"
+
+msgctxt "book"
+msgid "Malachi"
+msgstr "Малахия"
+
+msgctxt "book"
+msgid "Matthew"
+msgstr "Матфея"
+
+msgctxt "book"
+msgid "Mark"
+msgstr "Марка"
+
+msgctxt "book"
+msgid "Luke"
+msgstr "Луки"
+
+msgctxt "book"
+msgid "John"
+msgstr "Иоанна"
+
+msgctxt "book"
+msgid "Acts"
+msgstr "Деяния"
+
+msgctxt "book"
+msgid "Romans"
+msgstr "Римлянам"
+
+msgctxt "book"
+msgid "1 Corinthians"
+msgstr "1 Коринфянам"
+
+msgctxt "book"
+msgid "2 Corinthians"
+msgstr "2 Коринфянам"
+
+msgctxt "book"
+msgid "Galatians"
+msgstr "Галатам"
+
+msgctxt "book"
+msgid "Ephesians"
+msgstr "Ефесянам"
+
+msgctxt "book"
+msgid "Philippians"
+msgstr "Филиппийцам"
+
+msgctxt "book"
+msgid "Colossians"
+msgstr "Колоссянам"
+
+msgctxt "book"
+msgid "1 Thessalonians"
+msgstr "1 Фессалоникийцам"
+
+msgctxt "book"
+msgid "2 Thessalonians"
+msgstr "2 Фессалоникийцам"
+
+msgctxt "book"
+msgid "1 Timothy"
+msgstr "1 Тимофею"
+
+msgctxt "book"
+msgid "2 Timothy"
+msgstr "2 Тимофею"
+
+msgctxt "book"
+msgid "Titus"
+msgstr "Титу"
+
+msgctxt "book"
+msgid "Philemon"
+msgstr "Филимону"
+
+msgctxt "book"
+msgid "Hebrews"
+msgstr "Евреям"
+
+msgctxt "book"
+msgid "James"
+msgstr "Иакова"
+
+msgctxt "book"
+msgid "1 Peter"
+msgstr "1 Петра"
+
+msgctxt "book"
+msgid "2 Peter"
+msgstr "2 Петра"
+
+msgctxt "book"
+msgid "1 John"
+msgstr "1 Иоанна"
+
+msgctxt "book"
+msgid "2 John"
+msgstr "2 Иоанна"
+
+msgctxt "book"
+msgid "3 John"
+msgstr "3 Иоанна"
+
+msgctxt "book"
+msgid "Jude"
+msgstr "Иуды"
+
+msgctxt "book"
+msgid "Revelation"
+msgstr "Откровение"
+
+msgctxt "book"
+msgid "1 Esdras"
+msgstr "2 Ездры"
+
+msgctxt "book"
+msgid "2 Esdras"
+msgstr "3 Ездры"
+
+msgctxt "book"
+msgid "Tobit"
+msgstr "Товит"
+
+msgctxt "book"
+msgid "Judith"
+msgstr "Иудифь"
+
+msgctxt "book"
+msgid "Additions to Esther"
+msgstr "Дополнения к Есфири"
+
+msgctxt "book"
+msgid "Wisdom"
+msgstr "Премудрость Соломона"
+
+msgctxt "book"
+msgid "Sirach"
+msgstr "Сирах"
+
+msgctxt "book"
+msgid "Baruch"
+msgstr "Варух"
+
+msgctxt "book"
+msgid "Prayer of Azariah"
+msgstr "Молитва Азарии"
+
+msgctxt "book"
+msgid "Susanna"
+msgstr "Сусанна"
+
+msgctxt "book"
+msgid "Bel and the Dragon"
+msgstr "Вил и дракон"
+
+msgctxt "book"
+msgid "Prayer of Manasses"
+msgstr "Молитва Манассии"
+
+msgctxt "book"
+msgid "1 Maccabees"
+msgstr "1 Маккавейская"
+
+msgctxt "book"
+msgid "2 Maccabees"
+msgstr "2 Маккавейская"
+
+msgctxt "book"
+msgid "Esther (Greek)"
+msgstr "Есфирь (греч.)"
+
+msgctxt "book"
+msgid "Letter of Jeremiah"
+msgstr "Послание Иеремии"
+
+msgctxt "book"
+msgid "Additions to Daniel"
+msgstr "Дополнения к Даниилу"
+
+msgctxt "book"
+msgid "3 Maccabees"
+msgstr "3 Маккавейская"
+
+msgctxt "book"
+msgid "4 Maccabees"
+msgstr "4 Маккавейская"
+
+msgctxt "book"
+msgid "Psalm 151"
+msgstr "Псалом 151"
+
+msgctxt "book"
+msgid "Laodiceans"
+msgstr "Лаодикийцам"
+
+msgctxt "book"
+msgid "Psalms of Solomon"
+msgstr "Псалмы Соломона"
+
+msgctxt "book"
+msgid "Odes"
+msgstr "Оды"
+
+msgctxt "book"
+msgid "1 Enoch"
+msgstr "1 Еноха"
+
+msgctxt "book"
+msgid "Fourteenth Vision of Daniel"
+msgstr "Четырнадцатое видение Даниила"
+
+msgctxt "book abbreviation"
+msgid "Gen"
+msgstr "Быт"
+
+msgctxt "book abbreviation"
+msgid "Exod"
+msgstr "Исх"
+
+msgctxt "book abbreviation"
+msgid "Lev"
+msgstr "Лев"
+
+msgctxt "book abbreviation"
+msgid "Num"
+msgstr "Чис"
+
+msgctxt "book abbreviation"
+msgid "Deut"
+msgstr "Втор"
+
+msgctxt "book abbreviation"
+msgid "Josh"
+msgstr "Нав"
+
+msgctxt "book abbreviation"
+msgid "Judg"
+msgstr "Суд"
+
+msgctxt "book abbreviation"
+msgid "Ruth"
+msgstr "Руф"
+
+msgctxt "book abbreviation"
+msgid "1Sam"
+msgstr "1Цар"
+
+msgctxt "book abbreviation"
+msgid "2Sam"
+msgstr "2Цар"
+
+msgctxt "book abbreviation"
+msgid "1Kgs"
+msgstr "3Цар"
+
+msgctxt "book abbreviation"
+msgid "2Kgs"
+msgstr "4Цар"
+
+msgctxt "book abbreviation"
+msgid "1Chr"
+msgstr "1Пар"
+
+msgctxt "book abbreviation"
+msgid "2Chr"
+msgstr "2Пар"
+
+msgctxt "book abbreviation"
+msgid "Ezra"
+msgstr "Езд"
+
+msgctxt "book abbreviation"
+msgid "Neh"
+msgstr "Неем"
+
+msgctxt "book abbreviation"
+msgid "Esth"
+msgstr "Есф"
+
+msgctxt "book abbreviation"
+msgid "Job"
+msgstr "Иов"
+
+msgctxt "book abbreviation"
+msgid "Ps"
+msgstr "Пс"
+
+msgctxt "book abbreviation"
+msgid "Prov"
+msgstr "Прит"
+
+msgctxt "book abbreviation"
+msgid "Eccl"
+msgstr "Еккл"
+
+msgctxt "book abbreviation"
+msgid "Song"
+msgstr "Песн"
+
+msgctxt "book abbreviation"
+msgid "Isa"
+msgstr "Ис"
+
+msgctxt "book abbreviation"
+msgid "Jer"
+msgstr "Иер"
+
+msgctxt "book abbreviation"
+msgid "Lam"
+msgstr "Плач"
+
+msgctxt "book abbreviation"
+msgid "Ezek"
+msgstr "Иез"
+
+msgctxt "book abbreviation"
+msgid "Dan"
+msgstr "Дан"
+
+msgctxt "book abbreviation"
+msgid "Hos"
+msgstr "Ос"
+
+msgctxt "book abbreviation"
+msgid "Joel"
+msgstr "Иоил"
+
+msgctxt "book abbreviation"
+msgid "Amos"
+msgstr "Ам"
+
+msgctxt "book abbreviation"
+msgid "Obad"
+msgstr "Авд"
+
+msgctxt "book abbreviation"
+msgid "Jonah"
+msgstr "Ион"
+
+msgctxt "book abbreviation"
+msgid "Mic"
+msgstr "Мих"
+
+msgctxt "book abbreviation"
+msgid "Nah"
+msgstr "Наум"
+
+msgctxt "book abbreviation"
+msgid "Hab"
+msgstr "Авв"
+
+msgctxt "book abbreviation"
+msgid "Zeph"
+msgstr "Соф"
+
+msgctxt "book abbreviation"
+msgid "Hag"
+msgstr "Агг"
+
+msgctxt "book abbreviation"
+msgid "Zech"
+msgstr "Зах"
+
+msgctxt "book abbreviation"
+msgid "Mal"
+msgstr "Мал"
+
+msgctxt "book abbreviation"
+msgid "Matt"
+msgstr "Мф"
+
+msgctxt "book abbreviation"
+msgid "Mark"
+msgstr "Мк"
+
+msgctxt "book abbreviation"
+msgid "Luke"
+msgstr "Лк"
+
+msgctxt "book abbreviation"
+msgid "John"
+msgstr "Ин"
+
+msgctxt "book abbreviation"
+msgid "Acts"
+msgstr "Деян"
+
+msgctxt "book abbreviation"
+msgid "Rom"
+msgstr "Рим"
+
+msgctxt "book abbreviation"
+msgid "1Cor"
+msgstr "1Кор"
+
+msgctxt "book abbreviation"
+msgid "2Cor"
+msgstr "2Кор"
+
+msgctxt "book abbreviation"
+msgid "Gal"
+msgstr "Гал"
+
+msgctxt "book abbreviation"
+msgid "Eph"
+msgstr "Еф"
+
+msgctxt "book abbreviation"
+msgid "Phil"
+msgstr "Флп"
+
+msgctxt "book abbreviation"
+msgid "Col"
+msgstr "Кол"
+
+msgctxt "book abbreviation"
+msgid "1Thess"
+msgstr "1Фес"
+
+msgctxt "book abbreviation"
+msgid "2Thess"
+msgstr "2Фес"
+
+msgctxt "book abbreviation"
+msgid "1Tim"
+msgstr "1Тим"
+
+msgctxt "book abbreviation"
+msgid "2Tim"
+msgstr "2Тим"
+
+msgctxt "book abbreviation"
+msgid "Titus"
+msgstr "Тит"
+
+msgctxt "book abbreviation"
+msgid "Phlm"
+msgstr "Флм"
+
+msgctxt "book abbreviation"
+msgid "Heb"
+msgstr "Евр"
+
+msgctxt "book abbreviation"
+msgid "Jas"
+msgstr "Иак"
+
+msgctxt "book abbreviation"
+msgid "1Pet"
+msgstr "1Пет"
+
+msgctxt "book abbreviation"
+msgid "2Pet"
+msgstr "2Пет"
+
+msgctxt "book abbreviation"
+msgid "1John"
+msgstr "1Ин"
+
+msgctxt "book abbreviation"
+msgid "2John"
+msgstr "2Ин"
+
+msgctxt "book abbreviation"
+msgid "3John"
+msgstr "3Ин"
+
+msgctxt "book abbreviation"
+msgid "Jude"
+msgstr "Иуд"
+
+msgctxt "book abbreviation"
+msgid "Rev"
+msgstr "Откр"
+
+msgctxt "book abbreviation"
+msgid "1Esd"
+msgstr "2Езд"
+
+msgctxt "book abbreviation"
+msgid "2Esd"
+msgstr "3Езд"
+
+msgctxt "book abbreviation"
+msgid "Tob"
+msgstr "Тов"
+
+msgctxt "book abbreviation"
+msgid "Jdt"
+msgstr "Иудф"
+
+msgctxt "book abbreviation"
+msgid "AddEsth"
+msgstr "ДопЕсф"
+
+msgctxt "book abbreviation"
+msgid "Wis"
+msgstr "Прем"
+
+msgctxt "book abbreviation"
+msgid "Sir"
+msgstr "Сир"
+
+msgctxt "book abbreviation"
+msgid "Bar"
+msgstr "Вар"
+
+msgctxt "book abbreviation"
+msgid "PrAzar"
+msgstr "МолАз"
+
+msgctxt "book abbreviation"
+msgid "Sus"
+msgstr "Сус"
+
+msgctxt "book abbreviation"
+msgid "Bel"
+msgstr "Вил"
+
+msgctxt "book abbreviation"
+msgid "PrMan"
+msgstr "МолМан"
+
+msgctxt "book abbreviation"
+msgid "1Macc"
+msgstr "1Мак"
+
+msgctxt "book abbreviation"
+msgid "2Macc"
+msgstr "2Мак"
+
+msgctxt "book abbreviation"
+msgid "EsthGr"
+msgstr "ЕсфГр"
+
+msgctxt "book abbreviation"
+msgid "EpJer"
+msgstr "ПослИер"
+
+msgctxt "book abbreviation"
+msgid "AddDan"
+msgstr "ДопДан"
+
+msgctxt "book abbreviation"
+msgid "3Macc"
+msgstr "3Мак"
+
+msgctxt "book abbreviation"
+msgid "4Macc"
+msgstr "4Мак"
+
+msgctxt "book abbreviation"
+msgid "AddPs"
+msgstr "Пс151"
+
+msgctxt "book abbreviation"
+msgid "EpLao"
+msgstr "Лаод"
+
+msgctxt "book abbreviation"
+msgid "PssSol"
+msgstr "ПсСол"
+
+msgctxt "book abbreviation"
+msgid "Odes"
+msgstr "Оды"
+
+msgctxt "book abbreviation"
+msgid "1En"
+msgstr "1Ен"
+
+msgctxt "book abbreviation"
+msgid "FVD"
+msgstr "14Дан"
+
+msgid "Restart to Change the Language?"
+msgstr "Перезапустить для смены языка?"
+
+msgid "Spatha will use the new language after it restarts. Your bookmarks, notes, and place in the text are saved."
+msgstr "Spatha будет использовать новый язык после перезапуска. Ваши закладки, заметки и место в тексте сохраняются."
+
+msgid "Later"
+msgstr "Позже"
+
+msgid "Restart Now"
+msgstr "Перезапустить"
+
+msgctxt "language"
+msgid "English"
+msgstr "Английский"
+
+msgctxt "language"
+msgid "Spanish"
+msgstr "Испанский"
+
+msgctxt "language"
+msgid "French"
+msgstr "Французский"
+
+msgctxt "language"
+msgid "German"
+msgstr "Немецкий"
+
+msgctxt "language"
+msgid "Portuguese"
+msgstr "Португальский"
+
+msgctxt "language"
+msgid "Brazilian Portuguese"
+msgstr "Бразильский португальский"
+
+msgctxt "language"
+msgid "Italian"
+msgstr "Итальянский"
+
+msgctxt "language"
+msgid "Russian"
+msgstr "Русский"
+
+msgctxt "language"
+msgid "Turkish"
+msgstr "Турецкий"
+
+msgctxt "language"
+msgid "Indonesian"
+msgstr "Индонезийский"
+
+msgctxt "language"
+msgid "Vietnamese"
+msgstr "Вьетнамский"
+
+msgctxt "language"
+msgid "Swahili"
+msgstr "Суахили"
+
+msgctxt "language"
+msgid "Simplified Chinese"
+msgstr "Китайский (упрощённый)"
+
+msgctxt "language"
+msgid "Traditional Chinese"
+msgstr "Китайский (традиционный)"
+
+msgctxt "language"
+msgid "Japanese"
+msgstr "Японский"
+
+msgctxt "language"
+msgid "Korean"
+msgstr "Корейский"
+
+msgctxt "language"
+msgid "Arabic"
+msgstr "Арабский"
+
+msgctxt "language"
+msgid "Urdu"
+msgstr "Урду"
+
+msgctxt "language"
+msgid "Hindi"
+msgstr "Хинди"
+
+msgctxt "language"
+msgid "Bengali"
+msgstr "Бенгальский"
+
+msgctxt "language"
+msgid "Marathi"
+msgstr "Маратхи"
+
+msgctxt "language"
+msgid "Telugu"
+msgstr "Телугу"
+
+msgctxt "language"
+msgid "Tamil"
+msgstr "Тамильский"

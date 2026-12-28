@@ -12,7 +12,7 @@ use crate::backend::{
 };
 use crate::backend::backup::{parse_backup, serialize_backup, BackupError, BackupFile};
 use crate::backend::user_data::ImportSummary;
-use crate::i18n::{localize_widget_tree, tr, tr_fmt};
+use crate::i18n::{book_name, localize_widget_tree, tr, tr_fmt, tr_reference};
 use crate::ui::accent::{apply_gtk_accent_css, AccentChoice, ALL_ACCENT_CHOICES};
 use crate::ui::{
     AdjacentChapterData, ReaderColorScheme, SpathaCommentaryPanel, SpathaModuleManager,
@@ -76,6 +76,7 @@ fn split_passage_reference(reference: &str) -> (&str, &str) {
 }
 
 fn set_passage_button_label(button: &gtk::MenuButton, reference: &str) {
+    let reference = &tr_reference(reference);
     let (book, chapter_verse) = split_passage_reference(reference);
     let existing = button
         .child()
@@ -123,6 +124,7 @@ fn set_passage_button_label(button: &gtk::MenuButton, reference: &str) {
 }
 
 fn set_unified_pill_label(button: &gtk::MenuButton, reference: &str, translation: Option<&str>) {
+    let reference = &tr_reference(reference);
     let (book, chapter_verse) = split_passage_reference(reference);
     let existing = button
         .child()
@@ -618,6 +620,7 @@ mod imp {
             obj.setup_navigation();
             obj.setup_primary_menu();
             obj.setup_responsive_breakpoints();
+            obj.connect_realize(|win| win.sync_dock_blur());
             obj.populate_bookmarks();
             obj.restore_window_state();
             obj.populate_library();
@@ -1341,9 +1344,9 @@ impl SpathaWindow {
         );
         self.clipboard().set_text(&clipboard_text);
         let ref_label = if end_verse > start_verse {
-            format!("{} {}:{}-{}", book, chapter, start_verse, end_verse)
+            format!("{} {}:{}-{}", book_name(book), chapter, start_verse, end_verse)
         } else {
-            VerseKey::new(book, chapter, start_verse).to_string()
+            VerseKey::new(book, chapter, start_verse).display_label()
         };
         self.show_toast(&tr_fmt(
             "Copied {} ({}) to clipboard",
@@ -1512,7 +1515,7 @@ impl SpathaWindow {
                 .build();
             swatch.add_css_class("bookmark-color-swatch");
             swatch.add_css_class(&format!("swatch-{}", normalize_bookmark_color(&bm.color)));
-            let bm_label = gtk::Label::new(Some(&tr_fmt("Bookmark {}", &[&vk.to_string()])));
+            let bm_label = gtk::Label::new(Some(&tr_fmt("Bookmark {}", &[&vk.display_label()])));
             bm_label.set_xalign(0.0);
             bm_label.set_hexpand(true);
             let arrow = gtk::Image::from_icon_name("pan-end-symbolic");
@@ -1521,7 +1524,7 @@ impl SpathaWindow {
             bm_box.append(&arrow);
         } else {
             let bm_icon = gtk::Image::from_icon_name("bookmark-new-symbolic");
-            let bm_label = gtk::Label::new(Some(&tr_fmt("Bookmark {}", &[&vk.to_string()])));
+            let bm_label = gtk::Label::new(Some(&tr_fmt("Bookmark {}", &[&vk.display_label()])));
             bm_label.set_xalign(0.0);
             bm_label.set_hexpand(true);
             let arrow = gtk::Image::from_icon_name("pan-end-symbolic");
@@ -1547,7 +1550,7 @@ impl SpathaWindow {
             .spacing(8)
             .build();
         let notes_icon = gtk::Image::from_icon_name("document-edit-symbolic");
-        let notes_label = gtk::Label::new(Some(&tr_fmt("Study Notes for {}", &[&vk.to_string()])));
+        let notes_label = gtk::Label::new(Some(&tr_fmt("Study Notes for {}", &[&vk.display_label()])));
         notes_label.set_xalign(0.0);
         notes_label.set_hexpand(true);
         notes_box.append(&notes_icon);
@@ -1640,7 +1643,7 @@ impl SpathaWindow {
                 win_color.update_verse_bookmark_indicator(&vk_color, Some(color_id));
                 win_color.show_toast(&tr_fmt(
                     "Bookmarked {} ({})",
-                    &[&vk_color.to_string(), &tr(color_name)],
+                    &[&vk_color.display_label(), &tr(color_name)],
                 ));
                 popover_color.popdown();
             });
@@ -1672,7 +1675,7 @@ impl SpathaWindow {
                 win_rm.imp().user_data.borrow().delete_bookmark(bm_id);
                 win_rm.populate_bookmarks();
                 win_rm.update_verse_bookmark_indicator(&vk_rm, None);
-                win_rm.show_toast(&tr_fmt("Removed bookmark for {}", &[&vk_rm.to_string()]));
+                win_rm.show_toast(&tr_fmt("Removed bookmark for {}", &[&vk_rm.display_label()]));
                 popover_rm.popdown();
             });
             colors_box.append(&rm_btn);
@@ -2150,20 +2153,54 @@ impl SpathaWindow {
     fn update_split_view_ui(&self) {
         let imp = self.imp();
 
-        // Keep minimum window width at 380px in every mode so GNOME/Mutter edge snapping
-        // always works while giving the compact dock breathing room; AdwBreakpoints switch
-        // from the original wide headerbar to the Focus-First unified pill + floating reader
-        // dock when cramped (<= 720sp).
-        self.set_size_request(380, 400);
+        // AdwBreakpoints switch from the original wide headerbar to the Focus-First unified
+        // pill + floating reader dock when cramped (<= 720sp). apply_responsive_chrome() also
+        // keeps the minimum window width in step with the dock.
         self.apply_responsive_chrome();
         self.update_font_buttons_sensitivity();
 
         let cur_alloc_w = if self.width() > 0 || imp.last_allocated_width.get() > 0 {
             self.current_window_width()
         } else {
-            self.default_size().0.max(380)
+            self.default_size().0.max(self.min_window_width())
         };
         self.clamp_sidebar_for_allocated_width(cur_alloc_w);
+    }
+
+    /// Blurs what's behind the reader dock only when the GPU draws the window. GTK uses the
+    /// Cairo renderer whenever it would otherwise be rendering in software.
+    fn sync_dock_blur(&self) {
+        let on_gpu = self
+            .renderer()
+            .is_some_and(|r| !r.is::<gtk::gsk::CairoRenderer>());
+        let dock = &self.imp().reader_dock;
+        if on_gpu {
+            dock.add_css_class("spatha-dock-blur");
+        } else {
+            dock.remove_css_class("spatha-dock-blur");
+        }
+    }
+
+    /// Smallest minimum window size; narrow enough for GNOME/Mutter edge snapping.
+    const BASE_MIN_WINDOW_W: i32 = 380;
+    const MIN_WINDOW_H: i32 = 400;
+    /// Gap kept between the floating dock and each window edge at the minimum width.
+    const DOCK_SIDE_GAP: i32 = 8;
+
+    fn min_window_width(&self) -> i32 {
+        self.width_request().max(Self::BASE_MIN_WINDOW_W)
+    }
+
+    /// Limits the window to the floating dock's width. The dock is an overlay child, so GTK
+    /// doesn't count it towards the window's minimum and would let it be cut off. Hidden
+    /// widgets measure as 0, so the dock is shown while measuring; the caller then sets its
+    /// final visibility.
+    fn update_min_window_width_for_dock(&self) {
+        let dock = &self.imp().reader_dock;
+        dock.set_visible(true);
+        let (_, dock_w, _, _) = dock.measure(gtk::Orientation::Horizontal, -1);
+        let min_w = (dock_w + 2 * Self::DOCK_SIDE_GAP).max(Self::BASE_MIN_WINDOW_W);
+        self.set_size_request(min_w, Self::MIN_WINDOW_H);
     }
 
     const MIN_LEFT_SIDEBAR_W: f64 = 260.0;
@@ -2212,7 +2249,7 @@ impl SpathaWindow {
         let imp = self.imp();
         let split = imp.split_view_enabled.get();
         if !split || imp.reader_paned.orientation() == gtk::Orientation::Vertical {
-            return 380.0;
+            return self.min_window_width() as f64;
         }
         let linked = imp.split_view_linked.get();
         let base: f64 = if !linked { 860.0 } else { 580.0 };
@@ -3207,6 +3244,20 @@ impl SpathaWindow {
     ) {
         let imp = self.imp();
 
+        let win = self.downgrade();
+        let language_group = adw::PreferencesGroup::new();
+        language_group.add(&crate::ui::language_row::build_language_row(
+            &imp.settings,
+            move || {
+                let Some(win) = win.upgrade() else { return };
+                win.save_app_state();
+                if let Some(app) = win.application().and_downcast::<crate::application::SpathaApplication>() {
+                    app.restart();
+                }
+            },
+        ));
+        page.add(&language_group);
+
         let startup_group = adw::PreferencesGroup::builder()
             .title(tr("Startup"))
             .build();
@@ -3765,7 +3816,7 @@ impl SpathaWindow {
                 self.update_verse_bookmark_indicator(vk, Some(color_id));
                 self.update_bookmark_buttons_state();
                 self.mark_current_history_interacted_for_verse(vk);
-                self.show_toast(&tr_fmt("Bookmarked {} ({})", &[&title, &tr(color_name)]));
+                self.show_toast(&tr_fmt("Bookmarked {} ({})", &[&vk.display_label(), &tr(color_name)]));
                 info!("Bookmarked {} ({})", title, color_id);
             }
             None => {
@@ -3775,7 +3826,7 @@ impl SpathaWindow {
                     self.update_verse_bookmark_indicator(vk, None);
                     self.update_bookmark_buttons_state();
                     self.mark_current_history_interacted_for_verse(vk);
-                    self.show_toast(&tr_fmt("Removed bookmark for {}", &[&title]));
+                    self.show_toast(&tr_fmt("Removed bookmark for {}", &[&vk.display_label()]));
                     info!("Removed bookmark for {}", title);
                 }
             }
@@ -3832,7 +3883,7 @@ impl SpathaWindow {
             button.add_css_class(&format!("bookmark-btn-{}", color_id));
             button.set_tooltip_text(Some(&tr_fmt(
                 "Bookmarked {} ({})",
-                &[&vk.to_string(), &tr(color_name)],
+                &[&vk.display_label(), &tr(color_name)],
             )));
         } else {
             if button.icon_name().as_deref() != Some("bookmark-new-symbolic") {
@@ -4212,6 +4263,11 @@ impl SpathaWindow {
         let split = imp.split_view_enabled.get();
         let linked = imp.split_view_linked.get();
 
+        // Measured with the split-only link button even in wide mode, so the minimum is
+        // already right before the dock appears.
+        imp.dock_link_toggle.set_visible(split);
+        self.update_min_window_width_for_dock();
+        imp.dock_link_toggle.set_visible(compact && split);
         imp.reader_dock.set_visible(compact);
         if compact {
             imp.toast_overlay.add_css_class("spatha-compact-toast");
@@ -4224,7 +4280,6 @@ impl SpathaWindow {
         imp.header_nav_box.set_visible(!compact && (!split || linked));
         imp.compact_pill_button.set_visible(compact && (!split || linked));
         imp.link_panes_toggle.set_visible(!compact);
-        imp.dock_link_toggle.set_visible(compact && split);
 
         imp.primary_pane_bar.set_visible(split);
         imp.secondary_pane_box.set_visible(split);
@@ -4414,6 +4469,7 @@ impl SpathaWindow {
         let back_btn = gtk::Button::builder()
             .tooltip_text(tr("Go Back"))
             .hexpand(true)
+            .sensitive(imp.history_back_button.get_sensitive())
             .build();
         back_btn.add_css_class("flat");
         let back_box = gtk::Box::builder()
@@ -4428,6 +4484,7 @@ impl SpathaWindow {
         let fwd_btn = gtk::Button::builder()
             .tooltip_text(tr("Go Forward"))
             .hexpand(true)
+            .sensitive(imp.history_forward_button.get_sensitive())
             .build();
         fwd_btn.add_css_class("flat");
         let fwd_box = gtk::Box::builder()
@@ -5329,12 +5386,12 @@ impl SpathaWindow {
                 if is_missing {
                     self.show_toast(&tr_fmt(
                         "The book of {} is not available in {}",
-                        &[&vk.book, &bible],
+                        &[&book_name(&vk.book), &bible],
                     ));
                 } else {
                     self.show_toast(&tr_fmt(
                         "Passage {} {} unavailable in {}",
-                        &[&vk.book, &vk.chapter.to_string(), &bible],
+                        &[&book_name(&vk.book), &vk.chapter.to_string(), &bible],
                     ));
                 }
             }
@@ -5363,7 +5420,7 @@ impl SpathaWindow {
         };
 
         if let Some(ref reader) = *imp.reader_view.borrow() {
-            let title = format!("{} {}", vk.book, vk.chapter);
+            let title = format!("{} {}", book_name(&vk.book), vk.chapter);
             reader.display_passage(
                 &title,
                 &bible,
@@ -5407,12 +5464,12 @@ impl SpathaWindow {
                 if is_missing {
                     self.show_toast(&tr_fmt(
                         "The book of {} is not available in {}",
-                        &[&vk.book, &bible],
+                        &[&book_name(&vk.book), &bible],
                     ));
                 } else {
                     self.show_toast(&tr_fmt(
                         "Passage {} {} unavailable in {}",
-                        &[&vk.book, &vk.chapter.to_string(), &bible],
+                        &[&book_name(&vk.book), &vk.chapter.to_string(), &bible],
                     ));
                 }
             }
@@ -5441,7 +5498,7 @@ impl SpathaWindow {
         };
 
         if let Some(ref sec_reader) = *imp.secondary_reader_view.borrow() {
-            let title = format!("{} {}", vk.book, vk.chapter);
+            let title = format!("{} {}", book_name(&vk.book), vk.chapter);
             sec_reader.display_passage(
                 &title,
                 &bible,
@@ -5483,7 +5540,7 @@ impl SpathaWindow {
             "ltr".to_string()
         };
         AdjacentChapterData {
-            title: format!("{} {}", vk.book, vk.chapter),
+            title: format!("{} {}", book_name(&vk.book), vk.chapter),
             translation: bible.to_string(),
             html,
             bookmarks,
@@ -5936,7 +5993,7 @@ impl SpathaWindow {
             if last_w > 0 {
                 last_w
             } else {
-                self.default_size().0.max(380)
+                self.default_size().0.max(self.min_window_width())
             }
         }
     }
@@ -5974,7 +6031,8 @@ impl SpathaWindow {
                 full_name = format!("{} with Apocrypha", full_name);
             }
             imp.compact_pill_button.set_tooltip_text(Some(&format!(
-                "{reference} · {full_name} ({})",
+                "{} · {full_name} ({})",
+                tr_reference(&reference),
                 tr("Ctrl+J")
             )));
         }
@@ -6225,7 +6283,7 @@ impl SpathaWindow {
 
     fn build_bookmark_row(&self, bm: &Bookmark) -> adw::ActionRow {
         let row = adw::ActionRow::builder()
-            .title(&bm.name)
+            .title(tr_reference(&bm.name))
             .subtitle(&bm.created_at)
             .activatable(true)
             .build();
@@ -6289,7 +6347,7 @@ impl SpathaWindow {
         del_btn.add_css_class("circular");
 
         let win_del = self.clone();
-        let bm_title = bm.name.clone();
+        let bm_title = tr_reference(&bm.name);
         let bm_vk = bm.verse_key.clone();
         del_btn.connect_clicked(move |_| {
             win_del.imp().user_data.borrow().delete_bookmark(bm_id);
@@ -6801,7 +6859,7 @@ impl SpathaWindow {
 
         let back_tooltip = match back_vk {
             Some(vk) => {
-                let ref_str = vk.to_string();
+                let ref_str = vk.display_label();
                 if unlinked_split {
                     tr_fmt("Back to {} — {} (Hold for history)", &[&ref_str, &pane_label])
                 } else {
@@ -6814,7 +6872,7 @@ impl SpathaWindow {
 
         let fwd_tooltip = match fwd_vk {
             Some(vk) => {
-                let ref_str = vk.to_string();
+                let ref_str = vk.display_label();
                 if unlinked_split {
                     tr_fmt("Forward to {} — {} (Hold for history)", &[&ref_str, &pane_label])
                 } else {
@@ -7054,7 +7112,7 @@ impl SpathaWindow {
             row_btn.add_css_class("flat");
             row_btn.add_css_class("spatha-history-item-btn");
 
-            let label = gtk::Label::new(Some(&vk.to_string()));
+            let label = gtk::Label::new(Some(&vk.display_label()));
             label.set_xalign(0.0);
             label.set_hexpand(true);
             row_btn.set_child(Some(&label));
@@ -8090,28 +8148,28 @@ mod tests {
 
             // 12. Focus-First window minimum width across all modes (enables GNOME/Mutter edge snapping):
             win.set_split_view_enabled(false);
-            assert_eq!(win.width_request(), 380);
+            assert!(win.width_request() < 480);
             let (min_single, _, _, _) = win.measure(gtk::Orientation::Horizontal, -1);
             assert!(
-                min_single <= 380,
-                "single-view minimum width ({min_single}) must be <= 380"
+                min_single <= win.width_request(),
+                "single-view content ({min_single}) must not exceed the requested minimum"
             );
 
             win.set_split_view_enabled(true);
             win.set_split_view_linked(true);
-            assert_eq!(win.width_request(), 380);
+            assert!(win.width_request() < 480);
             let (min_linked, _, _, _) = win.measure(gtk::Orientation::Horizontal, -1);
             assert!(
-                min_linked <= 380,
-                "linked split minimum width ({min_linked}) must be <= 380"
+                min_linked <= win.width_request(),
+                "linked split content ({min_linked}) must not exceed the requested minimum"
             );
 
             win.set_split_view_linked(false);
-            assert_eq!(win.width_request(), 380);
+            assert!(win.width_request() < 480);
             let (min_unlinked, _, _, _) = win.measure(gtk::Orientation::Horizontal, -1);
             assert!(
-                min_unlinked <= 380,
-                "unlinked split minimum width ({min_unlinked}) must be <= 380"
+                min_unlinked <= win.width_request(),
+                "unlinked split content ({min_unlinked}) must not exceed the requested minimum"
             );
 
             // 13. Font family options (system, serif, classic-serif, sans, atkinson_hyperlegible, dyslexic)
@@ -8187,6 +8245,12 @@ mod tests {
             assert!(imp.reader_paned.shrinks_end_child());
             win.set_split_view_enabled(true);
             win.set_split_view_linked(false);
+            // At 700px the unlinked pane bars don't fit side by side, so the panes stack
+            assert_eq!(imp.reader_paned.orientation(), gtk::Orientation::Vertical);
+            assert_eq!(win.effective_min_content_width(), win.min_window_width() as f64);
+            // Widening restores the side-by-side layout and its larger minimum
+            win.clamp_sidebar_for_allocated_width(1200);
+            assert_eq!(imp.reader_paned.orientation(), gtk::Orientation::Horizontal);
             let min_unlinked = win.effective_min_content_width();
             assert!(min_unlinked >= 860.0);
             let fit_one_300 = (min_unlinked + 300.0).ceil() as i32;
@@ -8751,7 +8815,7 @@ mod tests {
 
             let (min_w, _, _, _) = win.measure(gtk::Orientation::Horizontal, -1);
             assert!(
-                min_w <= 380,
+                min_w <= win.min_window_width(),
                 "long book title raised window min width to {min_w}"
             );
 
@@ -9069,6 +9133,55 @@ mod tests {
     }
 
     #[test]
+    fn test_dock_blur_follows_renderer() {
+        crate::ui::run_gtk_test(|| {
+            let win: SpathaWindow = glib::Object::builder().build();
+            let dock = win.imp().reader_dock.get();
+            assert!(!dock.has_css_class("spatha-dock-blur"));
+            win.present();
+            let renderer = win.renderer().expect("realized window has a renderer");
+            assert_eq!(
+                dock.has_css_class("spatha-dock-blur"),
+                !renderer.is::<gtk::gsk::CairoRenderer>()
+            );
+            win.destroy();
+        });
+    }
+
+    #[test]
+    fn test_window_min_width_fits_floating_dock() {
+        crate::ui::run_gtk_test(|| {
+            if let Some(display) = gdk::Display::default() {
+                let provider = gtk::CssProvider::new();
+                provider.load_from_resource("/io/github/noremacam/Spatha/style.css");
+                gtk::style_context_add_provider_for_display(
+                    &display,
+                    &provider,
+                    gtk::STYLE_PROVIDER_PRIORITY_APPLICATION,
+                );
+            }
+            let win: SpathaWindow = glib::Object::builder().build();
+            let imp = win.imp();
+            for (split, linked) in [(false, true), (true, true), (true, false)] {
+                win.set_split_view_enabled(split);
+                win.set_split_view_linked(linked);
+                win.set_responsive_layout_state(false, false);
+                let wide_request = win.width_request();
+                assert!(!imp.reader_dock.is_visible());
+                win.set_responsive_layout_state(true, true);
+                let (_, dock_w, _, _) = imp.reader_dock.measure(gtk::Orientation::Horizontal, -1);
+                assert!(
+                    win.width_request() >= dock_w + 2 * SpathaWindow::DOCK_SIDE_GAP,
+                    "split={split} linked={linked}: dock needs {dock_w}px, window allows {}px",
+                    win.width_request()
+                );
+                // Known before the dock appears, so the window never grows on going compact
+                assert_eq!(wide_request, win.width_request());
+            }
+        });
+    }
+
+    #[test]
     fn test_focus_first_breakpoints_and_narrow_layout() {
         crate::ui::run_gtk_test(|| {
             let win: SpathaWindow = glib::Object::builder().build();
@@ -9082,7 +9195,7 @@ mod tests {
                 panel.set_user_data(imp.user_data.clone());
             }
 
-            // Min width stays <= 380px in BOTH wide and compact modes across all split/sidebar states
+            // Content never forces the window past its requested minimum in BOTH wide and compact modes across all split/sidebar states
             imp.split_view.set_show_sidebar(true);
             imp.commentary_split_view.set_show_sidebar(true);
             for compact in [false, true] {
@@ -9092,23 +9205,25 @@ mod tests {
                     win.set_split_view_linked(linked);
                     let (min_w, _, _, _) = win.measure(gtk::Orientation::Horizontal, -1);
                     assert!(
-                        min_w <= 380,
-                        "compact={compact} split={split} linked={linked}: min_w={min_w} exceeded 380px"
+                        min_w <= win.min_window_width(),
+                        "compact={compact} split={split} linked={linked}: min_w={min_w} exceeded the window minimum"
                     );
                 }
             }
 
-            // Vertical split orientation lowers effective_min_content_width() to 380.0
+            // Vertical split orientation lowers effective_min_content_width() to the window minimum
             win.set_split_view_enabled(true);
             win.set_split_view_linked(false);
             imp.reader_paned.set_orientation(gtk::Orientation::Vertical);
-            assert_eq!(win.effective_min_content_width(), 380.0);
+            assert_eq!(win.effective_min_content_width(), win.min_window_width() as f64);
 
             // Narrow layout adds Back/Forward buttons to the primary menu and syncs sensitivity
             win.set_responsive_layout_state(false, false);
             assert!(imp.menu_history_back_button.borrow().is_none());
             assert!(imp.menu_history_forward_button.borrow().is_none());
             win.set_responsive_layout_state(true, true);
+            // Toggling split view rebuilds the primary menu, so look the buttons up afterwards
+            win.set_split_view_enabled(false);
             let back_btn = imp
                 .menu_history_back_button
                 .borrow()
@@ -9120,12 +9235,20 @@ mod tests {
                 .clone()
                 .expect("menu history forward button in narrow mode");
 
-            win.set_split_view_enabled(false);
             win.set_active_passage(VerseKey::new("Genesis", 1, 1));
             win.set_active_passage(VerseKey::new("Psalms", 23, 1));
             win.update_history_buttons_state();
             assert!(back_btn.is_sensitive());
             assert!(!fwd_btn.is_sensitive());
+
+            // Toggling a sidebar rebuilds the menu too; the new buttons must keep the same state
+            for sidebar in [&*imp.split_view, &*imp.commentary_split_view] {
+                sidebar.set_show_sidebar(!sidebar.shows_sidebar());
+                let back = imp.menu_history_back_button.borrow().clone().unwrap();
+                let fwd = imp.menu_history_forward_button.borrow().clone().unwrap();
+                assert!(back.is_sensitive());
+                assert!(!fwd.is_sensitive(), "Forward enabled without forward history");
+            }
 
             win.set_responsive_layout_state(false, false);
             assert!(imp.menu_history_back_button.borrow().is_none());

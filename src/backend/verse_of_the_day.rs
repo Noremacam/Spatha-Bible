@@ -89,33 +89,9 @@ impl SimpleDate {
         self.days_since(Self::new(self.year, 1, 1)) as u32
     }
 
-    /// Formats the date as an uppercase header string, e.g. `"SATURDAY, DECEMBER 12, 2026"`.
+    /// Formats the date as an uppercase header string in the UI language, e.g. `"SATURDAY, DECEMBER 12, 2026"`.
     pub fn format_header(self) -> String {
-        let weekday_name = match self.weekday() {
-            0 => "SUNDAY",
-            1 => "MONDAY",
-            2 => "TUESDAY",
-            3 => "WEDNESDAY",
-            4 => "THURSDAY",
-            5 => "FRIDAY",
-            _ => "SATURDAY",
-        };
-        let month_name = match self.month {
-            1 => "JANUARY",
-            2 => "FEBRUARY",
-            3 => "MARCH",
-            4 => "APRIL",
-            5 => "MAY",
-            6 => "JUNE",
-            7 => "JULY",
-            8 => "AUGUST",
-            9 => "SEPTEMBER",
-            10 => "OCTOBER",
-            11 => "NOVEMBER",
-            12 => "DECEMBER",
-            _ => "",
-        };
-        format!("{}, {} {}, {}", weekday_name, month_name, self.day, self.year)
+        crate::i18n::format_long_date(self.weekday(), self.day, self.month, self.year)
     }
 }
 
@@ -194,13 +170,11 @@ pub struct VotdSelection {
 impl VotdSelection {
     /// Human-readable passage reference (uses en-dash for multi-verse ranges, e.g. `"Numbers 6:24–26"`).
     pub fn display_reference(&self) -> String {
+        let book = crate::i18n::book_name(&self.book_name);
         if self.end_verse > self.start_verse {
-            format!(
-                "{} {}:{}–{}",
-                self.book_name, self.chapter, self.start_verse, self.end_verse
-            )
+            format!("{} {}:{}–{}", book, self.chapter, self.start_verse, self.end_verse)
         } else {
-            format!("{} {}:{}", self.book_name, self.chapter, self.start_verse)
+            format!("{} {}:{}", book, self.chapter, self.start_verse)
         }
     }
 
@@ -210,7 +184,7 @@ impl VotdSelection {
         self.categories
             .iter()
             .find(|c| Some(c.as_str()) != holiday_id)
-            .map(|topic| capitalize_topic(topic))
+            .map(|topic| crate::i18n::tr(&capitalize_topic(topic)))
     }
 }
 
@@ -553,7 +527,7 @@ pub fn sf_symbol_to_gnome_icon(symbol: &str) -> &'static str {
     }
 }
 
-fn capitalize_topic(topic: &str) -> String {
+pub(crate) fn capitalize_topic(topic: &str) -> String {
     let mut chars = topic.chars();
     match chars.next() {
         None => String::new(),

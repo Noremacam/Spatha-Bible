@@ -397,7 +397,7 @@ msgid "Search"
 msgstr "搜索"
 
 msgid "Search study notes or verse references (e.g. faith, Matthew 5, grace)..."
-msgstr "搜索研经笔记或经文引用（如：信心、太 5、恩典）..."
+msgstr "搜索研经笔记或经文引用（如：信心、马太福音 5、恩典）..."
 
 msgid "Canonical"
 msgstr "正典顺序"
@@ -529,7 +529,7 @@ msgid "Loading {}…"
 msgstr "正在加载 {}…"
 
 msgid "Searching for “{}” in {}…"
-msgstr "正在 {} 中搜索“{}”…"
+msgstr "正在 {2} 中搜索“{1}”…"
 
 msgid "Searching for “{}”…"
 msgstr "正在搜索“{}”…"
@@ -706,8 +706,1764 @@ msgid "Passage Unavailable"
 msgstr "经文不可用"
 
 msgid "Could not load <strong>{} {}</strong> in translation <strong>{}</strong>."
-msgstr "无法在译本 <strong>{}</strong> 中加载 <strong>{} {}</strong>。"
+msgstr "无法在译本 <strong>{3}</strong> 中加载 <strong>{1} {2}</strong>。"
 
 msgid "This translation is either not installed or does not contain text for this book and chapter. Please select another translation or install a complete module from the Module Manager."
 msgstr "此译本未安装或不包含该书卷和章节的经文。请选择其他译本或从模块管理器安装完整模块。"
 
+msgid "Spatha Bible is an open-source Bible study application designed for GNOME with modern Libadwaita ergonomics. It features multi-translation scripture reading with side-by-side split views, personal study notes and color-coded bookmarks, fast passage search, and customizable fonts with light, dark, and AMOLED themes."
+msgstr "Spatha 圣经是一款为 GNOME 设计的开源研经应用，采用现代的 Libadwaita 界面。它支持多译本并排分屏阅读、个人研经笔记和彩色书签、快速经文搜索，以及可自定义的字体和浅色、深色与 AMOLED 主题。"
+
+msgid "Atkinson Hyperlegible Font"
+msgstr "Atkinson Hyperlegible 字体"
+
+msgid "OpenDyslexic Font"
+msgstr "OpenDyslexic 字体"
+
+msgid "Verse of the Day Dataset"
+msgstr "每日经文数据集"
+
+msgid "Verse of the Day dataset adapted from AO Lab (MIT License)."
+msgstr "每日经文数据集改编自 AO Lab（MIT 许可证）。"
+
+msgid "This file is not a Spatha backup."
+msgstr "此文件不是 Spatha 备份。"
+
+msgid "This backup was made by a newer version of Spatha. Update Spatha to import it."
+msgstr "此备份由更新版本的 Spatha 创建。请更新 Spatha 后再导入。"
+
+msgid "This backup file is damaged and could not be imported."
+msgstr "此备份文件已损坏，无法导入。"
+
+msgid "Could not access the file: {}"
+msgstr "无法访问文件：{}"
+
+msgid "Could not save to the library: {}"
+msgstr "无法保存到资料库：{}"
+
+msgid "Unsupported package format. Please select a .zip, .tar.gz, or .tgz SWORD module archive."
+msgstr "不支持的软件包格式。请选择 .zip、.tar.gz 或 .tgz 格式的 SWORD 模块压缩包。"
+
+msgid "Invalid module package: {}"
+msgstr "无效的模块包：{}"
+
+msgid "Corrupt module package: {}"
+msgstr "模块包已损坏：{}"
+
+msgid "Package archive contains no module configuration (.conf) file in mods.d/."
+msgstr "压缩包的 mods.d/ 中没有模块配置 (.conf) 文件。"
+
+msgid "Package contains multiple module configuration (.conf) files ({}). Please install one module at a time."
+msgstr "压缩包包含多个模块配置 (.conf) 文件（{} 个）。请一次只安装一个模块。"
+
+msgid "Unsupported SWORD module driver '{}'. Only Bible and Commentary modules are supported."
+msgstr "不支持的 SWORD 模块驱动“{}”。仅支持圣经和注释模块。"
+
+msgid "Unsupported module type ({}). Only Bible and Commentary SWORD modules can be installed."
+msgstr "不支持的模块类型（{}）。只能安装圣经和注释 SWORD 模块。"
+
+msgid "Package is missing module data files under '{}'."
+msgstr "压缩包缺少“{}”下的模块数据文件。"
+
+msgid "Could not read package file: {}"
+msgstr "无法读取压缩包文件：{}"
+
+msgid "Selected path is not a regular file."
+msgstr "所选路径不是普通文件。"
+
+msgid "Selected package file is empty."
+msgstr "所选压缩包文件为空。"
+
+msgid "Could not open package file: {}"
+msgstr "无法打开压缩包文件：{}"
+
+msgid "Network error: {}"
+msgstr "网络错误：{}"
+
+msgid "Server returned HTTP {} for {}"
+msgstr "服务器对 {2} 返回 HTTP {1}"
+
+msgid "Download interrupted: {}"
+msgstr "下载中断：{}"
+
+msgid "Security violation: {}"
+msgstr "违反安全规则：{}"
+
+msgid "Module Locked"
+msgstr "模块已锁定"
+
+msgid "<strong>{}</strong> is an encrypted module and requires an unlock key."
+msgstr "<strong>{}</strong> 是加密模块，需要解锁密钥。"
+
+msgid "Open the Module Manager to enter your unlock key for {}."
+msgstr "打开模块管理器，输入 {} 的解锁密钥。"
+
+msgid "{month} {year}"
+msgstr "{year}年{month}"
+
+msgid "{weekday}, {month} {day}, {year}"
+msgstr "{year}年{month}{day}日 {weekday}"
+
+msgid "{month} {day}, {year}"
+msgstr "{year}年{month}{day}日"
+
+msgid "Commentary"
+msgstr "注释"
+
+msgid "No commentaries are installed."
+msgstr "未安装任何注释。"
+
+msgid "Download Commentaries"
+msgstr "下载注释"
+
+msgid "Download Additional Commentaries…"
+msgstr "下载更多注释…"
+
+msgid "Select Commentary"
+msgstr "选择注释"
+
+msgid "Decrease Commentary Font Size"
+msgstr "缩小注释字体"
+
+msgid "Increase Commentary Font Size"
+msgstr "放大注释字体"
+
+msgid "Locked — open Module Manager to unlock"
+msgstr "已锁定 — 打开模块管理器解锁"
+
+msgid "\"{}\"{} Open the Module Manager to enter your unlock key."
+msgstr "“{}”{} 打开模块管理器，输入您的解锁密钥。"
+
+msgid "Encrypted module"
+msgstr "加密模块"
+
+msgid "Chapter Overview"
+msgstr "本章概览"
+
+msgid "Verse {}"
+msgstr "第 {} 节"
+
+msgid "Verses {}–{}"
+msgstr "第 {}–{} 节"
+
+msgid "No commentary available for {} {} in {}."
+msgstr "{3} 中没有 {1} {2} 的注释。"
+
+msgid "1 Bible"
+msgstr "1 个圣经译本"
+
+msgid "{} Bibles"
+msgstr "{} 个圣经译本"
+
+msgid "1 Commentary"
+msgstr "1 部注释"
+
+msgid "{} Commentaries"
+msgstr "{} 部注释"
+
+msgid "Browse online catalog"
+msgstr "浏览在线目录"
+
+msgid "Safety warning required"
+msgstr "需要确认安全警告"
+
+msgid "Locked until approved"
+msgstr "批准前保持锁定"
+
+msgid "Filter available commentaries by language"
+msgstr "按语言筛选可用的注释"
+
+msgid "Search available commentaries..."
+msgstr "搜索可用的注释..."
+
+msgid "Available Commentaries"
+msgstr "可用的注释"
+
+msgid "SWORD commentary modules ready to download and install (padlock indicates an unlock key is required)"
+msgstr "可供下载和安装的 SWORD 注释模块（挂锁表示需要解锁密钥）"
+
+msgid "SWORD Bible modules ready to download and install (padlock indicates an unlock key is required)"
+msgstr "可供下载和安装的 SWORD 圣经模块（挂锁表示需要解锁密钥）"
+
+msgid "No commentaries installed"
+msgstr "未安装注释"
+
+msgid "Browse available commentaries in the Download tab"
+msgstr "在“下载”标签页中浏览可用的注释"
+
+msgid "Encrypted module — requires an unlock key"
+msgstr "加密模块 — 需要解锁密钥"
+
+msgid "Encrypted module (unlocked)"
+msgstr "加密模块（已解锁）"
+
+msgid "Unlock"
+msgstr "解锁"
+
+msgid "Enter unlock key"
+msgstr "输入解锁密钥"
+
+msgid "Update unlock key"
+msgstr "更新解锁密钥"
+
+msgid "Loading commentaries…"
+msgstr "正在加载注释…"
+
+msgid "Fetching available SWORD commentary catalogs from repositories"
+msgstr "正在从存储库获取可用的 SWORD 注释目录"
+
+msgid "No commentaries available"
+msgstr "没有可用的注释"
+
+msgid "Connect to the internet or select another repository in the Repositories tab"
+msgstr "请连接互联网，或在“存储库”标签页中选择其他存储库"
+
+msgid "No commentaries match the selected language"
+msgstr "没有符合所选语言的注释"
+
+msgid "Choose another language above to browse available commentaries"
+msgstr "在上方选择其他语言以浏览可用的注释"
+
+msgid "Loading Bible translations…"
+msgstr "正在加载圣经译本…"
+
+msgid "Fetching available SWORD Bible catalogs from repositories"
+msgstr "正在从存储库获取可用的 SWORD 圣经目录"
+
+msgid "No Bible translations available"
+msgstr "没有可用的圣经译本"
+
+msgid "No Bible translations match the selected language"
+msgstr "没有符合所选语言的圣经译本"
+
+msgid "Choose another language above to browse available Bible translations"
+msgstr "在上方选择其他语言以浏览可用的圣经译本"
+
+msgid "Download and unlock module"
+msgstr "下载并解锁模块"
+
+msgid "Network access has not been approved."
+msgstr "尚未批准网络访问。"
+
+msgid "Installation failed: {}"
+msgstr "安装失败：{}"
+
+msgid "Indexing failed: {}"
+msgstr "索引失败：{}"
+
+msgid "Unlock {}"
+msgstr "解锁 {}"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Enter your unlock key to decrypt and use this module."
+msgstr "输入您的解锁密钥以解密并使用此模块。"
+
+msgid "Get Unlock Key"
+msgstr "获取解锁密钥"
+
+msgid "Unlock Key"
+msgstr "解锁密钥"
+
+msgid "Verifying unlock key…"
+msgstr "正在验证解锁密钥…"
+
+msgid "Invalid unlock key. Please check your key and try again."
+msgstr "解锁密钥无效。请检查密钥后重试。"
+
+msgid "Failed to save key: {}"
+msgstr "保存密钥失败：{}"
+
+msgid "Indexing module…"
+msgstr "正在为模块建立索引…"
+
+msgid "SWORD Module Packages (*.zip, *.tar.gz)"
+msgstr "SWORD 模块包 (*.zip, *.tar.gz)"
+
+msgid "Install a Bible or commentary from a local .zip or .tar.gz archive"
+msgstr "从本地 .zip 或 .tar.gz 压缩包安装圣经或注释"
+
+msgid "OK"
+msgstr "确定"
+
+msgid "Install SWORD Module Package"
+msgstr "安装 SWORD 模块包"
+
+msgid "Could Not Open Package"
+msgstr "无法打开压缩包"
+
+msgid "Please select a local file on your computer."
+msgstr "请选择您计算机上的本地文件。"
+
+msgid "Validating package…"
+msgstr "正在验证压缩包…"
+
+msgid "Could not create SWORD directory: {}"
+msgstr "无法创建 SWORD 目录：{}"
+
+msgid "Invalid Module Package"
+msgstr "无效的模块包"
+
+msgid "Installation Failed"
+msgstr "安装失败"
+
+msgid "An unexpected error occurred while reading the package."
+msgstr "读取压缩包时发生意外错误。"
+
+msgid "{} Is Already Installed"
+msgstr "{} 已安装"
+
+msgid "This {} (v{}) is already installed. Do you want to replace it with the selected package?"
+msgstr "此模块（{}，v{}）已安装。要用所选压缩包替换它吗？"
+
+msgid "This {} is already installed (v{}). Do you want to replace it with the selected package (v{})?"
+msgstr "此模块（{}）已安装（v{}）。要用所选压缩包（v{}）替换它吗？"
+
+msgid "Replace"
+msgstr "替换"
+
+msgid "Installing {}…"
+msgstr "正在安装 {}…"
+
+msgid "Updated {} ({})"
+msgstr "已更新 {}（{}）"
+
+msgid "Installed {} ({})"
+msgstr "已安装 {}（{}）"
+
+msgid "Could not index this package ({}). Your previously installed module was kept."
+msgstr "无法为此压缩包建立索引（{}）。已保留您之前安装的模块。"
+
+msgid "Could not index this package: {}"
+msgstr "无法为此压缩包建立索引：{}"
+
+msgid "An unexpected error occurred while indexing. Your previously installed module was kept."
+msgstr "建立索引时发生意外错误。已保留您之前安装的模块。"
+
+msgid "An unexpected error occurred while indexing this package."
+msgstr "为此压缩包建立索引时发生意外错误。"
+
+msgid "Verse of the Day"
+msgstr "每日经文"
+
+msgid "Copy"
+msgstr "复制"
+
+msgid "Don't show on startup"
+msgstr "启动时不显示"
+
+msgid "Close"
+msgstr "关闭"
+
+msgid "Verse text is unavailable in the currently installed translations."
+msgstr "当前已安装的译本中没有这节经文。"
+
+msgid "Open in Reader"
+msgstr "在阅读器中打开"
+
+msgid "{} is not available in {} — showing {} instead."
+msgstr "{} 在 {} 中不可用 — 改为显示 {}。"
+
+msgid "Copied"
+msgstr "已复制"
+
+msgid "Copy Verses"
+msgstr "复制多节经文"
+
+msgid "\"{}\" downloaded — enter unlock key to read"
+msgstr "“{}”已下载 — 输入解锁密钥即可阅读"
+
+msgid "Startup"
+msgstr "启动"
+
+msgid "Show Verse of the Day on startup"
+msgstr "启动时显示每日经文"
+
+msgid "Display the daily verse dialog automatically when the application launches."
+msgstr "应用启动时自动显示每日经文对话框。"
+
+msgid "Accent Color"
+msgstr "强调色"
+
+msgid "Use in reader and commentary"
+msgstr "在阅读器和注释中使用"
+
+msgid "Apply the accent color to verse highlights, chapter navigation buttons, and commentary text."
+msgstr "将强调色应用于经文高亮、章节导航按钮和注释文本。"
+
+msgid "Reading"
+msgstr "阅读"
+
+msgid "Words of Christ in red"
+msgstr "基督的话显示为红色"
+
+msgid "Highlight the words of Jesus in red when supported by the translation."
+msgstr "在译本支持时，将耶稣的话以红色突出显示。"
+
+msgid "Keep poetry formatting when copying"
+msgstr "复制时保留诗歌格式"
+
+msgid "Copy poetic passages with their line breaks, indentation and stanza breaks."
+msgstr "复制诗歌体经文时保留换行、缩进和分节。"
+
+msgid "Remember navigation history"
+msgstr "记住导航历史"
+
+msgid "Keep Back and Forward passage history across application restarts."
+msgstr "应用重启后保留“后退”和“前进”的经文历史。"
+
+msgid "Two-finger swipe"
+msgstr "双指滑动"
+
+msgid "Swipe left or right to go through your history or to change chapters."
+msgstr "向左或向右滑动以浏览历史记录或切换章节。"
+
+msgid "History"
+msgstr "历史记录"
+
+msgid "Network Safety"
+msgstr "网络安全"
+
+msgid "Network safety warning"
+msgstr "网络安全警告"
+
+msgid "Show Again"
+msgstr "再次显示"
+
+msgid "Warning dismissed. Online repository access is currently allowed."
+msgstr "警告已关闭。当前允许访问在线存储库。"
+
+msgid "Warning active. Repositories are hidden and network connections are blocked until approved in the Download tab."
+msgstr "警告已启用。在“下载”标签页中批准之前，存储库将被隐藏，网络连接将被阻止。"
+
+msgid "Backup"
+msgstr "备份"
+
+msgid "Save your bookmarks and study notes to a file, or bring them in from one."
+msgstr "将书签和研经笔记保存到文件，或从文件导入。"
+
+msgid "Export Bookmarks & Notes…"
+msgstr "导出书签和笔记…"
+
+msgid "Save all bookmarks and study notes to a single file."
+msgstr "将所有书签和研经笔记保存到一个文件中。"
+
+msgid "Import Bookmarks & Notes…"
+msgstr "导入书签和笔记…"
+
+msgid "Add bookmarks and study notes from a backup file."
+msgstr "从备份文件添加书签和研经笔记。"
+
+msgid "Spatha Backup"
+msgstr "Spatha 备份"
+
+msgid "Export Bookmarks & Notes"
+msgstr "导出书签和笔记"
+
+msgid "Exported {} bookmarks and {} notes"
+msgstr "已导出 {} 个书签和 {} 条笔记"
+
+msgid "Import Bookmarks & Notes"
+msgstr "导入书签和笔记"
+
+msgid "Replace Existing Items?"
+msgstr "替换现有项目？"
+
+msgid "{} imported items would replace your bookmarks or notes on the same verses. Everything else will be added."
+msgstr "导入的 {} 个项目将替换您在相同经节上的书签或笔记。其余内容将被添加。"
+
+msgid "Keep Mine"
+msgstr "保留我的"
+
+msgid "Replace Mine"
+msgstr "替换我的"
+
+msgid "Nothing new to import"
+msgstr "没有新内容可导入"
+
+msgid "Imported {} bookmarks and {} notes"
+msgstr "已导入 {} 个书签和 {} 条笔记"
+
+msgid "Typography & Font"
+msgstr "排版与字体"
+
+msgid "Preferences"
+msgstr "首选项"
+
+msgid "Go Back"
+msgstr "后退"
+
+msgid "Back"
+msgstr "后退"
+
+msgid "Go Forward"
+msgstr "前进"
+
+msgid "Forward"
+msgstr "前进"
+
+msgid "\"{}\" is locked — open Module Manager to unlock"
+msgstr "“{}”已锁定 — 打开模块管理器解锁"
+
+msgid "Ctrl+J"
+msgstr "Ctrl+J"
+
+msgid "Right Pane"
+msgstr "右窗格"
+
+msgid "Left Pane"
+msgstr "左窗格"
+
+msgid "Back to {} — {} (Hold for history)"
+msgstr "后退到 {} — {}（按住查看历史）"
+
+msgid "Back to {} (Hold for history)"
+msgstr "后退到 {}（按住查看历史）"
+
+msgid "No Back History"
+msgstr "没有后退历史"
+
+msgid "Forward to {} — {} (Hold for history)"
+msgstr "前进到 {} — {}（按住查看历史）"
+
+msgid "Forward to {} (Hold for history)"
+msgstr "前进到 {}（按住查看历史）"
+
+msgid "No Forward History"
+msgstr "没有前进历史"
+
+msgid "Forward History"
+msgstr "前进历史"
+
+msgid "Recent Passages"
+msgstr "最近的经文"
+
+msgid "Startup, appearance, reading, and backup"
+msgstr "启动、外观、阅读和备份"
+
+msgid "Install from File…"
+msgstr "从文件安装…"
+
+msgid "Installed Commentaries"
+msgstr "已安装的注释"
+
+msgid "Commentary modules currently available on your local system"
+msgstr "您本地系统上当前可用的注释模块"
+
+msgid "Safety Warning"
+msgstr "安全警告"
+
+msgid "If you live in a persecuted country and do not wish to risk detection, you should NOT download Bibles/Commentaries through the application!"
+msgstr "如果您生活在信仰受迫害的国家，且不希望冒被发现的风险，请不要通过本应用下载圣经或注释！"
+
+msgid "Continuing will allow Spatha to connect to online repositories to browse and download Bibles and commentaries. You can show this warning again anytime in Preferences."
+msgstr "继续操作将允许 Spatha 连接在线存储库，以浏览和下载圣经与注释。您可以随时在首选项中再次显示此警告。"
+
+msgid "Stay Offline"
+msgstr "保持离线"
+
+msgid "Allow Network Access"
+msgstr "允许网络访问"
+
+msgid "Bibles"
+msgstr "圣经"
+
+msgid "Commentaries"
+msgstr "注释"
+
+msgid "Network Access Required"
+msgstr "需要网络访问权限"
+
+msgid "Repositories are hidden until you approve network access in the Download tab."
+msgstr "在“下载”标签页中批准网络访问之前，存储库将被隐藏。"
+
+msgid "Review Warning in Download Tab"
+msgstr "在“下载”标签页中查看警告"
+
+msgid "Navigate Back"
+msgstr "向后导航"
+
+msgid "Navigate Forward"
+msgstr "向前导航"
+
+msgid "Toggle Commentary Sidebar"
+msgstr "切换注释侧边栏"
+
+msgid "Toggle Commentary Sidebar (Ctrl+Shift+C)"
+msgstr "切换注释侧边栏 (Ctrl+Shift+C)"
+
+msgid "Follow Desktop"
+msgstr "跟随桌面"
+
+msgid "Blue"
+msgstr "蓝色"
+
+msgid "Teal"
+msgstr "蓝绿色"
+
+msgid "Orange"
+msgstr "橙色"
+
+msgid "Pink"
+msgstr "粉色"
+
+msgid "Slate"
+msgstr "石板灰"
+
+msgid "Main Repository"
+msgstr "主存储库"
+
+msgid "1,500+ Global Translations"
+msgstr "1,500 多种全球译本"
+
+msgid "NET Bible & Study Notes"
+msgstr "NET 圣经与研经注释"
+
+msgid "Wycliffe Translations"
+msgstr "威克理夫译本"
+
+msgid "Scholarly & German Texts"
+msgstr "学术文本与德语文本"
+
+msgid "Pre-Release & Testing Modules"
+msgstr "预发布与测试模块"
+
+msgid "Languages of Eastern Europe & Central Asia"
+msgstr "东欧与中亚语言"
+
+msgid "Chinese (Simplified)"
+msgstr "中文（简体）"
+
+msgid "Chinese (Traditional)"
+msgstr "中文（繁体）"
+
+msgid "Read, study, and research the Bible"
+msgstr "阅读、学习和研究圣经"
+
+msgid "New Window"
+msgstr "新建窗口"
+
+msgid "Clean, focused Bible reading and study for GNOME"
+msgstr "为 GNOME 打造的简洁、专注的圣经阅读与研读工具"
+
+msgid "Comfort"
+msgstr "安慰"
+
+msgid "Courage"
+msgstr "勇气"
+
+msgid "Faith"
+msgstr "信心"
+
+msgid "Forgiveness"
+msgstr "饶恕"
+
+msgid "Gratitude"
+msgstr "感恩"
+
+msgid "Guidance"
+msgstr "引导"
+
+msgid "Hope"
+msgstr "盼望"
+
+msgid "Inspiration"
+msgstr "激励"
+
+msgid "Joy"
+msgstr "喜乐"
+
+msgid "Love"
+msgstr "爱"
+
+msgid "Peace"
+msgstr "平安"
+
+msgid "Praise"
+msgstr "赞美"
+
+msgid "Prayer"
+msgstr "祷告"
+
+msgid "Provision"
+msgstr "供应"
+
+msgid "Salvation"
+msgstr "救恩"
+
+msgid "Strength"
+msgstr "力量"
+
+msgid "Wisdom"
+msgstr "智慧"
+
+msgid "Palm Sunday"
+msgstr "棕枝主日"
+
+msgid "The Sunday before Easter. Jesus' triumphal entry into Jerusalem."
+msgstr "复活节前的星期日。耶稣荣入耶路撒冷。"
+
+msgid "Maundy Thursday"
+msgstr "濯足节"
+
+msgid "The Thursday before Easter. The Last Supper and the new commandment to love."
+msgstr "复活节前的星期四。最后的晚餐与彼此相爱的新命令。"
+
+msgid "Good Friday"
+msgstr "受难日"
+
+msgid "The Friday before Easter. Remembering the crucifixion and sacrifice of Christ."
+msgstr "复活节前的星期五。纪念基督被钉十字架与祂的牺牲。"
+
+msgid "Holy Saturday"
+msgstr "圣周六"
+
+msgid "The quiet vigil between Good Friday and Easter, waiting in hope for the Resurrection."
+msgstr "受难日与复活节之间安静的守候，在盼望中等待复活。"
+
+msgid "Easter Sunday"
+msgstr "复活节主日"
+
+msgid "Resurrection Sunday. Celebrating the triumph of the risen Christ."
+msgstr "复活主日。庆祝复活基督的得胜。"
+
+msgid "Easter Week"
+msgstr "复活节周"
+
+msgid "The days following Easter. The risen Jesus appearing to His disciples."
+msgstr "复活节后的日子。复活的耶稣向门徒显现。"
+
+msgid "Divine Mercy Sunday"
+msgstr "神圣慈悲主日"
+
+msgid "The Second Sunday of Easter, celebrating the boundless mercy of the risen Lord."
+msgstr "复活节期第二主日，颂扬复活之主无限的怜悯。"
+
+msgid "Ash Wednesday"
+msgstr "圣灰星期三"
+
+msgid "The beginning of Lent, 46 days before Easter. Repentance, humility, and renewal."
+msgstr "大斋期的开始，复活节前 46 天。悔改、谦卑与更新。"
+
+msgid "Ascension Day"
+msgstr "升天节"
+
+msgid "Forty days of Eastertide. Christ's ascension into heaven and promise to return."
+msgstr "复活节期第四十天。基督升天并应许再来。"
+
+msgid "Pentecost"
+msgstr "五旬节"
+
+msgid "Fifty days after Easter. The outpouring of the Holy Spirit upon the Church."
+msgstr "复活节后五十天。圣灵浇灌教会。"
+
+msgid "Trinity Sunday"
+msgstr "三一主日"
+
+msgid "The Sunday after Pentecost. Worshiping the one God—Father, Son, and Holy Spirit."
+msgstr "五旬节后的星期日。敬拜独一的上帝——圣父、圣子、圣灵。"
+
+msgid "Corpus Christi"
+msgstr "基督圣体节"
+
+msgid "Feast of the Body and Blood of Christ, celebrating the Bread of Life."
+msgstr "基督圣体圣血的节日，颂扬生命的粮。"
+
+msgid "Christ the King Sunday"
+msgstr "基督君王主日"
+
+msgid "The final Sunday of the church year, proclaiming Christ's eternal reign."
+msgstr "教会年历的最后一个主日，宣告基督永远的统治。"
+
+msgid "First Sunday of Advent"
+msgstr "将临期第一主日"
+
+msgid "The fourth Sunday before Christmas. Preparing with watchfulness for the coming of Christ."
+msgstr "圣诞节前第四个星期日。儆醒预备基督的降临。"
+
+msgid "Baptism of the Lord"
+msgstr "主受洗日"
+
+msgid "The Sunday after Epiphany, commemorating Jesus' baptism in the Jordan."
+msgstr "主显节后的星期日，纪念耶稣在约旦河受洗。"
+
+msgid "Solemnity of Mary & New Year"
+msgstr "圣母节与新年"
+
+msgid "January 1st. Seeking God's blessing for the new year and pondering His Word."
+msgstr "1月1日。为新的一年祈求上帝赐福，并默想祂的话语。"
+
+msgid "Epiphany"
+msgstr "主显节"
+
+msgid "January 6th. The visit of the Magi and Christ revealed as light to all nations."
+msgstr "1月6日。博士来朝，基督显明为照亮万民的光。"
+
+msgid "Presentation of the Lord"
+msgstr "献主节"
+
+msgid "February 2nd (Candlemas). Simeon's song welcoming Christ, the Light of the Gentiles."
+msgstr "2月2日（圣烛节）。西面颂歌迎接基督——照亮外邦人的光。"
+
+msgid "Annunciation of the Lord"
+msgstr "圣母领报"
+
+msgid "March 25th. Gabriel's announcement to Mary and her faithful yes to God's promise."
+msgstr "3月25日。加百列向马利亚报信，她以信心回应上帝的应许。"
+
+msgid "Transfiguration of the Lord"
+msgstr "主显圣容"
+
+msgid "August 6th. The glory of Christ revealed upon the mountain."
+msgstr "8月6日。基督的荣耀在山上显现。"
+
+msgid "Assumption of Mary"
+msgstr "圣母升天"
+
+msgid "August 15th. The Magnificat and the promise of resurrection life in Christ."
+msgstr "8月15日。尊主颂与在基督里复活生命的应许。"
+
+msgid "Reformation Day & All Hallows' Eve"
+msgstr "宗教改革纪念日与诸圣节前夕"
+
+msgid "October 31st. Grace through faith, the authority of Scripture, and Christ's light over darkness."
+msgstr "10月31日。因信得恩、圣经的权威，以及基督的光胜过黑暗。"
+
+msgid "All Saints' Day"
+msgstr "诸圣节"
+
+msgid "November 1st. Honoring the great cloud of witnesses and the blessed in Christ."
+msgstr "11月1日。敬念如云彩般的众见证人与在基督里蒙福的人。"
+
+msgid "All Souls' Day"
+msgstr "追思已亡节"
+
+msgid "November 2nd. Remembering the faithful departed in the hope of the Resurrection."
+msgstr "11月2日。在复活的盼望中追念离世的信徒。"
+
+msgid "Immaculate Conception"
+msgstr "圣母无染原罪"
+
+msgid "December 8th. God's redeeming grace prepared from the beginning."
+msgstr "12月8日。上帝从起初就预备的救赎恩典。"
+
+msgid "Christmas Eve"
+msgstr "平安夜"
+
+msgid "December 24th. The prophetic promises of the Savior's birth."
+msgstr "12月24日。关于救主降生的先知应许。"
+
+msgid "Christmas Day"
+msgstr "圣诞节"
+
+msgid "December 25th. Celebrating the incarnation and birth of Jesus Christ."
+msgstr "12月25日。庆祝耶稣基督道成肉身与降生。"
+
+msgctxt "date"
+msgid "Sunday"
+msgstr "星期日"
+
+msgctxt "date"
+msgid "Monday"
+msgstr "星期一"
+
+msgctxt "date"
+msgid "Tuesday"
+msgstr "星期二"
+
+msgctxt "date"
+msgid "Wednesday"
+msgstr "星期三"
+
+msgctxt "date"
+msgid "Thursday"
+msgstr "星期四"
+
+msgctxt "date"
+msgid "Friday"
+msgstr "星期五"
+
+msgctxt "date"
+msgid "Saturday"
+msgstr "星期六"
+
+msgctxt "date"
+msgid "January"
+msgstr "1月"
+
+msgctxt "date"
+msgid "February"
+msgstr "2月"
+
+msgctxt "date"
+msgid "March"
+msgstr "3月"
+
+msgctxt "date"
+msgid "April"
+msgstr "4月"
+
+msgctxt "date"
+msgid "May"
+msgstr "5月"
+
+msgctxt "date"
+msgid "June"
+msgstr "6月"
+
+msgctxt "date"
+msgid "July"
+msgstr "7月"
+
+msgctxt "date"
+msgid "August"
+msgstr "8月"
+
+msgctxt "date"
+msgid "September"
+msgstr "9月"
+
+msgctxt "date"
+msgid "October"
+msgstr "10月"
+
+msgctxt "date"
+msgid "November"
+msgstr "11月"
+
+msgctxt "date"
+msgid "December"
+msgstr "12月"
+
+msgctxt "book"
+msgid "Genesis"
+msgstr "创世记"
+
+msgctxt "book"
+msgid "Exodus"
+msgstr "出埃及记"
+
+msgctxt "book"
+msgid "Leviticus"
+msgstr "利未记"
+
+msgctxt "book"
+msgid "Numbers"
+msgstr "民数记"
+
+msgctxt "book"
+msgid "Deuteronomy"
+msgstr "申命记"
+
+msgctxt "book"
+msgid "Joshua"
+msgstr "约书亚记"
+
+msgctxt "book"
+msgid "Judges"
+msgstr "士师记"
+
+msgctxt "book"
+msgid "Ruth"
+msgstr "路得记"
+
+msgctxt "book"
+msgid "1 Samuel"
+msgstr "撒母耳记上"
+
+msgctxt "book"
+msgid "2 Samuel"
+msgstr "撒母耳记下"
+
+msgctxt "book"
+msgid "1 Kings"
+msgstr "列王纪上"
+
+msgctxt "book"
+msgid "2 Kings"
+msgstr "列王纪下"
+
+msgctxt "book"
+msgid "1 Chronicles"
+msgstr "历代志上"
+
+msgctxt "book"
+msgid "2 Chronicles"
+msgstr "历代志下"
+
+msgctxt "book"
+msgid "Ezra"
+msgstr "以斯拉记"
+
+msgctxt "book"
+msgid "Nehemiah"
+msgstr "尼希米记"
+
+msgctxt "book"
+msgid "Esther"
+msgstr "以斯帖记"
+
+msgctxt "book"
+msgid "Job"
+msgstr "约伯记"
+
+msgctxt "book"
+msgid "Psalms"
+msgstr "诗篇"
+
+msgctxt "book"
+msgid "Proverbs"
+msgstr "箴言"
+
+msgctxt "book"
+msgid "Ecclesiastes"
+msgstr "传道书"
+
+msgctxt "book"
+msgid "Song of Solomon"
+msgstr "雅歌"
+
+msgctxt "book"
+msgid "Isaiah"
+msgstr "以赛亚书"
+
+msgctxt "book"
+msgid "Jeremiah"
+msgstr "耶利米书"
+
+msgctxt "book"
+msgid "Lamentations"
+msgstr "耶利米哀歌"
+
+msgctxt "book"
+msgid "Ezekiel"
+msgstr "以西结书"
+
+msgctxt "book"
+msgid "Daniel"
+msgstr "但以理书"
+
+msgctxt "book"
+msgid "Hosea"
+msgstr "何西阿书"
+
+msgctxt "book"
+msgid "Joel"
+msgstr "约珥书"
+
+msgctxt "book"
+msgid "Amos"
+msgstr "阿摩司书"
+
+msgctxt "book"
+msgid "Obadiah"
+msgstr "俄巴底亚书"
+
+msgctxt "book"
+msgid "Jonah"
+msgstr "约拿书"
+
+msgctxt "book"
+msgid "Micah"
+msgstr "弥迦书"
+
+msgctxt "book"
+msgid "Nahum"
+msgstr "那鸿书"
+
+msgctxt "book"
+msgid "Habakkuk"
+msgstr "哈巴谷书"
+
+msgctxt "book"
+msgid "Zephaniah"
+msgstr "西番雅书"
+
+msgctxt "book"
+msgid "Haggai"
+msgstr "哈该书"
+
+msgctxt "book"
+msgid "Zechariah"
+msgstr "撒迦利亚书"
+
+msgctxt "book"
+msgid "Malachi"
+msgstr "玛拉基书"
+
+msgctxt "book"
+msgid "Matthew"
+msgstr "马太福音"
+
+msgctxt "book"
+msgid "Mark"
+msgstr "马可福音"
+
+msgctxt "book"
+msgid "Luke"
+msgstr "路加福音"
+
+msgctxt "book"
+msgid "John"
+msgstr "约翰福音"
+
+msgctxt "book"
+msgid "Acts"
+msgstr "使徒行传"
+
+msgctxt "book"
+msgid "Romans"
+msgstr "罗马书"
+
+msgctxt "book"
+msgid "1 Corinthians"
+msgstr "哥林多前书"
+
+msgctxt "book"
+msgid "2 Corinthians"
+msgstr "哥林多后书"
+
+msgctxt "book"
+msgid "Galatians"
+msgstr "加拉太书"
+
+msgctxt "book"
+msgid "Ephesians"
+msgstr "以弗所书"
+
+msgctxt "book"
+msgid "Philippians"
+msgstr "腓立比书"
+
+msgctxt "book"
+msgid "Colossians"
+msgstr "歌罗西书"
+
+msgctxt "book"
+msgid "1 Thessalonians"
+msgstr "帖撒罗尼迦前书"
+
+msgctxt "book"
+msgid "2 Thessalonians"
+msgstr "帖撒罗尼迦后书"
+
+msgctxt "book"
+msgid "1 Timothy"
+msgstr "提摩太前书"
+
+msgctxt "book"
+msgid "2 Timothy"
+msgstr "提摩太后书"
+
+msgctxt "book"
+msgid "Titus"
+msgstr "提多书"
+
+msgctxt "book"
+msgid "Philemon"
+msgstr "腓利门书"
+
+msgctxt "book"
+msgid "Hebrews"
+msgstr "希伯来书"
+
+msgctxt "book"
+msgid "James"
+msgstr "雅各书"
+
+msgctxt "book"
+msgid "1 Peter"
+msgstr "彼得前书"
+
+msgctxt "book"
+msgid "2 Peter"
+msgstr "彼得后书"
+
+msgctxt "book"
+msgid "1 John"
+msgstr "约翰一书"
+
+msgctxt "book"
+msgid "2 John"
+msgstr "约翰二书"
+
+msgctxt "book"
+msgid "3 John"
+msgstr "约翰三书"
+
+msgctxt "book"
+msgid "Jude"
+msgstr "犹大书"
+
+msgctxt "book"
+msgid "Revelation"
+msgstr "启示录"
+
+msgctxt "book"
+msgid "1 Esdras"
+msgstr "以斯拉续编上卷"
+
+msgctxt "book"
+msgid "2 Esdras"
+msgstr "以斯拉续编下卷"
+
+msgctxt "book"
+msgid "Tobit"
+msgstr "多比传"
+
+msgctxt "book"
+msgid "Judith"
+msgstr "犹滴传"
+
+msgctxt "book"
+msgid "Additions to Esther"
+msgstr "以斯帖补编"
+
+msgctxt "book"
+msgid "Wisdom"
+msgstr "所罗门智训"
+
+msgctxt "book"
+msgid "Sirach"
+msgstr "便西拉智训"
+
+msgctxt "book"
+msgid "Baruch"
+msgstr "巴录书"
+
+msgctxt "book"
+msgid "Prayer of Azariah"
+msgstr "亚撒利雅祷言"
+
+msgctxt "book"
+msgid "Susanna"
+msgstr "苏撒拿传"
+
+msgctxt "book"
+msgid "Bel and the Dragon"
+msgstr "彼勒与大龙"
+
+msgctxt "book"
+msgid "Prayer of Manasses"
+msgstr "玛拿西祷言"
+
+msgctxt "book"
+msgid "1 Maccabees"
+msgstr "马加比一书"
+
+msgctxt "book"
+msgid "2 Maccabees"
+msgstr "马加比二书"
+
+msgctxt "book"
+msgid "Esther (Greek)"
+msgstr "以斯帖记（希腊文）"
+
+msgctxt "book"
+msgid "Letter of Jeremiah"
+msgstr "耶利米书信"
+
+msgctxt "book"
+msgid "Additions to Daniel"
+msgstr "但以理补编"
+
+msgctxt "book"
+msgid "3 Maccabees"
+msgstr "马加比三书"
+
+msgctxt "book"
+msgid "4 Maccabees"
+msgstr "马加比四书"
+
+msgctxt "book"
+msgid "Psalm 151"
+msgstr "诗篇 151"
+
+msgctxt "book"
+msgid "Laodiceans"
+msgstr "老底嘉书"
+
+msgctxt "book"
+msgid "Psalms of Solomon"
+msgstr "所罗门诗篇"
+
+msgctxt "book"
+msgid "Odes"
+msgstr "颂歌集"
+
+msgctxt "book"
+msgid "1 Enoch"
+msgstr "以诺一书"
+
+msgctxt "book"
+msgid "Fourteenth Vision of Daniel"
+msgstr "但以理第十四异象"
+
+msgctxt "book abbreviation"
+msgid "Gen"
+msgstr "创"
+
+msgctxt "book abbreviation"
+msgid "Exod"
+msgstr "出"
+
+msgctxt "book abbreviation"
+msgid "Lev"
+msgstr "利"
+
+msgctxt "book abbreviation"
+msgid "Num"
+msgstr "民"
+
+msgctxt "book abbreviation"
+msgid "Deut"
+msgstr "申"
+
+msgctxt "book abbreviation"
+msgid "Josh"
+msgstr "书"
+
+msgctxt "book abbreviation"
+msgid "Judg"
+msgstr "士"
+
+msgctxt "book abbreviation"
+msgid "Ruth"
+msgstr "得"
+
+msgctxt "book abbreviation"
+msgid "1Sam"
+msgstr "撒上"
+
+msgctxt "book abbreviation"
+msgid "2Sam"
+msgstr "撒下"
+
+msgctxt "book abbreviation"
+msgid "1Kgs"
+msgstr "王上"
+
+msgctxt "book abbreviation"
+msgid "2Kgs"
+msgstr "王下"
+
+msgctxt "book abbreviation"
+msgid "1Chr"
+msgstr "代上"
+
+msgctxt "book abbreviation"
+msgid "2Chr"
+msgstr "代下"
+
+msgctxt "book abbreviation"
+msgid "Ezra"
+msgstr "拉"
+
+msgctxt "book abbreviation"
+msgid "Neh"
+msgstr "尼"
+
+msgctxt "book abbreviation"
+msgid "Esth"
+msgstr "斯"
+
+msgctxt "book abbreviation"
+msgid "Job"
+msgstr "伯"
+
+msgctxt "book abbreviation"
+msgid "Ps"
+msgstr "诗"
+
+msgctxt "book abbreviation"
+msgid "Prov"
+msgstr "箴"
+
+msgctxt "book abbreviation"
+msgid "Eccl"
+msgstr "传"
+
+msgctxt "book abbreviation"
+msgid "Song"
+msgstr "歌"
+
+msgctxt "book abbreviation"
+msgid "Isa"
+msgstr "赛"
+
+msgctxt "book abbreviation"
+msgid "Jer"
+msgstr "耶"
+
+msgctxt "book abbreviation"
+msgid "Lam"
+msgstr "哀"
+
+msgctxt "book abbreviation"
+msgid "Ezek"
+msgstr "结"
+
+msgctxt "book abbreviation"
+msgid "Dan"
+msgstr "但"
+
+msgctxt "book abbreviation"
+msgid "Hos"
+msgstr "何"
+
+msgctxt "book abbreviation"
+msgid "Joel"
+msgstr "珥"
+
+msgctxt "book abbreviation"
+msgid "Amos"
+msgstr "摩"
+
+msgctxt "book abbreviation"
+msgid "Obad"
+msgstr "俄"
+
+msgctxt "book abbreviation"
+msgid "Jonah"
+msgstr "拿"
+
+msgctxt "book abbreviation"
+msgid "Mic"
+msgstr "弥"
+
+msgctxt "book abbreviation"
+msgid "Nah"
+msgstr "鸿"
+
+msgctxt "book abbreviation"
+msgid "Hab"
+msgstr "哈"
+
+msgctxt "book abbreviation"
+msgid "Zeph"
+msgstr "番"
+
+msgctxt "book abbreviation"
+msgid "Hag"
+msgstr "该"
+
+msgctxt "book abbreviation"
+msgid "Zech"
+msgstr "亚"
+
+msgctxt "book abbreviation"
+msgid "Mal"
+msgstr "玛"
+
+msgctxt "book abbreviation"
+msgid "Matt"
+msgstr "太"
+
+msgctxt "book abbreviation"
+msgid "Mark"
+msgstr "可"
+
+msgctxt "book abbreviation"
+msgid "Luke"
+msgstr "路"
+
+msgctxt "book abbreviation"
+msgid "John"
+msgstr "约"
+
+msgctxt "book abbreviation"
+msgid "Acts"
+msgstr "徒"
+
+msgctxt "book abbreviation"
+msgid "Rom"
+msgstr "罗"
+
+msgctxt "book abbreviation"
+msgid "1Cor"
+msgstr "林前"
+
+msgctxt "book abbreviation"
+msgid "2Cor"
+msgstr "林后"
+
+msgctxt "book abbreviation"
+msgid "Gal"
+msgstr "加"
+
+msgctxt "book abbreviation"
+msgid "Eph"
+msgstr "弗"
+
+msgctxt "book abbreviation"
+msgid "Phil"
+msgstr "腓"
+
+msgctxt "book abbreviation"
+msgid "Col"
+msgstr "西"
+
+msgctxt "book abbreviation"
+msgid "1Thess"
+msgstr "帖前"
+
+msgctxt "book abbreviation"
+msgid "2Thess"
+msgstr "帖后"
+
+msgctxt "book abbreviation"
+msgid "1Tim"
+msgstr "提前"
+
+msgctxt "book abbreviation"
+msgid "2Tim"
+msgstr "提后"
+
+msgctxt "book abbreviation"
+msgid "Titus"
+msgstr "多"
+
+msgctxt "book abbreviation"
+msgid "Phlm"
+msgstr "门"
+
+msgctxt "book abbreviation"
+msgid "Heb"
+msgstr "来"
+
+msgctxt "book abbreviation"
+msgid "Jas"
+msgstr "雅"
+
+msgctxt "book abbreviation"
+msgid "1Pet"
+msgstr "彼前"
+
+msgctxt "book abbreviation"
+msgid "2Pet"
+msgstr "彼后"
+
+msgctxt "book abbreviation"
+msgid "1John"
+msgstr "约一"
+
+msgctxt "book abbreviation"
+msgid "2John"
+msgstr "约二"
+
+msgctxt "book abbreviation"
+msgid "3John"
+msgstr "约三"
+
+msgctxt "book abbreviation"
+msgid "Jude"
+msgstr "犹"
+
+msgctxt "book abbreviation"
+msgid "Rev"
+msgstr "启"
+
+msgctxt "book abbreviation"
+msgid "1Esd"
+msgstr "拉续上"
+
+msgctxt "book abbreviation"
+msgid "2Esd"
+msgstr "拉续下"
+
+msgctxt "book abbreviation"
+msgid "Tob"
+msgstr "比"
+
+msgctxt "book abbreviation"
+msgid "Jdt"
+msgstr "滴"
+
+msgctxt "book abbreviation"
+msgid "AddEsth"
+msgstr "斯补"
+
+msgctxt "book abbreviation"
+msgid "Wis"
+msgstr "智"
+
+msgctxt "book abbreviation"
+msgid "Sir"
+msgstr "便"
+
+msgctxt "book abbreviation"
+msgid "Bar"
+msgstr "巴"
+
+msgctxt "book abbreviation"
+msgid "PrAzar"
+msgstr "亚祷"
+
+msgctxt "book abbreviation"
+msgid "Sus"
+msgstr "苏"
+
+msgctxt "book abbreviation"
+msgid "Bel"
+msgstr "彼勒"
+
+msgctxt "book abbreviation"
+msgid "PrMan"
+msgstr "玛祷"
+
+msgctxt "book abbreviation"
+msgid "1Macc"
+msgstr "马一"
+
+msgctxt "book abbreviation"
+msgid "2Macc"
+msgstr "马二"
+
+msgctxt "book abbreviation"
+msgid "EsthGr"
+msgstr "斯希"
+
+msgctxt "book abbreviation"
+msgid "EpJer"
+msgstr "耶信"
+
+msgctxt "book abbreviation"
+msgid "AddDan"
+msgstr "但补"
+
+msgctxt "book abbreviation"
+msgid "3Macc"
+msgstr "马三"
+
+msgctxt "book abbreviation"
+msgid "4Macc"
+msgstr "马四"
+
+msgctxt "book abbreviation"
+msgid "AddPs"
+msgstr "诗151"
+
+msgctxt "book abbreviation"
+msgid "EpLao"
+msgstr "老"
+
+msgctxt "book abbreviation"
+msgid "PssSol"
+msgstr "所诗"
+
+msgctxt "book abbreviation"
+msgid "Odes"
+msgstr "颂"
+
+msgctxt "book abbreviation"
+msgid "1En"
+msgstr "诺一"
+
+msgctxt "book abbreviation"
+msgid "FVD"
+msgstr "但异"
+
+msgid "Restart to Change the Language?"
+msgstr "重新启动以更改语言？"
+
+msgid "Spatha will use the new language after it restarts. Your bookmarks, notes, and place in the text are saved."
+msgstr "Spatha 将在重新启动后使用新语言。您的书签、笔记和阅读位置都会保存。"
+
+msgid "Later"
+msgstr "稍后"
+
+msgid "Restart Now"
+msgstr "立即重新启动"
+
+msgctxt "language"
+msgid "English"
+msgstr "英语"
+
+msgctxt "language"
+msgid "Spanish"
+msgstr "西班牙语"
+
+msgctxt "language"
+msgid "French"
+msgstr "法语"
+
+msgctxt "language"
+msgid "German"
+msgstr "德语"
+
+msgctxt "language"
+msgid "Portuguese"
+msgstr "葡萄牙语"
+
+msgctxt "language"
+msgid "Brazilian Portuguese"
+msgstr "巴西葡萄牙语"
+
+msgctxt "language"
+msgid "Italian"
+msgstr "意大利语"
+
+msgctxt "language"
+msgid "Russian"
+msgstr "俄语"
+
+msgctxt "language"
+msgid "Turkish"
+msgstr "土耳其语"
+
+msgctxt "language"
+msgid "Indonesian"
+msgstr "印度尼西亚语"
+
+msgctxt "language"
+msgid "Vietnamese"
+msgstr "越南语"
+
+msgctxt "language"
+msgid "Swahili"
+msgstr "斯瓦希里语"
+
+msgctxt "language"
+msgid "Simplified Chinese"
+msgstr "简体中文"
+
+msgctxt "language"
+msgid "Traditional Chinese"
+msgstr "繁体中文"
+
+msgctxt "language"
+msgid "Japanese"
+msgstr "日语"
+
+msgctxt "language"
+msgid "Korean"
+msgstr "韩语"
+
+msgctxt "language"
+msgid "Arabic"
+msgstr "阿拉伯语"
+
+msgctxt "language"
+msgid "Urdu"
+msgstr "乌尔都语"
+
+msgctxt "language"
+msgid "Hindi"
+msgstr "印地语"
+
+msgctxt "language"
+msgid "Bengali"
+msgstr "孟加拉语"
+
+msgctxt "language"
+msgid "Marathi"
+msgstr "马拉地语"
+
+msgctxt "language"
+msgid "Telugu"
+msgstr "泰卢固语"
+
+msgctxt "language"
+msgid "Tamil"
+msgstr "泰米尔语"

@@ -49,6 +49,7 @@
                         <property name="child">
                           <object class="GtkBox" id="translation_chips_box">
                             <property name="orientation">horizontal</property>
+                            <property name="valign">start</property>
                             <property name="spacing">4</property>
                             <style>
                               <class name="spatha-translation-strip"/>

@@ -14,6 +14,99 @@ use crate::backend::SwordManager;
 use crate::i18n::{tr, tr_fmt};
 use crate::ui::ReaderColorScheme;
 
+mod footer_layout_imp {
+    use super::*;
+
+    const COL_GAP: i32 = 12;
+    const ROW_GAP: i32 = 10;
+
+    #[derive(Debug, Default)]
+    pub struct SpathaVotdFooterLayout;
+
+    #[glib::object_subclass]
+    impl ObjectSubclass for SpathaVotdFooterLayout {
+        const NAME: &'static str = "SpathaVotdFooterLayout";
+        type Type = super::SpathaVotdFooterLayout;
+        type ParentType = gtk::LayoutManager;
+    }
+
+    impl ObjectImpl for SpathaVotdFooterLayout {}
+
+    fn children(footer: &gtk::Widget) -> Option<(gtk::Widget, gtk::Widget)> {
+        Some((footer.first_child()?, footer.last_child()?))
+    }
+
+    fn natural(widget: &gtk::Widget, orientation: gtk::Orientation) -> i32 {
+        widget.measure(orientation, -1).1
+    }
+
+    fn fits_one_row(check: &gtk::Widget, buttons: &gtk::Widget, width: i32) -> bool {
+        let horizontal = gtk::Orientation::Horizontal;
+        width >= natural(check, horizontal) + COL_GAP + natural(buttons, horizontal)
+    }
+
+    impl LayoutManagerImpl for SpathaVotdFooterLayout {
+        fn request_mode(&self, _: &gtk::Widget) -> gtk::SizeRequestMode {
+            gtk::SizeRequestMode::HeightForWidth
+        }
+
+        fn measure(
+            &self,
+            footer: &gtk::Widget,
+            orientation: gtk::Orientation,
+            for_size: i32,
+        ) -> (i32, i32, i32, i32) {
+            let Some((check, buttons)) = children(footer) else {
+                return (0, 0, -1, -1);
+            };
+            let (check_min, check_nat, _, _) = check.measure(orientation, -1);
+            let (btn_min, btn_nat, _, _) = buttons.measure(orientation, -1);
+            let (min, nat) = if orientation == gtk::Orientation::Horizontal {
+                (check_min.max(btn_min), check_nat + COL_GAP + btn_nat)
+            } else if fits_one_row(&check, &buttons, for_size) {
+                (check_min.max(btn_min), check_nat.max(btn_nat))
+            } else {
+                (
+                    check_min + ROW_GAP + btn_min,
+                    check_nat + ROW_GAP + btn_nat,
+                )
+            };
+            (min, nat, -1, -1)
+        }
+
+        fn allocate(&self, footer: &gtk::Widget, width: i32, height: i32, _baseline: i32) {
+            let Some((check, buttons)) = children(footer) else {
+                return;
+            };
+            let check_w = natural(&check, gtk::Orientation::Horizontal).min(width);
+            let btn_w = natural(&buttons, gtk::Orientation::Horizontal).min(width);
+            let (check_h, btn_h) = if fits_one_row(&check, &buttons, width) {
+                (height, height)
+            } else {
+                let btn_h = natural(&buttons, gtk::Orientation::Vertical);
+                (height - ROW_GAP - btn_h, btn_h)
+            };
+            let (check_x, btn_x) = if footer.direction() == gtk::TextDirection::Rtl {
+                (width - check_w, 0)
+            } else {
+                (0, width - btn_w)
+            };
+            check.size_allocate(&gdk::Rectangle::new(check_x, 0, check_w, check_h), -1);
+            buttons.size_allocate(
+                &gdk::Rectangle::new(btn_x, height - btn_h, btn_w, btn_h),
+                -1,
+            );
+        }
+    }
+}
+
+glib::wrapper! {
+    /// Puts the footer's checkbox and buttons on one row, or on two when they don't fit, so
+    /// the dialog can be as narrow as the main window.
+    pub struct SpathaVotdFooterLayout(ObjectSubclass<footer_layout_imp::SpathaVotdFooterLayout>)
+        @extends gtk::LayoutManager;
+}
+
 mod imp {
     use super::*;
     use once_cell::sync::Lazy;
@@ -217,6 +310,7 @@ impl SpathaVerseOfTheDayDialog {
             .build();
 
         imp.date_label.set_xalign(0.0);
+        imp.date_label.set_wrap(true);
         imp.date_label.add_css_class("votd-date");
         header_left.append(&imp.date_label);
 
@@ -227,6 +321,7 @@ impl SpathaVerseOfTheDayDialog {
             .build();
 
         imp.title_label.set_xalign(0.0);
+        imp.title_label.set_wrap(true);
         imp.title_label.add_css_class("votd-title");
         title_row.append(&imp.title_label);
 
@@ -347,6 +442,8 @@ impl SpathaVerseOfTheDayDialog {
         emdash.add_css_class("votd-emdash");
         ref_left.append(&emdash);
 
+        imp.reference_label.set_wrap(true);
+        imp.reference_label.set_xalign(0.0);
         imp.reference_label.add_css_class("votd-reference");
         ref_left.append(&imp.reference_label);
 
@@ -399,20 +496,23 @@ impl SpathaVerseOfTheDayDialog {
 
         // 5. Footer bar
         let footer_bar = gtk::Box::builder()
-            .orientation(gtk::Orientation::Horizontal)
-            .spacing(12)
             .margin_top(14)
             .margin_bottom(14)
             .margin_start(24)
             .margin_end(24)
             .build();
 
-        imp.dont_show_check.set_hexpand(true);
-        imp.dont_show_check.set_halign(gtk::Align::Start);
+        footer_bar.set_layout_manager(Some(glib::Object::new::<SpathaVotdFooterLayout>()));
+
         imp.dont_show_check.add_css_class("votd-startup-check");
         footer_bar.append(&imp.dont_show_check);
 
-        footer_bar.append(&imp.close_button);
+        // Close and Open share a row that drops below the checkbox when they don't fit beside it
+        let footer_buttons = gtk::Box::builder()
+            .orientation(gtk::Orientation::Horizontal)
+            .spacing(12)
+            .build();
+        footer_buttons.append(&imp.close_button);
 
         imp.open_button.add_css_class("suggested-action");
         let open_box = gtk::Box::builder()
@@ -424,7 +524,8 @@ impl SpathaVerseOfTheDayDialog {
         open_box.append(&open_icon);
         open_box.append(&open_label);
         imp.open_button.set_child(Some(&open_box));
-        footer_bar.append(&imp.open_button);
+        footer_buttons.append(&imp.open_button);
+        footer_bar.append(&footer_buttons);
 
         root_box.append(&footer_bar);
 
@@ -639,11 +740,11 @@ impl SpathaVerseOfTheDayDialog {
         if let Some(ref holiday) = selection.holiday {
             self.add_css_class("votd-is-holiday");
             imp.badge_pill.add_css_class("votd-holiday-badge");
-            imp.badge_pill.set_tooltip_text(Some(&holiday.description));
+            imp.badge_pill.set_tooltip_text(Some(&tr(&holiday.description)));
             imp.badge_icon
                 .set_icon_name(Some(sf_symbol_to_gnome_icon(&holiday.symbol)));
             imp.badge_icon.set_visible(true);
-            imp.badge_label.set_label(&holiday.name);
+            imp.badge_label.set_label(&tr(&holiday.name));
             imp.badge_pill.set_visible(true);
         } else {
             self.remove_css_class("votd-is-holiday");
@@ -747,7 +848,7 @@ impl SpathaVerseOfTheDayDialog {
                 imp.fallback_label.set_label(&tr_fmt(
                     "{} is not available in {} — showing {} instead.",
                     &[
-                        &selection.book_name,
+                        &crate::i18n::book_name(&selection.book_name),
                         &res.requested_translation,
                         &res.translation,
                     ],
@@ -887,5 +988,65 @@ impl SpathaVerseOfTheDayDialog {
     #[cfg(test)]
     pub fn reference_text(&self) -> String {
         self.imp().reference_label.label().to_string()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_dialog_fits_narrow_window() {
+        crate::ui::run_gtk_test(|| {
+            let provider = gtk::CssProvider::new();
+            provider.load_from_resource("/io/github/noremacam/Spatha/style.css");
+            gtk::style_context_add_provider_for_display(
+                &gdk::Display::default().expect("display"),
+                &provider,
+                gtk::STYLE_PROVIDER_PRIORITY_APPLICATION,
+            );
+            // (window width, footer expected to be stacked)
+            for (width, stacked) in [(380, true), (800, false)] {
+                let win = adw::Window::builder()
+                    .default_width(width)
+                    .default_height(600)
+                    .content(&gtk::Box::new(gtk::Orientation::Vertical, 0))
+                    .build();
+                win.set_size_request(360, 300);
+                win.present();
+                let dialog = SpathaVerseOfTheDayDialog::new(
+                    Rc::new(RefCell::new(SwordManager::new())),
+                    "KJV",
+                    None,
+                    ReaderColorScheme::System,
+                    "system",
+                );
+                dialog.present(Some(&win));
+                let imp = dialog.imp();
+                let buttons = imp.close_button.parent().unwrap();
+                let content = dialog.child().unwrap();
+                let ctx = glib::MainContext::default();
+                let end = std::time::Instant::now() + Duration::from_secs(10);
+                while std::time::Instant::now() < end && buttons.width() == 0 {
+                    ctx.iteration(false);
+                    std::thread::sleep(Duration::from_millis(2));
+                }
+
+                let check = imp.dont_show_check.compute_bounds(&content).unwrap();
+                let btns = buttons.compute_bounds(&content).unwrap();
+                assert_eq!(
+                    btns.y() >= check.y() + check.height(),
+                    stacked,
+                    "window width {width}: check {check:?}, buttons {btns:?}"
+                );
+                assert!(btns.x() >= 24.0);
+                assert!(btns.x() + btns.width() <= content.width() as f32 - 24.0 + 0.5);
+
+                let (min_w, _, _, _) = content.measure(gtk::Orientation::Horizontal, -1);
+                assert!(min_w <= 380, "content needs {min_w}px");
+                assert!(content.width() <= win.width());
+                win.destroy();
+            }
+        });
     }
 }

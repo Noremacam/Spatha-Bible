@@ -543,7 +543,7 @@ impl SwordManager {
                 || super::bible_db::BibleDb::is_module_ready(module_name);
 
             let is_book_missing = is_module_installed && !super::bible_db::BibleDb::module_contains_book(module_name, &key.book);
-            let escaped_book = glib::markup_escape_text(&key.book);
+            let escaped_book = glib::markup_escape_text(&crate::i18n::book_name(&key.book));
             let escaped_mod = glib::markup_escape_text(module_name);
             let chapter_str = key.chapter.to_string();
             let (title, message, detail) = if is_book_missing {
@@ -776,6 +776,7 @@ impl SwordManager {
         end_verse: u32,
         translation: &str,
     ) -> String {
+        let book = &crate::i18n::book_name(book);
         let (start, end) = (start_verse.min(end_verse), start_verse.max(end_verse));
         if verses_text.trim().contains('\n') {
             let reference = if start == end {

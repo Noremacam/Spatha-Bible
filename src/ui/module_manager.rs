@@ -203,7 +203,7 @@ mod imp {
             self.parent_constructed();
             self.obj().add_css_class("module-manager-dialog");
             crate::ui::add_close_shortcut(&*self.obj());
-            crate::i18n::localize_widget_tree(&*self.obj());
+            self.obj().localize_template(crate::i18n::active_language());
             self.obj().setup_navigation_hub();
             self.obj().setup_responsive_breakpoint();
             self.obj().setup_catalog_state();
@@ -346,6 +346,15 @@ impl SpathaModuleManager {
             f(&obj, &name);
             None
         })
+    }
+
+    /// Translates the dialog. Navigation pages that are not on the visible stack have no
+    /// parent, so walking the dialog alone would miss them.
+    fn localize_template(&self, lang: &str) {
+        let imp = self.imp();
+        crate::i18n::localize_widget_tree_for_lang(lang, self);
+        crate::i18n::localize_widget_tree_for_lang(lang, &imp.hub_page.get());
+        crate::i18n::localize_widget_tree_for_lang(lang, &imp.detail_page.get());
     }
 
     fn setup_navigation_hub(&self) {
@@ -833,7 +842,7 @@ impl SpathaModuleManager {
 
             let row = adw::ActionRow::builder()
                 .title(glib::markup_escape_text(source.name))
-                .subtitle(glib::markup_escape_text(source.subtitle))
+                .subtitle(glib::markup_escape_text(&source.localized_subtitle()))
                 .activatable(true)
                 .build();
 
@@ -1497,7 +1506,7 @@ impl SpathaModuleManager {
                 Ok(b) => b,
                 Err(e) => {
                     tracing::warn!("Direct package download failed for {}: {}", target_mod.name, e);
-                    let err_str = e.to_string();
+                    let err_str = repository::localize_error(&e);
                     let tip = crate::i18n::tr_fmt("Download failed: {}", &[err_str.as_str()]);
                     Self::set_install_failed(&btn, &pbar, Some(&tip));
                     return;
@@ -1510,15 +1519,15 @@ impl SpathaModuleManager {
             let conf_path = match repository::extract_module_zip(&zip_bytes, &user_dir) {
                 Ok(Some(path)) => path,
                 Ok(None) => {
-                    let err_msg = "Package archive contains no module configuration (.conf) file";
+                    let err_msg = crate::i18n::tr("Package archive contains no module configuration (.conf) file in mods.d/.");
                     tracing::warn!("Extraction failed for {}: {}", target_mod.name, err_msg);
-                    let tip = crate::i18n::tr_fmt("Installation failed: {}", &[err_msg]);
+                    let tip = crate::i18n::tr_fmt("Installation failed: {}", &[err_msg.as_str()]);
                     Self::set_install_failed(&btn, &pbar, Some(&tip));
                     return;
                 }
                 Err(e) => {
                     tracing::warn!("Extraction failed for {}: {}", target_mod.name, e);
-                    let err_str = e.to_string();
+                    let err_str = repository::localize_error(&e);
                     let tip = crate::i18n::tr_fmt("Installation failed: {}", &[err_str.as_str()]);
                     Self::set_install_failed(&btn, &pbar, Some(&tip));
                     return;
@@ -2013,7 +2022,8 @@ impl SpathaModuleManager {
     }
 
     fn show_local_install_error(&self, heading: &str, body: &str) {
-        let alert = adw::AlertDialog::new(Some(heading), Some(body));
+        let body = repository::localize_error(body);
+        let alert = adw::AlertDialog::new(Some(heading), Some(&body));
         alert.add_responses(&[("ok", &crate::i18n::tr("OK"))]);
         alert.set_default_response(Some("ok"));
         alert.set_close_response("ok");
@@ -2090,7 +2100,7 @@ impl SpathaModuleManager {
             let dest = user_dir.clone();
             let stage_res = gio::spawn_blocking(move || {
                 if let Err(e) = std::fs::create_dir_all(&dest) {
-                    return Err(format!("Could not create SWORD directory: {}", e));
+                    return Err(crate::i18n::tr_fmt("Could not create SWORD directory: {}", &[&e.to_string()]));
                 }
                 repository::stage_local_module_package(&archive_path, &dest)
             })
@@ -2388,6 +2398,29 @@ impl SpathaModuleManager {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_all_navigation_pages_are_localized() {
+        crate::ui::run_gtk_test(|| {
+            let dlg = SpathaModuleManager::default();
+            dlg.localize_template("es");
+            let imp = dlg.imp();
+            let es = |s| crate::i18n::tr_for_lang("es", s);
+
+            assert_eq!(imp.hub_installed_row.title().as_str(), es("Installed"));
+            assert_eq!(imp.install_local_row.title().as_str(), es("Install from File…"));
+            assert_eq!(imp.network_allow_btn.label().unwrap().as_str(), es("Allow Network Access"));
+            let pages = imp.mod_stack.pages();
+            let titles: Vec<String> = (0..pages.n_items())
+                .filter_map(|i| pages.item(i).and_downcast::<adw::ViewStackPage>())
+                .filter_map(|p| p.title().map(|t| t.to_string()))
+                .collect();
+            assert_eq!(
+                titles,
+                ["Installed", "Download", "Repositories", "Preferences"].map(es)
+            );
+        });
+    }
 
     #[test]
     fn test_no_hardcoded_catalog_and_cache_reloads_after_approval() {

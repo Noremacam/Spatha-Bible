@@ -529,7 +529,7 @@ msgid "Loading {}…"
 msgstr "{} لوڈ ہو رہا ہے…"
 
 msgid "Searching for “{}” in {}…"
-msgstr "{} میں “{}” تلاش کیا جا رہا ہے…"
+msgstr "{2} میں “{1}” تلاش کیا جا رہا ہے…"
 
 msgid "Searching for “{}”…"
 msgstr "“{}” تلاش کیا جا رہا ہے…"
@@ -706,8 +706,1764 @@ msgid "Passage Unavailable"
 msgstr "حوالہ دستیاب نہیں ہے"
 
 msgid "Could not load <strong>{} {}</strong> in translation <strong>{}</strong>."
-msgstr "ترجمہ <strong>{}</strong> میں <strong>{} {}</strong> لوڈ نہیں ہو سکا۔"
+msgstr "ترجمہ <strong>{3}</strong> میں <strong>{1} {2}</strong> لوڈ نہیں ہو سکا۔"
 
 msgid "This translation is either not installed or does not contain text for this book and chapter. Please select another translation or install a complete module from the Module Manager."
 msgstr "یہ ترجمہ یا تو انسٹال نہیں ہے یا اس کتاب اور باب کا متن اس میں موجود نہیں ہے۔ براہ کرم کوئی دوسرا ترجمہ منتخب کریں یا ماڈیول مینیجر سے مکمل ماڈیول انسٹال کریں۔"
 
+msgid "Spatha Bible is an open-source Bible study application designed for GNOME with modern Libadwaita ergonomics. It features multi-translation scripture reading with side-by-side split views, personal study notes and color-coded bookmarks, fast passage search, and customizable fonts with light, dark, and AMOLED themes."
+msgstr "Spatha بائبل، GNOME کے لیے جدید Libadwaita انداز میں تیار کردہ اوپن سورس بائبل مطالعہ ایپلیکیشن ہے۔ اس میں ساتھ ساتھ منقسم منظر کے ساتھ متعدد تراجم میں کلام مقدس کا مطالعہ، ذاتی مطالعہ کے نوٹس اور رنگین بک مارکس، حوالوں کی تیز تلاش، اور لائٹ، ڈارک اور AMOLED تھیمز کے ساتھ حسب ضرورت فونٹس شامل ہیں۔"
+
+msgid "Atkinson Hyperlegible Font"
+msgstr "Atkinson Hyperlegible فونٹ"
+
+msgid "OpenDyslexic Font"
+msgstr "OpenDyslexic فونٹ"
+
+msgid "Verse of the Day Dataset"
+msgstr "آج کی آیت کا ڈیٹا سیٹ"
+
+msgid "Verse of the Day dataset adapted from AO Lab (MIT License)."
+msgstr "آج کی آیت کا ڈیٹا سیٹ AO Lab سے ماخوذ ہے (MIT لائسنس)۔"
+
+msgid "This file is not a Spatha backup."
+msgstr "یہ فائل Spatha بیک اپ نہیں ہے۔"
+
+msgid "This backup was made by a newer version of Spatha. Update Spatha to import it."
+msgstr "یہ بیک اپ Spatha کے نئے ورژن سے بنایا گیا ہے۔ اسے درآمد کرنے کے لیے Spatha کو اپ ڈیٹ کریں۔"
+
+msgid "This backup file is damaged and could not be imported."
+msgstr "یہ بیک اپ فائل خراب ہے اور درآمد نہیں ہو سکی۔"
+
+msgid "Could not access the file: {}"
+msgstr "فائل تک رسائی نہیں ہو سکی: {}"
+
+msgid "Could not save to the library: {}"
+msgstr "لائبریری میں محفوظ نہیں ہو سکا: {}"
+
+msgid "Unsupported package format. Please select a .zip, .tar.gz, or .tgz SWORD module archive."
+msgstr "پیکیج کا فارمیٹ معاون نہیں ہے۔ براہ کرم .zip، .tar.gz یا .tgz SWORD ماڈیول آرکائیو منتخب کریں۔"
+
+msgid "Invalid module package: {}"
+msgstr "غلط ماڈیول پیکیج: {}"
+
+msgid "Corrupt module package: {}"
+msgstr "خراب ماڈیول پیکیج: {}"
+
+msgid "Package archive contains no module configuration (.conf) file in mods.d/."
+msgstr "پیکیج کے mods.d/ میں کوئی ماڈیول کنفیگریشن (.conf) فائل نہیں ہے۔"
+
+msgid "Package contains multiple module configuration (.conf) files ({}). Please install one module at a time."
+msgstr "پیکیج میں ایک سے زیادہ ماڈیول کنفیگریشن (.conf) فائلیں ہیں ({})۔ براہ کرم ایک وقت میں ایک ماڈیول انسٹال کریں۔"
+
+msgid "Unsupported SWORD module driver '{}'. Only Bible and Commentary modules are supported."
+msgstr "SWORD ماڈیول ڈرائیور '{}' معاون نہیں ہے۔ صرف بائبل اور تفسیر کے ماڈیولز معاون ہیں۔"
+
+msgid "Unsupported module type ({}). Only Bible and Commentary SWORD modules can be installed."
+msgstr "ماڈیول کی قسم معاون نہیں ہے ({})۔ صرف بائبل اور تفسیر کے SWORD ماڈیولز انسٹال کیے جا سکتے ہیں۔"
+
+msgid "Package is missing module data files under '{}'."
+msgstr "پیکیج میں '{}' کے تحت ماڈیول ڈیٹا فائلیں موجود نہیں ہیں۔"
+
+msgid "Could not read package file: {}"
+msgstr "پیکیج فائل پڑھی نہیں جا سکی: {}"
+
+msgid "Selected path is not a regular file."
+msgstr "منتخب کردہ راستہ عام فائل نہیں ہے۔"
+
+msgid "Selected package file is empty."
+msgstr "منتخب کردہ پیکیج فائل خالی ہے۔"
+
+msgid "Could not open package file: {}"
+msgstr "پیکیج فائل کھولی نہیں جا سکی: {}"
+
+msgid "Network error: {}"
+msgstr "نیٹ ورک کی خرابی: {}"
+
+msgid "Server returned HTTP {} for {}"
+msgstr "سرور نے {2} کے لیے HTTP {1} واپس کیا"
+
+msgid "Download interrupted: {}"
+msgstr "ڈاؤن لوڈ میں خلل: {}"
+
+msgid "Security violation: {}"
+msgstr "سیکیورٹی کی خلاف ورزی: {}"
+
+msgid "Module Locked"
+msgstr "ماڈیول مقفل ہے"
+
+msgid "<strong>{}</strong> is an encrypted module and requires an unlock key."
+msgstr "<strong>{}</strong> ایک خفیہ کردہ ماڈیول ہے اور اسے ان لاک کلید درکار ہے۔"
+
+msgid "Open the Module Manager to enter your unlock key for {}."
+msgstr "{} کی ان لاک کلید درج کرنے کے لیے ماڈیول مینیجر کھولیں۔"
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "{weekday}, {month} {day}, {year}"
+msgstr "{weekday}، {day} {month} {year}"
+
+msgid "{month} {day}, {year}"
+msgstr "{day} {month} {year}"
+
+msgid "Commentary"
+msgstr "تفسیر"
+
+msgid "No commentaries are installed."
+msgstr "کوئی تفسیر انسٹال نہیں ہے۔"
+
+msgid "Download Commentaries"
+msgstr "تفاسیر ڈاؤن لوڈ کریں"
+
+msgid "Download Additional Commentaries…"
+msgstr "مزید تفاسیر ڈاؤن لوڈ کریں…"
+
+msgid "Select Commentary"
+msgstr "تفسیر منتخب کریں"
+
+msgid "Decrease Commentary Font Size"
+msgstr "تفسیر کا فونٹ سائز کم کریں"
+
+msgid "Increase Commentary Font Size"
+msgstr "تفسیر کا فونٹ سائز بڑھائیں"
+
+msgid "Locked — open Module Manager to unlock"
+msgstr "مقفل — ان لاک کرنے کے لیے ماڈیول مینیجر کھولیں"
+
+msgid "\"{}\"{} Open the Module Manager to enter your unlock key."
+msgstr "\"{}\"{} اپنی ان لاک کلید درج کرنے کے لیے ماڈیول مینیجر کھولیں۔"
+
+msgid "Encrypted module"
+msgstr "خفیہ کردہ ماڈیول"
+
+msgid "Chapter Overview"
+msgstr "باب کا جائزہ"
+
+msgid "Verse {}"
+msgstr "آیت {}"
+
+msgid "Verses {}–{}"
+msgstr "آیات {}–{}"
+
+msgid "No commentary available for {} {} in {}."
+msgstr "{3} میں {1} {2} کی کوئی تفسیر دستیاب نہیں ہے۔"
+
+msgid "1 Bible"
+msgstr "1 بائبل"
+
+msgid "{} Bibles"
+msgstr "{} بائبلز"
+
+msgid "1 Commentary"
+msgstr "1 تفسیر"
+
+msgid "{} Commentaries"
+msgstr "{} تفاسیر"
+
+msgid "Browse online catalog"
+msgstr "آن لائن کیٹلاگ دیکھیں"
+
+msgid "Safety warning required"
+msgstr "حفاظتی انتباہ کی منظوری درکار ہے"
+
+msgid "Locked until approved"
+msgstr "منظوری تک مقفل"
+
+msgid "Filter available commentaries by language"
+msgstr "زبان کے لحاظ سے دستیاب تفاسیر فلٹر کریں"
+
+msgid "Search available commentaries..."
+msgstr "دستیاب تفاسیر تلاش کریں..."
+
+msgid "Available Commentaries"
+msgstr "دستیاب تفاسیر"
+
+msgid "SWORD commentary modules ready to download and install (padlock indicates an unlock key is required)"
+msgstr "ڈاؤن لوڈ اور انسٹال کرنے کے لیے تیار SWORD تفسیر ماڈیولز (تالے کا مطلب ہے کہ ان لاک کلید درکار ہے)"
+
+msgid "SWORD Bible modules ready to download and install (padlock indicates an unlock key is required)"
+msgstr "ڈاؤن لوڈ اور انسٹال کرنے کے لیے تیار SWORD بائبل ماڈیولز (تالے کا مطلب ہے کہ ان لاک کلید درکار ہے)"
+
+msgid "No commentaries installed"
+msgstr "کوئی تفسیر انسٹال نہیں ہے"
+
+msgid "Browse available commentaries in the Download tab"
+msgstr "ڈاؤن لوڈ ٹیب میں دستیاب تفاسیر دیکھیں"
+
+msgid "Encrypted module — requires an unlock key"
+msgstr "خفیہ کردہ ماڈیول — ان لاک کلید درکار ہے"
+
+msgid "Encrypted module (unlocked)"
+msgstr "خفیہ کردہ ماڈیول (ان لاک شدہ)"
+
+msgid "Unlock"
+msgstr "ان لاک کریں"
+
+msgid "Enter unlock key"
+msgstr "ان لاک کلید درج کریں"
+
+msgid "Update unlock key"
+msgstr "ان لاک کلید اپ ڈیٹ کریں"
+
+msgid "Loading commentaries…"
+msgstr "تفاسیر لوڈ ہو رہی ہیں…"
+
+msgid "Fetching available SWORD commentary catalogs from repositories"
+msgstr "ریپوزٹریز سے دستیاب SWORD تفسیر کیٹلاگ حاصل کیے جا رہے ہیں"
+
+msgid "No commentaries available"
+msgstr "کوئی تفسیر دستیاب نہیں ہے"
+
+msgid "Connect to the internet or select another repository in the Repositories tab"
+msgstr "انٹرنیٹ سے جڑیں یا ریپوزٹریز ٹیب میں کوئی اور ریپوزٹری منتخب کریں"
+
+msgid "No commentaries match the selected language"
+msgstr "منتخب کردہ زبان میں کوئی تفسیر نہیں ہے"
+
+msgid "Choose another language above to browse available commentaries"
+msgstr "دستیاب تفاسیر دیکھنے کے لیے اوپر کوئی اور زبان منتخب کریں"
+
+msgid "Loading Bible translations…"
+msgstr "بائبل تراجم لوڈ ہو رہے ہیں…"
+
+msgid "Fetching available SWORD Bible catalogs from repositories"
+msgstr "ریپوزٹریز سے دستیاب SWORD بائبل کیٹلاگ حاصل کیے جا رہے ہیں"
+
+msgid "No Bible translations available"
+msgstr "کوئی بائبل ترجمہ دستیاب نہیں ہے"
+
+msgid "No Bible translations match the selected language"
+msgstr "منتخب کردہ زبان میں کوئی بائبل ترجمہ نہیں ہے"
+
+msgid "Choose another language above to browse available Bible translations"
+msgstr "دستیاب بائبل تراجم دیکھنے کے لیے اوپر کوئی اور زبان منتخب کریں"
+
+msgid "Download and unlock module"
+msgstr "ماڈیول ڈاؤن لوڈ اور ان لاک کریں"
+
+msgid "Network access has not been approved."
+msgstr "نیٹ ورک تک رسائی کی منظوری نہیں دی گئی۔"
+
+msgid "Installation failed: {}"
+msgstr "انسٹالیشن ناکام: {}"
+
+msgid "Indexing failed: {}"
+msgstr "انڈیکسنگ ناکام: {}"
+
+msgid "Unlock {}"
+msgstr "{} ان لاک کریں"
+
+msgid "Cancel"
+msgstr "منسوخ کریں"
+
+msgid "Enter your unlock key to decrypt and use this module."
+msgstr "اس ماڈیول کو ڈی کرپٹ اور استعمال کرنے کے لیے اپنی ان لاک کلید درج کریں۔"
+
+msgid "Get Unlock Key"
+msgstr "ان لاک کلید حاصل کریں"
+
+msgid "Unlock Key"
+msgstr "ان لاک کلید"
+
+msgid "Verifying unlock key…"
+msgstr "ان لاک کلید کی تصدیق ہو رہی ہے…"
+
+msgid "Invalid unlock key. Please check your key and try again."
+msgstr "غلط ان لاک کلید۔ براہ کرم اپنی کلید جانچ کر دوبارہ کوشش کریں۔"
+
+msgid "Failed to save key: {}"
+msgstr "کلید محفوظ نہیں ہو سکی: {}"
+
+msgid "Indexing module…"
+msgstr "ماڈیول کی انڈیکسنگ ہو رہی ہے…"
+
+msgid "SWORD Module Packages (*.zip, *.tar.gz)"
+msgstr "SWORD ماڈیول پیکیجز (*.zip, *.tar.gz)"
+
+msgid "Install a Bible or commentary from a local .zip or .tar.gz archive"
+msgstr "مقامی .zip یا .tar.gz آرکائیو سے بائبل یا تفسیر انسٹال کریں"
+
+msgid "OK"
+msgstr "ٹھیک ہے"
+
+msgid "Install SWORD Module Package"
+msgstr "SWORD ماڈیول پیکیج انسٹال کریں"
+
+msgid "Could Not Open Package"
+msgstr "پیکیج نہیں کھل سکا"
+
+msgid "Please select a local file on your computer."
+msgstr "براہ کرم اپنے کمپیوٹر پر موجود مقامی فائل منتخب کریں۔"
+
+msgid "Validating package…"
+msgstr "پیکیج کی جانچ ہو رہی ہے…"
+
+msgid "Could not create SWORD directory: {}"
+msgstr "SWORD ڈائریکٹری نہیں بن سکی: {}"
+
+msgid "Invalid Module Package"
+msgstr "غلط ماڈیول پیکیج"
+
+msgid "Installation Failed"
+msgstr "انسٹالیشن ناکام"
+
+msgid "An unexpected error occurred while reading the package."
+msgstr "پیکیج پڑھتے ہوئے ایک غیر متوقع خرابی پیش آئی۔"
+
+msgid "{} Is Already Installed"
+msgstr "{} پہلے سے انسٹال ہے"
+
+msgid "This {} (v{}) is already installed. Do you want to replace it with the selected package?"
+msgstr "یہ ماڈیول ({}، v{}) پہلے سے انسٹال ہے۔ کیا آپ اسے منتخب کردہ پیکیج سے بدلنا چاہتے ہیں؟"
+
+msgid "This {} is already installed (v{}). Do you want to replace it with the selected package (v{})?"
+msgstr "یہ ماڈیول ({}) پہلے سے انسٹال ہے (v{})۔ کیا آپ اسے منتخب کردہ پیکیج (v{}) سے بدلنا چاہتے ہیں؟"
+
+msgid "Replace"
+msgstr "بدلیں"
+
+msgid "Installing {}…"
+msgstr "{} انسٹال ہو رہا ہے…"
+
+msgid "Updated {} ({})"
+msgstr "{} اپ ڈیٹ ہو گیا ({})"
+
+msgid "Installed {} ({})"
+msgstr "{} انسٹال ہو گیا ({})"
+
+msgid "Could not index this package ({}). Your previously installed module was kept."
+msgstr "اس پیکیج کی انڈیکسنگ نہیں ہو سکی ({})۔ آپ کا پہلے سے انسٹال شدہ ماڈیول برقرار رکھا گیا ہے۔"
+
+msgid "Could not index this package: {}"
+msgstr "اس پیکیج کی انڈیکسنگ نہیں ہو سکی: {}"
+
+msgid "An unexpected error occurred while indexing. Your previously installed module was kept."
+msgstr "انڈیکسنگ کے دوران ایک غیر متوقع خرابی پیش آئی۔ آپ کا پہلے سے انسٹال شدہ ماڈیول برقرار رکھا گیا ہے۔"
+
+msgid "An unexpected error occurred while indexing this package."
+msgstr "اس پیکیج کی انڈیکسنگ کے دوران ایک غیر متوقع خرابی پیش آئی۔"
+
+msgid "Verse of the Day"
+msgstr "آج کی آیت"
+
+msgid "Copy"
+msgstr "کاپی کریں"
+
+msgid "Don't show on startup"
+msgstr "شروع ہوتے وقت نہ دکھائیں"
+
+msgid "Close"
+msgstr "بند کریں"
+
+msgid "Verse text is unavailable in the currently installed translations."
+msgstr "اس آیت کا متن موجودہ انسٹال شدہ تراجم میں دستیاب نہیں ہے۔"
+
+msgid "Open in Reader"
+msgstr "ریڈر میں کھولیں"
+
+msgid "{} is not available in {} — showing {} instead."
+msgstr "{1}، {2} میں دستیاب نہیں ہے — اس کی جگہ {3} دکھایا جا رہا ہے۔"
+
+msgid "Copied"
+msgstr "کاپی ہو گیا"
+
+msgid "Copy Verses"
+msgstr "آیات کاپی کریں"
+
+msgid "\"{}\" downloaded — enter unlock key to read"
+msgstr "\"{}\" ڈاؤن لوڈ ہو گیا — پڑھنے کے لیے ان لاک کلید درج کریں"
+
+msgid "Startup"
+msgstr "آغاز"
+
+msgid "Show Verse of the Day on startup"
+msgstr "شروع ہوتے وقت آج کی آیت دکھائیں"
+
+msgid "Display the daily verse dialog automatically when the application launches."
+msgstr "ایپلیکیشن کھلنے پر روزانہ کی آیت کا ڈائیلاگ خودکار طور پر دکھائیں۔"
+
+msgid "Accent Color"
+msgstr "نمایاں رنگ"
+
+msgid "Use in reader and commentary"
+msgstr "ریڈر اور تفسیر میں استعمال کریں"
+
+msgid "Apply the accent color to verse highlights, chapter navigation buttons, and commentary text."
+msgstr "نمایاں رنگ کو آیات کی ہائی لائٹ، باب کی نیویگیشن کے بٹنوں اور تفسیر کے متن پر لاگو کریں۔"
+
+msgid "Reading"
+msgstr "پڑھنا"
+
+msgid "Words of Christ in red"
+msgstr "مسیح کے الفاظ سرخ رنگ میں"
+
+msgid "Highlight the words of Jesus in red when supported by the translation."
+msgstr "جب ترجمہ اس کی سہولت دے تو یسوع کے الفاظ سرخ رنگ میں نمایاں کریں۔"
+
+msgid "Keep poetry formatting when copying"
+msgstr "کاپی کرتے وقت شاعری کی ترتیب برقرار رکھیں"
+
+msgid "Copy poetic passages with their line breaks, indentation and stanza breaks."
+msgstr "شاعرانہ حصے سطروں کے وقفوں، حاشیوں اور بندوں کے وقفوں سمیت کاپی کریں۔"
+
+msgid "Remember navigation history"
+msgstr "نیویگیشن کی سرگزشت یاد رکھیں"
+
+msgid "Keep Back and Forward passage history across application restarts."
+msgstr "ایپلیکیشن دوبارہ شروع ہونے پر بھی پیچھے اور آگے کے حوالوں کی سرگزشت برقرار رکھیں۔"
+
+msgid "Two-finger swipe"
+msgstr "دو انگلیوں سے سوائپ"
+
+msgid "Swipe left or right to go through your history or to change chapters."
+msgstr "سرگزشت میں جانے یا باب بدلنے کے لیے بائیں یا دائیں سوائپ کریں۔"
+
+msgid "History"
+msgstr "سرگزشت"
+
+msgid "Network Safety"
+msgstr "نیٹ ورک کی حفاظت"
+
+msgid "Network safety warning"
+msgstr "نیٹ ورک کا حفاظتی انتباہ"
+
+msgid "Show Again"
+msgstr "دوبارہ دکھائیں"
+
+msgid "Warning dismissed. Online repository access is currently allowed."
+msgstr "انتباہ بند کر دیا گیا۔ آن لائن ریپوزٹریز تک رسائی اس وقت فعال ہے۔"
+
+msgid "Warning active. Repositories are hidden and network connections are blocked until approved in the Download tab."
+msgstr "انتباہ فعال ہے۔ ڈاؤن لوڈ ٹیب میں منظوری تک ریپوزٹریز پوشیدہ اور نیٹ ورک کنکشن مسدود ہیں۔"
+
+msgid "Backup"
+msgstr "بیک اپ"
+
+msgid "Save your bookmarks and study notes to a file, or bring them in from one."
+msgstr "اپنے بک مارکس اور مطالعہ کے نوٹس فائل میں محفوظ کریں، یا فائل سے درآمد کریں۔"
+
+msgid "Export Bookmarks & Notes…"
+msgstr "بک مارکس اور نوٹس برآمد کریں…"
+
+msgid "Save all bookmarks and study notes to a single file."
+msgstr "تمام بک مارکس اور مطالعہ کے نوٹس ایک ہی فائل میں محفوظ کریں۔"
+
+msgid "Import Bookmarks & Notes…"
+msgstr "بک مارکس اور نوٹس درآمد کریں…"
+
+msgid "Add bookmarks and study notes from a backup file."
+msgstr "بیک اپ فائل سے بک مارکس اور مطالعہ کے نوٹس شامل کریں۔"
+
+msgid "Spatha Backup"
+msgstr "Spatha بیک اپ"
+
+msgid "Export Bookmarks & Notes"
+msgstr "بک مارکس اور نوٹس برآمد کریں"
+
+msgid "Exported {} bookmarks and {} notes"
+msgstr "{} بک مارکس اور {} نوٹس برآمد ہو گئے"
+
+msgid "Import Bookmarks & Notes"
+msgstr "بک مارکس اور نوٹس درآمد کریں"
+
+msgid "Replace Existing Items?"
+msgstr "موجودہ آئٹمز بدل دیں؟"
+
+msgid "{} imported items would replace your bookmarks or notes on the same verses. Everything else will be added."
+msgstr "{} درآمد شدہ آئٹمز انہی آیات پر آپ کے بک مارکس یا نوٹس کی جگہ لے لیں گے۔ باقی سب کچھ شامل کر دیا جائے گا۔"
+
+msgid "Keep Mine"
+msgstr "میرے رکھیں"
+
+msgid "Replace Mine"
+msgstr "میرے بدل دیں"
+
+msgid "Nothing new to import"
+msgstr "درآمد کرنے کے لیے کچھ نیا نہیں ہے"
+
+msgid "Imported {} bookmarks and {} notes"
+msgstr "{} بک مارکس اور {} نوٹس درآمد ہو گئے"
+
+msgid "Typography & Font"
+msgstr "ٹائپوگرافی اور فونٹ"
+
+msgid "Preferences"
+msgstr "ترجیحات"
+
+msgid "Go Back"
+msgstr "پیچھے جائیں"
+
+msgid "Back"
+msgstr "پیچھے"
+
+msgid "Go Forward"
+msgstr "آگے جائیں"
+
+msgid "Forward"
+msgstr "آگے"
+
+msgid "\"{}\" is locked — open Module Manager to unlock"
+msgstr "\"{}\" مقفل ہے — ان لاک کرنے کے لیے ماڈیول مینیجر کھولیں"
+
+msgid "Ctrl+J"
+msgstr "Ctrl+J"
+
+msgid "Right Pane"
+msgstr "دایاں پین"
+
+msgid "Left Pane"
+msgstr "بایاں پین"
+
+msgid "Back to {} — {} (Hold for history)"
+msgstr "واپس {} — {} (سرگزشت کے لیے دبائے رکھیں)"
+
+msgid "Back to {} (Hold for history)"
+msgstr "واپس {} (سرگزشت کے لیے دبائے رکھیں)"
+
+msgid "No Back History"
+msgstr "پیچھے کی کوئی سرگزشت نہیں"
+
+msgid "Forward to {} — {} (Hold for history)"
+msgstr "آگے {} — {} (سرگزشت کے لیے دبائے رکھیں)"
+
+msgid "Forward to {} (Hold for history)"
+msgstr "آگے {} (سرگزشت کے لیے دبائے رکھیں)"
+
+msgid "No Forward History"
+msgstr "آگے کی کوئی سرگزشت نہیں"
+
+msgid "Forward History"
+msgstr "آگے کی سرگزشت"
+
+msgid "Recent Passages"
+msgstr "حالیہ حوالے"
+
+msgid "Startup, appearance, reading, and backup"
+msgstr "آغاز، ظاہری شکل، پڑھنا اور بیک اپ"
+
+msgid "Install from File…"
+msgstr "فائل سے انسٹال کریں…"
+
+msgid "Installed Commentaries"
+msgstr "انسٹال شدہ تفاسیر"
+
+msgid "Commentary modules currently available on your local system"
+msgstr "آپ کے مقامی سسٹم پر دستیاب تفسیر ماڈیولز"
+
+msgid "Safety Warning"
+msgstr "حفاظتی انتباہ"
+
+msgid "If you live in a persecuted country and do not wish to risk detection, you should NOT download Bibles/Commentaries through the application!"
+msgstr "اگر آپ ایسے ملک میں رہتے ہیں جہاں ایمانداروں پر ظلم ہوتا ہے اور پکڑے جانے کا خطرہ مول نہیں لینا چاہتے، تو اس ایپلیکیشن کے ذریعے بائبل یا تفاسیر ہرگز ڈاؤن لوڈ نہ کریں!"
+
+msgid "Continuing will allow Spatha to connect to online repositories to browse and download Bibles and commentaries. You can show this warning again anytime in Preferences."
+msgstr "جاری رکھنے سے Spatha کو بائبل اور تفاسیر دیکھنے اور ڈاؤن لوڈ کرنے کے لیے آن لائن ریپوزٹریز سے جڑنے کی اجازت مل جائے گی۔ آپ یہ انتباہ کسی بھی وقت ترجیحات میں دوبارہ دکھا سکتے ہیں۔"
+
+msgid "Stay Offline"
+msgstr "آف لائن رہیں"
+
+msgid "Allow Network Access"
+msgstr "نیٹ ورک تک رسائی کی اجازت دیں"
+
+msgid "Bibles"
+msgstr "بائبلز"
+
+msgid "Commentaries"
+msgstr "تفاسیر"
+
+msgid "Network Access Required"
+msgstr "نیٹ ورک تک رسائی درکار ہے"
+
+msgid "Repositories are hidden until you approve network access in the Download tab."
+msgstr "جب تک آپ ڈاؤن لوڈ ٹیب میں نیٹ ورک تک رسائی کی منظوری نہیں دیتے، ریپوزٹریز پوشیدہ رہیں گی۔"
+
+msgid "Review Warning in Download Tab"
+msgstr "ڈاؤن لوڈ ٹیب میں انتباہ دیکھیں"
+
+msgid "Navigate Back"
+msgstr "پیچھے نیویگیٹ کریں"
+
+msgid "Navigate Forward"
+msgstr "آگے نیویگیٹ کریں"
+
+msgid "Toggle Commentary Sidebar"
+msgstr "تفسیر سائیڈ بار ٹوگل کریں"
+
+msgid "Toggle Commentary Sidebar (Ctrl+Shift+C)"
+msgstr "تفسیر سائیڈ بار ٹوگل کریں (Ctrl+Shift+C)"
+
+msgid "Follow Desktop"
+msgstr "ڈیسک ٹاپ کے مطابق"
+
+msgid "Blue"
+msgstr "نیلا"
+
+msgid "Teal"
+msgstr "نیلگوں سبز"
+
+msgid "Orange"
+msgstr "نارنجی"
+
+msgid "Pink"
+msgstr "گلابی"
+
+msgid "Slate"
+msgstr "سلیٹی"
+
+msgid "Main Repository"
+msgstr "مرکزی ریپوزٹری"
+
+msgid "1,500+ Global Translations"
+msgstr "1,500 سے زائد عالمی تراجم"
+
+msgid "NET Bible & Study Notes"
+msgstr "NET Bible اور مطالعہ کے نوٹس"
+
+msgid "Wycliffe Translations"
+msgstr "وائکلف تراجم"
+
+msgid "Scholarly & German Texts"
+msgstr "علمی اور جرمن متون"
+
+msgid "Pre-Release & Testing Modules"
+msgstr "پیش از اجراء اور آزمائشی ماڈیولز"
+
+msgid "Languages of Eastern Europe & Central Asia"
+msgstr "مشرقی یورپ اور وسطی ایشیا کی زبانیں"
+
+msgid "Chinese (Simplified)"
+msgstr "چینی (آسان)"
+
+msgid "Chinese (Traditional)"
+msgstr "چینی (روایتی)"
+
+msgid "Read, study, and research the Bible"
+msgstr "بائبل پڑھیں، مطالعہ کریں اور تحقیق کریں"
+
+msgid "New Window"
+msgstr "نئی ونڈو"
+
+msgid "Clean, focused Bible reading and study for GNOME"
+msgstr "GNOME کے لیے سادہ اور یکسوئی کے ساتھ بائبل پڑھنا اور مطالعہ"
+
+msgid "Comfort"
+msgstr "تسلی"
+
+msgid "Courage"
+msgstr "دلیری"
+
+msgid "Faith"
+msgstr "ایمان"
+
+msgid "Forgiveness"
+msgstr "معافی"
+
+msgid "Gratitude"
+msgstr "شکرگزاری"
+
+msgid "Guidance"
+msgstr "رہنمائی"
+
+msgid "Hope"
+msgstr "امید"
+
+msgid "Inspiration"
+msgstr "تحریک"
+
+msgid "Joy"
+msgstr "خوشی"
+
+msgid "Love"
+msgstr "محبت"
+
+msgid "Peace"
+msgstr "اطمینان"
+
+msgid "Praise"
+msgstr "حمد"
+
+msgid "Prayer"
+msgstr "دعا"
+
+msgid "Provision"
+msgstr "فراہمی"
+
+msgid "Salvation"
+msgstr "نجات"
+
+msgid "Strength"
+msgstr "قوت"
+
+msgid "Wisdom"
+msgstr "حکمت"
+
+msgid "Palm Sunday"
+msgstr "کھجوروں کا اتوار"
+
+msgid "The Sunday before Easter. Jesus' triumphal entry into Jerusalem."
+msgstr "ایسٹر سے پہلے کا اتوار۔ یسوع کا یروشلیم میں فاتحانہ داخلہ۔"
+
+msgid "Maundy Thursday"
+msgstr "پاک جمعرات"
+
+msgid "The Thursday before Easter. The Last Supper and the new commandment to love."
+msgstr "ایسٹر سے پہلے کی جمعرات۔ آخری فسح اور محبت کا نیا حکم۔"
+
+msgid "Good Friday"
+msgstr "مبارک جمعہ"
+
+msgid "The Friday before Easter. Remembering the crucifixion and sacrifice of Christ."
+msgstr "ایسٹر سے پہلے کا جمعہ۔ مسیح کی مصلوبیت اور قربانی کی یاد۔"
+
+msgid "Holy Saturday"
+msgstr "پاک ہفتہ"
+
+msgid "The quiet vigil between Good Friday and Easter, waiting in hope for the Resurrection."
+msgstr "مبارک جمعہ اور ایسٹر کے درمیان خاموش انتظار، جی اٹھنے کی امید میں۔"
+
+msgid "Easter Sunday"
+msgstr "ایسٹر کا اتوار"
+
+msgid "Resurrection Sunday. Celebrating the triumph of the risen Christ."
+msgstr "قیامت المسیح کا اتوار۔ جی اٹھے مسیح کی فتح کی خوشی۔"
+
+msgid "Easter Week"
+msgstr "ایسٹر کا ہفتہ"
+
+msgid "The days following Easter. The risen Jesus appearing to His disciples."
+msgstr "ایسٹر کے بعد کے دن۔ جی اٹھا یسوع اپنے شاگردوں پر ظاہر ہوتا ہے۔"
+
+msgid "Divine Mercy Sunday"
+msgstr "الٰہی رحم کا اتوار"
+
+msgid "The Second Sunday of Easter, celebrating the boundless mercy of the risen Lord."
+msgstr "ایسٹر کا دوسرا اتوار، جی اٹھے خداوند کے بے پایاں رحم کی خوشی۔"
+
+msgid "Ash Wednesday"
+msgstr "راکھ کا بدھ"
+
+msgid "The beginning of Lent, 46 days before Easter. Repentance, humility, and renewal."
+msgstr "روزوں کے ایام کا آغاز، ایسٹر سے 46 دن پہلے۔ توبہ، فروتنی اور تجدید۔"
+
+msgid "Ascension Day"
+msgstr "عید صعود"
+
+msgid "Forty days of Eastertide. Christ's ascension into heaven and promise to return."
+msgstr "ایسٹر کے چالیس دن۔ مسیح کا آسمان پر جانا اور واپسی کا وعدہ۔"
+
+msgid "Pentecost"
+msgstr "پنتکست"
+
+msgid "Fifty days after Easter. The outpouring of the Holy Spirit upon the Church."
+msgstr "ایسٹر کے پچاس دن بعد۔ کلیسیا پر روح القدس کا نزول۔"
+
+msgid "Trinity Sunday"
+msgstr "تثلیث کا اتوار"
+
+msgid "The Sunday after Pentecost. Worshiping the one God—Father, Son, and Holy Spirit."
+msgstr "پنتکست کے بعد کا اتوار۔ ایک خدا—باپ، بیٹے اور روح القدس—کی عبادت۔"
+
+msgid "Corpus Christi"
+msgstr "عید جسد المسیح"
+
+msgid "Feast of the Body and Blood of Christ, celebrating the Bread of Life."
+msgstr "مسیح کے بدن اور خون کی عید، زندگی کی روٹی کی خوشی۔"
+
+msgid "Christ the King Sunday"
+msgstr "مسیح بادشاہ کا اتوار"
+
+msgid "The final Sunday of the church year, proclaiming Christ's eternal reign."
+msgstr "کلیسیائی سال کا آخری اتوار، مسیح کی ابدی بادشاہی کا اعلان۔"
+
+msgid "First Sunday of Advent"
+msgstr "آمد کا پہلا اتوار"
+
+msgid "The fourth Sunday before Christmas. Preparing with watchfulness for the coming of Christ."
+msgstr "کرسمس سے پہلے چوتھا اتوار۔ مسیح کی آمد کے لیے بیداری کے ساتھ تیاری۔"
+
+msgid "Baptism of the Lord"
+msgstr "خداوند کا بپتسمہ"
+
+msgid "The Sunday after Epiphany, commemorating Jesus' baptism in the Jordan."
+msgstr "عید ظہور کے بعد کا اتوار، دریائے یردن میں یسوع کے بپتسمے کی یاد۔"
+
+msgid "Solemnity of Mary & New Year"
+msgstr "عید مریم اور نیا سال"
+
+msgid "January 1st. Seeking God's blessing for the new year and pondering His Word."
+msgstr "1 جنوری۔ نئے سال کے لیے خدا کی برکت مانگنا اور اس کے کلام پر غور کرنا۔"
+
+msgid "Epiphany"
+msgstr "عید ظہور"
+
+msgid "January 6th. The visit of the Magi and Christ revealed as light to all nations."
+msgstr "6 جنوری۔ مجوسیوں کی آمد اور مسیح کا تمام قوموں کے لیے نور کے طور پر ظاہر ہونا۔"
+
+msgid "Presentation of the Lord"
+msgstr "خداوند کا ہیکل میں پیش کیا جانا"
+
+msgid "February 2nd (Candlemas). Simeon's song welcoming Christ, the Light of the Gentiles."
+msgstr "2 فروری۔ مسیح، غیر قوموں کے نور، کے استقبال میں شمعون کا گیت۔"
+
+msgid "Annunciation of the Lord"
+msgstr "عید بشارت"
+
+msgid "March 25th. Gabriel's announcement to Mary and her faithful yes to God's promise."
+msgstr "25 مارچ۔ مریم کو جبرائیل کی خوشخبری اور خدا کے وعدے پر ان کی وفادار ہاں۔"
+
+msgid "Transfiguration of the Lord"
+msgstr "خداوند کی تبدیلی صورت"
+
+msgid "August 6th. The glory of Christ revealed upon the mountain."
+msgstr "6 اگست۔ پہاڑ پر ظاہر ہونے والا مسیح کا جلال۔"
+
+msgid "Assumption of Mary"
+msgstr "عید صعود مریم"
+
+msgid "August 15th. The Magnificat and the promise of resurrection life in Christ."
+msgstr "15 اگست۔ مریم کا گیت اور مسیح میں قیامت کی زندگی کا وعدہ۔"
+
+msgid "Reformation Day & All Hallows' Eve"
+msgstr "یوم اصلاح اور تمام مقدسین کی عید کی شام"
+
+msgid "October 31st. Grace through faith, the authority of Scripture, and Christ's light over darkness."
+msgstr "31 اکتوبر۔ ایمان کے وسیلے فضل، کلام مقدس کا اختیار، اور تاریکی پر مسیح کا نور۔"
+
+msgid "All Saints' Day"
+msgstr "تمام مقدسین کی عید"
+
+msgid "November 1st. Honoring the great cloud of witnesses and the blessed in Christ."
+msgstr "1 نومبر۔ گواہوں کے بڑے بادل اور مسیح میں مبارک لوگوں کی تعظیم۔"
+
+msgid "All Souls' Day"
+msgstr "تمام مرحومین کا دن"
+
+msgid "November 2nd. Remembering the faithful departed in the hope of the Resurrection."
+msgstr "2 نومبر۔ جی اٹھنے کی امید میں وفات پا جانے والے ایمانداروں کی یاد۔"
+
+msgid "Immaculate Conception"
+msgstr "بے داغ حمل کی عید"
+
+msgid "December 8th. God's redeeming grace prepared from the beginning."
+msgstr "8 دسمبر۔ ابتدا سے تیار کیا گیا خدا کا مخلصی بخش فضل۔"
+
+msgid "Christmas Eve"
+msgstr "کرسمس کی شام"
+
+msgid "December 24th. The prophetic promises of the Savior's birth."
+msgstr "24 دسمبر۔ نجات دہندہ کی پیدائش کے نبوتی وعدے۔"
+
+msgid "Christmas Day"
+msgstr "کرسمس"
+
+msgid "December 25th. Celebrating the incarnation and birth of Jesus Christ."
+msgstr "25 دسمبر۔ یسوع مسیح کے مجسم ہونے اور پیدائش کی خوشی۔"
+
+msgctxt "date"
+msgid "Sunday"
+msgstr "اتوار"
+
+msgctxt "date"
+msgid "Monday"
+msgstr "پیر"
+
+msgctxt "date"
+msgid "Tuesday"
+msgstr "منگل"
+
+msgctxt "date"
+msgid "Wednesday"
+msgstr "بدھ"
+
+msgctxt "date"
+msgid "Thursday"
+msgstr "جمعرات"
+
+msgctxt "date"
+msgid "Friday"
+msgstr "جمعہ"
+
+msgctxt "date"
+msgid "Saturday"
+msgstr "ہفتہ"
+
+msgctxt "date"
+msgid "January"
+msgstr "جنوری"
+
+msgctxt "date"
+msgid "February"
+msgstr "فروری"
+
+msgctxt "date"
+msgid "March"
+msgstr "مارچ"
+
+msgctxt "date"
+msgid "April"
+msgstr "اپریل"
+
+msgctxt "date"
+msgid "May"
+msgstr "مئی"
+
+msgctxt "date"
+msgid "June"
+msgstr "جون"
+
+msgctxt "date"
+msgid "July"
+msgstr "جولائی"
+
+msgctxt "date"
+msgid "August"
+msgstr "اگست"
+
+msgctxt "date"
+msgid "September"
+msgstr "ستمبر"
+
+msgctxt "date"
+msgid "October"
+msgstr "اکتوبر"
+
+msgctxt "date"
+msgid "November"
+msgstr "نومبر"
+
+msgctxt "date"
+msgid "December"
+msgstr "دسمبر"
+
+msgctxt "book"
+msgid "Genesis"
+msgstr "پیدایش"
+
+msgctxt "book"
+msgid "Exodus"
+msgstr "خروج"
+
+msgctxt "book"
+msgid "Leviticus"
+msgstr "احبار"
+
+msgctxt "book"
+msgid "Numbers"
+msgstr "گنتی"
+
+msgctxt "book"
+msgid "Deuteronomy"
+msgstr "استثنا"
+
+msgctxt "book"
+msgid "Joshua"
+msgstr "یشوع"
+
+msgctxt "book"
+msgid "Judges"
+msgstr "قضاۃ"
+
+msgctxt "book"
+msgid "Ruth"
+msgstr "روت"
+
+msgctxt "book"
+msgid "1 Samuel"
+msgstr "1 سموئیل"
+
+msgctxt "book"
+msgid "2 Samuel"
+msgstr "2 سموئیل"
+
+msgctxt "book"
+msgid "1 Kings"
+msgstr "1 سلاطین"
+
+msgctxt "book"
+msgid "2 Kings"
+msgstr "2 سلاطین"
+
+msgctxt "book"
+msgid "1 Chronicles"
+msgstr "1 تواریخ"
+
+msgctxt "book"
+msgid "2 Chronicles"
+msgstr "2 تواریخ"
+
+msgctxt "book"
+msgid "Ezra"
+msgstr "عزرا"
+
+msgctxt "book"
+msgid "Nehemiah"
+msgstr "نحمیاہ"
+
+msgctxt "book"
+msgid "Esther"
+msgstr "آستر"
+
+msgctxt "book"
+msgid "Job"
+msgstr "ایوب"
+
+msgctxt "book"
+msgid "Psalms"
+msgstr "زبور"
+
+msgctxt "book"
+msgid "Proverbs"
+msgstr "امثال"
+
+msgctxt "book"
+msgid "Ecclesiastes"
+msgstr "واعظ"
+
+msgctxt "book"
+msgid "Song of Solomon"
+msgstr "غزل الغزلات"
+
+msgctxt "book"
+msgid "Isaiah"
+msgstr "یسعیاہ"
+
+msgctxt "book"
+msgid "Jeremiah"
+msgstr "یرمیاہ"
+
+msgctxt "book"
+msgid "Lamentations"
+msgstr "نوحہ"
+
+msgctxt "book"
+msgid "Ezekiel"
+msgstr "حزقی ایل"
+
+msgctxt "book"
+msgid "Daniel"
+msgstr "دانی ایل"
+
+msgctxt "book"
+msgid "Hosea"
+msgstr "ہوسیع"
+
+msgctxt "book"
+msgid "Joel"
+msgstr "یوایل"
+
+msgctxt "book"
+msgid "Amos"
+msgstr "عاموس"
+
+msgctxt "book"
+msgid "Obadiah"
+msgstr "عبدیاہ"
+
+msgctxt "book"
+msgid "Jonah"
+msgstr "یوناہ"
+
+msgctxt "book"
+msgid "Micah"
+msgstr "میکاہ"
+
+msgctxt "book"
+msgid "Nahum"
+msgstr "ناحوم"
+
+msgctxt "book"
+msgid "Habakkuk"
+msgstr "حبقوق"
+
+msgctxt "book"
+msgid "Zephaniah"
+msgstr "صفنیاہ"
+
+msgctxt "book"
+msgid "Haggai"
+msgstr "حجی"
+
+msgctxt "book"
+msgid "Zechariah"
+msgstr "زکریاہ"
+
+msgctxt "book"
+msgid "Malachi"
+msgstr "ملاکی"
+
+msgctxt "book"
+msgid "Matthew"
+msgstr "متی"
+
+msgctxt "book"
+msgid "Mark"
+msgstr "مرقس"
+
+msgctxt "book"
+msgid "Luke"
+msgstr "لوقا"
+
+msgctxt "book"
+msgid "John"
+msgstr "یوحنا"
+
+msgctxt "book"
+msgid "Acts"
+msgstr "اعمال"
+
+msgctxt "book"
+msgid "Romans"
+msgstr "رومیوں"
+
+msgctxt "book"
+msgid "1 Corinthians"
+msgstr "1 کرنتھیوں"
+
+msgctxt "book"
+msgid "2 Corinthians"
+msgstr "2 کرنتھیوں"
+
+msgctxt "book"
+msgid "Galatians"
+msgstr "گلتیوں"
+
+msgctxt "book"
+msgid "Ephesians"
+msgstr "افسیوں"
+
+msgctxt "book"
+msgid "Philippians"
+msgstr "فلپیوں"
+
+msgctxt "book"
+msgid "Colossians"
+msgstr "کلسیوں"
+
+msgctxt "book"
+msgid "1 Thessalonians"
+msgstr "1 تھسلنیکیوں"
+
+msgctxt "book"
+msgid "2 Thessalonians"
+msgstr "2 تھسلنیکیوں"
+
+msgctxt "book"
+msgid "1 Timothy"
+msgstr "1 تیمتھیس"
+
+msgctxt "book"
+msgid "2 Timothy"
+msgstr "2 تیمتھیس"
+
+msgctxt "book"
+msgid "Titus"
+msgstr "ططس"
+
+msgctxt "book"
+msgid "Philemon"
+msgstr "فلیمون"
+
+msgctxt "book"
+msgid "Hebrews"
+msgstr "عبرانیوں"
+
+msgctxt "book"
+msgid "James"
+msgstr "یعقوب"
+
+msgctxt "book"
+msgid "1 Peter"
+msgstr "1 پطرس"
+
+msgctxt "book"
+msgid "2 Peter"
+msgstr "2 پطرس"
+
+msgctxt "book"
+msgid "1 John"
+msgstr "1 یوحنا"
+
+msgctxt "book"
+msgid "2 John"
+msgstr "2 یوحنا"
+
+msgctxt "book"
+msgid "3 John"
+msgstr "3 یوحنا"
+
+msgctxt "book"
+msgid "Jude"
+msgstr "یہوداہ"
+
+msgctxt "book"
+msgid "Revelation"
+msgstr "مکاشفہ"
+
+msgctxt "book"
+msgid "1 Esdras"
+msgstr "1 اسدراس"
+
+msgctxt "book"
+msgid "2 Esdras"
+msgstr "2 اسدراس"
+
+msgctxt "book"
+msgid "Tobit"
+msgstr "طوبیاہ"
+
+msgctxt "book"
+msgid "Judith"
+msgstr "یہودیت"
+
+msgctxt "book"
+msgid "Additions to Esther"
+msgstr "آستر کے اضافے"
+
+msgctxt "book"
+msgid "Wisdom"
+msgstr "حکمت"
+
+msgctxt "book"
+msgid "Sirach"
+msgstr "یشوع بن سیراخ"
+
+msgctxt "book"
+msgid "Baruch"
+msgstr "باروک"
+
+msgctxt "book"
+msgid "Prayer of Azariah"
+msgstr "عزریاہ کی دعا"
+
+msgctxt "book"
+msgid "Susanna"
+msgstr "سوسناہ"
+
+msgctxt "book"
+msgid "Bel and the Dragon"
+msgstr "بیل اور اژدہا"
+
+msgctxt "book"
+msgid "Prayer of Manasses"
+msgstr "منسی کی دعا"
+
+msgctxt "book"
+msgid "1 Maccabees"
+msgstr "1 مکابیین"
+
+msgctxt "book"
+msgid "2 Maccabees"
+msgstr "2 مکابیین"
+
+msgctxt "book"
+msgid "Esther (Greek)"
+msgstr "آستر (یونانی)"
+
+msgctxt "book"
+msgid "Letter of Jeremiah"
+msgstr "یرمیاہ کا خط"
+
+msgctxt "book"
+msgid "Additions to Daniel"
+msgstr "دانی ایل کے اضافے"
+
+msgctxt "book"
+msgid "3 Maccabees"
+msgstr "3 مکابیین"
+
+msgctxt "book"
+msgid "4 Maccabees"
+msgstr "4 مکابیین"
+
+msgctxt "book"
+msgid "Psalm 151"
+msgstr "زبور 151"
+
+msgctxt "book"
+msgid "Laodiceans"
+msgstr "لودیکیوں"
+
+msgctxt "book"
+msgid "Psalms of Solomon"
+msgstr "سلیمان کے زبور"
+
+msgctxt "book"
+msgid "Odes"
+msgstr "اوڈز"
+
+msgctxt "book"
+msgid "1 Enoch"
+msgstr "1 حنوک"
+
+msgctxt "book"
+msgid "Fourteenth Vision of Daniel"
+msgstr "دانی ایل کی چودھویں رویا"
+
+msgctxt "book abbreviation"
+msgid "Gen"
+msgstr "پید"
+
+msgctxt "book abbreviation"
+msgid "Exod"
+msgstr "خر"
+
+msgctxt "book abbreviation"
+msgid "Lev"
+msgstr "احب"
+
+msgctxt "book abbreviation"
+msgid "Num"
+msgstr "گن"
+
+msgctxt "book abbreviation"
+msgid "Deut"
+msgstr "است"
+
+msgctxt "book abbreviation"
+msgid "Josh"
+msgstr "یش"
+
+msgctxt "book abbreviation"
+msgid "Judg"
+msgstr "قض"
+
+msgctxt "book abbreviation"
+msgid "Ruth"
+msgstr "رو"
+
+msgctxt "book abbreviation"
+msgid "1Sam"
+msgstr "1سم"
+
+msgctxt "book abbreviation"
+msgid "2Sam"
+msgstr "2سم"
+
+msgctxt "book abbreviation"
+msgid "1Kgs"
+msgstr "1سل"
+
+msgctxt "book abbreviation"
+msgid "2Kgs"
+msgstr "2سل"
+
+msgctxt "book abbreviation"
+msgid "1Chr"
+msgstr "1تو"
+
+msgctxt "book abbreviation"
+msgid "2Chr"
+msgstr "2تو"
+
+msgctxt "book abbreviation"
+msgid "Ezra"
+msgstr "عز"
+
+msgctxt "book abbreviation"
+msgid "Neh"
+msgstr "نحم"
+
+msgctxt "book abbreviation"
+msgid "Esth"
+msgstr "آس"
+
+msgctxt "book abbreviation"
+msgid "Job"
+msgstr "ایو"
+
+msgctxt "book abbreviation"
+msgid "Ps"
+msgstr "زب"
+
+msgctxt "book abbreviation"
+msgid "Prov"
+msgstr "امث"
+
+msgctxt "book abbreviation"
+msgid "Eccl"
+msgstr "واع"
+
+msgctxt "book abbreviation"
+msgid "Song"
+msgstr "غز"
+
+msgctxt "book abbreviation"
+msgid "Isa"
+msgstr "یسع"
+
+msgctxt "book abbreviation"
+msgid "Jer"
+msgstr "یرم"
+
+msgctxt "book abbreviation"
+msgid "Lam"
+msgstr "نوح"
+
+msgctxt "book abbreviation"
+msgid "Ezek"
+msgstr "حز"
+
+msgctxt "book abbreviation"
+msgid "Dan"
+msgstr "دان"
+
+msgctxt "book abbreviation"
+msgid "Hos"
+msgstr "ہوس"
+
+msgctxt "book abbreviation"
+msgid "Joel"
+msgstr "یوا"
+
+msgctxt "book abbreviation"
+msgid "Amos"
+msgstr "عام"
+
+msgctxt "book abbreviation"
+msgid "Obad"
+msgstr "عبد"
+
+msgctxt "book abbreviation"
+msgid "Jonah"
+msgstr "یون"
+
+msgctxt "book abbreviation"
+msgid "Mic"
+msgstr "میک"
+
+msgctxt "book abbreviation"
+msgid "Nah"
+msgstr "ناح"
+
+msgctxt "book abbreviation"
+msgid "Hab"
+msgstr "حبق"
+
+msgctxt "book abbreviation"
+msgid "Zeph"
+msgstr "صف"
+
+msgctxt "book abbreviation"
+msgid "Hag"
+msgstr "حج"
+
+msgctxt "book abbreviation"
+msgid "Zech"
+msgstr "زک"
+
+msgctxt "book abbreviation"
+msgid "Mal"
+msgstr "ملا"
+
+msgctxt "book abbreviation"
+msgid "Matt"
+msgstr "مت"
+
+msgctxt "book abbreviation"
+msgid "Mark"
+msgstr "مر"
+
+msgctxt "book abbreviation"
+msgid "Luke"
+msgstr "لو"
+
+msgctxt "book abbreviation"
+msgid "John"
+msgstr "یوح"
+
+msgctxt "book abbreviation"
+msgid "Acts"
+msgstr "اعم"
+
+msgctxt "book abbreviation"
+msgid "Rom"
+msgstr "روم"
+
+msgctxt "book abbreviation"
+msgid "1Cor"
+msgstr "1کر"
+
+msgctxt "book abbreviation"
+msgid "2Cor"
+msgstr "2کر"
+
+msgctxt "book abbreviation"
+msgid "Gal"
+msgstr "گل"
+
+msgctxt "book abbreviation"
+msgid "Eph"
+msgstr "افس"
+
+msgctxt "book abbreviation"
+msgid "Phil"
+msgstr "فلپ"
+
+msgctxt "book abbreviation"
+msgid "Col"
+msgstr "کل"
+
+msgctxt "book abbreviation"
+msgid "1Thess"
+msgstr "1تھ"
+
+msgctxt "book abbreviation"
+msgid "2Thess"
+msgstr "2تھ"
+
+msgctxt "book abbreviation"
+msgid "1Tim"
+msgstr "1تیم"
+
+msgctxt "book abbreviation"
+msgid "2Tim"
+msgstr "2تیم"
+
+msgctxt "book abbreviation"
+msgid "Titus"
+msgstr "طط"
+
+msgctxt "book abbreviation"
+msgid "Phlm"
+msgstr "فلی"
+
+msgctxt "book abbreviation"
+msgid "Heb"
+msgstr "عبر"
+
+msgctxt "book abbreviation"
+msgid "Jas"
+msgstr "یعق"
+
+msgctxt "book abbreviation"
+msgid "1Pet"
+msgstr "1پط"
+
+msgctxt "book abbreviation"
+msgid "2Pet"
+msgstr "2پط"
+
+msgctxt "book abbreviation"
+msgid "1John"
+msgstr "1یو"
+
+msgctxt "book abbreviation"
+msgid "2John"
+msgstr "2یو"
+
+msgctxt "book abbreviation"
+msgid "3John"
+msgstr "3یو"
+
+msgctxt "book abbreviation"
+msgid "Jude"
+msgstr "یہو"
+
+msgctxt "book abbreviation"
+msgid "Rev"
+msgstr "مکا"
+
+msgctxt "book abbreviation"
+msgid "1Esd"
+msgstr "1اسد"
+
+msgctxt "book abbreviation"
+msgid "2Esd"
+msgstr "2اسد"
+
+msgctxt "book abbreviation"
+msgid "Tob"
+msgstr "طو"
+
+msgctxt "book abbreviation"
+msgid "Jdt"
+msgstr "یہود"
+
+msgctxt "book abbreviation"
+msgid "AddEsth"
+msgstr "آساض"
+
+msgctxt "book abbreviation"
+msgid "Wis"
+msgstr "حک"
+
+msgctxt "book abbreviation"
+msgid "Sir"
+msgstr "سیر"
+
+msgctxt "book abbreviation"
+msgid "Bar"
+msgstr "بار"
+
+msgctxt "book abbreviation"
+msgid "PrAzar"
+msgstr "عزدع"
+
+msgctxt "book abbreviation"
+msgid "Sus"
+msgstr "سوس"
+
+msgctxt "book abbreviation"
+msgid "Bel"
+msgstr "بیل"
+
+msgctxt "book abbreviation"
+msgid "PrMan"
+msgstr "مندع"
+
+msgctxt "book abbreviation"
+msgid "1Macc"
+msgstr "1مک"
+
+msgctxt "book abbreviation"
+msgid "2Macc"
+msgstr "2مک"
+
+msgctxt "book abbreviation"
+msgid "EsthGr"
+msgstr "آسیو"
+
+msgctxt "book abbreviation"
+msgid "EpJer"
+msgstr "یرخط"
+
+msgctxt "book abbreviation"
+msgid "AddDan"
+msgstr "داناض"
+
+msgctxt "book abbreviation"
+msgid "3Macc"
+msgstr "3مک"
+
+msgctxt "book abbreviation"
+msgid "4Macc"
+msgstr "4مک"
+
+msgctxt "book abbreviation"
+msgid "AddPs"
+msgstr "زب151"
+
+msgctxt "book abbreviation"
+msgid "EpLao"
+msgstr "لود"
+
+msgctxt "book abbreviation"
+msgid "PssSol"
+msgstr "سلز"
+
+msgctxt "book abbreviation"
+msgid "Odes"
+msgstr "اوڈ"
+
+msgctxt "book abbreviation"
+msgid "1En"
+msgstr "1حن"
+
+msgctxt "book abbreviation"
+msgid "FVD"
+msgstr "14دان"
+
+msgid "Restart to Change the Language?"
+msgstr "زبان بدلنے کے لیے دوبارہ شروع کریں؟"
+
+msgid "Spatha will use the new language after it restarts. Your bookmarks, notes, and place in the text are saved."
+msgstr "دوبارہ شروع ہونے کے بعد Spatha نئی زبان استعمال کرے گا۔ آپ کے بک مارکس، نوٹس اور متن میں آپ کی جگہ محفوظ رہتی ہے۔"
+
+msgid "Later"
+msgstr "بعد میں"
+
+msgid "Restart Now"
+msgstr "ابھی دوبارہ شروع کریں"
+
+msgctxt "language"
+msgid "English"
+msgstr "انگریزی"
+
+msgctxt "language"
+msgid "Spanish"
+msgstr "ہسپانوی"
+
+msgctxt "language"
+msgid "French"
+msgstr "فرانسیسی"
+
+msgctxt "language"
+msgid "German"
+msgstr "جرمن"
+
+msgctxt "language"
+msgid "Portuguese"
+msgstr "پُرتگالی"
+
+msgctxt "language"
+msgid "Brazilian Portuguese"
+msgstr "برازیلی پرتگالی"
+
+msgctxt "language"
+msgid "Italian"
+msgstr "اطالوی"
+
+msgctxt "language"
+msgid "Russian"
+msgstr "روسی"
+
+msgctxt "language"
+msgid "Turkish"
+msgstr "ترکی"
+
+msgctxt "language"
+msgid "Indonesian"
+msgstr "انڈونیثیائی"
+
+msgctxt "language"
+msgid "Vietnamese"
+msgstr "ویتنامی"
+
+msgctxt "language"
+msgid "Swahili"
+msgstr "سواحلی"
+
+msgctxt "language"
+msgid "Simplified Chinese"
+msgstr "چینی (آسان کردہ)"
+
+msgctxt "language"
+msgid "Traditional Chinese"
+msgstr "چینی (روایتی)"
+
+msgctxt "language"
+msgid "Japanese"
+msgstr "جاپانی"
+
+msgctxt "language"
+msgid "Korean"
+msgstr "کوریائی"
+
+msgctxt "language"
+msgid "Arabic"
+msgstr "عربی"
+
+msgctxt "language"
+msgid "Urdu"
+msgstr "اردو"
+
+msgctxt "language"
+msgid "Hindi"
+msgstr "ہندی"
+
+msgctxt "language"
+msgid "Bengali"
+msgstr "بنگلہ"
+
+msgctxt "language"
+msgid "Marathi"
+msgstr "مراٹھی"
+
+msgctxt "language"
+msgid "Telugu"
+msgstr "تیلگو"
+
+msgctxt "language"
+msgid "Tamil"
+msgstr "تمل"

@@ -1509,8 +1509,10 @@ button.spatha-translation-chip.active {
 
 button.spatha-translation-dl-btn {
   min-width: 26px;
+  /* Same vertical metrics as .spatha-translation-chip so the two line up */
   min-height: 24px;
-  padding: 0 4px;
+  padding: 1px 4px;
+  border: 1px solid transparent;
   border-radius: 9999px;
 }
 

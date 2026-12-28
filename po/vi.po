@@ -711,3 +711,1759 @@ msgstr "Không thể tải <strong>{} {}</strong> trong bản dịch <strong>{}<
 msgid "This translation is either not installed or does not contain text for this book and chapter. Please select another translation or install a complete module from the Module Manager."
 msgstr "Bản dịch này chưa được cài đặt hoặc không chứa văn bản cho sách và chương này. Vui lòng chọn bản dịch khác hoặc cài đặt mô-đun đầy đủ từ Trình quản lý Mô-đun."
 
+msgid "Spatha Bible is an open-source Bible study application designed for GNOME with modern Libadwaita ergonomics. It features multi-translation scripture reading with side-by-side split views, personal study notes and color-coded bookmarks, fast passage search, and customizable fonts with light, dark, and AMOLED themes."
+msgstr "Kinh Thánh Spatha là ứng dụng nghiên cứu Kinh Thánh mã nguồn mở được thiết kế cho GNOME với giao diện Libadwaita hiện đại. Ứng dụng cho phép đọc Kinh Thánh bằng nhiều bản dịch với chế độ xem chia đôi, ghi chú nghiên cứu cá nhân và dấu trang nhiều màu, tìm nhanh phân đoạn, cùng phông chữ tùy chỉnh với chủ đề sáng, tối và AMOLED."
+
+msgid "Atkinson Hyperlegible Font"
+msgstr "Phông chữ Atkinson Hyperlegible"
+
+msgid "OpenDyslexic Font"
+msgstr "Phông chữ OpenDyslexic"
+
+msgid "Verse of the Day Dataset"
+msgstr "Bộ dữ liệu Câu Kinh Thánh Hôm nay"
+
+msgid "Verse of the Day dataset adapted from AO Lab (MIT License)."
+msgstr "Bộ dữ liệu Câu Kinh Thánh Hôm nay được điều chỉnh từ AO Lab (Giấy phép MIT)."
+
+msgid "This file is not a Spatha backup."
+msgstr "Tệp này không phải là bản sao lưu của Spatha."
+
+msgid "This backup was made by a newer version of Spatha. Update Spatha to import it."
+msgstr "Bản sao lưu này được tạo bởi phiên bản Spatha mới hơn. Hãy cập nhật Spatha để nhập."
+
+msgid "This backup file is damaged and could not be imported."
+msgstr "Tệp sao lưu này bị hỏng và không thể nhập."
+
+msgid "Could not access the file: {}"
+msgstr "Không thể truy cập tệp: {}"
+
+msgid "Could not save to the library: {}"
+msgstr "Không thể lưu vào thư viện: {}"
+
+msgid "Unsupported package format. Please select a .zip, .tar.gz, or .tgz SWORD module archive."
+msgstr "Định dạng gói không được hỗ trợ. Vui lòng chọn tệp nén mô-đun SWORD .zip, .tar.gz hoặc .tgz."
+
+msgid "Invalid module package: {}"
+msgstr "Gói mô-đun không hợp lệ: {}"
+
+msgid "Corrupt module package: {}"
+msgstr "Gói mô-đun bị hỏng: {}"
+
+msgid "Package archive contains no module configuration (.conf) file in mods.d/."
+msgstr "Gói không chứa tệp cấu hình mô-đun (.conf) nào trong mods.d/."
+
+msgid "Package contains multiple module configuration (.conf) files ({}). Please install one module at a time."
+msgstr "Gói chứa nhiều tệp cấu hình mô-đun (.conf) ({}). Vui lòng cài đặt từng mô-đun một."
+
+msgid "Unsupported SWORD module driver '{}'. Only Bible and Commentary modules are supported."
+msgstr "Trình điều khiển mô-đun SWORD '{}' không được hỗ trợ. Chỉ hỗ trợ mô-đun Kinh Thánh và Giải nghĩa."
+
+msgid "Unsupported module type ({}). Only Bible and Commentary SWORD modules can be installed."
+msgstr "Loại mô-đun không được hỗ trợ ({}). Chỉ có thể cài đặt mô-đun SWORD Kinh Thánh và Giải nghĩa."
+
+msgid "Package is missing module data files under '{}'."
+msgstr "Gói thiếu tệp dữ liệu mô-đun trong '{}'."
+
+msgid "Could not read package file: {}"
+msgstr "Không thể đọc tệp gói: {}"
+
+msgid "Selected path is not a regular file."
+msgstr "Đường dẫn đã chọn không phải là tệp thông thường."
+
+msgid "Selected package file is empty."
+msgstr "Tệp gói đã chọn trống."
+
+msgid "Could not open package file: {}"
+msgstr "Không thể mở tệp gói: {}"
+
+msgid "Network error: {}"
+msgstr "Lỗi mạng: {}"
+
+msgid "Server returned HTTP {} for {}"
+msgstr "Máy chủ trả về HTTP {} cho {}"
+
+msgid "Download interrupted: {}"
+msgstr "Tải xuống bị gián đoạn: {}"
+
+msgid "Security violation: {}"
+msgstr "Vi phạm bảo mật: {}"
+
+msgid "Module Locked"
+msgstr "Mô-đun Bị khóa"
+
+msgid "<strong>{}</strong> is an encrypted module and requires an unlock key."
+msgstr "<strong>{}</strong> là mô-đun được mã hóa và cần khóa mở."
+
+msgid "Open the Module Manager to enter your unlock key for {}."
+msgstr "Mở Trình quản lý Mô-đun để nhập khóa mở cho {}."
+
+msgid "{month} {year}"
+msgstr "{month} năm {year}"
+
+msgid "{weekday}, {month} {day}, {year}"
+msgstr "{weekday}, {day} {month}, {year}"
+
+msgid "{month} {day}, {year}"
+msgstr "{day} {month}, {year}"
+
+msgid "Commentary"
+msgstr "Giải nghĩa"
+
+msgid "No commentaries are installed."
+msgstr "Chưa cài đặt sách giải nghĩa nào."
+
+msgid "Download Commentaries"
+msgstr "Tải Sách Giải nghĩa"
+
+msgid "Download Additional Commentaries…"
+msgstr "Tải Thêm Sách Giải nghĩa…"
+
+msgid "Select Commentary"
+msgstr "Chọn Sách Giải nghĩa"
+
+msgid "Decrease Commentary Font Size"
+msgstr "Giảm Cỡ chữ Giải nghĩa"
+
+msgid "Increase Commentary Font Size"
+msgstr "Tăng Cỡ chữ Giải nghĩa"
+
+msgid "Locked — open Module Manager to unlock"
+msgstr "Bị khóa — hãy mở Trình quản lý Mô-đun để mở khóa"
+
+msgid "\"{}\"{} Open the Module Manager to enter your unlock key."
+msgstr "\"{}\"{} Hãy mở Trình quản lý Mô-đun để nhập khóa mở của bạn."
+
+msgid "Encrypted module"
+msgstr "Mô-đun được mã hóa"
+
+msgid "Chapter Overview"
+msgstr "Tổng quan Chương"
+
+msgid "Verse {}"
+msgstr "Câu {}"
+
+msgid "Verses {}–{}"
+msgstr "Câu {}–{}"
+
+msgid "No commentary available for {} {} in {}."
+msgstr "Không có giải nghĩa cho {} {} trong {}."
+
+msgid "1 Bible"
+msgstr "1 bản Kinh Thánh"
+
+msgid "{} Bibles"
+msgstr "{} bản Kinh Thánh"
+
+msgid "1 Commentary"
+msgstr "1 sách giải nghĩa"
+
+msgid "{} Commentaries"
+msgstr "{} sách giải nghĩa"
+
+msgid "Browse online catalog"
+msgstr "Duyệt danh mục trực tuyến"
+
+msgid "Safety warning required"
+msgstr "Cần xác nhận cảnh báo an toàn"
+
+msgid "Locked until approved"
+msgstr "Bị khóa cho đến khi được chấp thuận"
+
+msgid "Filter available commentaries by language"
+msgstr "Lọc các sách giải nghĩa hiện có theo ngôn ngữ"
+
+msgid "Search available commentaries..."
+msgstr "Tìm sách giải nghĩa hiện có..."
+
+msgid "Available Commentaries"
+msgstr "Sách Giải nghĩa Hiện có"
+
+msgid "SWORD commentary modules ready to download and install (padlock indicates an unlock key is required)"
+msgstr "Các mô-đun giải nghĩa SWORD sẵn sàng để tải xuống và cài đặt (biểu tượng ổ khóa nghĩa là cần khóa mở)"
+
+msgid "SWORD Bible modules ready to download and install (padlock indicates an unlock key is required)"
+msgstr "Các mô-đun Kinh Thánh SWORD sẵn sàng để tải xuống và cài đặt (biểu tượng ổ khóa nghĩa là cần khóa mở)"
+
+msgid "No commentaries installed"
+msgstr "Chưa cài đặt sách giải nghĩa"
+
+msgid "Browse available commentaries in the Download tab"
+msgstr "Duyệt các sách giải nghĩa hiện có trong thẻ Tải xuống"
+
+msgid "Encrypted module — requires an unlock key"
+msgstr "Mô-đun được mã hóa — cần khóa mở"
+
+msgid "Encrypted module (unlocked)"
+msgstr "Mô-đun được mã hóa (đã mở khóa)"
+
+msgid "Unlock"
+msgstr "Mở khóa"
+
+msgid "Enter unlock key"
+msgstr "Nhập khóa mở"
+
+msgid "Update unlock key"
+msgstr "Cập nhật khóa mở"
+
+msgid "Loading commentaries…"
+msgstr "Đang tải các sách giải nghĩa…"
+
+msgid "Fetching available SWORD commentary catalogs from repositories"
+msgstr "Đang lấy danh mục giải nghĩa SWORD từ các kho lưu trữ"
+
+msgid "No commentaries available"
+msgstr "Không có sách giải nghĩa nào"
+
+msgid "Connect to the internet or select another repository in the Repositories tab"
+msgstr "Hãy kết nối Internet hoặc chọn kho lưu trữ khác trong thẻ Kho lưu trữ"
+
+msgid "No commentaries match the selected language"
+msgstr "Không có sách giải nghĩa nào bằng ngôn ngữ đã chọn"
+
+msgid "Choose another language above to browse available commentaries"
+msgstr "Chọn ngôn ngữ khác ở trên để duyệt các sách giải nghĩa hiện có"
+
+msgid "Loading Bible translations…"
+msgstr "Đang tải các bản dịch Kinh Thánh…"
+
+msgid "Fetching available SWORD Bible catalogs from repositories"
+msgstr "Đang lấy danh mục Kinh Thánh SWORD từ các kho lưu trữ"
+
+msgid "No Bible translations available"
+msgstr "Không có bản dịch Kinh Thánh nào"
+
+msgid "No Bible translations match the selected language"
+msgstr "Không có bản dịch Kinh Thánh nào bằng ngôn ngữ đã chọn"
+
+msgid "Choose another language above to browse available Bible translations"
+msgstr "Chọn ngôn ngữ khác ở trên để duyệt các bản dịch Kinh Thánh hiện có"
+
+msgid "Download and unlock module"
+msgstr "Tải xuống và mở khóa mô-đun"
+
+msgid "Network access has not been approved."
+msgstr "Quyền truy cập mạng chưa được chấp thuận."
+
+msgid "Installation failed: {}"
+msgstr "Cài đặt thất bại: {}"
+
+msgid "Indexing failed: {}"
+msgstr "Lập chỉ mục thất bại: {}"
+
+msgid "Unlock {}"
+msgstr "Mở khóa {}"
+
+msgid "Cancel"
+msgstr "Hủy"
+
+msgid "Enter your unlock key to decrypt and use this module."
+msgstr "Nhập khóa mở của bạn để giải mã và sử dụng mô-đun này."
+
+msgid "Get Unlock Key"
+msgstr "Lấy Khóa mở"
+
+msgid "Unlock Key"
+msgstr "Khóa mở"
+
+msgid "Verifying unlock key…"
+msgstr "Đang xác minh khóa mở…"
+
+msgid "Invalid unlock key. Please check your key and try again."
+msgstr "Khóa mở không hợp lệ. Vui lòng kiểm tra lại khóa và thử lại."
+
+msgid "Failed to save key: {}"
+msgstr "Không thể lưu khóa: {}"
+
+msgid "Indexing module…"
+msgstr "Đang lập chỉ mục mô-đun…"
+
+msgid "SWORD Module Packages (*.zip, *.tar.gz)"
+msgstr "Gói Mô-đun SWORD (*.zip, *.tar.gz)"
+
+msgid "Install a Bible or commentary from a local .zip or .tar.gz archive"
+msgstr "Cài đặt Kinh Thánh hoặc sách giải nghĩa từ tệp nén .zip hoặc .tar.gz cục bộ"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Install SWORD Module Package"
+msgstr "Cài đặt Gói Mô-đun SWORD"
+
+msgid "Could Not Open Package"
+msgstr "Không thể Mở Gói"
+
+msgid "Please select a local file on your computer."
+msgstr "Vui lòng chọn một tệp cục bộ trên máy tính của bạn."
+
+msgid "Validating package…"
+msgstr "Đang kiểm tra gói…"
+
+msgid "Could not create SWORD directory: {}"
+msgstr "Không thể tạo thư mục SWORD: {}"
+
+msgid "Invalid Module Package"
+msgstr "Gói Mô-đun Không hợp lệ"
+
+msgid "Installation Failed"
+msgstr "Cài đặt Thất bại"
+
+msgid "An unexpected error occurred while reading the package."
+msgstr "Đã xảy ra lỗi không mong muốn khi đọc gói."
+
+msgid "{} Is Already Installed"
+msgstr "{} Đã được Cài đặt"
+
+msgid "This {} (v{}) is already installed. Do you want to replace it with the selected package?"
+msgstr "Mô-đun này ({}, v{}) đã được cài đặt. Bạn có muốn thay thế bằng gói đã chọn không?"
+
+msgid "This {} is already installed (v{}). Do you want to replace it with the selected package (v{})?"
+msgstr "Mô-đun này ({}) đã được cài đặt (v{}). Bạn có muốn thay thế bằng gói đã chọn (v{}) không?"
+
+msgid "Replace"
+msgstr "Thay thế"
+
+msgid "Installing {}…"
+msgstr "Đang cài đặt {}…"
+
+msgid "Updated {} ({})"
+msgstr "Đã cập nhật {} ({})"
+
+msgid "Installed {} ({})"
+msgstr "Đã cài đặt {} ({})"
+
+msgid "Could not index this package ({}). Your previously installed module was kept."
+msgstr "Không thể lập chỉ mục gói này ({}). Mô-đun đã cài đặt trước đó được giữ nguyên."
+
+msgid "Could not index this package: {}"
+msgstr "Không thể lập chỉ mục gói này: {}"
+
+msgid "An unexpected error occurred while indexing. Your previously installed module was kept."
+msgstr "Đã xảy ra lỗi không mong muốn khi lập chỉ mục. Mô-đun đã cài đặt trước đó được giữ nguyên."
+
+msgid "An unexpected error occurred while indexing this package."
+msgstr "Đã xảy ra lỗi không mong muốn khi lập chỉ mục gói này."
+
+msgid "Verse of the Day"
+msgstr "Câu Kinh Thánh Hôm nay"
+
+msgid "Copy"
+msgstr "Sao chép"
+
+msgid "Don't show on startup"
+msgstr "Không hiển thị khi khởi động"
+
+msgid "Close"
+msgstr "Đóng"
+
+msgid "Verse text is unavailable in the currently installed translations."
+msgstr "Nội dung câu này không có trong các bản dịch đang được cài đặt."
+
+msgid "Open in Reader"
+msgstr "Mở trong Trình đọc"
+
+msgid "{} is not available in {} — showing {} instead."
+msgstr "{} không có trong {} — hiển thị {} thay thế."
+
+msgid "Copied"
+msgstr "Đã sao chép"
+
+msgid "Copy Verses"
+msgstr "Sao chép các Câu"
+
+msgid "\"{}\" downloaded — enter unlock key to read"
+msgstr "Đã tải xuống \"{}\" — nhập khóa mở để đọc"
+
+msgid "Startup"
+msgstr "Khởi động"
+
+msgid "Show Verse of the Day on startup"
+msgstr "Hiển thị Câu Kinh Thánh Hôm nay khi khởi động"
+
+msgid "Display the daily verse dialog automatically when the application launches."
+msgstr "Tự động hiển thị hộp thoại câu Kinh Thánh hằng ngày khi mở ứng dụng."
+
+msgid "Accent Color"
+msgstr "Màu Nhấn"
+
+msgid "Use in reader and commentary"
+msgstr "Dùng trong trình đọc và giải nghĩa"
+
+msgid "Apply the accent color to verse highlights, chapter navigation buttons, and commentary text."
+msgstr "Áp dụng màu nhấn cho phần tô sáng câu, nút chuyển chương và văn bản giải nghĩa."
+
+msgid "Reading"
+msgstr "Đọc"
+
+msgid "Words of Christ in red"
+msgstr "Lời Chúa Giê-xu màu đỏ"
+
+msgid "Highlight the words of Jesus in red when supported by the translation."
+msgstr "Tô đỏ lời của Chúa Giê-xu khi bản dịch hỗ trợ."
+
+msgid "Keep poetry formatting when copying"
+msgstr "Giữ định dạng thơ khi sao chép"
+
+msgid "Copy poetic passages with their line breaks, indentation and stanza breaks."
+msgstr "Sao chép các đoạn thơ cùng với ngắt dòng, thụt lề và ngắt khổ."
+
+msgid "Remember navigation history"
+msgstr "Ghi nhớ lịch sử điều hướng"
+
+msgid "Keep Back and Forward passage history across application restarts."
+msgstr "Giữ lịch sử phân đoạn Quay lại và Tiến tới khi khởi động lại ứng dụng."
+
+msgid "Two-finger swipe"
+msgstr "Vuốt bằng hai ngón tay"
+
+msgid "Swipe left or right to go through your history or to change chapters."
+msgstr "Vuốt sang trái hoặc phải để xem lịch sử hoặc chuyển chương."
+
+msgid "History"
+msgstr "Lịch sử"
+
+msgid "Network Safety"
+msgstr "An toàn Mạng"
+
+msgid "Network safety warning"
+msgstr "Cảnh báo an toàn mạng"
+
+msgid "Show Again"
+msgstr "Hiển thị lại"
+
+msgid "Warning dismissed. Online repository access is currently allowed."
+msgstr "Đã bỏ qua cảnh báo. Hiện đang cho phép truy cập các kho lưu trữ trực tuyến."
+
+msgid "Warning active. Repositories are hidden and network connections are blocked until approved in the Download tab."
+msgstr "Cảnh báo đang bật. Các kho lưu trữ bị ẩn và kết nối mạng bị chặn cho đến khi được chấp thuận trong thẻ Tải xuống."
+
+msgid "Backup"
+msgstr "Sao lưu"
+
+msgid "Save your bookmarks and study notes to a file, or bring them in from one."
+msgstr "Lưu dấu trang và ghi chú nghiên cứu vào tệp, hoặc nhập từ tệp."
+
+msgid "Export Bookmarks & Notes…"
+msgstr "Xuất Dấu trang & Ghi chú…"
+
+msgid "Save all bookmarks and study notes to a single file."
+msgstr "Lưu tất cả dấu trang và ghi chú nghiên cứu vào một tệp duy nhất."
+
+msgid "Import Bookmarks & Notes…"
+msgstr "Nhập Dấu trang & Ghi chú…"
+
+msgid "Add bookmarks and study notes from a backup file."
+msgstr "Thêm dấu trang và ghi chú nghiên cứu từ tệp sao lưu."
+
+msgid "Spatha Backup"
+msgstr "Bản sao lưu Spatha"
+
+msgid "Export Bookmarks & Notes"
+msgstr "Xuất Dấu trang & Ghi chú"
+
+msgid "Exported {} bookmarks and {} notes"
+msgstr "Đã xuất {} dấu trang và {} ghi chú"
+
+msgid "Import Bookmarks & Notes"
+msgstr "Nhập Dấu trang & Ghi chú"
+
+msgid "Replace Existing Items?"
+msgstr "Thay thế các Mục Hiện có?"
+
+msgid "{} imported items would replace your bookmarks or notes on the same verses. Everything else will be added."
+msgstr "{} mục được nhập sẽ thay thế dấu trang hoặc ghi chú của bạn ở cùng các câu đó. Mọi mục khác sẽ được thêm vào."
+
+msgid "Keep Mine"
+msgstr "Giữ của Tôi"
+
+msgid "Replace Mine"
+msgstr "Thay thế của Tôi"
+
+msgid "Nothing new to import"
+msgstr "Không có gì mới để nhập"
+
+msgid "Imported {} bookmarks and {} notes"
+msgstr "Đã nhập {} dấu trang và {} ghi chú"
+
+msgid "Typography & Font"
+msgstr "Kiểu chữ & Phông chữ"
+
+msgid "Preferences"
+msgstr "Tùy chọn"
+
+msgid "Go Back"
+msgstr "Quay lại"
+
+msgid "Back"
+msgstr "Quay lại"
+
+msgid "Go Forward"
+msgstr "Tiến tới"
+
+msgid "Forward"
+msgstr "Tiến tới"
+
+msgid "\"{}\" is locked — open Module Manager to unlock"
+msgstr "\"{}\" bị khóa — hãy mở Trình quản lý Mô-đun để mở khóa"
+
+msgid "Ctrl+J"
+msgstr "Ctrl+J"
+
+msgid "Right Pane"
+msgstr "Khung Phải"
+
+msgid "Left Pane"
+msgstr "Khung Trái"
+
+msgid "Back to {} — {} (Hold for history)"
+msgstr "Quay lại {} — {} (Giữ để xem lịch sử)"
+
+msgid "Back to {} (Hold for history)"
+msgstr "Quay lại {} (Giữ để xem lịch sử)"
+
+msgid "No Back History"
+msgstr "Không có Lịch sử Quay lại"
+
+msgid "Forward to {} — {} (Hold for history)"
+msgstr "Tiến tới {} — {} (Giữ để xem lịch sử)"
+
+msgid "Forward to {} (Hold for history)"
+msgstr "Tiến tới {} (Giữ để xem lịch sử)"
+
+msgid "No Forward History"
+msgstr "Không có Lịch sử Tiến tới"
+
+msgid "Forward History"
+msgstr "Lịch sử Tiến tới"
+
+msgid "Recent Passages"
+msgstr "Phân đoạn Gần đây"
+
+msgid "Startup, appearance, reading, and backup"
+msgstr "Khởi động, giao diện, đọc và sao lưu"
+
+msgid "Install from File…"
+msgstr "Cài đặt từ Tệp…"
+
+msgid "Installed Commentaries"
+msgstr "Sách Giải nghĩa Đã cài đặt"
+
+msgid "Commentary modules currently available on your local system"
+msgstr "Các mô-đun giải nghĩa hiện có trên hệ thống cục bộ của bạn"
+
+msgid "Safety Warning"
+msgstr "Cảnh báo An toàn"
+
+msgid "If you live in a persecuted country and do not wish to risk detection, you should NOT download Bibles/Commentaries through the application!"
+msgstr "Nếu bạn sống ở quốc gia có sự bắt bớ đức tin và không muốn có nguy cơ bị phát hiện, bạn KHÔNG nên tải Kinh Thánh/Sách giải nghĩa qua ứng dụng này!"
+
+msgid "Continuing will allow Spatha to connect to online repositories to browse and download Bibles and commentaries. You can show this warning again anytime in Preferences."
+msgstr "Nếu tiếp tục, Spatha sẽ được phép kết nối đến các kho lưu trữ trực tuyến để duyệt và tải Kinh Thánh cùng sách giải nghĩa. Bạn có thể hiển thị lại cảnh báo này bất cứ lúc nào trong Tùy chọn."
+
+msgid "Stay Offline"
+msgstr "Ở chế độ Ngoại tuyến"
+
+msgid "Allow Network Access"
+msgstr "Cho phép Truy cập Mạng"
+
+msgid "Bibles"
+msgstr "Kinh Thánh"
+
+msgid "Commentaries"
+msgstr "Sách Giải nghĩa"
+
+msgid "Network Access Required"
+msgstr "Cần Quyền Truy cập Mạng"
+
+msgid "Repositories are hidden until you approve network access in the Download tab."
+msgstr "Các kho lưu trữ bị ẩn cho đến khi bạn chấp thuận truy cập mạng trong thẻ Tải xuống."
+
+msgid "Review Warning in Download Tab"
+msgstr "Xem Cảnh báo trong Thẻ Tải xuống"
+
+msgid "Navigate Back"
+msgstr "Điều hướng Lùi"
+
+msgid "Navigate Forward"
+msgstr "Điều hướng Tiến"
+
+msgid "Toggle Commentary Sidebar"
+msgstr "Bật/Tắt Thanh bên Giải nghĩa"
+
+msgid "Toggle Commentary Sidebar (Ctrl+Shift+C)"
+msgstr "Bật/Tắt Thanh bên Giải nghĩa (Ctrl+Shift+C)"
+
+msgid "Follow Desktop"
+msgstr "Theo Màn hình nền"
+
+msgid "Blue"
+msgstr "Xanh dương"
+
+msgid "Teal"
+msgstr "Xanh mòng két"
+
+msgid "Orange"
+msgstr "Cam"
+
+msgid "Pink"
+msgstr "Hồng"
+
+msgid "Slate"
+msgstr "Xám đá"
+
+msgid "Main Repository"
+msgstr "Kho Lưu trữ Chính"
+
+msgid "1,500+ Global Translations"
+msgstr "Hơn 1.500 Bản dịch Toàn cầu"
+
+msgid "NET Bible & Study Notes"
+msgstr "NET Bible & Ghi chú Nghiên cứu"
+
+msgid "Wycliffe Translations"
+msgstr "Các Bản dịch Wycliffe"
+
+msgid "Scholarly & German Texts"
+msgstr "Văn bản Học thuật & Tiếng Đức"
+
+msgid "Pre-Release & Testing Modules"
+msgstr "Mô-đun Tiền phát hành & Thử nghiệm"
+
+msgid "Languages of Eastern Europe & Central Asia"
+msgstr "Ngôn ngữ Đông Âu & Trung Á"
+
+msgid "Chinese (Simplified)"
+msgstr "Tiếng Trung (Giản thể)"
+
+msgid "Chinese (Traditional)"
+msgstr "Tiếng Trung (Phồn thể)"
+
+msgid "Read, study, and research the Bible"
+msgstr "Đọc, học hỏi và nghiên cứu Kinh Thánh"
+
+msgid "New Window"
+msgstr "Cửa sổ Mới"
+
+msgid "Clean, focused Bible reading and study for GNOME"
+msgstr "Đọc và nghiên cứu Kinh Thánh gọn gàng, tập trung cho GNOME"
+
+msgid "Comfort"
+msgstr "An ủi"
+
+msgid "Courage"
+msgstr "Can đảm"
+
+msgid "Faith"
+msgstr "Đức tin"
+
+msgid "Forgiveness"
+msgstr "Tha thứ"
+
+msgid "Gratitude"
+msgstr "Biết ơn"
+
+msgid "Guidance"
+msgstr "Dẫn dắt"
+
+msgid "Hope"
+msgstr "Hy vọng"
+
+msgid "Inspiration"
+msgstr "Cảm hứng"
+
+msgid "Joy"
+msgstr "Vui mừng"
+
+msgid "Love"
+msgstr "Yêu thương"
+
+msgid "Peace"
+msgstr "Bình an"
+
+msgid "Praise"
+msgstr "Ngợi khen"
+
+msgid "Prayer"
+msgstr "Cầu nguyện"
+
+msgid "Provision"
+msgstr "Chu cấp"
+
+msgid "Salvation"
+msgstr "Cứu rỗi"
+
+msgid "Strength"
+msgstr "Sức mạnh"
+
+msgid "Wisdom"
+msgstr "Khôn ngoan"
+
+msgid "Palm Sunday"
+msgstr "Chúa Nhật Lễ Lá"
+
+msgid "The Sunday before Easter. Jesus' triumphal entry into Jerusalem."
+msgstr "Chúa Nhật trước lễ Phục Sinh. Chúa Giê-xu khải hoàn vào thành Giê-ru-sa-lem."
+
+msgid "Maundy Thursday"
+msgstr "Thứ Năm Tuần Thánh"
+
+msgid "The Thursday before Easter. The Last Supper and the new commandment to love."
+msgstr "Thứ Năm trước lễ Phục Sinh. Bữa Tiệc Ly và điều răn mới về tình yêu thương."
+
+msgid "Good Friday"
+msgstr "Thứ Sáu Tuần Thánh"
+
+msgid "The Friday before Easter. Remembering the crucifixion and sacrifice of Christ."
+msgstr "Thứ Sáu trước lễ Phục Sinh. Tưởng nhớ sự đóng đinh và sự hy sinh của Đấng Christ."
+
+msgid "Holy Saturday"
+msgstr "Thứ Bảy Tuần Thánh"
+
+msgid "The quiet vigil between Good Friday and Easter, waiting in hope for the Resurrection."
+msgstr "Đêm canh thức tĩnh lặng giữa Thứ Sáu Tuần Thánh và lễ Phục Sinh, chờ đợi sự Phục Sinh trong hy vọng."
+
+msgid "Easter Sunday"
+msgstr "Chúa Nhật Phục Sinh"
+
+msgid "Resurrection Sunday. Celebrating the triumph of the risen Christ."
+msgstr "Ngày Chúa sống lại. Mừng chiến thắng của Đấng Christ phục sinh."
+
+msgid "Easter Week"
+msgstr "Tuần lễ Phục Sinh"
+
+msgid "The days following Easter. The risen Jesus appearing to His disciples."
+msgstr "Những ngày sau lễ Phục Sinh. Chúa Giê-xu phục sinh hiện ra với các môn đồ."
+
+msgid "Divine Mercy Sunday"
+msgstr "Chúa Nhật Lòng Thương Xót"
+
+msgid "The Second Sunday of Easter, celebrating the boundless mercy of the risen Lord."
+msgstr "Chúa Nhật thứ hai mùa Phục Sinh, tôn vinh lòng thương xót vô biên của Chúa phục sinh."
+
+msgid "Ash Wednesday"
+msgstr "Thứ Tư Lễ Tro"
+
+msgid "The beginning of Lent, 46 days before Easter. Repentance, humility, and renewal."
+msgstr "Khởi đầu Mùa Chay, 46 ngày trước lễ Phục Sinh. Ăn năn, khiêm nhường và đổi mới."
+
+msgid "Ascension Day"
+msgstr "Lễ Thăng Thiên"
+
+msgid "Forty days of Eastertide. Christ's ascension into heaven and promise to return."
+msgstr "Bốn mươi ngày mùa Phục Sinh. Đấng Christ thăng thiên và lời hứa trở lại."
+
+msgid "Pentecost"
+msgstr "Lễ Ngũ Tuần"
+
+msgid "Fifty days after Easter. The outpouring of the Holy Spirit upon the Church."
+msgstr "Năm mươi ngày sau lễ Phục Sinh. Đức Thánh Linh tuôn đổ trên Hội Thánh."
+
+msgid "Trinity Sunday"
+msgstr "Chúa Nhật Ba Ngôi"
+
+msgid "The Sunday after Pentecost. Worshiping the one God—Father, Son, and Holy Spirit."
+msgstr "Chúa Nhật sau lễ Ngũ Tuần. Thờ phượng Đức Chúa Trời duy nhất—Cha, Con và Thánh Linh."
+
+msgid "Corpus Christi"
+msgstr "Lễ Mình và Máu Thánh Chúa"
+
+msgid "Feast of the Body and Blood of Christ, celebrating the Bread of Life."
+msgstr "Lễ kính Mình và Máu Đấng Christ, tôn vinh Bánh của Sự Sống."
+
+msgid "Christ the King Sunday"
+msgstr "Chúa Nhật Lễ Đấng Christ Là Vua"
+
+msgid "The final Sunday of the church year, proclaiming Christ's eternal reign."
+msgstr "Chúa Nhật cuối cùng của năm phụng vụ, công bố vương quyền đời đời của Đấng Christ."
+
+msgid "First Sunday of Advent"
+msgstr "Chúa Nhật Thứ Nhất Mùa Vọng"
+
+msgid "The fourth Sunday before Christmas. Preparing with watchfulness for the coming of Christ."
+msgstr "Chúa Nhật thứ tư trước lễ Giáng Sinh. Tỉnh thức chuẩn bị đón Đấng Christ đến."
+
+msgid "Baptism of the Lord"
+msgstr "Lễ Chúa Chịu Báp-têm"
+
+msgid "The Sunday after Epiphany, commemorating Jesus' baptism in the Jordan."
+msgstr "Chúa Nhật sau lễ Hiển Linh, kỷ niệm Chúa Giê-xu chịu báp-têm tại sông Giô-đanh."
+
+msgid "Solemnity of Mary & New Year"
+msgstr "Lễ Trọng Kính Ma-ri & Năm Mới"
+
+msgid "January 1st. Seeking God's blessing for the new year and pondering His Word."
+msgstr "Ngày 1 tháng 1. Cầu xin Đức Chúa Trời ban phước cho năm mới và suy ngẫm Lời Ngài."
+
+msgid "Epiphany"
+msgstr "Lễ Hiển Linh"
+
+msgid "January 6th. The visit of the Magi and Christ revealed as light to all nations."
+msgstr "Ngày 6 tháng 1. Các nhà thông thái đến thăm và Đấng Christ được bày tỏ là ánh sáng cho muôn dân."
+
+msgid "Presentation of the Lord"
+msgstr "Lễ Dâng Chúa Trong Đền Thờ"
+
+msgid "February 2nd (Candlemas). Simeon's song welcoming Christ, the Light of the Gentiles."
+msgstr "Ngày 2 tháng 2. Bài ca của Si-mê-ôn đón chào Đấng Christ, Ánh Sáng cho dân ngoại."
+
+msgid "Annunciation of the Lord"
+msgstr "Lễ Truyền Tin"
+
+msgid "March 25th. Gabriel's announcement to Mary and her faithful yes to God's promise."
+msgstr "Ngày 25 tháng 3. Gáp-ri-ên báo tin cho Ma-ri và lời đáp vâng trung tín của bà trước lời hứa của Đức Chúa Trời."
+
+msgid "Transfiguration of the Lord"
+msgstr "Lễ Chúa Hóa Hình"
+
+msgid "August 6th. The glory of Christ revealed upon the mountain."
+msgstr "Ngày 6 tháng 8. Vinh quang của Đấng Christ được bày tỏ trên núi."
+
+msgid "Assumption of Mary"
+msgstr "Lễ Ma-ri Lên Trời"
+
+msgid "August 15th. The Magnificat and the promise of resurrection life in Christ."
+msgstr "Ngày 15 tháng 8. Bài ca của Ma-ri và lời hứa về sự sống phục sinh trong Đấng Christ."
+
+msgid "Reformation Day & All Hallows' Eve"
+msgstr "Ngày Cải Chánh & Đêm Trước Lễ Các Thánh"
+
+msgid "October 31st. Grace through faith, the authority of Scripture, and Christ's light over darkness."
+msgstr "Ngày 31 tháng 10. Ân điển bởi đức tin, thẩm quyền của Kinh Thánh và ánh sáng của Đấng Christ thắng bóng tối."
+
+msgid "All Saints' Day"
+msgstr "Lễ Các Thánh"
+
+msgid "November 1st. Honoring the great cloud of witnesses and the blessed in Christ."
+msgstr "Ngày 1 tháng 11. Tôn kính đám mây lớn những người làm chứng và những người được phước trong Đấng Christ."
+
+msgid "All Souls' Day"
+msgstr "Lễ Các Linh Hồn"
+
+msgid "November 2nd. Remembering the faithful departed in the hope of the Resurrection."
+msgstr "Ngày 2 tháng 11. Tưởng nhớ các tín hữu đã qua đời trong hy vọng Phục Sinh."
+
+msgid "Immaculate Conception"
+msgstr "Lễ Ma-ri Vô Nhiễm Nguyên Tội"
+
+msgid "December 8th. God's redeeming grace prepared from the beginning."
+msgstr "Ngày 8 tháng 12. Ân điển cứu chuộc của Đức Chúa Trời được chuẩn bị từ ban đầu."
+
+msgid "Christmas Eve"
+msgstr "Đêm Giáng Sinh"
+
+msgid "December 24th. The prophetic promises of the Savior's birth."
+msgstr "Ngày 24 tháng 12. Những lời hứa tiên tri về sự giáng sinh của Đấng Cứu Thế."
+
+msgid "Christmas Day"
+msgstr "Lễ Giáng Sinh"
+
+msgid "December 25th. Celebrating the incarnation and birth of Jesus Christ."
+msgstr "Ngày 25 tháng 12. Mừng sự nhập thể và giáng sinh của Chúa Giê-xu Christ."
+
+msgctxt "date"
+msgid "Sunday"
+msgstr "Chúa Nhật"
+
+msgctxt "date"
+msgid "Monday"
+msgstr "Thứ Hai"
+
+msgctxt "date"
+msgid "Tuesday"
+msgstr "Thứ Ba"
+
+msgctxt "date"
+msgid "Wednesday"
+msgstr "Thứ Tư"
+
+msgctxt "date"
+msgid "Thursday"
+msgstr "Thứ Năm"
+
+msgctxt "date"
+msgid "Friday"
+msgstr "Thứ Sáu"
+
+msgctxt "date"
+msgid "Saturday"
+msgstr "Thứ Bảy"
+
+msgctxt "date"
+msgid "January"
+msgstr "tháng 1"
+
+msgctxt "date"
+msgid "February"
+msgstr "tháng 2"
+
+msgctxt "date"
+msgid "March"
+msgstr "tháng 3"
+
+msgctxt "date"
+msgid "April"
+msgstr "tháng 4"
+
+msgctxt "date"
+msgid "May"
+msgstr "tháng 5"
+
+msgctxt "date"
+msgid "June"
+msgstr "tháng 6"
+
+msgctxt "date"
+msgid "July"
+msgstr "tháng 7"
+
+msgctxt "date"
+msgid "August"
+msgstr "tháng 8"
+
+msgctxt "date"
+msgid "September"
+msgstr "tháng 9"
+
+msgctxt "date"
+msgid "October"
+msgstr "tháng 10"
+
+msgctxt "date"
+msgid "November"
+msgstr "tháng 11"
+
+msgctxt "date"
+msgid "December"
+msgstr "tháng 12"
+
+msgctxt "book"
+msgid "Genesis"
+msgstr "Sáng Thế Ký"
+
+msgctxt "book"
+msgid "Exodus"
+msgstr "Xuất Ê-díp-tô Ký"
+
+msgctxt "book"
+msgid "Leviticus"
+msgstr "Lê-vi Ký"
+
+msgctxt "book"
+msgid "Numbers"
+msgstr "Dân Số Ký"
+
+msgctxt "book"
+msgid "Deuteronomy"
+msgstr "Phục Truyền"
+
+msgctxt "book"
+msgid "Joshua"
+msgstr "Giô-suê"
+
+msgctxt "book"
+msgid "Judges"
+msgstr "Các Quan Xét"
+
+msgctxt "book"
+msgid "Ruth"
+msgstr "Ru-tơ"
+
+msgctxt "book"
+msgid "1 Samuel"
+msgstr "1 Sa-mu-ên"
+
+msgctxt "book"
+msgid "2 Samuel"
+msgstr "2 Sa-mu-ên"
+
+msgctxt "book"
+msgid "1 Kings"
+msgstr "1 Các Vua"
+
+msgctxt "book"
+msgid "2 Kings"
+msgstr "2 Các Vua"
+
+msgctxt "book"
+msgid "1 Chronicles"
+msgstr "1 Sử Ký"
+
+msgctxt "book"
+msgid "2 Chronicles"
+msgstr "2 Sử Ký"
+
+msgctxt "book"
+msgid "Ezra"
+msgstr "E-xơ-ra"
+
+msgctxt "book"
+msgid "Nehemiah"
+msgstr "Nê-hê-mi"
+
+msgctxt "book"
+msgid "Esther"
+msgstr "Ê-xơ-tê"
+
+msgctxt "book"
+msgid "Job"
+msgstr "Gióp"
+
+msgctxt "book"
+msgid "Psalms"
+msgstr "Thi Thiên"
+
+msgctxt "book"
+msgid "Proverbs"
+msgstr "Châm Ngôn"
+
+msgctxt "book"
+msgid "Ecclesiastes"
+msgstr "Truyền Đạo"
+
+msgctxt "book"
+msgid "Song of Solomon"
+msgstr "Nhã Ca"
+
+msgctxt "book"
+msgid "Isaiah"
+msgstr "Ê-sai"
+
+msgctxt "book"
+msgid "Jeremiah"
+msgstr "Giê-rê-mi"
+
+msgctxt "book"
+msgid "Lamentations"
+msgstr "Ca Thương"
+
+msgctxt "book"
+msgid "Ezekiel"
+msgstr "Ê-xê-chi-ên"
+
+msgctxt "book"
+msgid "Daniel"
+msgstr "Đa-ni-ên"
+
+msgctxt "book"
+msgid "Hosea"
+msgstr "Ô-sê"
+
+msgctxt "book"
+msgid "Joel"
+msgstr "Giô-ên"
+
+msgctxt "book"
+msgid "Amos"
+msgstr "A-mốt"
+
+msgctxt "book"
+msgid "Obadiah"
+msgstr "Áp-đia"
+
+msgctxt "book"
+msgid "Jonah"
+msgstr "Giô-na"
+
+msgctxt "book"
+msgid "Micah"
+msgstr "Mi-chê"
+
+msgctxt "book"
+msgid "Nahum"
+msgstr "Na-hum"
+
+msgctxt "book"
+msgid "Habakkuk"
+msgstr "Ha-ba-cúc"
+
+msgctxt "book"
+msgid "Zephaniah"
+msgstr "Sô-phô-ni"
+
+msgctxt "book"
+msgid "Haggai"
+msgstr "A-ghê"
+
+msgctxt "book"
+msgid "Zechariah"
+msgstr "Xa-cha-ri"
+
+msgctxt "book"
+msgid "Malachi"
+msgstr "Ma-la-chi"
+
+msgctxt "book"
+msgid "Matthew"
+msgstr "Ma-thi-ơ"
+
+msgctxt "book"
+msgid "Mark"
+msgstr "Mác"
+
+msgctxt "book"
+msgid "Luke"
+msgstr "Lu-ca"
+
+msgctxt "book"
+msgid "John"
+msgstr "Giăng"
+
+msgctxt "book"
+msgid "Acts"
+msgstr "Công Vụ"
+
+msgctxt "book"
+msgid "Romans"
+msgstr "Rô-ma"
+
+msgctxt "book"
+msgid "1 Corinthians"
+msgstr "1 Cô-rinh-tô"
+
+msgctxt "book"
+msgid "2 Corinthians"
+msgstr "2 Cô-rinh-tô"
+
+msgctxt "book"
+msgid "Galatians"
+msgstr "Ga-la-ti"
+
+msgctxt "book"
+msgid "Ephesians"
+msgstr "Ê-phê-sô"
+
+msgctxt "book"
+msgid "Philippians"
+msgstr "Phi-líp"
+
+msgctxt "book"
+msgid "Colossians"
+msgstr "Cô-lô-se"
+
+msgctxt "book"
+msgid "1 Thessalonians"
+msgstr "1 Tê-sa-lô-ni-ca"
+
+msgctxt "book"
+msgid "2 Thessalonians"
+msgstr "2 Tê-sa-lô-ni-ca"
+
+msgctxt "book"
+msgid "1 Timothy"
+msgstr "1 Ti-mô-thê"
+
+msgctxt "book"
+msgid "2 Timothy"
+msgstr "2 Ti-mô-thê"
+
+msgctxt "book"
+msgid "Titus"
+msgstr "Tít"
+
+msgctxt "book"
+msgid "Philemon"
+msgstr "Phi-lê-môn"
+
+msgctxt "book"
+msgid "Hebrews"
+msgstr "Hê-bơ-rơ"
+
+msgctxt "book"
+msgid "James"
+msgstr "Gia-cơ"
+
+msgctxt "book"
+msgid "1 Peter"
+msgstr "1 Phi-e-rơ"
+
+msgctxt "book"
+msgid "2 Peter"
+msgstr "2 Phi-e-rơ"
+
+msgctxt "book"
+msgid "1 John"
+msgstr "1 Giăng"
+
+msgctxt "book"
+msgid "2 John"
+msgstr "2 Giăng"
+
+msgctxt "book"
+msgid "3 John"
+msgstr "3 Giăng"
+
+msgctxt "book"
+msgid "Jude"
+msgstr "Giu-đe"
+
+msgctxt "book"
+msgid "Revelation"
+msgstr "Khải Huyền"
+
+msgctxt "book"
+msgid "1 Esdras"
+msgstr "1 Ét-ra"
+
+msgctxt "book"
+msgid "2 Esdras"
+msgstr "2 Ét-ra"
+
+msgctxt "book"
+msgid "Tobit"
+msgstr "Tô-bi-a"
+
+msgctxt "book"
+msgid "Judith"
+msgstr "Giu-đi-tha"
+
+msgctxt "book"
+msgid "Additions to Esther"
+msgstr "Phần thêm Ê-xơ-tê"
+
+msgctxt "book"
+msgid "Wisdom"
+msgstr "Khôn Ngoan"
+
+msgctxt "book"
+msgid "Sirach"
+msgstr "Huấn Ca"
+
+msgctxt "book"
+msgid "Baruch"
+msgstr "Ba-rúc"
+
+msgctxt "book"
+msgid "Prayer of Azariah"
+msgstr "Lời cầu nguyện của A-xa-ria"
+
+msgctxt "book"
+msgid "Susanna"
+msgstr "Su-sa-na"
+
+msgctxt "book"
+msgid "Bel and the Dragon"
+msgstr "Bên và Con Rồng"
+
+msgctxt "book"
+msgid "Prayer of Manasses"
+msgstr "Lời cầu nguyện của Ma-na-se"
+
+msgctxt "book"
+msgid "1 Maccabees"
+msgstr "1 Ma-ca-bê"
+
+msgctxt "book"
+msgid "2 Maccabees"
+msgstr "2 Ma-ca-bê"
+
+msgctxt "book"
+msgid "Esther (Greek)"
+msgstr "Ê-xơ-tê (Hy Lạp)"
+
+msgctxt "book"
+msgid "Letter of Jeremiah"
+msgstr "Thư Giê-rê-mi"
+
+msgctxt "book"
+msgid "Additions to Daniel"
+msgstr "Phần thêm Đa-ni-ên"
+
+msgctxt "book"
+msgid "3 Maccabees"
+msgstr "3 Ma-ca-bê"
+
+msgctxt "book"
+msgid "4 Maccabees"
+msgstr "4 Ma-ca-bê"
+
+msgctxt "book"
+msgid "Psalm 151"
+msgstr "Thi Thiên 151"
+
+msgctxt "book"
+msgid "Laodiceans"
+msgstr "Lao-đi-xê"
+
+msgctxt "book"
+msgid "Psalms of Solomon"
+msgstr "Thi Thiên Sa-lô-môn"
+
+msgctxt "book"
+msgid "Odes"
+msgstr "Các Bài Ca (Odes)"
+
+msgctxt "book"
+msgid "1 Enoch"
+msgstr "1 Hê-nóc"
+
+msgctxt "book"
+msgid "Fourteenth Vision of Daniel"
+msgstr "Khải tượng thứ mười bốn của Đa-ni-ên"
+
+msgctxt "book abbreviation"
+msgid "Gen"
+msgstr "Sáng"
+
+msgctxt "book abbreviation"
+msgid "Exod"
+msgstr "Xuất"
+
+msgctxt "book abbreviation"
+msgid "Lev"
+msgstr "Lê"
+
+msgctxt "book abbreviation"
+msgid "Num"
+msgstr "Dân"
+
+msgctxt "book abbreviation"
+msgid "Deut"
+msgstr "Phục"
+
+msgctxt "book abbreviation"
+msgid "Josh"
+msgstr "GSuê"
+
+msgctxt "book abbreviation"
+msgid "Judg"
+msgstr "Quan"
+
+msgctxt "book abbreviation"
+msgid "Ruth"
+msgstr "Ru"
+
+msgctxt "book abbreviation"
+msgid "1Sam"
+msgstr "1Sa"
+
+msgctxt "book abbreviation"
+msgid "2Sam"
+msgstr "2Sa"
+
+msgctxt "book abbreviation"
+msgid "1Kgs"
+msgstr "1Vua"
+
+msgctxt "book abbreviation"
+msgid "2Kgs"
+msgstr "2Vua"
+
+msgctxt "book abbreviation"
+msgid "1Chr"
+msgstr "1Sử"
+
+msgctxt "book abbreviation"
+msgid "2Chr"
+msgstr "2Sử"
+
+msgctxt "book abbreviation"
+msgid "Ezra"
+msgstr "Exr"
+
+msgctxt "book abbreviation"
+msgid "Neh"
+msgstr "Nê"
+
+msgctxt "book abbreviation"
+msgid "Esth"
+msgstr "Ext"
+
+msgctxt "book abbreviation"
+msgid "Job"
+msgstr "Gióp"
+
+msgctxt "book abbreviation"
+msgid "Ps"
+msgstr "Thi"
+
+msgctxt "book abbreviation"
+msgid "Prov"
+msgstr "Châm"
+
+msgctxt "book abbreviation"
+msgid "Eccl"
+msgstr "Truyền"
+
+msgctxt "book abbreviation"
+msgid "Song"
+msgstr "Nhã"
+
+msgctxt "book abbreviation"
+msgid "Isa"
+msgstr "Êsai"
+
+msgctxt "book abbreviation"
+msgid "Jer"
+msgstr "Giê"
+
+msgctxt "book abbreviation"
+msgid "Lam"
+msgstr "Ca"
+
+msgctxt "book abbreviation"
+msgid "Ezek"
+msgstr "Êxê"
+
+msgctxt "book abbreviation"
+msgid "Dan"
+msgstr "Đa"
+
+msgctxt "book abbreviation"
+msgid "Hos"
+msgstr "Ôsê"
+
+msgctxt "book abbreviation"
+msgid "Joel"
+msgstr "GiôÊn"
+
+msgctxt "book abbreviation"
+msgid "Amos"
+msgstr "Amốt"
+
+msgctxt "book abbreviation"
+msgid "Obad"
+msgstr "Áp"
+
+msgctxt "book abbreviation"
+msgid "Jonah"
+msgstr "Giôna"
+
+msgctxt "book abbreviation"
+msgid "Mic"
+msgstr "Mi"
+
+msgctxt "book abbreviation"
+msgid "Nah"
+msgstr "Na"
+
+msgctxt "book abbreviation"
+msgid "Hab"
+msgstr "Ha"
+
+msgctxt "book abbreviation"
+msgid "Zeph"
+msgstr "Sô"
+
+msgctxt "book abbreviation"
+msgid "Hag"
+msgstr "Aghê"
+
+msgctxt "book abbreviation"
+msgid "Zech"
+msgstr "Xa"
+
+msgctxt "book abbreviation"
+msgid "Mal"
+msgstr "Mal"
+
+msgctxt "book abbreviation"
+msgid "Matt"
+msgstr "Mat"
+
+msgctxt "book abbreviation"
+msgid "Mark"
+msgstr "Mác"
+
+msgctxt "book abbreviation"
+msgid "Luke"
+msgstr "Lu"
+
+msgctxt "book abbreviation"
+msgid "John"
+msgstr "Giăng"
+
+msgctxt "book abbreviation"
+msgid "Acts"
+msgstr "Công"
+
+msgctxt "book abbreviation"
+msgid "Rom"
+msgstr "Rô"
+
+msgctxt "book abbreviation"
+msgid "1Cor"
+msgstr "1Cô"
+
+msgctxt "book abbreviation"
+msgid "2Cor"
+msgstr "2Cô"
+
+msgctxt "book abbreviation"
+msgid "Gal"
+msgstr "Ga"
+
+msgctxt "book abbreviation"
+msgid "Eph"
+msgstr "Êph"
+
+msgctxt "book abbreviation"
+msgid "Phil"
+msgstr "Phil"
+
+msgctxt "book abbreviation"
+msgid "Col"
+msgstr "Côl"
+
+msgctxt "book abbreviation"
+msgid "1Thess"
+msgstr "1Tê"
+
+msgctxt "book abbreviation"
+msgid "2Thess"
+msgstr "2Tê"
+
+msgctxt "book abbreviation"
+msgid "1Tim"
+msgstr "1Ti"
+
+msgctxt "book abbreviation"
+msgid "2Tim"
+msgstr "2Ti"
+
+msgctxt "book abbreviation"
+msgid "Titus"
+msgstr "Tít"
+
+msgctxt "book abbreviation"
+msgid "Phlm"
+msgstr "Phlm"
+
+msgctxt "book abbreviation"
+msgid "Heb"
+msgstr "Hê"
+
+msgctxt "book abbreviation"
+msgid "Jas"
+msgstr "Gia"
+
+msgctxt "book abbreviation"
+msgid "1Pet"
+msgstr "1Phi"
+
+msgctxt "book abbreviation"
+msgid "2Pet"
+msgstr "2Phi"
+
+msgctxt "book abbreviation"
+msgid "1John"
+msgstr "1Gi"
+
+msgctxt "book abbreviation"
+msgid "2John"
+msgstr "2Gi"
+
+msgctxt "book abbreviation"
+msgid "3John"
+msgstr "3Gi"
+
+msgctxt "book abbreviation"
+msgid "Jude"
+msgstr "Giu"
+
+msgctxt "book abbreviation"
+msgid "Rev"
+msgstr "Khải"
+
+msgctxt "book abbreviation"
+msgid "1Esd"
+msgstr "1Ét"
+
+msgctxt "book abbreviation"
+msgid "2Esd"
+msgstr "2Ét"
+
+msgctxt "book abbreviation"
+msgid "Tob"
+msgstr "Tô"
+
+msgctxt "book abbreviation"
+msgid "Jdt"
+msgstr "Gđt"
+
+msgctxt "book abbreviation"
+msgid "AddEsth"
+msgstr "ThêmExt"
+
+msgctxt "book abbreviation"
+msgid "Wis"
+msgstr "Khôn"
+
+msgctxt "book abbreviation"
+msgid "Sir"
+msgstr "Huấn"
+
+msgctxt "book abbreviation"
+msgid "Bar"
+msgstr "Ba"
+
+msgctxt "book abbreviation"
+msgid "PrAzar"
+msgstr "CNAx"
+
+msgctxt "book abbreviation"
+msgid "Sus"
+msgstr "Su"
+
+msgctxt "book abbreviation"
+msgid "Bel"
+msgstr "Bên"
+
+msgctxt "book abbreviation"
+msgid "PrMan"
+msgstr "CNMan"
+
+msgctxt "book abbreviation"
+msgid "1Macc"
+msgstr "1Mac"
+
+msgctxt "book abbreviation"
+msgid "2Macc"
+msgstr "2Mac"
+
+msgctxt "book abbreviation"
+msgid "EsthGr"
+msgstr "ExtHL"
+
+msgctxt "book abbreviation"
+msgid "EpJer"
+msgstr "ThưGiê"
+
+msgctxt "book abbreviation"
+msgid "AddDan"
+msgstr "ThêmĐa"
+
+msgctxt "book abbreviation"
+msgid "3Macc"
+msgstr "3Mac"
+
+msgctxt "book abbreviation"
+msgid "4Macc"
+msgstr "4Mac"
+
+msgctxt "book abbreviation"
+msgid "AddPs"
+msgstr "Thi151"
+
+msgctxt "book abbreviation"
+msgid "EpLao"
+msgstr "Lao"
+
+msgctxt "book abbreviation"
+msgid "PssSol"
+msgstr "ThiSal"
+
+msgctxt "book abbreviation"
+msgid "Odes"
+msgstr "Odes"
+
+msgctxt "book abbreviation"
+msgid "1En"
+msgstr "1Hên"
+
+msgctxt "book abbreviation"
+msgid "FVD"
+msgstr "14Đa"
+
+msgid "Restart to Change the Language?"
+msgstr "Khởi động lại để đổi ngôn ngữ?"
+
+msgid "Spatha will use the new language after it restarts. Your bookmarks, notes, and place in the text are saved."
+msgstr "Spatha sẽ dùng ngôn ngữ mới sau khi khởi động lại. Dấu trang, ghi chú và vị trí đọc của bạn được lưu lại."
+
+msgid "Later"
+msgstr "Để sau"
+
+msgid "Restart Now"
+msgstr "Khởi động lại ngay"
+
+msgctxt "language"
+msgid "English"
+msgstr "Tiếng Anh"
+
+msgctxt "language"
+msgid "Spanish"
+msgstr "Tiếng Tây Ban Nha"
+
+msgctxt "language"
+msgid "French"
+msgstr "Tiếng Pháp"
+
+msgctxt "language"
+msgid "German"
+msgstr "Tiếng Đức"
+
+msgctxt "language"
+msgid "Portuguese"
+msgstr "Tiếng Bồ Đào Nha"
+
+msgctxt "language"
+msgid "Brazilian Portuguese"
+msgstr "Tiếng Bồ Đào Nha (Brazil)"
+
+msgctxt "language"
+msgid "Italian"
+msgstr "Tiếng Italy"
+
+msgctxt "language"
+msgid "Russian"
+msgstr "Tiếng Nga"
+
+msgctxt "language"
+msgid "Turkish"
+msgstr "Tiếng Thổ Nhĩ Kỳ"
+
+msgctxt "language"
+msgid "Indonesian"
+msgstr "Tiếng Indonesia"
+
+msgctxt "language"
+msgid "Vietnamese"
+msgstr "Tiếng Việt"
+
+msgctxt "language"
+msgid "Swahili"
+msgstr "Tiếng Swahili"
+
+msgctxt "language"
+msgid "Simplified Chinese"
+msgstr "Tiếng Trung (Giản thể)"
+
+msgctxt "language"
+msgid "Traditional Chinese"
+msgstr "Tiếng Trung (Phồn thể)"
+
+msgctxt "language"
+msgid "Japanese"
+msgstr "Tiếng Nhật"
+
+msgctxt "language"
+msgid "Korean"
+msgstr "Tiếng Hàn"
+
+msgctxt "language"
+msgid "Arabic"
+msgstr "Tiếng Ả Rập"
+
+msgctxt "language"
+msgid "Urdu"
+msgstr "Tiếng Urdu"
+
+msgctxt "language"
+msgid "Hindi"
+msgstr "Tiếng Hindi"
+
+msgctxt "language"
+msgid "Bengali"
+msgstr "Tiếng Bangla"
+
+msgctxt "language"
+msgid "Marathi"
+msgstr "Tiếng Marathi"
+
+msgctxt "language"
+msgid "Telugu"
+msgstr "Tiếng Telugu"
+
+msgctxt "language"
+msgid "Tamil"
+msgstr "Tiếng Tamil"

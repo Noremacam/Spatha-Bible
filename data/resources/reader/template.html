@@ -256,6 +256,12 @@
       margin-top: 0.5rem;
     }
 
+    /* Dragging selects whole verses (see verseDrag), never individual letters. */
+    .chapter-sheet {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
     .passage-content {
       text-align: justify;
       hyphens: auto;
@@ -1093,6 +1099,7 @@
     }
 
     function clearMultiSelection() {
+      cancelVerseDrag();
       var hadSelection = selectedRangeStart !== null || selectedRangeEnd !== null;
       selectedRangeStart = null;
       selectedRangeEnd = null;
@@ -1532,6 +1539,145 @@
       });
     }
 
+    function activateVerse(verseEl) {
+      var verseNum = verseNumberOf(verseEl);
+      clearMultiSelection();
+      anchorVerse = verseNum;
+      highlightVerse(verseEl);
+
+      if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.verseClick) {
+        window.webkit.messageHandlers.verseClick.postMessage(verseNum);
+      }
+    }
+
+    // Press-and-drag selects the range of whole verses between press and pointer.
+    var VERSE_DRAG_THRESHOLD = 4;
+    var VERSE_DRAG_EDGE = 28;
+    var verseDrag = null;
+    var suppressNextClick = false;
+
+    function verseNumberOf(verseEl) {
+      return parseInt(verseEl.getAttribute('data-verse'), 10) || 1;
+    }
+
+    // The verse under the point, or the closest one when it is over a margin or gap.
+    function verseElementNear(x, y) {
+      var sheetRect = sheetCurrent.getBoundingClientRect();
+      y = Math.max(sheetRect.top, Math.min(sheetRect.bottom - 1, y));
+      var hit = document.elementFromPoint(x, y);
+      var hitVerse = hit ? hit.closest('#passage-content .verse') : null;
+      if (hitVerse) return hitVerse;
+
+      var best = null;
+      var bestDy = Infinity;
+      var bestDx = Infinity;
+      passageContent.querySelectorAll('.verse').forEach(function (el) {
+        Array.prototype.forEach.call(el.getClientRects(), function (rect) {
+          var dy = Math.max(rect.top - y, 0, y - rect.bottom);
+          var dx = Math.max(rect.left - x, 0, x - rect.right);
+          if (dy < bestDy || (dy === bestDy && dx < bestDx)) {
+            best = el;
+            bestDy = dy;
+            bestDx = dx;
+          }
+        });
+      });
+      return best;
+    }
+
+    function updateVerseDrag() {
+      var verseEl = verseElementNear(verseDrag.x, verseDrag.y);
+      if (!verseEl) return;
+      var verseNum = verseNumberOf(verseEl);
+      if (verseNum === verseDrag.current) return;
+      verseDrag.current = verseNum;
+      selectVerseRange(verseDrag.start, verseNum);
+    }
+
+    // Keep extending the selection while the pointer is held at the top or bottom edge.
+    function autoScrollVerseDrag() {
+      if (!verseDrag) return;
+      var rect = sheetCurrent.getBoundingClientRect();
+      var overshoot = 0;
+      if (verseDrag.y < rect.top + VERSE_DRAG_EDGE) {
+        overshoot = verseDrag.y - (rect.top + VERSE_DRAG_EDGE);
+      } else if (verseDrag.y > rect.bottom - VERSE_DRAG_EDGE) {
+        overshoot = verseDrag.y - (rect.bottom - VERSE_DRAG_EDGE);
+      }
+      if (overshoot !== 0) {
+        sheetCurrent.scrollTop += Math.sign(overshoot) * Math.min(18, Math.ceil(Math.abs(overshoot) / 4));
+        updateVerseDrag();
+      }
+      verseDrag.frame = requestAnimationFrame(autoScrollVerseDrag);
+    }
+
+    function cancelVerseDrag() {
+      if (!verseDrag) return;
+      cancelAnimationFrame(verseDrag.frame);
+      verseDrag = null;
+    }
+
+    passageContent.addEventListener('mousedown', function (e) {
+      suppressNextClick = false;
+      cancelVerseDrag();
+      if (e.button !== 0 || e.shiftKey || isTransitioning || isSwiping) return;
+      var verseEl = verseElementNear(e.clientX, e.clientY);
+      if (!verseEl) return;
+      verseDrag = {
+        start: verseNumberOf(verseEl),
+        current: null,
+        active: false,
+        originX: e.clientX,
+        originY: e.clientY,
+        x: e.clientX,
+        y: e.clientY,
+        frame: 0
+      };
+    });
+
+    window.addEventListener('mousemove', function (e) {
+      if (!verseDrag) return;
+      if (!(e.buttons & 1)) {
+        // The release happened where we could not see it; keep what was selected.
+        cancelVerseDrag();
+        return;
+      }
+      verseDrag.x = e.clientX;
+      verseDrag.y = e.clientY;
+      if (!verseDrag.active) {
+        if (Math.hypot(e.clientX - verseDrag.originX, e.clientY - verseDrag.originY) < VERSE_DRAG_THRESHOLD) return;
+        verseDrag.active = true;
+        verseDrag.frame = requestAnimationFrame(autoScrollVerseDrag);
+      }
+      updateVerseDrag();
+    });
+
+    window.addEventListener('mouseup', function (e) {
+      if (!verseDrag || e.button !== 0) return;
+      var drag = verseDrag;
+      cancelVerseDrag();
+      if (!drag.active) return;
+
+      // The click that follows a drag would clear the new selection.
+      suppressNextClick = true;
+      setTimeout(function () { suppressNextClick = false; }, 0);
+
+      if (drag.current === null || drag.current === drag.start) {
+        // A drag that stays within one verse acts like clicking it.
+        var verseEl = findVerseElement(drag.start);
+        if (verseEl) activateVerse(verseEl);
+      } else {
+        anchorVerse = drag.start;
+      }
+    });
+
+    window.addEventListener('click', function (e) {
+      if (!suppressNextClick) return;
+      suppressNextClick = false;
+      e.preventDefault();
+      e.stopPropagation();
+    }, true);
+
     function attachEventListeners() {
       // Verse click events
       passageContent.querySelectorAll('.verse').forEach(function (verseEl) {
@@ -1559,13 +1705,7 @@
             }
           }
 
-          clearMultiSelection();
-          anchorVerse = verseNum;
-          highlightVerse(verseEl);
-
-          if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.verseClick) {
-            window.webkit.messageHandlers.verseClick.postMessage(verseNum);
-          }
+          activateVerse(verseEl);
         });
       });
 

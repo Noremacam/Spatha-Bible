@@ -35,8 +35,17 @@ fn init_logging() {
 fn main() -> ExitCode {
     init_logging();
 
-    // Initialize system language detection and gettext (falls back to English)
-    let active_lang = i18n::init();
+    // Fallback for uninstalled local development GSettings
+    if std::env::var("GSETTINGS_SCHEMA_DIR").is_err() {
+        let p = std::path::PathBuf::from("data");
+        if p.join("gschemas.compiled").exists() {
+            std::env::set_var("GSETTINGS_SCHEMA_DIR", &p);
+        }
+    }
+
+    // Use the language chosen in Preferences, or the system language (falls back to English)
+    let preferred_lang = gio::Settings::new(config::BASE_ID).string("ui-language");
+    let active_lang = i18n::init(&preferred_lang);
     info!("Initialized UI language: {}", active_lang);
 
     // Load compiled gresources
@@ -47,21 +56,32 @@ fn main() -> ExitCode {
     // and Verse of the Day dialog render them natively.
     ui::register_bundled_fonts();
 
-    // Fallback for uninstalled local development GSettings
-    if std::env::var("GSETTINGS_SCHEMA_DIR").is_err() {
-        let p = std::path::PathBuf::from("data");
-        if p.join("gschemas.compiled").exists() {
-            std::env::set_var("GSETTINGS_SCHEMA_DIR", &p);
-        }
-    }
-
     // Initialize Libadwaita
     adw::init().expect("Failed to initialize Libadwaita");
+    if !preferred_lang.is_empty() {
+        // GTK derives this from the system locale, which the chosen language may not match.
+        gtk::Widget::set_default_direction(if i18n::is_rtl(active_lang) {
+            gtk::TextDirection::Rtl
+        } else {
+            gtk::TextDirection::Ltr
+        });
+    }
 
     info!("Starting Spatha Bible {}", config::VERSION);
 
     let app = application::SpathaApplication::new();
     let exit_status = app.run();
+
+    if app.restart_requested() {
+        use std::os::unix::process::CommandExt;
+        i18n::restore_system_environment();
+        // Only returns on failure.
+        let error = std::env::current_exe()
+            .map(|exe| std::process::Command::new(exe).exec())
+            .unwrap_or_else(|e| e);
+        tracing::error!("Could not restart Spatha: {}", error);
+        return ExitCode::FAILURE;
+    }
 
     if exit_status.value() == 0 {
         ExitCode::SUCCESS

@@ -45,23 +45,8 @@ pub fn parse_bookmark_year_month(created_at: &str) -> (i32, u32, String) {
     let parts: Vec<&str> = date_part.split('-').collect();
     if parts.len() >= 2 {
         if let (Ok(year), Ok(month)) = (parts[0].parse::<i32>(), parts[1].parse::<u32>()) {
-            let month_name = match month {
-                1 => "January",
-                2 => "February",
-                3 => "March",
-                4 => "April",
-                5 => "May",
-                6 => "June",
-                7 => "July",
-                8 => "August",
-                9 => "September",
-                10 => "October",
-                11 => "November",
-                12 => "December",
-                _ => "",
-            };
-            if !month_name.is_empty() {
-                return (year, month, format!("{} {}", crate::i18n::tr(month_name), year));
+            if let Some(label) = crate::i18n::format_month_year(month, year) {
+                return (year, month, label);
             }
         }
     }
@@ -644,7 +629,8 @@ impl UserDataManager {
                     } else {
                         strip_markup(&n.content).to_lowercase()
                     };
-                    let ref_lower = n.verse_key.to_string().to_lowercase();
+                    let ref_lower =
+                        format!("{} {}", n.verse_key, n.verse_key.display_label()).to_lowercase();
                     terms
                         .iter()
                         .all(|t| text_lower.contains(t) || ref_lower.contains(t))

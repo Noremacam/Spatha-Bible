@@ -1,5 +1,6 @@
 pub mod accent;
 pub mod commentary_panel;
+pub mod language_row;
 pub mod module_manager;
 pub mod notes_manager_dialog;
 pub mod passage_picker;

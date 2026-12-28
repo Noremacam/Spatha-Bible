@@ -529,7 +529,7 @@ msgid "Loading {}…"
 msgstr "{} 불러오는 중…"
 
 msgid "Searching for “{}” in {}…"
-msgstr "{}에서 “{}” 검색 중…"
+msgstr "{2}에서 “{1}” 검색 중…"
 
 msgid "Searching for “{}”…"
 msgstr "“{}” 검색 중…"
@@ -706,8 +706,1764 @@ msgid "Passage Unavailable"
 msgstr "구절을 사용할 수 없음"
 
 msgid "Could not load <strong>{} {}</strong> in translation <strong>{}</strong>."
-msgstr "<strong>{}</strong> 번역본에서 <strong>{} {}</strong> 장을 불러올 수 없습니다."
+msgstr "<strong>{3}</strong> 번역본에서 <strong>{1} {2}</strong> 장을 불러올 수 없습니다."
 
 msgid "This translation is either not installed or does not contain text for this book and chapter. Please select another translation or install a complete module from the Module Manager."
 msgstr "이 번역본이 설치되어 있지 않거나 해당 성경 및 장의 본문을 포함하고 있지 않습니다. 다른 번역본을 선택하거나 모듈 관리자에서 전체 모듈을 설치하세요."
 
+msgid "Spatha Bible is an open-source Bible study application designed for GNOME with modern Libadwaita ergonomics. It features multi-translation scripture reading with side-by-side split views, personal study notes and color-coded bookmarks, fast passage search, and customizable fonts with light, dark, and AMOLED themes."
+msgstr "Spatha 성경은 현대적인 Libadwaita 디자인으로 GNOME에 맞춰 만든 오픈소스 성경 연구 앱입니다. 여러 번역본을 나란히 보는 분할 보기, 개인 연구 노트와 색상별 북마크, 빠른 구절 검색, 그리고 라이트·다크·AMOLED 테마와 함께 사용할 수 있는 사용자 지정 글꼴을 제공합니다."
+
+msgid "Atkinson Hyperlegible Font"
+msgstr "Atkinson Hyperlegible 글꼴"
+
+msgid "OpenDyslexic Font"
+msgstr "OpenDyslexic 글꼴"
+
+msgid "Verse of the Day Dataset"
+msgstr "오늘의 말씀 데이터 세트"
+
+msgid "Verse of the Day dataset adapted from AO Lab (MIT License)."
+msgstr "오늘의 말씀 데이터 세트는 AO Lab의 자료를 바탕으로 만들었습니다(MIT 라이선스)."
+
+msgid "This file is not a Spatha backup."
+msgstr "이 파일은 Spatha 백업이 아닙니다."
+
+msgid "This backup was made by a newer version of Spatha. Update Spatha to import it."
+msgstr "이 백업은 더 최신 버전의 Spatha에서 만든 것입니다. 가져오려면 Spatha를 업데이트하세요."
+
+msgid "This backup file is damaged and could not be imported."
+msgstr "이 백업 파일이 손상되어 가져올 수 없습니다."
+
+msgid "Could not access the file: {}"
+msgstr "파일에 접근할 수 없습니다: {}"
+
+msgid "Could not save to the library: {}"
+msgstr "라이브러리에 저장할 수 없습니다: {}"
+
+msgid "Unsupported package format. Please select a .zip, .tar.gz, or .tgz SWORD module archive."
+msgstr "지원하지 않는 패키지 형식입니다. .zip, .tar.gz 또는 .tgz SWORD 모듈 압축 파일을 선택하세요."
+
+msgid "Invalid module package: {}"
+msgstr "잘못된 모듈 패키지: {}"
+
+msgid "Corrupt module package: {}"
+msgstr "손상된 모듈 패키지: {}"
+
+msgid "Package archive contains no module configuration (.conf) file in mods.d/."
+msgstr "패키지의 mods.d/에 모듈 설정(.conf) 파일이 없습니다."
+
+msgid "Package contains multiple module configuration (.conf) files ({}). Please install one module at a time."
+msgstr "패키지에 모듈 설정(.conf) 파일이 여러 개 있습니다({}개). 한 번에 하나의 모듈만 설치하세요."
+
+msgid "Unsupported SWORD module driver '{}'. Only Bible and Commentary modules are supported."
+msgstr "지원하지 않는 SWORD 모듈 드라이버 '{}'입니다. 성경과 주석 모듈만 지원합니다."
+
+msgid "Unsupported module type ({}). Only Bible and Commentary SWORD modules can be installed."
+msgstr "지원하지 않는 모듈 유형입니다({}). 성경과 주석 SWORD 모듈만 설치할 수 있습니다."
+
+msgid "Package is missing module data files under '{}'."
+msgstr "패키지의 '{}'에 모듈 데이터 파일이 없습니다."
+
+msgid "Could not read package file: {}"
+msgstr "패키지 파일을 읽을 수 없습니다: {}"
+
+msgid "Selected path is not a regular file."
+msgstr "선택한 경로가 일반 파일이 아닙니다."
+
+msgid "Selected package file is empty."
+msgstr "선택한 패키지 파일이 비어 있습니다."
+
+msgid "Could not open package file: {}"
+msgstr "패키지 파일을 열 수 없습니다: {}"
+
+msgid "Network error: {}"
+msgstr "네트워크 오류: {}"
+
+msgid "Server returned HTTP {} for {}"
+msgstr "서버가 {2}에 대해 HTTP {1}을(를) 반환했습니다"
+
+msgid "Download interrupted: {}"
+msgstr "다운로드 중단됨: {}"
+
+msgid "Security violation: {}"
+msgstr "보안 위반: {}"
+
+msgid "Module Locked"
+msgstr "모듈 잠김"
+
+msgid "<strong>{}</strong> is an encrypted module and requires an unlock key."
+msgstr "<strong>{}</strong>은(는) 암호화된 모듈이며 잠금 해제 키가 필요합니다."
+
+msgid "Open the Module Manager to enter your unlock key for {}."
+msgstr "모듈 관리자를 열어 {}의 잠금 해제 키를 입력하세요."
+
+msgid "{month} {year}"
+msgstr "{year}년 {month}"
+
+msgid "{weekday}, {month} {day}, {year}"
+msgstr "{year}년 {month} {day}일 {weekday}"
+
+msgid "{month} {day}, {year}"
+msgstr "{year}년 {month} {day}일"
+
+msgid "Commentary"
+msgstr "주석"
+
+msgid "No commentaries are installed."
+msgstr "설치된 주석이 없습니다."
+
+msgid "Download Commentaries"
+msgstr "주석 다운로드"
+
+msgid "Download Additional Commentaries…"
+msgstr "주석 더 다운로드…"
+
+msgid "Select Commentary"
+msgstr "주석 선택"
+
+msgid "Decrease Commentary Font Size"
+msgstr "주석 글꼴 크기 작게"
+
+msgid "Increase Commentary Font Size"
+msgstr "주석 글꼴 크기 크게"
+
+msgid "Locked — open Module Manager to unlock"
+msgstr "잠김 — 모듈 관리자를 열어 잠금을 해제하세요"
+
+msgid "\"{}\"{} Open the Module Manager to enter your unlock key."
+msgstr "\"{}\"{} 모듈 관리자를 열어 잠금 해제 키를 입력하세요."
+
+msgid "Encrypted module"
+msgstr "암호화된 모듈"
+
+msgid "Chapter Overview"
+msgstr "장 개요"
+
+msgid "Verse {}"
+msgstr "{}절"
+
+msgid "Verses {}–{}"
+msgstr "{}–{}절"
+
+msgid "No commentary available for {} {} in {}."
+msgstr "{3}에는 {1} {2}장의 주석이 없습니다."
+
+msgid "1 Bible"
+msgstr "성경 1개"
+
+msgid "{} Bibles"
+msgstr "성경 {}개"
+
+msgid "1 Commentary"
+msgstr "주석 1개"
+
+msgid "{} Commentaries"
+msgstr "주석 {}개"
+
+msgid "Browse online catalog"
+msgstr "온라인 카탈로그 둘러보기"
+
+msgid "Safety warning required"
+msgstr "안전 경고 확인 필요"
+
+msgid "Locked until approved"
+msgstr "승인할 때까지 잠김"
+
+msgid "Filter available commentaries by language"
+msgstr "사용 가능한 주석을 언어별로 필터링"
+
+msgid "Search available commentaries..."
+msgstr "사용 가능한 주석 검색..."
+
+msgid "Available Commentaries"
+msgstr "사용 가능한 주석"
+
+msgid "SWORD commentary modules ready to download and install (padlock indicates an unlock key is required)"
+msgstr "다운로드하여 설치할 수 있는 SWORD 주석 모듈(자물쇠는 잠금 해제 키가 필요함을 나타냅니다)"
+
+msgid "SWORD Bible modules ready to download and install (padlock indicates an unlock key is required)"
+msgstr "다운로드하여 설치할 수 있는 SWORD 성경 모듈(자물쇠는 잠금 해제 키가 필요함을 나타냅니다)"
+
+msgid "No commentaries installed"
+msgstr "설치된 주석 없음"
+
+msgid "Browse available commentaries in the Download tab"
+msgstr "다운로드 탭에서 사용 가능한 주석을 둘러보세요"
+
+msgid "Encrypted module — requires an unlock key"
+msgstr "암호화된 모듈 — 잠금 해제 키 필요"
+
+msgid "Encrypted module (unlocked)"
+msgstr "암호화된 모듈(잠금 해제됨)"
+
+msgid "Unlock"
+msgstr "잠금 해제"
+
+msgid "Enter unlock key"
+msgstr "잠금 해제 키 입력"
+
+msgid "Update unlock key"
+msgstr "잠금 해제 키 업데이트"
+
+msgid "Loading commentaries…"
+msgstr "주석 불러오는 중…"
+
+msgid "Fetching available SWORD commentary catalogs from repositories"
+msgstr "저장소에서 사용 가능한 SWORD 주석 카탈로그를 가져오는 중"
+
+msgid "No commentaries available"
+msgstr "사용 가능한 주석 없음"
+
+msgid "Connect to the internet or select another repository in the Repositories tab"
+msgstr "인터넷에 연결하거나 저장소 탭에서 다른 저장소를 선택하세요"
+
+msgid "No commentaries match the selected language"
+msgstr "선택한 언어의 주석이 없습니다"
+
+msgid "Choose another language above to browse available commentaries"
+msgstr "사용 가능한 주석을 보려면 위에서 다른 언어를 선택하세요"
+
+msgid "Loading Bible translations…"
+msgstr "성경 번역본 불러오는 중…"
+
+msgid "Fetching available SWORD Bible catalogs from repositories"
+msgstr "저장소에서 사용 가능한 SWORD 성경 카탈로그를 가져오는 중"
+
+msgid "No Bible translations available"
+msgstr "사용 가능한 성경 번역본 없음"
+
+msgid "No Bible translations match the selected language"
+msgstr "선택한 언어의 성경 번역본이 없습니다"
+
+msgid "Choose another language above to browse available Bible translations"
+msgstr "사용 가능한 성경 번역본을 보려면 위에서 다른 언어를 선택하세요"
+
+msgid "Download and unlock module"
+msgstr "모듈 다운로드 및 잠금 해제"
+
+msgid "Network access has not been approved."
+msgstr "네트워크 접근이 승인되지 않았습니다."
+
+msgid "Installation failed: {}"
+msgstr "설치 실패: {}"
+
+msgid "Indexing failed: {}"
+msgstr "색인 생성 실패: {}"
+
+msgid "Unlock {}"
+msgstr "{} 잠금 해제"
+
+msgid "Cancel"
+msgstr "취소"
+
+msgid "Enter your unlock key to decrypt and use this module."
+msgstr "이 모듈을 복호화하여 사용하려면 잠금 해제 키를 입력하세요."
+
+msgid "Get Unlock Key"
+msgstr "잠금 해제 키 받기"
+
+msgid "Unlock Key"
+msgstr "잠금 해제 키"
+
+msgid "Verifying unlock key…"
+msgstr "잠금 해제 키 확인 중…"
+
+msgid "Invalid unlock key. Please check your key and try again."
+msgstr "잠금 해제 키가 올바르지 않습니다. 키를 확인하고 다시 시도하세요."
+
+msgid "Failed to save key: {}"
+msgstr "키를 저장하지 못했습니다: {}"
+
+msgid "Indexing module…"
+msgstr "모듈 색인 생성 중…"
+
+msgid "SWORD Module Packages (*.zip, *.tar.gz)"
+msgstr "SWORD 모듈 패키지 (*.zip, *.tar.gz)"
+
+msgid "Install a Bible or commentary from a local .zip or .tar.gz archive"
+msgstr "로컬 .zip 또는 .tar.gz 압축 파일에서 성경이나 주석을 설치합니다"
+
+msgid "OK"
+msgstr "확인"
+
+msgid "Install SWORD Module Package"
+msgstr "SWORD 모듈 패키지 설치"
+
+msgid "Could Not Open Package"
+msgstr "패키지를 열 수 없음"
+
+msgid "Please select a local file on your computer."
+msgstr "컴퓨터에 있는 로컬 파일을 선택하세요."
+
+msgid "Validating package…"
+msgstr "패키지 검증 중…"
+
+msgid "Could not create SWORD directory: {}"
+msgstr "SWORD 디렉터리를 만들 수 없습니다: {}"
+
+msgid "Invalid Module Package"
+msgstr "잘못된 모듈 패키지"
+
+msgid "Installation Failed"
+msgstr "설치 실패"
+
+msgid "An unexpected error occurred while reading the package."
+msgstr "패키지를 읽는 중 예기치 않은 오류가 발생했습니다."
+
+msgid "{} Is Already Installed"
+msgstr "{}이(가) 이미 설치되어 있음"
+
+msgid "This {} (v{}) is already installed. Do you want to replace it with the selected package?"
+msgstr "이 모듈({}, v{})은 이미 설치되어 있습니다. 선택한 패키지로 교체하시겠습니까?"
+
+msgid "This {} is already installed (v{}). Do you want to replace it with the selected package (v{})?"
+msgstr "이 모듈({})은 이미 설치되어 있습니다(v{}). 선택한 패키지(v{})로 교체하시겠습니까?"
+
+msgid "Replace"
+msgstr "교체"
+
+msgid "Installing {}…"
+msgstr "{} 설치 중…"
+
+msgid "Updated {} ({})"
+msgstr "{} 업데이트됨({})"
+
+msgid "Installed {} ({})"
+msgstr "{} 설치됨({})"
+
+msgid "Could not index this package ({}). Your previously installed module was kept."
+msgstr "이 패키지의 색인을 만들 수 없습니다({}). 이전에 설치한 모듈은 그대로 유지됩니다."
+
+msgid "Could not index this package: {}"
+msgstr "이 패키지의 색인을 만들 수 없습니다: {}"
+
+msgid "An unexpected error occurred while indexing. Your previously installed module was kept."
+msgstr "색인을 만드는 중 예기치 않은 오류가 발생했습니다. 이전에 설치한 모듈은 그대로 유지됩니다."
+
+msgid "An unexpected error occurred while indexing this package."
+msgstr "이 패키지의 색인을 만드는 중 예기치 않은 오류가 발생했습니다."
+
+msgid "Verse of the Day"
+msgstr "오늘의 말씀"
+
+msgid "Copy"
+msgstr "복사"
+
+msgid "Don't show on startup"
+msgstr "시작할 때 표시하지 않음"
+
+msgid "Close"
+msgstr "닫기"
+
+msgid "Verse text is unavailable in the currently installed translations."
+msgstr "현재 설치된 번역본에는 이 구절의 본문이 없습니다."
+
+msgid "Open in Reader"
+msgstr "리더에서 열기"
+
+msgid "{} is not available in {} — showing {} instead."
+msgstr "{1}은(는) {2}에 없어 대신 {3}을(를) 표시합니다."
+
+msgid "Copied"
+msgstr "복사됨"
+
+msgid "Copy Verses"
+msgstr "여러 구절 복사"
+
+msgid "\"{}\" downloaded — enter unlock key to read"
+msgstr "\"{}\" 다운로드됨 — 읽으려면 잠금 해제 키를 입력하세요"
+
+msgid "Startup"
+msgstr "시작"
+
+msgid "Show Verse of the Day on startup"
+msgstr "시작할 때 오늘의 말씀 표시"
+
+msgid "Display the daily verse dialog automatically when the application launches."
+msgstr "앱을 실행하면 오늘의 말씀 대화 상자를 자동으로 표시합니다."
+
+msgid "Accent Color"
+msgstr "강조 색상"
+
+msgid "Use in reader and commentary"
+msgstr "리더와 주석에 사용"
+
+msgid "Apply the accent color to verse highlights, chapter navigation buttons, and commentary text."
+msgstr "강조 색상을 구절 강조 표시, 장 이동 버튼, 주석 본문에 적용합니다."
+
+msgid "Reading"
+msgstr "읽기"
+
+msgid "Words of Christ in red"
+msgstr "그리스도의 말씀을 붉은색으로"
+
+msgid "Highlight the words of Jesus in red when supported by the translation."
+msgstr "번역본이 지원하는 경우 예수님의 말씀을 붉은색으로 강조합니다."
+
+msgid "Keep poetry formatting when copying"
+msgstr "복사할 때 시 형식 유지"
+
+msgid "Copy poetic passages with their line breaks, indentation and stanza breaks."
+msgstr "시 구절을 줄 바꿈, 들여쓰기, 연 구분과 함께 복사합니다."
+
+msgid "Remember navigation history"
+msgstr "탐색 기록 기억"
+
+msgid "Keep Back and Forward passage history across application restarts."
+msgstr "앱을 다시 시작해도 뒤로/앞으로 구절 기록을 유지합니다."
+
+msgid "Two-finger swipe"
+msgstr "두 손가락 스와이프"
+
+msgid "Swipe left or right to go through your history or to change chapters."
+msgstr "왼쪽이나 오른쪽으로 스와이프하여 기록을 이동하거나 장을 바꿉니다."
+
+msgid "History"
+msgstr "기록"
+
+msgid "Network Safety"
+msgstr "네트워크 안전"
+
+msgid "Network safety warning"
+msgstr "네트워크 안전 경고"
+
+msgid "Show Again"
+msgstr "다시 표시"
+
+msgid "Warning dismissed. Online repository access is currently allowed."
+msgstr "경고가 해제되었습니다. 현재 온라인 저장소 접근이 허용되어 있습니다."
+
+msgid "Warning active. Repositories are hidden and network connections are blocked until approved in the Download tab."
+msgstr "경고가 활성화되어 있습니다. 다운로드 탭에서 승인할 때까지 저장소가 숨겨지고 네트워크 연결이 차단됩니다."
+
+msgid "Backup"
+msgstr "백업"
+
+msgid "Save your bookmarks and study notes to a file, or bring them in from one."
+msgstr "북마크와 연구 노트를 파일로 저장하거나 파일에서 가져옵니다."
+
+msgid "Export Bookmarks & Notes…"
+msgstr "북마크 및 노트 내보내기…"
+
+msgid "Save all bookmarks and study notes to a single file."
+msgstr "모든 북마크와 연구 노트를 하나의 파일로 저장합니다."
+
+msgid "Import Bookmarks & Notes…"
+msgstr "북마크 및 노트 가져오기…"
+
+msgid "Add bookmarks and study notes from a backup file."
+msgstr "백업 파일에서 북마크와 연구 노트를 추가합니다."
+
+msgid "Spatha Backup"
+msgstr "Spatha 백업"
+
+msgid "Export Bookmarks & Notes"
+msgstr "북마크 및 노트 내보내기"
+
+msgid "Exported {} bookmarks and {} notes"
+msgstr "북마크 {}개와 노트 {}개를 내보냈습니다"
+
+msgid "Import Bookmarks & Notes"
+msgstr "북마크 및 노트 가져오기"
+
+msgid "Replace Existing Items?"
+msgstr "기존 항목을 교체하시겠습니까?"
+
+msgid "{} imported items would replace your bookmarks or notes on the same verses. Everything else will be added."
+msgstr "가져온 항목 {}개가 같은 구절에 있는 북마크나 노트를 대체합니다. 나머지는 모두 추가됩니다."
+
+msgid "Keep Mine"
+msgstr "내 항목 유지"
+
+msgid "Replace Mine"
+msgstr "내 항목 교체"
+
+msgid "Nothing new to import"
+msgstr "새로 가져올 항목 없음"
+
+msgid "Imported {} bookmarks and {} notes"
+msgstr "북마크 {}개와 노트 {}개를 가져왔습니다"
+
+msgid "Typography & Font"
+msgstr "타이포그래피 및 글꼴"
+
+msgid "Preferences"
+msgstr "환경설정"
+
+msgid "Go Back"
+msgstr "뒤로 가기"
+
+msgid "Back"
+msgstr "뒤로"
+
+msgid "Go Forward"
+msgstr "앞으로 가기"
+
+msgid "Forward"
+msgstr "앞으로"
+
+msgid "\"{}\" is locked — open Module Manager to unlock"
+msgstr "\"{}\"이(가) 잠겨 있습니다 — 모듈 관리자를 열어 잠금을 해제하세요"
+
+msgid "Ctrl+J"
+msgstr "Ctrl+J"
+
+msgid "Right Pane"
+msgstr "오른쪽 창"
+
+msgid "Left Pane"
+msgstr "왼쪽 창"
+
+msgid "Back to {} — {} (Hold for history)"
+msgstr "{}(으)로 돌아가기 — {} (길게 눌러 기록 보기)"
+
+msgid "Back to {} (Hold for history)"
+msgstr "{}(으)로 돌아가기 (길게 눌러 기록 보기)"
+
+msgid "No Back History"
+msgstr "뒤로 가기 기록 없음"
+
+msgid "Forward to {} — {} (Hold for history)"
+msgstr "{}(으)로 앞으로 가기 — {} (길게 눌러 기록 보기)"
+
+msgid "Forward to {} (Hold for history)"
+msgstr "{}(으)로 앞으로 가기 (길게 눌러 기록 보기)"
+
+msgid "No Forward History"
+msgstr "앞으로 가기 기록 없음"
+
+msgid "Forward History"
+msgstr "앞으로 가기 기록"
+
+msgid "Recent Passages"
+msgstr "최근 구절"
+
+msgid "Startup, appearance, reading, and backup"
+msgstr "시작, 모양, 읽기 및 백업"
+
+msgid "Install from File…"
+msgstr "파일에서 설치…"
+
+msgid "Installed Commentaries"
+msgstr "설치된 주석"
+
+msgid "Commentary modules currently available on your local system"
+msgstr "현재 로컬 시스템에서 사용 가능한 주석 모듈"
+
+msgid "Safety Warning"
+msgstr "안전 경고"
+
+msgid "If you live in a persecuted country and do not wish to risk detection, you should NOT download Bibles/Commentaries through the application!"
+msgstr "신앙에 대한 박해가 있는 국가에 거주하며 발각될 위험을 원하지 않는다면, 이 앱을 통해 성경이나 주석을 다운로드하지 마세요!"
+
+msgid "Continuing will allow Spatha to connect to online repositories to browse and download Bibles and commentaries. You can show this warning again anytime in Preferences."
+msgstr "계속하면 Spatha가 온라인 저장소에 연결하여 성경과 주석을 둘러보고 다운로드할 수 있게 됩니다. 이 경고는 언제든지 환경설정에서 다시 표시할 수 있습니다."
+
+msgid "Stay Offline"
+msgstr "오프라인 유지"
+
+msgid "Allow Network Access"
+msgstr "네트워크 접근 허용"
+
+msgid "Bibles"
+msgstr "성경"
+
+msgid "Commentaries"
+msgstr "주석"
+
+msgid "Network Access Required"
+msgstr "네트워크 접근 필요"
+
+msgid "Repositories are hidden until you approve network access in the Download tab."
+msgstr "다운로드 탭에서 네트워크 접근을 승인할 때까지 저장소가 숨겨집니다."
+
+msgid "Review Warning in Download Tab"
+msgstr "다운로드 탭에서 경고 확인"
+
+msgid "Navigate Back"
+msgstr "뒤로 탐색"
+
+msgid "Navigate Forward"
+msgstr "앞으로 탐색"
+
+msgid "Toggle Commentary Sidebar"
+msgstr "주석 사이드바 전환"
+
+msgid "Toggle Commentary Sidebar (Ctrl+Shift+C)"
+msgstr "주석 사이드바 전환 (Ctrl+Shift+C)"
+
+msgid "Follow Desktop"
+msgstr "데스크톱 설정 따르기"
+
+msgid "Blue"
+msgstr "파란색"
+
+msgid "Teal"
+msgstr "청록색"
+
+msgid "Orange"
+msgstr "주황색"
+
+msgid "Pink"
+msgstr "분홍색"
+
+msgid "Slate"
+msgstr "슬레이트색"
+
+msgid "Main Repository"
+msgstr "기본 저장소"
+
+msgid "1,500+ Global Translations"
+msgstr "1,500개 이상의 세계 번역본"
+
+msgid "NET Bible & Study Notes"
+msgstr "NET Bible 및 연구 노트"
+
+msgid "Wycliffe Translations"
+msgstr "위클리프 번역본"
+
+msgid "Scholarly & German Texts"
+msgstr "학술 및 독일어 본문"
+
+msgid "Pre-Release & Testing Modules"
+msgstr "시험판 및 테스트 모듈"
+
+msgid "Languages of Eastern Europe & Central Asia"
+msgstr "동유럽 및 중앙아시아 언어"
+
+msgid "Chinese (Simplified)"
+msgstr "중국어(간체)"
+
+msgid "Chinese (Traditional)"
+msgstr "중국어(번체)"
+
+msgid "Read, study, and research the Bible"
+msgstr "성경을 읽고 공부하고 연구하세요"
+
+msgid "New Window"
+msgstr "새 창"
+
+msgid "Clean, focused Bible reading and study for GNOME"
+msgstr "GNOME을 위한 깔끔하고 집중할 수 있는 성경 읽기와 연구"
+
+msgid "Comfort"
+msgstr "위로"
+
+msgid "Courage"
+msgstr "용기"
+
+msgid "Faith"
+msgstr "믿음"
+
+msgid "Forgiveness"
+msgstr "용서"
+
+msgid "Gratitude"
+msgstr "감사"
+
+msgid "Guidance"
+msgstr "인도"
+
+msgid "Hope"
+msgstr "소망"
+
+msgid "Inspiration"
+msgstr "영감"
+
+msgid "Joy"
+msgstr "기쁨"
+
+msgid "Love"
+msgstr "사랑"
+
+msgid "Peace"
+msgstr "평안"
+
+msgid "Praise"
+msgstr "찬양"
+
+msgid "Prayer"
+msgstr "기도"
+
+msgid "Provision"
+msgstr "공급"
+
+msgid "Salvation"
+msgstr "구원"
+
+msgid "Strength"
+msgstr "힘"
+
+msgid "Wisdom"
+msgstr "지혜"
+
+msgid "Palm Sunday"
+msgstr "종려주일"
+
+msgid "The Sunday before Easter. Jesus' triumphal entry into Jerusalem."
+msgstr "부활절 전 주일. 예수님의 예루살렘 입성."
+
+msgid "Maundy Thursday"
+msgstr "세족 목요일"
+
+msgid "The Thursday before Easter. The Last Supper and the new commandment to love."
+msgstr "부활절 전 목요일. 최후의 만찬과 서로 사랑하라는 새 계명."
+
+msgid "Good Friday"
+msgstr "성금요일"
+
+msgid "The Friday before Easter. Remembering the crucifixion and sacrifice of Christ."
+msgstr "부활절 전 금요일. 그리스도의 십자가와 희생을 기억합니다."
+
+msgid "Holy Saturday"
+msgstr "성토요일"
+
+msgid "The quiet vigil between Good Friday and Easter, waiting in hope for the Resurrection."
+msgstr "성금요일과 부활절 사이, 부활을 소망하며 기다리는 고요한 시간."
+
+msgid "Easter Sunday"
+msgstr "부활주일"
+
+msgid "Resurrection Sunday. Celebrating the triumph of the risen Christ."
+msgstr "부활의 주일. 부활하신 그리스도의 승리를 기뻐합니다."
+
+msgid "Easter Week"
+msgstr "부활절 주간"
+
+msgid "The days following Easter. The risen Jesus appearing to His disciples."
+msgstr "부활절 이후의 날들. 부활하신 예수님이 제자들에게 나타나셨습니다."
+
+msgid "Divine Mercy Sunday"
+msgstr "하느님의 자비 주일"
+
+msgid "The Second Sunday of Easter, celebrating the boundless mercy of the risen Lord."
+msgstr "부활절 둘째 주일. 부활하신 주님의 한없는 자비를 기념합니다."
+
+msgid "Ash Wednesday"
+msgstr "재의 수요일"
+
+msgid "The beginning of Lent, 46 days before Easter. Repentance, humility, and renewal."
+msgstr "부활절 46일 전, 사순절의 시작. 회개와 겸손과 새로워짐."
+
+msgid "Ascension Day"
+msgstr "승천일"
+
+msgid "Forty days of Eastertide. Christ's ascension into heaven and promise to return."
+msgstr "부활절기 사십 일. 그리스도의 승천과 다시 오시겠다는 약속."
+
+msgid "Pentecost"
+msgstr "성령강림절"
+
+msgid "Fifty days after Easter. The outpouring of the Holy Spirit upon the Church."
+msgstr "부활절 후 오십 일. 교회에 성령이 부어지셨습니다."
+
+msgid "Trinity Sunday"
+msgstr "삼위일체 주일"
+
+msgid "The Sunday after Pentecost. Worshiping the one God—Father, Son, and Holy Spirit."
+msgstr "성령강림절 다음 주일. 성부, 성자, 성령 한 분 하나님을 예배합니다."
+
+msgid "Corpus Christi"
+msgstr "그리스도의 성체 성혈 대축일"
+
+msgid "Feast of the Body and Blood of Christ, celebrating the Bread of Life."
+msgstr "그리스도의 몸과 피를 기리며 생명의 떡을 기념하는 절기."
+
+msgid "Christ the King Sunday"
+msgstr "왕이신 그리스도 주일"
+
+msgid "The final Sunday of the church year, proclaiming Christ's eternal reign."
+msgstr "교회력의 마지막 주일. 그리스도의 영원한 통치를 선포합니다."
+
+msgid "First Sunday of Advent"
+msgstr "대림절 첫째 주일"
+
+msgid "The fourth Sunday before Christmas. Preparing with watchfulness for the coming of Christ."
+msgstr "성탄절 전 넷째 주일. 깨어 그리스도의 오심을 준비합니다."
+
+msgid "Baptism of the Lord"
+msgstr "주님의 세례"
+
+msgid "The Sunday after Epiphany, commemorating Jesus' baptism in the Jordan."
+msgstr "주현절 다음 주일. 요단강에서 받으신 예수님의 세례를 기념합니다."
+
+msgid "Solemnity of Mary & New Year"
+msgstr "마리아 대축일과 새해"
+
+msgid "January 1st. Seeking God's blessing for the new year and pondering His Word."
+msgstr "1월 1일. 새해에 하나님의 복을 구하며 그분의 말씀을 묵상합니다."
+
+msgid "Epiphany"
+msgstr "주현절"
+
+msgid "January 6th. The visit of the Magi and Christ revealed as light to all nations."
+msgstr "1월 6일. 동방박사들의 방문과 모든 민족의 빛으로 나타나신 그리스도."
+
+msgid "Presentation of the Lord"
+msgstr "주님 봉헌"
+
+msgid "February 2nd (Candlemas). Simeon's song welcoming Christ, the Light of the Gentiles."
+msgstr "2월 2일. 이방을 비추는 빛이신 그리스도를 맞이하는 시므온의 노래."
+
+msgid "Annunciation of the Lord"
+msgstr "수태고지"
+
+msgid "March 25th. Gabriel's announcement to Mary and her faithful yes to God's promise."
+msgstr "3월 25일. 마리아에게 전한 가브리엘의 소식과 하나님의 약속에 믿음으로 응답한 마리아."
+
+msgid "Transfiguration of the Lord"
+msgstr "주님의 변모"
+
+msgid "August 6th. The glory of Christ revealed upon the mountain."
+msgstr "8월 6일. 산 위에서 나타난 그리스도의 영광."
+
+msgid "Assumption of Mary"
+msgstr "성모 승천"
+
+msgid "August 15th. The Magnificat and the promise of resurrection life in Christ."
+msgstr "8월 15일. 마리아의 찬가와 그리스도 안에 있는 부활 생명의 약속."
+
+msgid "Reformation Day & All Hallows' Eve"
+msgstr "종교개혁 기념일과 만성절 전야"
+
+msgid "October 31st. Grace through faith, the authority of Scripture, and Christ's light over darkness."
+msgstr "10월 31일. 믿음으로 말미암는 은혜, 성경의 권위, 어둠을 이기는 그리스도의 빛."
+
+msgid "All Saints' Day"
+msgstr "만성절"
+
+msgid "November 1st. Honoring the great cloud of witnesses and the blessed in Christ."
+msgstr "11월 1일. 구름같이 허다한 증인들과 그리스도 안에서 복된 이들을 기립니다."
+
+msgid "All Souls' Day"
+msgstr "위령의 날"
+
+msgid "November 2nd. Remembering the faithful departed in the hope of the Resurrection."
+msgstr "11월 2일. 부활의 소망 가운데 세상을 떠난 성도들을 기억합니다."
+
+msgid "Immaculate Conception"
+msgstr "원죄 없이 잉태되신 마리아"
+
+msgid "December 8th. God's redeeming grace prepared from the beginning."
+msgstr "12월 8일. 처음부터 예비된 하나님의 구속의 은혜."
+
+msgid "Christmas Eve"
+msgstr "성탄 전야"
+
+msgid "December 24th. The prophetic promises of the Savior's birth."
+msgstr "12월 24일. 구세주의 탄생에 관한 예언의 약속."
+
+msgid "Christmas Day"
+msgstr "성탄절"
+
+msgid "December 25th. Celebrating the incarnation and birth of Jesus Christ."
+msgstr "12월 25일. 예수 그리스도의 성육신과 탄생을 기뻐합니다."
+
+msgctxt "date"
+msgid "Sunday"
+msgstr "일요일"
+
+msgctxt "date"
+msgid "Monday"
+msgstr "월요일"
+
+msgctxt "date"
+msgid "Tuesday"
+msgstr "화요일"
+
+msgctxt "date"
+msgid "Wednesday"
+msgstr "수요일"
+
+msgctxt "date"
+msgid "Thursday"
+msgstr "목요일"
+
+msgctxt "date"
+msgid "Friday"
+msgstr "금요일"
+
+msgctxt "date"
+msgid "Saturday"
+msgstr "토요일"
+
+msgctxt "date"
+msgid "January"
+msgstr "1월"
+
+msgctxt "date"
+msgid "February"
+msgstr "2월"
+
+msgctxt "date"
+msgid "March"
+msgstr "3월"
+
+msgctxt "date"
+msgid "April"
+msgstr "4월"
+
+msgctxt "date"
+msgid "May"
+msgstr "5월"
+
+msgctxt "date"
+msgid "June"
+msgstr "6월"
+
+msgctxt "date"
+msgid "July"
+msgstr "7월"
+
+msgctxt "date"
+msgid "August"
+msgstr "8월"
+
+msgctxt "date"
+msgid "September"
+msgstr "9월"
+
+msgctxt "date"
+msgid "October"
+msgstr "10월"
+
+msgctxt "date"
+msgid "November"
+msgstr "11월"
+
+msgctxt "date"
+msgid "December"
+msgstr "12월"
+
+msgctxt "book"
+msgid "Genesis"
+msgstr "창세기"
+
+msgctxt "book"
+msgid "Exodus"
+msgstr "출애굽기"
+
+msgctxt "book"
+msgid "Leviticus"
+msgstr "레위기"
+
+msgctxt "book"
+msgid "Numbers"
+msgstr "민수기"
+
+msgctxt "book"
+msgid "Deuteronomy"
+msgstr "신명기"
+
+msgctxt "book"
+msgid "Joshua"
+msgstr "여호수아"
+
+msgctxt "book"
+msgid "Judges"
+msgstr "사사기"
+
+msgctxt "book"
+msgid "Ruth"
+msgstr "룻기"
+
+msgctxt "book"
+msgid "1 Samuel"
+msgstr "사무엘상"
+
+msgctxt "book"
+msgid "2 Samuel"
+msgstr "사무엘하"
+
+msgctxt "book"
+msgid "1 Kings"
+msgstr "열왕기상"
+
+msgctxt "book"
+msgid "2 Kings"
+msgstr "열왕기하"
+
+msgctxt "book"
+msgid "1 Chronicles"
+msgstr "역대상"
+
+msgctxt "book"
+msgid "2 Chronicles"
+msgstr "역대하"
+
+msgctxt "book"
+msgid "Ezra"
+msgstr "에스라"
+
+msgctxt "book"
+msgid "Nehemiah"
+msgstr "느헤미야"
+
+msgctxt "book"
+msgid "Esther"
+msgstr "에스더"
+
+msgctxt "book"
+msgid "Job"
+msgstr "욥기"
+
+msgctxt "book"
+msgid "Psalms"
+msgstr "시편"
+
+msgctxt "book"
+msgid "Proverbs"
+msgstr "잠언"
+
+msgctxt "book"
+msgid "Ecclesiastes"
+msgstr "전도서"
+
+msgctxt "book"
+msgid "Song of Solomon"
+msgstr "아가"
+
+msgctxt "book"
+msgid "Isaiah"
+msgstr "이사야"
+
+msgctxt "book"
+msgid "Jeremiah"
+msgstr "예레미야"
+
+msgctxt "book"
+msgid "Lamentations"
+msgstr "예레미야애가"
+
+msgctxt "book"
+msgid "Ezekiel"
+msgstr "에스겔"
+
+msgctxt "book"
+msgid "Daniel"
+msgstr "다니엘"
+
+msgctxt "book"
+msgid "Hosea"
+msgstr "호세아"
+
+msgctxt "book"
+msgid "Joel"
+msgstr "요엘"
+
+msgctxt "book"
+msgid "Amos"
+msgstr "아모스"
+
+msgctxt "book"
+msgid "Obadiah"
+msgstr "오바댜"
+
+msgctxt "book"
+msgid "Jonah"
+msgstr "요나"
+
+msgctxt "book"
+msgid "Micah"
+msgstr "미가"
+
+msgctxt "book"
+msgid "Nahum"
+msgstr "나훔"
+
+msgctxt "book"
+msgid "Habakkuk"
+msgstr "하박국"
+
+msgctxt "book"
+msgid "Zephaniah"
+msgstr "스바냐"
+
+msgctxt "book"
+msgid "Haggai"
+msgstr "학개"
+
+msgctxt "book"
+msgid "Zechariah"
+msgstr "스가랴"
+
+msgctxt "book"
+msgid "Malachi"
+msgstr "말라기"
+
+msgctxt "book"
+msgid "Matthew"
+msgstr "마태복음"
+
+msgctxt "book"
+msgid "Mark"
+msgstr "마가복음"
+
+msgctxt "book"
+msgid "Luke"
+msgstr "누가복음"
+
+msgctxt "book"
+msgid "John"
+msgstr "요한복음"
+
+msgctxt "book"
+msgid "Acts"
+msgstr "사도행전"
+
+msgctxt "book"
+msgid "Romans"
+msgstr "로마서"
+
+msgctxt "book"
+msgid "1 Corinthians"
+msgstr "고린도전서"
+
+msgctxt "book"
+msgid "2 Corinthians"
+msgstr "고린도후서"
+
+msgctxt "book"
+msgid "Galatians"
+msgstr "갈라디아서"
+
+msgctxt "book"
+msgid "Ephesians"
+msgstr "에베소서"
+
+msgctxt "book"
+msgid "Philippians"
+msgstr "빌립보서"
+
+msgctxt "book"
+msgid "Colossians"
+msgstr "골로새서"
+
+msgctxt "book"
+msgid "1 Thessalonians"
+msgstr "데살로니가전서"
+
+msgctxt "book"
+msgid "2 Thessalonians"
+msgstr "데살로니가후서"
+
+msgctxt "book"
+msgid "1 Timothy"
+msgstr "디모데전서"
+
+msgctxt "book"
+msgid "2 Timothy"
+msgstr "디모데후서"
+
+msgctxt "book"
+msgid "Titus"
+msgstr "디도서"
+
+msgctxt "book"
+msgid "Philemon"
+msgstr "빌레몬서"
+
+msgctxt "book"
+msgid "Hebrews"
+msgstr "히브리서"
+
+msgctxt "book"
+msgid "James"
+msgstr "야고보서"
+
+msgctxt "book"
+msgid "1 Peter"
+msgstr "베드로전서"
+
+msgctxt "book"
+msgid "2 Peter"
+msgstr "베드로후서"
+
+msgctxt "book"
+msgid "1 John"
+msgstr "요한1서"
+
+msgctxt "book"
+msgid "2 John"
+msgstr "요한2서"
+
+msgctxt "book"
+msgid "3 John"
+msgstr "요한3서"
+
+msgctxt "book"
+msgid "Jude"
+msgstr "유다서"
+
+msgctxt "book"
+msgid "Revelation"
+msgstr "요한계시록"
+
+msgctxt "book"
+msgid "1 Esdras"
+msgstr "에스드라1서"
+
+msgctxt "book"
+msgid "2 Esdras"
+msgstr "에스드라2서"
+
+msgctxt "book"
+msgid "Tobit"
+msgstr "토빗기"
+
+msgctxt "book"
+msgid "Judith"
+msgstr "유딧기"
+
+msgctxt "book"
+msgid "Additions to Esther"
+msgstr "에스더 추가본"
+
+msgctxt "book"
+msgid "Wisdom"
+msgstr "지혜서"
+
+msgctxt "book"
+msgid "Sirach"
+msgstr "집회서"
+
+msgctxt "book"
+msgid "Baruch"
+msgstr "바룩서"
+
+msgctxt "book"
+msgid "Prayer of Azariah"
+msgstr "아사랴의 기도"
+
+msgctxt "book"
+msgid "Susanna"
+msgstr "수산나"
+
+msgctxt "book"
+msgid "Bel and the Dragon"
+msgstr "벨과 용"
+
+msgctxt "book"
+msgid "Prayer of Manasses"
+msgstr "므낫세의 기도"
+
+msgctxt "book"
+msgid "1 Maccabees"
+msgstr "마카베오1서"
+
+msgctxt "book"
+msgid "2 Maccabees"
+msgstr "마카베오2서"
+
+msgctxt "book"
+msgid "Esther (Greek)"
+msgstr "에스더(그리스어)"
+
+msgctxt "book"
+msgid "Letter of Jeremiah"
+msgstr "예레미야의 편지"
+
+msgctxt "book"
+msgid "Additions to Daniel"
+msgstr "다니엘 추가본"
+
+msgctxt "book"
+msgid "3 Maccabees"
+msgstr "마카베오3서"
+
+msgctxt "book"
+msgid "4 Maccabees"
+msgstr "마카베오4서"
+
+msgctxt "book"
+msgid "Psalm 151"
+msgstr "시편 151"
+
+msgctxt "book"
+msgid "Laodiceans"
+msgstr "라오디게아서"
+
+msgctxt "book"
+msgid "Psalms of Solomon"
+msgstr "솔로몬의 시편"
+
+msgctxt "book"
+msgid "Odes"
+msgstr "송가"
+
+msgctxt "book"
+msgid "1 Enoch"
+msgstr "에녹1서"
+
+msgctxt "book"
+msgid "Fourteenth Vision of Daniel"
+msgstr "다니엘의 열네 번째 환상"
+
+msgctxt "book abbreviation"
+msgid "Gen"
+msgstr "창"
+
+msgctxt "book abbreviation"
+msgid "Exod"
+msgstr "출"
+
+msgctxt "book abbreviation"
+msgid "Lev"
+msgstr "레"
+
+msgctxt "book abbreviation"
+msgid "Num"
+msgstr "민"
+
+msgctxt "book abbreviation"
+msgid "Deut"
+msgstr "신"
+
+msgctxt "book abbreviation"
+msgid "Josh"
+msgstr "수"
+
+msgctxt "book abbreviation"
+msgid "Judg"
+msgstr "삿"
+
+msgctxt "book abbreviation"
+msgid "Ruth"
+msgstr "룻"
+
+msgctxt "book abbreviation"
+msgid "1Sam"
+msgstr "삼상"
+
+msgctxt "book abbreviation"
+msgid "2Sam"
+msgstr "삼하"
+
+msgctxt "book abbreviation"
+msgid "1Kgs"
+msgstr "왕상"
+
+msgctxt "book abbreviation"
+msgid "2Kgs"
+msgstr "왕하"
+
+msgctxt "book abbreviation"
+msgid "1Chr"
+msgstr "대상"
+
+msgctxt "book abbreviation"
+msgid "2Chr"
+msgstr "대하"
+
+msgctxt "book abbreviation"
+msgid "Ezra"
+msgstr "스"
+
+msgctxt "book abbreviation"
+msgid "Neh"
+msgstr "느"
+
+msgctxt "book abbreviation"
+msgid "Esth"
+msgstr "에"
+
+msgctxt "book abbreviation"
+msgid "Job"
+msgstr "욥"
+
+msgctxt "book abbreviation"
+msgid "Ps"
+msgstr "시"
+
+msgctxt "book abbreviation"
+msgid "Prov"
+msgstr "잠"
+
+msgctxt "book abbreviation"
+msgid "Eccl"
+msgstr "전"
+
+msgctxt "book abbreviation"
+msgid "Song"
+msgstr "아"
+
+msgctxt "book abbreviation"
+msgid "Isa"
+msgstr "사"
+
+msgctxt "book abbreviation"
+msgid "Jer"
+msgstr "렘"
+
+msgctxt "book abbreviation"
+msgid "Lam"
+msgstr "애"
+
+msgctxt "book abbreviation"
+msgid "Ezek"
+msgstr "겔"
+
+msgctxt "book abbreviation"
+msgid "Dan"
+msgstr "단"
+
+msgctxt "book abbreviation"
+msgid "Hos"
+msgstr "호"
+
+msgctxt "book abbreviation"
+msgid "Joel"
+msgstr "욜"
+
+msgctxt "book abbreviation"
+msgid "Amos"
+msgstr "암"
+
+msgctxt "book abbreviation"
+msgid "Obad"
+msgstr "옵"
+
+msgctxt "book abbreviation"
+msgid "Jonah"
+msgstr "욘"
+
+msgctxt "book abbreviation"
+msgid "Mic"
+msgstr "미"
+
+msgctxt "book abbreviation"
+msgid "Nah"
+msgstr "나"
+
+msgctxt "book abbreviation"
+msgid "Hab"
+msgstr "합"
+
+msgctxt "book abbreviation"
+msgid "Zeph"
+msgstr "습"
+
+msgctxt "book abbreviation"
+msgid "Hag"
+msgstr "학"
+
+msgctxt "book abbreviation"
+msgid "Zech"
+msgstr "슥"
+
+msgctxt "book abbreviation"
+msgid "Mal"
+msgstr "말"
+
+msgctxt "book abbreviation"
+msgid "Matt"
+msgstr "마"
+
+msgctxt "book abbreviation"
+msgid "Mark"
+msgstr "막"
+
+msgctxt "book abbreviation"
+msgid "Luke"
+msgstr "눅"
+
+msgctxt "book abbreviation"
+msgid "John"
+msgstr "요"
+
+msgctxt "book abbreviation"
+msgid "Acts"
+msgstr "행"
+
+msgctxt "book abbreviation"
+msgid "Rom"
+msgstr "롬"
+
+msgctxt "book abbreviation"
+msgid "1Cor"
+msgstr "고전"
+
+msgctxt "book abbreviation"
+msgid "2Cor"
+msgstr "고후"
+
+msgctxt "book abbreviation"
+msgid "Gal"
+msgstr "갈"
+
+msgctxt "book abbreviation"
+msgid "Eph"
+msgstr "엡"
+
+msgctxt "book abbreviation"
+msgid "Phil"
+msgstr "빌"
+
+msgctxt "book abbreviation"
+msgid "Col"
+msgstr "골"
+
+msgctxt "book abbreviation"
+msgid "1Thess"
+msgstr "살전"
+
+msgctxt "book abbreviation"
+msgid "2Thess"
+msgstr "살후"
+
+msgctxt "book abbreviation"
+msgid "1Tim"
+msgstr "딤전"
+
+msgctxt "book abbreviation"
+msgid "2Tim"
+msgstr "딤후"
+
+msgctxt "book abbreviation"
+msgid "Titus"
+msgstr "딛"
+
+msgctxt "book abbreviation"
+msgid "Phlm"
+msgstr "몬"
+
+msgctxt "book abbreviation"
+msgid "Heb"
+msgstr "히"
+
+msgctxt "book abbreviation"
+msgid "Jas"
+msgstr "약"
+
+msgctxt "book abbreviation"
+msgid "1Pet"
+msgstr "벧전"
+
+msgctxt "book abbreviation"
+msgid "2Pet"
+msgstr "벧후"
+
+msgctxt "book abbreviation"
+msgid "1John"
+msgstr "요일"
+
+msgctxt "book abbreviation"
+msgid "2John"
+msgstr "요이"
+
+msgctxt "book abbreviation"
+msgid "3John"
+msgstr "요삼"
+
+msgctxt "book abbreviation"
+msgid "Jude"
+msgstr "유"
+
+msgctxt "book abbreviation"
+msgid "Rev"
+msgstr "계"
+
+msgctxt "book abbreviation"
+msgid "1Esd"
+msgstr "에스1"
+
+msgctxt "book abbreviation"
+msgid "2Esd"
+msgstr "에스2"
+
+msgctxt "book abbreviation"
+msgid "Tob"
+msgstr "토"
+
+msgctxt "book abbreviation"
+msgid "Jdt"
+msgstr "유딧"
+
+msgctxt "book abbreviation"
+msgid "AddEsth"
+msgstr "에추"
+
+msgctxt "book abbreviation"
+msgid "Wis"
+msgstr "지"
+
+msgctxt "book abbreviation"
+msgid "Sir"
+msgstr "집"
+
+msgctxt "book abbreviation"
+msgid "Bar"
+msgstr "바"
+
+msgctxt "book abbreviation"
+msgid "PrAzar"
+msgstr "아기"
+
+msgctxt "book abbreviation"
+msgid "Sus"
+msgstr "수산"
+
+msgctxt "book abbreviation"
+msgid "Bel"
+msgstr "벨"
+
+msgctxt "book abbreviation"
+msgid "PrMan"
+msgstr "므기"
+
+msgctxt "book abbreviation"
+msgid "1Macc"
+msgstr "마카1"
+
+msgctxt "book abbreviation"
+msgid "2Macc"
+msgstr "마카2"
+
+msgctxt "book abbreviation"
+msgid "EsthGr"
+msgstr "에그"
+
+msgctxt "book abbreviation"
+msgid "EpJer"
+msgstr "예편"
+
+msgctxt "book abbreviation"
+msgid "AddDan"
+msgstr "단추"
+
+msgctxt "book abbreviation"
+msgid "3Macc"
+msgstr "마카3"
+
+msgctxt "book abbreviation"
+msgid "4Macc"
+msgstr "마카4"
+
+msgctxt "book abbreviation"
+msgid "AddPs"
+msgstr "시151"
+
+msgctxt "book abbreviation"
+msgid "EpLao"
+msgstr "라"
+
+msgctxt "book abbreviation"
+msgid "PssSol"
+msgstr "솔시"
+
+msgctxt "book abbreviation"
+msgid "Odes"
+msgstr "송"
+
+msgctxt "book abbreviation"
+msgid "1En"
+msgstr "에녹1"
+
+msgctxt "book abbreviation"
+msgid "FVD"
+msgstr "단환"
+
+msgid "Restart to Change the Language?"
+msgstr "언어를 변경하려면 다시 시작할까요?"
+
+msgid "Spatha will use the new language after it restarts. Your bookmarks, notes, and place in the text are saved."
+msgstr "Spatha를 다시 시작하면 새 언어가 적용됩니다. 북마크, 노트, 읽던 위치는 저장됩니다."
+
+msgid "Later"
+msgstr "나중에"
+
+msgid "Restart Now"
+msgstr "지금 다시 시작"
+
+msgctxt "language"
+msgid "English"
+msgstr "영어"
+
+msgctxt "language"
+msgid "Spanish"
+msgstr "스페인어"
+
+msgctxt "language"
+msgid "French"
+msgstr "프랑스어"
+
+msgctxt "language"
+msgid "German"
+msgstr "독일어"
+
+msgctxt "language"
+msgid "Portuguese"
+msgstr "포르투갈어"
+
+msgctxt "language"
+msgid "Brazilian Portuguese"
+msgstr "포르투갈어(브라질)"
+
+msgctxt "language"
+msgid "Italian"
+msgstr "이탈리아어"
+
+msgctxt "language"
+msgid "Russian"
+msgstr "러시아어"
+
+msgctxt "language"
+msgid "Turkish"
+msgstr "튀르키예어"
+
+msgctxt "language"
+msgid "Indonesian"
+msgstr "인도네시아어"
+
+msgctxt "language"
+msgid "Vietnamese"
+msgstr "베트남어"
+
+msgctxt "language"
+msgid "Swahili"
+msgstr "스와힐리어"
+
+msgctxt "language"
+msgid "Simplified Chinese"
+msgstr "중국어(간체)"
+
+msgctxt "language"
+msgid "Traditional Chinese"
+msgstr "중국어(번체)"
+
+msgctxt "language"
+msgid "Japanese"
+msgstr "일본어"
+
+msgctxt "language"
+msgid "Korean"
+msgstr "한국어"
+
+msgctxt "language"
+msgid "Arabic"
+msgstr "아랍어"
+
+msgctxt "language"
+msgid "Urdu"
+msgstr "우르두어"
+
+msgctxt "language"
+msgid "Hindi"
+msgstr "힌디어"
+
+msgctxt "language"
+msgid "Bengali"
+msgstr "벵골어"
+
+msgctxt "language"
+msgid "Marathi"
+msgstr "마라티어"
+
+msgctxt "language"
+msgid "Telugu"
+msgstr "텔루구어"
+
+msgctxt "language"
+msgid "Tamil"
+msgstr "타밀어"

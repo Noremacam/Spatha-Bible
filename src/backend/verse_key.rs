@@ -152,7 +152,47 @@ impl VerseKey {
         }
     }
 
+    /// Reference with the book name in the active UI language. For display only; use
+    /// `to_string()` for anything stored or parsed back.
+    pub fn display_label(&self) -> String {
+        crate::i18n::tr_reference(&self.to_string())
+    }
+
     pub fn parse(input: &str) -> Option<Self> {
+        Self::parse_with(input, find_book)
+    }
+
+    /// Parses a reference typed by the user, accepting book names in the active UI language
+    /// as well as English ones.
+    pub fn parse_user_input(input: &str) -> Option<Self> {
+        Self::parse_localized(crate::i18n::active_language(), input)
+    }
+
+    fn parse_localized(lang: &str, input: &str) -> Option<Self> {
+        if lang != "en" {
+            // CJK references are usually typed without a space ("约3:16"), often with a
+            // full-width colon.
+            let text = strip_name_dots(&input.trim().replace('：', ":"));
+            let head_end = text.find(':').unwrap_or(text.len());
+            let chapter_start = text[..head_end]
+                .trim_end_matches(|c: char| c.is_ascii_digit())
+                .len();
+            let spaced = if chapter_start > 0 {
+                format!("{} {}", &text[..chapter_start], &text[chapter_start..])
+            } else {
+                text
+            };
+            if let Some(vk) = Self::parse_with(&spaced, |b| find_localized_book(lang, b)) {
+                return Some(vk);
+            }
+        }
+        Self::parse(input)
+    }
+
+    fn parse_with(
+        input: &str,
+        find: impl Fn(&str) -> Option<&'static BibleBook>,
+    ) -> Option<Self> {
         let s = input.trim();
         if s.is_empty() {
             return None;
@@ -177,7 +217,7 @@ impl VerseKey {
             (book_chapter_part, 1)
         };
 
-        let book = find_book(book_str)?;
+        let book = find(book_str)?;
         let chapter = chapter_num.clamp(1, book.chapter_count);
 
         Some(Self {
@@ -234,6 +274,19 @@ impl VerseKey {
     }
 }
 
+/// Drops dots that belong to a book name ("1. Mose", "Есфирь (греч.)"), keeping those that
+/// separate chapter and verse ("Jean 3.16").
+fn strip_name_dots(text: &str) -> String {
+    let chars: Vec<char> = text.chars().collect();
+    let is_digit = |i: Option<usize>| i.and_then(|i| chars.get(i)).is_some_and(char::is_ascii_digit);
+    chars
+        .iter()
+        .enumerate()
+        .filter(|&(i, &c)| c != '.' || (is_digit(i.checked_sub(1)) && is_digit(Some(i + 1))))
+        .map(|(_, &c)| c)
+        .collect()
+}
+
 pub fn find_book(query: &str) -> Option<&'static BibleBook> {
     let raw = query.trim().to_lowercase().replace('.', "").replace('_', " ");
     let collapsed: String = raw.split_whitespace().collect::<Vec<_>>().join(" ");
@@ -270,6 +323,31 @@ pub fn find_book(query: &str) -> Option<&'static BibleBook> {
     None
 }
 
+/// Finds a book by its name or abbreviation in `lang`, ignoring case and diacritics. Also
+/// accepts an unambiguous beginning of the name.
+fn find_localized_book(lang: &str, query: &str) -> Option<&'static BibleBook> {
+    use crate::i18n::{book_abbreviation_for_lang, book_name_for_lang, fold_for_match};
+    let q = fold_for_match(query);
+    if q.is_empty() {
+        return None;
+    }
+    let find_exact = |fold: &dyn Fn(&str) -> String| {
+        let q = fold(query);
+        BIBLE_BOOKS.iter().find(|b| {
+            fold(&book_name_for_lang(lang, b.name)) == q
+                || fold(&book_abbreviation_for_lang(lang, b.osis_name)) == q
+        })
+    };
+    // Accents can be the only difference between two books: Portuguese "Jo" is John, "Jó" is Job.
+    let keep_accents = |s: &str| s.to_lowercase().replace([' ', '.'], "");
+    find_exact(&keep_accents).or_else(|| find_exact(&fold_for_match)).or_else(|| {
+        let mut matches = BIBLE_BOOKS
+            .iter()
+            .filter(|b| fold_for_match(&book_name_for_lang(lang, b.name)).starts_with(&q));
+        matches.next().filter(|_| matches.next().is_none())
+    })
+}
+
 /// Returns the canonical index of a book in `BIBLE_BOOKS` matching either its
 /// display name or OSIS identifier (case-insensitively).
 pub fn book_canonical_order(osis_or_name: &str) -> Option<u32> {
@@ -291,6 +369,61 @@ mod tests {
         assert_eq!(vk.osis_book, "John");
         assert_eq!(vk.chapter, 3);
         assert_eq!(vk.verse, 16);
+    }
+
+    #[test]
+    fn test_parse_localized_references() {
+        let parse = |lang, text| VerseKey::parse_localized(lang, text).map(|vk| vk.to_string());
+        assert_eq!(parse("es", "Juan 3:16").as_deref(), Some("John 3:16"));
+        assert_eq!(parse("es", "exodo 20").as_deref(), Some("Exodus 20:1"));
+        assert_eq!(parse("es", "1 Juan 4:8").as_deref(), Some("1 John 4:8"));
+        assert_eq!(parse("de", "1. Mose 1,1").as_deref(), Some("Genesis 1:1"));
+        assert_eq!(parse("zh_CN", "约翰福音3：16").as_deref(), Some("John 3:16"));
+        assert_eq!(parse("ko", "요한복음 3:16").as_deref(), Some("John 3:16"));
+        // English input keeps working in every UI language.
+        assert_eq!(parse("ja", "jn 3:16").as_deref(), Some("John 3:16"));
+        assert_eq!(parse("es", "nonsense 1:1"), None);
+    }
+
+    /// The examples shown in the search placeholders must work when typed as shown.
+    #[test]
+    fn test_localized_placeholder_examples_parse() {
+        let word_before = |text: &str, tail: &str| {
+            let head = text.split(tail).next().unwrap();
+            head.rsplit([' ', '\u{a0}', '：', '、', '(', '（']).next().unwrap().to_string()
+        };
+        for &lang in crate::i18n_catalog::SUPPORTED_LANGUAGES {
+            let jump = crate::i18n::tr_for_lang(lang, "Jump to passage (e.g. Jn 3:16, Ps 23)...");
+            for (tail, expected) in [(" 3:16", "John 3:16"), (" 23", "Psalms 23:1")] {
+                let typed = format!("{}{tail}", word_before(&jump, tail));
+                let vk = VerseKey::parse_localized(lang, &typed).map(|v| v.to_string());
+                assert_eq!(vk.as_deref(), Some(expected), "{lang}: {typed}");
+            }
+            let notes = crate::i18n::tr_for_lang(
+                lang,
+                "Search study notes or verse references (e.g. faith, Matthew 5, grace)...",
+            );
+            let matthew = format!("{} 5", crate::i18n::book_name_for_lang(lang, "Matthew"));
+            assert!(notes.contains(&matthew), "{lang}: {notes}");
+        }
+    }
+
+    #[test]
+    fn test_every_localized_book_name_parses_back() {
+        for &lang in crate::i18n_catalog::SUPPORTED_LANGUAGES {
+            for book in BIBLE_BOOKS {
+                let name = crate::i18n::book_name_for_lang(lang, book.name);
+                let abbr = crate::i18n::book_abbreviation_for_lang(lang, book.osis_name);
+                for typed in [name, abbr] {
+                    let vk = VerseKey::parse_localized(lang, &format!("{typed} 1:2"));
+                    assert_eq!(
+                        vk.map(|v| v.to_string()),
+                        Some(format!("{} 1:2", book.name)),
+                        "{lang}: {typed}"
+                    );
+                }
+            }
+        }
     }
 
     #[test]

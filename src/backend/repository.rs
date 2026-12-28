@@ -9,6 +9,7 @@ use std::io::Read;
 use std::path::{Path, PathBuf};
 
 use super::module::ModuleType;
+use crate::i18n::{tr, tr_fmt};
 
 pub const CROSSWIRE_NAME: &str = "CrossWire";
 pub const CROSSWIRE_BASE: &str = "https://crosswire.org/ftpmirror/pub/sword";
@@ -23,6 +24,14 @@ pub struct RepositorySource {
 }
 
 impl RepositorySource {
+    /// Subtitle with its parenthesized description in the UI language.
+    pub fn localized_subtitle(&self) -> String {
+        match self.subtitle.strip_suffix(')').and_then(|s| s.split_once(" (")) {
+            Some((address, description)) => format!("{} ({})", address, tr(description)),
+            None => self.subtitle.to_string(),
+        }
+    }
+
     pub fn package_url_for(&self, module_name: &str) -> String {
         format!("{}/{}.zip", self.package_base_url.trim_end_matches('/'), module_name)
     }
@@ -624,7 +633,7 @@ pub fn detect_local_package_format(path: &Path) -> Result<LocalPackageFormat, St
     } else if name.ends_with(".tar.gz") || name.ends_with(".tgz") {
         Ok(LocalPackageFormat::TarGz)
     } else {
-        Err("Unsupported package format. Please select a .zip, .tar.gz, or .tgz SWORD module archive.".to_string())
+        Err(tr("Unsupported package format. Please select a .zip, .tar.gz, or .tgz SWORD module archive."))
     }
 }
 
@@ -775,7 +784,7 @@ fn extract_zip_reader_to_staging<R: Read + std::io::Seek>(
     staging_dir: &Path,
 ) -> Result<(Vec<PathBuf>, Vec<PathBuf>), String> {
     let mut archive =
-        zip::ZipArchive::new(reader).map_err(|e| format!("Invalid module package: {}", e))?;
+        zip::ZipArchive::new(reader).map_err(|e| tr_fmt("Invalid module package: {}", &[&e.to_string()]))?;
 
     if archive.len() > MAX_ZIP_ENTRIES {
         return Err(format!(
@@ -792,7 +801,7 @@ fn extract_zip_reader_to_staging<R: Read + std::io::Seek>(
     for i in 0..archive.len() {
         let file = archive
             .by_index(i)
-            .map_err(|e| format!("Corrupt module package: {}", e))?;
+            .map_err(|e| tr_fmt("Corrupt module package: {}", &[&e.to_string()]))?;
 
         let raw_name = file.name().to_string();
         let Some(enclosed) = file.enclosed_name().map(|p| p.to_path_buf()) else {
@@ -881,7 +890,7 @@ fn extract_tar_gz_reader_to_staging<R: Read>(
     let mut archive = tar::Archive::new(gz);
     let entries = archive
         .entries()
-        .map_err(|e| format!("Invalid module archive: {}", e))?;
+        .map_err(|e| tr_fmt("Invalid module package: {}", &[&e.to_string()]))?;
 
     let mut total_uncompressed: u64 = 0;
     let mut entry_count: usize = 0;
@@ -897,7 +906,7 @@ fn extract_tar_gz_reader_to_staging<R: Read>(
             ));
         }
 
-        let entry = entry.map_err(|e| format!("Corrupt module archive: {}", e))?;
+        let entry = entry.map_err(|e| tr_fmt("Corrupt module package: {}", &[&e.to_string()]))?;
         let entry_type = entry.header().entry_type();
 
         let raw_path = entry
@@ -976,14 +985,13 @@ fn validate_staged_module_metadata(
 
     if top_level_confs.is_empty() {
         return Err(
-            "Package archive contains no module configuration (.conf) file in mods.d/."
-                .to_string(),
+            tr("Package archive contains no module configuration (.conf) file in mods.d/.")
         );
     }
     if top_level_confs.len() > 1 {
-        return Err(format!(
+        return Err(tr_fmt(
             "Package contains multiple module configuration (.conf) files ({}). Please install one module at a time.",
-            top_level_confs.len()
+            &[&top_level_confs.len().to_string()],
         ));
     }
 
@@ -1019,15 +1027,15 @@ fn validate_staged_module_metadata(
     }
 
     let mod_type = module_type_from_driver(&driver).ok_or_else(|| {
-        format!(
+        tr_fmt(
             "Unsupported SWORD module driver '{}'. Only Bible and Commentary modules are supported.",
-            driver
+            &[&driver],
         )
     })?;
     if !matches!(mod_type, ModuleType::Bible | ModuleType::Commentary) {
-        return Err(format!(
-            "Unsupported module type ({:?}). Only Bible and Commentary SWORD modules can be installed.",
-            mod_type
+        return Err(tr_fmt(
+            "Unsupported module type ({}). Only Bible and Commentary SWORD modules can be installed.",
+            &[&format!("{:?}", mod_type)],
         ));
     }
 
@@ -1042,9 +1050,9 @@ fn validate_staged_module_metadata(
         .iter()
         .any(|f| f.starts_with(&data_path_rel) || f.parent().map_or(false, |p| p.starts_with(&data_path_rel)));
     if !has_matching_data_file {
-        return Err(format!(
+        return Err(tr_fmt(
             "Package is missing module data files under '{}'.",
-            data_path_rel.display()
+            &[&data_path_rel.display().to_string()],
         ));
     }
 
@@ -1064,12 +1072,12 @@ pub fn stage_local_module_package(
     let format = detect_local_package_format(archive_path)?;
 
     let meta = std::fs::metadata(archive_path)
-        .map_err(|e| format!("Could not read package file: {}", e))?;
+        .map_err(|e| tr_fmt("Could not read package file: {}", &[&e.to_string()]))?;
     if !meta.is_file() {
-        return Err("Selected path is not a regular file.".to_string());
+        return Err(tr("Selected path is not a regular file."));
     }
     if meta.len() == 0 {
-        return Err("Selected package file is empty.".to_string());
+        return Err(tr("Selected package file is empty."));
     }
     if meta.len() > MAX_PACKAGE_DOWNLOAD_SIZE {
         return Err(format!(
@@ -1080,7 +1088,7 @@ pub fn stage_local_module_package(
     }
 
     let file = std::fs::File::open(archive_path)
-        .map_err(|e| format!("Could not open package file: {}", e))?;
+        .map_err(|e| tr_fmt("Could not open package file: {}", &[&e.to_string()]))?;
     let buf_reader = std::io::BufReader::new(file);
 
     let staging_dir = unique_temp_dir(dest, "staging-spatha");
@@ -1313,11 +1321,14 @@ pub async fn download_bytes<F: Fn(u64, Option<u64>)>(url: &str, on_progress: F) 
     let stream = session
         .send_future(&msg, glib::Priority::DEFAULT)
         .await
-        .map_err(|e| format!("Network error: {}", e))?;
+        .map_err(|e| tr_fmt("Network error: {}", &[&e.to_string()]))?;
 
     let status = msg.status();
     if status != soup::Status::Ok {
-        return Err(format!("Server returned HTTP {:?} for {}", status, url));
+        return Err(tr_fmt(
+            "Server returned HTTP {} for {}",
+            &[&format!("{:?}", status), url],
+        ));
     }
 
     let total = msg
@@ -1349,7 +1360,7 @@ pub async fn download_bytes<F: Fn(u64, Option<u64>)>(url: &str, on_progress: F) 
         let chunk = stream
             .read_bytes_future(64 * 1024, glib::Priority::DEFAULT)
             .await
-            .map_err(|e| format!("Download interrupted: {}", e))?;
+            .map_err(|e| tr_fmt("Download interrupted: {}", &[&e.to_string()]))?;
         if chunk.is_empty() {
             break;
         }
@@ -1387,6 +1398,28 @@ pub fn user_language_code() -> String {
     "en".to_string()
 }
 
+/// Looks up an ISO 639-3 language name in the system's `iso-codes` translations.
+fn localized_iso_language_name(name: &str) -> Option<String> {
+    const DOMAIN: &str = "iso_639-3";
+    static CODESET: std::sync::Once = std::sync::Once::new();
+    if crate::i18n::active_language() == "en" {
+        return None;
+    }
+    CODESET.call_once(|| {
+        let _ = gettextrs::bind_textdomain_codeset(DOMAIN, "UTF-8");
+    });
+    Some(gettextrs::dgettext(DOMAIN, name)).filter(|translated| translated != name)
+}
+
+/// Localizes the category prefix of low-level package safety errors. The technical detail
+/// after it (paths, limits) stays in English so it can be searched and reported.
+pub fn localize_error(message: &str) -> String {
+    match message.strip_prefix("Security violation: ") {
+        Some(detail) => tr_fmt("Security violation: {}", &[detail]),
+        None => message.to_string(),
+    }
+}
+
 /// Human-readable name for SWORD language codes (supports ISO 639-1 2-letter and ISO 639-3 3-letter codes).
 pub fn language_display_name(code: &str) -> String {
     if is_language_divider(code) {
@@ -1418,22 +1451,21 @@ pub fn language_display_name(code: &str) -> String {
         _ => None,
     };
 
-    let resolved_name = custom_name.or_else(|| {
-        if base.len() == 2 {
-            isolang::Language::from_639_1(base).map(|l| l.to_name())
-        } else if base.len() == 3 {
-            isolang::Language::from_639_3(base).map(|l| l.to_name())
-        } else {
-            None
-        }
-    });
+    let iso_name = match base.len() {
+        2 => isolang::Language::from_639_1(base).map(|l| l.to_name()),
+        3 => isolang::Language::from_639_3(base).map(|l| l.to_name()),
+        _ => None,
+    };
+    let resolved_name = iso_name
+        .and_then(localized_iso_language_name)
+        .or_else(|| custom_name.or(iso_name).map(tr));
 
     match resolved_name {
         Some(name) if !name.is_empty() => {
             if base_raw != code {
                 format!("{} ({})", name, code)
             } else {
-                name.to_string()
+                name
             }
         }
         _ => code.to_string(),

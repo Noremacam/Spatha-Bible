@@ -268,7 +268,7 @@ impl SpathaSearchDialog {
                     .and_then(|c| c.downcast::<gtk::Button>().ok())
                 {
                     let is_selected = selected.is_some()
-                        && btn.tooltip_text().as_deref() == selected.as_deref();
+                        && Some(btn.widget_name().as_str()) == selected.as_deref();
                     if is_selected {
                         btn.add_css_class("selected");
                     } else {
@@ -282,8 +282,9 @@ impl SpathaSearchDialog {
 
     fn create_book_button(&self, book: &'static BibleBook) -> gtk::Button {
         let btn = gtk::Button::builder()
-            .label(book.osis_name)
-            .tooltip_text(book.name)
+            .name(book.name)
+            .label(crate::i18n::book_abbreviation(book.osis_name))
+            .tooltip_text(crate::i18n::book_name(book.name))
             .hexpand(true)
             .build();
         btn.add_css_class("flat");
@@ -316,7 +317,7 @@ impl SpathaSearchDialog {
 
         *imp.selected_filter_book.borrow_mut() = target.clone();
         if let Some(ref name) = target {
-            imp.book_picker_button.set_label(name);
+            imp.book_picker_button.set_label(&crate::i18n::book_name(name));
         } else {
             imp.book_picker_button
                 .set_label(&crate::i18n::tr("All Books"));
@@ -479,7 +480,8 @@ impl SpathaSearchDialog {
         imp.load_more_spinner_box.set_visible(false);
         imp.search_spinner.set_spinning(true);
 
-        let search_msg = if let Some(ref book) = book_filter {
+        let search_msg = if let Some(ref filter) = book_filter {
+            let book = crate::i18n::book_name(filter);
             if query.is_empty() {
                 crate::i18n::tr_fmt("Loading {}…", &[book.as_str()])
             } else {
@@ -655,7 +657,7 @@ impl SpathaSearchDialog {
             }
 
             let highlighted = crate::backend::search::highlight_markup(&hit.text, highlight_set, hit.tier);
-            let ref_str = hit.to_string();
+            let ref_str = crate::i18n::tr_reference(&hit.to_string());
 
             let row = adw::ActionRow::builder()
                 .title(&ref_str)
@@ -721,6 +723,19 @@ fn format_thousands(n: usize) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_dialog_content_is_localized() {
+        crate::ui::run_gtk_test(|| {
+            let dlg = SpathaSearchDialog::default();
+            crate::i18n::localize_widget_tree_for_lang("es", &dlg);
+            let text = "Type a word or phrase (e.g. light, beginning, love)...";
+            assert_eq!(
+                dlg.imp().search_entry.placeholder_text().unwrap().as_str(),
+                crate::i18n::tr_for_lang("es", text)
+            );
+        });
+    }
 
     #[track_caller]
     fn pump_until<F: Fn() -> bool>(cond: F) {

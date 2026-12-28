@@ -859,7 +859,7 @@ impl SpathaStudyPanel {
         // 2. Switch to single-verse editor mode and set current verse
         imp.notes_mode_stack.set_visible_child_name("verse");
         *imp.current_verse.borrow_mut() = Some(vk.clone());
-        let vk_str = vk.to_string();
+        let vk_str = vk.display_label();
         imp.notes_verse_label
             .set_label(&crate::i18n::tr_fmt("Study Notes for {}", &[vk_str.as_str()]));
 
@@ -966,7 +966,7 @@ impl SpathaStudyPanel {
         let ch_str = chapter.to_string();
         imp.notes_verse_label.set_label(&crate::i18n::tr_fmt(
             "Study Notes for {} {}",
-            &[book, ch_str.as_str()],
+            &[&crate::i18n::book_name(book), ch_str.as_str()],
         ));
         imp.notes_mode_stack.set_visible_child_name("chapter");
 
@@ -1005,7 +1005,7 @@ impl SpathaStudyPanel {
 
         // 2. Update header label and switch stack to book notes view
         imp.notes_verse_label
-            .set_label(&crate::i18n::tr_fmt("Study Notes for {}", &[book]));
+            .set_label(&crate::i18n::tr_fmt("Study Notes for {}", &[&crate::i18n::book_name(book)]));
         imp.notes_mode_stack.set_visible_child_name("book");
 
         // 3. Clear existing children in book_notes_container
@@ -1062,7 +1062,7 @@ impl SpathaStudyPanel {
                 divider_box.add_css_class("book-notes-chapter-divider");
 
                 let chapter_label = gtk::Label::builder()
-                    .label(&format!("{} {}", book, chapter))
+                    .label(&format!("{} {}", crate::i18n::book_name(book), chapter))
                     .xalign(0.0)
                     .build();
                 chapter_label.add_css_class("heading");

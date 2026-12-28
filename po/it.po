@@ -711,3 +711,1759 @@ msgstr "Impossibile caricare <strong>{} {}</strong> nella traduzione <strong>{}<
 msgid "This translation is either not installed or does not contain text for this book and chapter. Please select another translation or install a complete module from the Module Manager."
 msgstr "Questa traduzione non è installata o non contiene testo per questo libro e capitolo. Seleziona un'altra traduzione o installa un modulo completo dal Gestore moduli."
 
+msgid "Spatha Bible is an open-source Bible study application designed for GNOME with modern Libadwaita ergonomics. It features multi-translation scripture reading with side-by-side split views, personal study notes and color-coded bookmarks, fast passage search, and customizable fonts with light, dark, and AMOLED themes."
+msgstr "Bibbia Spatha è un'applicazione open source per lo studio della Bibbia progettata per GNOME con la moderna ergonomia di Libadwaita. Offre la lettura delle Scritture in più traduzioni con vista affiancata, note di studio personali e segnalibri colorati, ricerca rapida dei passi e caratteri personalizzabili con temi chiaro, scuro e AMOLED."
+
+msgid "Atkinson Hyperlegible Font"
+msgstr "Carattere Atkinson Hyperlegible"
+
+msgid "OpenDyslexic Font"
+msgstr "Carattere OpenDyslexic"
+
+msgid "Verse of the Day Dataset"
+msgstr "Dati del versetto del giorno"
+
+msgid "Verse of the Day dataset adapted from AO Lab (MIT License)."
+msgstr "Dati del versetto del giorno adattati da AO Lab (licenza MIT)."
+
+msgid "This file is not a Spatha backup."
+msgstr "Questo file non è un backup di Spatha."
+
+msgid "This backup was made by a newer version of Spatha. Update Spatha to import it."
+msgstr "Questo backup è stato creato con una versione più recente di Spatha. Aggiorna Spatha per importarlo."
+
+msgid "This backup file is damaged and could not be imported."
+msgstr "Questo file di backup è danneggiato e non può essere importato."
+
+msgid "Could not access the file: {}"
+msgstr "Impossibile accedere al file: {}"
+
+msgid "Could not save to the library: {}"
+msgstr "Impossibile salvare nella libreria: {}"
+
+msgid "Unsupported package format. Please select a .zip, .tar.gz, or .tgz SWORD module archive."
+msgstr "Formato del pacchetto non supportato. Seleziona un archivio di modulo SWORD .zip, .tar.gz o .tgz."
+
+msgid "Invalid module package: {}"
+msgstr "Pacchetto del modulo non valido: {}"
+
+msgid "Corrupt module package: {}"
+msgstr "Pacchetto del modulo danneggiato: {}"
+
+msgid "Package archive contains no module configuration (.conf) file in mods.d/."
+msgstr "L'archivio del pacchetto non contiene alcun file di configurazione del modulo (.conf) in mods.d/."
+
+msgid "Package contains multiple module configuration (.conf) files ({}). Please install one module at a time."
+msgstr "Il pacchetto contiene più file di configurazione del modulo (.conf) ({}). Installa un modulo alla volta."
+
+msgid "Unsupported SWORD module driver '{}'. Only Bible and Commentary modules are supported."
+msgstr "Driver del modulo SWORD non supportato: \"{}\". Sono supportati solo moduli di Bibbia e di commentario."
+
+msgid "Unsupported module type ({}). Only Bible and Commentary SWORD modules can be installed."
+msgstr "Tipo di modulo non supportato ({}). È possibile installare solo moduli SWORD di Bibbia e di commentario."
+
+msgid "Package is missing module data files under '{}'."
+msgstr "Nel pacchetto mancano i file di dati del modulo in \"{}\"."
+
+msgid "Could not read package file: {}"
+msgstr "Impossibile leggere il file del pacchetto: {}"
+
+msgid "Selected path is not a regular file."
+msgstr "Il percorso selezionato non è un file normale."
+
+msgid "Selected package file is empty."
+msgstr "Il file del pacchetto selezionato è vuoto."
+
+msgid "Could not open package file: {}"
+msgstr "Impossibile aprire il file del pacchetto: {}"
+
+msgid "Network error: {}"
+msgstr "Errore di rete: {}"
+
+msgid "Server returned HTTP {} for {}"
+msgstr "Il server ha restituito HTTP {} per {}"
+
+msgid "Download interrupted: {}"
+msgstr "Download interrotto: {}"
+
+msgid "Security violation: {}"
+msgstr "Violazione di sicurezza: {}"
+
+msgid "Module Locked"
+msgstr "Modulo bloccato"
+
+msgid "<strong>{}</strong> is an encrypted module and requires an unlock key."
+msgstr "<strong>{}</strong> è un modulo cifrato e richiede una chiave di sblocco."
+
+msgid "Open the Module Manager to enter your unlock key for {}."
+msgstr "Apri il Gestore moduli per inserire la chiave di sblocco di {}."
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "{weekday}, {month} {day}, {year}"
+msgstr "{weekday} {day} {month} {year}"
+
+msgid "{month} {day}, {year}"
+msgstr "{day} {month} {year}"
+
+msgid "Commentary"
+msgstr "Commentario"
+
+msgid "No commentaries are installed."
+msgstr "Nessun commentario installato."
+
+msgid "Download Commentaries"
+msgstr "Scarica commentari"
+
+msgid "Download Additional Commentaries…"
+msgstr "Scarica altri commentari…"
+
+msgid "Select Commentary"
+msgstr "Seleziona commentario"
+
+msgid "Decrease Commentary Font Size"
+msgstr "Riduci carattere del commentario"
+
+msgid "Increase Commentary Font Size"
+msgstr "Aumenta carattere del commentario"
+
+msgid "Locked — open Module Manager to unlock"
+msgstr "Bloccato — apri il Gestore moduli per sbloccarlo"
+
+msgid "\"{}\"{} Open the Module Manager to enter your unlock key."
+msgstr "\"{}\"{} Apri il Gestore moduli per inserire la chiave di sblocco."
+
+msgid "Encrypted module"
+msgstr "Modulo cifrato"
+
+msgid "Chapter Overview"
+msgstr "Panoramica del capitolo"
+
+msgid "Verse {}"
+msgstr "Versetto {}"
+
+msgid "Verses {}–{}"
+msgstr "Versetti {}–{}"
+
+msgid "No commentary available for {} {} in {}."
+msgstr "Nessun commentario disponibile per {} {} in {}."
+
+msgid "1 Bible"
+msgstr "1 Bibbia"
+
+msgid "{} Bibles"
+msgstr "{} Bibbie"
+
+msgid "1 Commentary"
+msgstr "1 commentario"
+
+msgid "{} Commentaries"
+msgstr "{} commentari"
+
+msgid "Browse online catalog"
+msgstr "Sfoglia il catalogo online"
+
+msgid "Safety warning required"
+msgstr "Avviso di sicurezza da confermare"
+
+msgid "Locked until approved"
+msgstr "Bloccato fino all'approvazione"
+
+msgid "Filter available commentaries by language"
+msgstr "Filtra i commentari disponibili per lingua"
+
+msgid "Search available commentaries..."
+msgstr "Cerca commentari disponibili..."
+
+msgid "Available Commentaries"
+msgstr "Commentari disponibili"
+
+msgid "SWORD commentary modules ready to download and install (padlock indicates an unlock key is required)"
+msgstr "Moduli di commentario SWORD pronti da scaricare e installare (il lucchetto indica che è necessaria una chiave di sblocco)"
+
+msgid "SWORD Bible modules ready to download and install (padlock indicates an unlock key is required)"
+msgstr "Moduli biblici SWORD pronti da scaricare e installare (il lucchetto indica che è necessaria una chiave di sblocco)"
+
+msgid "No commentaries installed"
+msgstr "Nessun commentario installato"
+
+msgid "Browse available commentaries in the Download tab"
+msgstr "Sfoglia i commentari disponibili nella scheda Scarica"
+
+msgid "Encrypted module — requires an unlock key"
+msgstr "Modulo cifrato — richiede una chiave di sblocco"
+
+msgid "Encrypted module (unlocked)"
+msgstr "Modulo cifrato (sbloccato)"
+
+msgid "Unlock"
+msgstr "Sblocca"
+
+msgid "Enter unlock key"
+msgstr "Inserisci chiave di sblocco"
+
+msgid "Update unlock key"
+msgstr "Aggiorna chiave di sblocco"
+
+msgid "Loading commentaries…"
+msgstr "Caricamento dei commentari…"
+
+msgid "Fetching available SWORD commentary catalogs from repositories"
+msgstr "Recupero dei cataloghi di commentari SWORD disponibili dai repository"
+
+msgid "No commentaries available"
+msgstr "Nessun commentario disponibile"
+
+msgid "Connect to the internet or select another repository in the Repositories tab"
+msgstr "Connettiti a Internet o seleziona un altro repository nella scheda Repository"
+
+msgid "No commentaries match the selected language"
+msgstr "Nessun commentario corrisponde alla lingua selezionata"
+
+msgid "Choose another language above to browse available commentaries"
+msgstr "Scegli un'altra lingua qui sopra per sfogliare i commentari disponibili"
+
+msgid "Loading Bible translations…"
+msgstr "Caricamento delle traduzioni bibliche…"
+
+msgid "Fetching available SWORD Bible catalogs from repositories"
+msgstr "Recupero dei cataloghi di Bibbie SWORD disponibili dai repository"
+
+msgid "No Bible translations available"
+msgstr "Nessuna traduzione biblica disponibile"
+
+msgid "No Bible translations match the selected language"
+msgstr "Nessuna traduzione biblica corrisponde alla lingua selezionata"
+
+msgid "Choose another language above to browse available Bible translations"
+msgstr "Scegli un'altra lingua qui sopra per sfogliare le traduzioni bibliche disponibili"
+
+msgid "Download and unlock module"
+msgstr "Scarica e sblocca modulo"
+
+msgid "Network access has not been approved."
+msgstr "L'accesso alla rete non è stato approvato."
+
+msgid "Installation failed: {}"
+msgstr "Installazione non riuscita: {}"
+
+msgid "Indexing failed: {}"
+msgstr "Indicizzazione non riuscita: {}"
+
+msgid "Unlock {}"
+msgstr "Sblocca {}"
+
+msgid "Cancel"
+msgstr "Annulla"
+
+msgid "Enter your unlock key to decrypt and use this module."
+msgstr "Inserisci la chiave di sblocco per decifrare e utilizzare questo modulo."
+
+msgid "Get Unlock Key"
+msgstr "Ottieni chiave di sblocco"
+
+msgid "Unlock Key"
+msgstr "Chiave di sblocco"
+
+msgid "Verifying unlock key…"
+msgstr "Verifica della chiave di sblocco…"
+
+msgid "Invalid unlock key. Please check your key and try again."
+msgstr "Chiave di sblocco non valida. Controlla la chiave e riprova."
+
+msgid "Failed to save key: {}"
+msgstr "Impossibile salvare la chiave: {}"
+
+msgid "Indexing module…"
+msgstr "Indicizzazione del modulo…"
+
+msgid "SWORD Module Packages (*.zip, *.tar.gz)"
+msgstr "Pacchetti di moduli SWORD (*.zip, *.tar.gz)"
+
+msgid "Install a Bible or commentary from a local .zip or .tar.gz archive"
+msgstr "Installa una Bibbia o un commentario da un archivio .zip o .tar.gz locale"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Install SWORD Module Package"
+msgstr "Installa pacchetto modulo SWORD"
+
+msgid "Could Not Open Package"
+msgstr "Impossibile aprire il pacchetto"
+
+msgid "Please select a local file on your computer."
+msgstr "Seleziona un file locale sul tuo computer."
+
+msgid "Validating package…"
+msgstr "Convalida del pacchetto…"
+
+msgid "Could not create SWORD directory: {}"
+msgstr "Impossibile creare la directory SWORD: {}"
+
+msgid "Invalid Module Package"
+msgstr "Pacchetto del modulo non valido"
+
+msgid "Installation Failed"
+msgstr "Installazione non riuscita"
+
+msgid "An unexpected error occurred while reading the package."
+msgstr "Si è verificato un errore imprevisto durante la lettura del pacchetto."
+
+msgid "{} Is Already Installed"
+msgstr "{} è già installato"
+
+msgid "This {} (v{}) is already installed. Do you want to replace it with the selected package?"
+msgstr "Questo modulo ({}, v{}) è già installato. Vuoi sostituirlo con il pacchetto selezionato?"
+
+msgid "This {} is already installed (v{}). Do you want to replace it with the selected package (v{})?"
+msgstr "Questo modulo ({}) è già installato (v{}). Vuoi sostituirlo con il pacchetto selezionato (v{})?"
+
+msgid "Replace"
+msgstr "Sostituisci"
+
+msgid "Installing {}…"
+msgstr "Installazione di {}…"
+
+msgid "Updated {} ({})"
+msgstr "{} aggiornato ({})"
+
+msgid "Installed {} ({})"
+msgstr "{} installato ({})"
+
+msgid "Could not index this package ({}). Your previously installed module was kept."
+msgstr "Impossibile indicizzare questo pacchetto ({}). Il modulo installato in precedenza è stato mantenuto."
+
+msgid "Could not index this package: {}"
+msgstr "Impossibile indicizzare questo pacchetto: {}"
+
+msgid "An unexpected error occurred while indexing. Your previously installed module was kept."
+msgstr "Si è verificato un errore imprevisto durante l'indicizzazione. Il modulo installato in precedenza è stato mantenuto."
+
+msgid "An unexpected error occurred while indexing this package."
+msgstr "Si è verificato un errore imprevisto durante l'indicizzazione di questo pacchetto."
+
+msgid "Verse of the Day"
+msgstr "Versetto del giorno"
+
+msgid "Copy"
+msgstr "Copia"
+
+msgid "Don't show on startup"
+msgstr "Non mostrare all'avvio"
+
+msgid "Close"
+msgstr "Chiudi"
+
+msgid "Verse text is unavailable in the currently installed translations."
+msgstr "Il testo del versetto non è disponibile nelle traduzioni attualmente installate."
+
+msgid "Open in Reader"
+msgstr "Apri nel lettore"
+
+msgid "{} is not available in {} — showing {} instead."
+msgstr "{} non è disponibile in {} — viene mostrato {}."
+
+msgid "Copied"
+msgstr "Copiato"
+
+msgid "Copy Verses"
+msgstr "Copia versetti"
+
+msgid "\"{}\" downloaded — enter unlock key to read"
+msgstr "\"{}\" scaricato — inserisci la chiave di sblocco per leggerlo"
+
+msgid "Startup"
+msgstr "Avvio"
+
+msgid "Show Verse of the Day on startup"
+msgstr "Mostra il versetto del giorno all'avvio"
+
+msgid "Display the daily verse dialog automatically when the application launches."
+msgstr "Mostra automaticamente la finestra del versetto del giorno all'avvio dell'applicazione."
+
+msgid "Accent Color"
+msgstr "Colore d'accento"
+
+msgid "Use in reader and commentary"
+msgstr "Usa nel lettore e nel commentario"
+
+msgid "Apply the accent color to verse highlights, chapter navigation buttons, and commentary text."
+msgstr "Applica il colore d'accento ai versetti evidenziati, ai pulsanti di navigazione tra i capitoli e al testo del commentario."
+
+msgid "Reading"
+msgstr "Lettura"
+
+msgid "Words of Christ in red"
+msgstr "Parole di Cristo in rosso"
+
+msgid "Highlight the words of Jesus in red when supported by the translation."
+msgstr "Evidenzia in rosso le parole di Gesù quando la traduzione lo consente."
+
+msgid "Keep poetry formatting when copying"
+msgstr "Mantieni la formattazione poetica durante la copia"
+
+msgid "Copy poetic passages with their line breaks, indentation and stanza breaks."
+msgstr "Copia i passi poetici con interruzioni di riga, rientri e separazione delle strofe."
+
+msgid "Remember navigation history"
+msgstr "Ricorda la cronologia di navigazione"
+
+msgid "Keep Back and Forward passage history across application restarts."
+msgstr "Mantiene la cronologia dei passi Indietro e Avanti tra un riavvio e l'altro dell'applicazione."
+
+msgid "Two-finger swipe"
+msgstr "Scorrimento con due dita"
+
+msgid "Swipe left or right to go through your history or to change chapters."
+msgstr "Scorri verso sinistra o destra per navigare nella cronologia o cambiare capitolo."
+
+msgid "History"
+msgstr "Cronologia"
+
+msgid "Network Safety"
+msgstr "Sicurezza di rete"
+
+msgid "Network safety warning"
+msgstr "Avviso di sicurezza di rete"
+
+msgid "Show Again"
+msgstr "Mostra di nuovo"
+
+msgid "Warning dismissed. Online repository access is currently allowed."
+msgstr "Avviso chiuso. L'accesso ai repository online è attualmente consentito."
+
+msgid "Warning active. Repositories are hidden and network connections are blocked until approved in the Download tab."
+msgstr "Avviso attivo. I repository sono nascosti e le connessioni di rete bloccate fino all'approvazione nella scheda Scarica."
+
+msgid "Backup"
+msgstr "Backup"
+
+msgid "Save your bookmarks and study notes to a file, or bring them in from one."
+msgstr "Salva i segnalibri e le note di studio in un file, oppure importali da un file."
+
+msgid "Export Bookmarks & Notes…"
+msgstr "Esporta segnalibri e note…"
+
+msgid "Save all bookmarks and study notes to a single file."
+msgstr "Salva tutti i segnalibri e le note di studio in un unico file."
+
+msgid "Import Bookmarks & Notes…"
+msgstr "Importa segnalibri e note…"
+
+msgid "Add bookmarks and study notes from a backup file."
+msgstr "Aggiunge segnalibri e note di studio da un file di backup."
+
+msgid "Spatha Backup"
+msgstr "Backup di Spatha"
+
+msgid "Export Bookmarks & Notes"
+msgstr "Esporta segnalibri e note"
+
+msgid "Exported {} bookmarks and {} notes"
+msgstr "Esportati {} segnalibri e {} note"
+
+msgid "Import Bookmarks & Notes"
+msgstr "Importa segnalibri e note"
+
+msgid "Replace Existing Items?"
+msgstr "Sostituire gli elementi esistenti?"
+
+msgid "{} imported items would replace your bookmarks or notes on the same verses. Everything else will be added."
+msgstr "{} elementi importati sostituirebbero i tuoi segnalibri o le tue note sugli stessi versetti. Tutto il resto verrà aggiunto."
+
+msgid "Keep Mine"
+msgstr "Mantieni i miei"
+
+msgid "Replace Mine"
+msgstr "Sostituisci i miei"
+
+msgid "Nothing new to import"
+msgstr "Nulla di nuovo da importare"
+
+msgid "Imported {} bookmarks and {} notes"
+msgstr "Importati {} segnalibri e {} note"
+
+msgid "Typography & Font"
+msgstr "Tipografia e carattere"
+
+msgid "Preferences"
+msgstr "Preferenze"
+
+msgid "Go Back"
+msgstr "Vai indietro"
+
+msgid "Back"
+msgstr "Indietro"
+
+msgid "Go Forward"
+msgstr "Vai avanti"
+
+msgid "Forward"
+msgstr "Avanti"
+
+msgid "\"{}\" is locked — open Module Manager to unlock"
+msgstr "\"{}\" è bloccato — apri il Gestore moduli per sbloccarlo"
+
+msgid "Ctrl+J"
+msgstr "Ctrl+J"
+
+msgid "Right Pane"
+msgstr "Riquadro destro"
+
+msgid "Left Pane"
+msgstr "Riquadro sinistro"
+
+msgid "Back to {} — {} (Hold for history)"
+msgstr "Torna a {} — {} (tieni premuto per la cronologia)"
+
+msgid "Back to {} (Hold for history)"
+msgstr "Torna a {} (tieni premuto per la cronologia)"
+
+msgid "No Back History"
+msgstr "Nessuna cronologia precedente"
+
+msgid "Forward to {} — {} (Hold for history)"
+msgstr "Avanti a {} — {} (tieni premuto per la cronologia)"
+
+msgid "Forward to {} (Hold for history)"
+msgstr "Avanti a {} (tieni premuto per la cronologia)"
+
+msgid "No Forward History"
+msgstr "Nessuna cronologia successiva"
+
+msgid "Forward History"
+msgstr "Cronologia successiva"
+
+msgid "Recent Passages"
+msgstr "Passi recenti"
+
+msgid "Startup, appearance, reading, and backup"
+msgstr "Avvio, aspetto, lettura e backup"
+
+msgid "Install from File…"
+msgstr "Installa da file…"
+
+msgid "Installed Commentaries"
+msgstr "Commentari installati"
+
+msgid "Commentary modules currently available on your local system"
+msgstr "Moduli di commentario attualmente disponibili sul sistema locale"
+
+msgid "Safety Warning"
+msgstr "Avviso di sicurezza"
+
+msgid "If you live in a persecuted country and do not wish to risk detection, you should NOT download Bibles/Commentaries through the application!"
+msgstr "Se vivi in un paese in cui c'è persecuzione e non vuoi rischiare di essere scoperto, NON scaricare Bibbie o commentari tramite l'applicazione!"
+
+msgid "Continuing will allow Spatha to connect to online repositories to browse and download Bibles and commentaries. You can show this warning again anytime in Preferences."
+msgstr "Continuando, Spatha potrà connettersi a repository online per sfogliare e scaricare Bibbie e commentari. Puoi mostrare di nuovo questo avviso in qualsiasi momento nelle Preferenze."
+
+msgid "Stay Offline"
+msgstr "Resta offline"
+
+msgid "Allow Network Access"
+msgstr "Consenti accesso alla rete"
+
+msgid "Bibles"
+msgstr "Bibbie"
+
+msgid "Commentaries"
+msgstr "Commentari"
+
+msgid "Network Access Required"
+msgstr "Accesso alla rete richiesto"
+
+msgid "Repositories are hidden until you approve network access in the Download tab."
+msgstr "I repository sono nascosti finché non approvi l'accesso alla rete nella scheda Scarica."
+
+msgid "Review Warning in Download Tab"
+msgstr "Leggi l'avviso nella scheda Scarica"
+
+msgid "Navigate Back"
+msgstr "Naviga indietro"
+
+msgid "Navigate Forward"
+msgstr "Naviga avanti"
+
+msgid "Toggle Commentary Sidebar"
+msgstr "Mostra/nascondi barra laterale del commentario"
+
+msgid "Toggle Commentary Sidebar (Ctrl+Shift+C)"
+msgstr "Mostra/nascondi barra laterale del commentario (Ctrl+Maiusc+C)"
+
+msgid "Follow Desktop"
+msgstr "Segui il desktop"
+
+msgid "Blue"
+msgstr "Blu"
+
+msgid "Teal"
+msgstr "Verde acqua"
+
+msgid "Orange"
+msgstr "Arancione"
+
+msgid "Pink"
+msgstr "Rosa"
+
+msgid "Slate"
+msgstr "Ardesia"
+
+msgid "Main Repository"
+msgstr "Repository principale"
+
+msgid "1,500+ Global Translations"
+msgstr "Oltre 1.500 traduzioni da tutto il mondo"
+
+msgid "NET Bible & Study Notes"
+msgstr "NET Bible e note di studio"
+
+msgid "Wycliffe Translations"
+msgstr "Traduzioni Wycliffe"
+
+msgid "Scholarly & German Texts"
+msgstr "Testi accademici e in tedesco"
+
+msgid "Pre-Release & Testing Modules"
+msgstr "Moduli in anteprima e di prova"
+
+msgid "Languages of Eastern Europe & Central Asia"
+msgstr "Lingue dell'Europa orientale e dell'Asia centrale"
+
+msgid "Chinese (Simplified)"
+msgstr "Cinese (semplificato)"
+
+msgid "Chinese (Traditional)"
+msgstr "Cinese (tradizionale)"
+
+msgid "Read, study, and research the Bible"
+msgstr "Leggi, studia e approfondisci la Bibbia"
+
+msgid "New Window"
+msgstr "Nuova finestra"
+
+msgid "Clean, focused Bible reading and study for GNOME"
+msgstr "Lettura e studio della Bibbia, essenziali e senza distrazioni, per GNOME"
+
+msgid "Comfort"
+msgstr "Conforto"
+
+msgid "Courage"
+msgstr "Coraggio"
+
+msgid "Faith"
+msgstr "Fede"
+
+msgid "Forgiveness"
+msgstr "Perdono"
+
+msgid "Gratitude"
+msgstr "Gratitudine"
+
+msgid "Guidance"
+msgstr "Guida"
+
+msgid "Hope"
+msgstr "Speranza"
+
+msgid "Inspiration"
+msgstr "Ispirazione"
+
+msgid "Joy"
+msgstr "Gioia"
+
+msgid "Love"
+msgstr "Amore"
+
+msgid "Peace"
+msgstr "Pace"
+
+msgid "Praise"
+msgstr "Lode"
+
+msgid "Prayer"
+msgstr "Preghiera"
+
+msgid "Provision"
+msgstr "Provvidenza"
+
+msgid "Salvation"
+msgstr "Salvezza"
+
+msgid "Strength"
+msgstr "Forza"
+
+msgid "Wisdom"
+msgstr "Sapienza"
+
+msgid "Palm Sunday"
+msgstr "Domenica delle Palme"
+
+msgid "The Sunday before Easter. Jesus' triumphal entry into Jerusalem."
+msgstr "La domenica prima di Pasqua. L'ingresso trionfale di Gesù a Gerusalemme."
+
+msgid "Maundy Thursday"
+msgstr "Giovedì Santo"
+
+msgid "The Thursday before Easter. The Last Supper and the new commandment to love."
+msgstr "Il giovedì prima di Pasqua. L'Ultima Cena e il nuovo comandamento dell'amore."
+
+msgid "Good Friday"
+msgstr "Venerdì Santo"
+
+msgid "The Friday before Easter. Remembering the crucifixion and sacrifice of Christ."
+msgstr "Il venerdì prima di Pasqua. Ricordo della crocifissione e del sacrificio di Cristo."
+
+msgid "Holy Saturday"
+msgstr "Sabato Santo"
+
+msgid "The quiet vigil between Good Friday and Easter, waiting in hope for the Resurrection."
+msgstr "La veglia silenziosa tra il Venerdì Santo e la Pasqua, nell'attesa fiduciosa della Risurrezione."
+
+msgid "Easter Sunday"
+msgstr "Domenica di Pasqua"
+
+msgid "Resurrection Sunday. Celebrating the triumph of the risen Christ."
+msgstr "Domenica di Risurrezione. Celebrazione del trionfo di Cristo risorto."
+
+msgid "Easter Week"
+msgstr "Settimana di Pasqua"
+
+msgid "The days following Easter. The risen Jesus appearing to His disciples."
+msgstr "I giorni dopo la Pasqua. Gesù risorto appare ai suoi discepoli."
+
+msgid "Divine Mercy Sunday"
+msgstr "Domenica della Divina Misericordia"
+
+msgid "The Second Sunday of Easter, celebrating the boundless mercy of the risen Lord."
+msgstr "La seconda domenica di Pasqua, che celebra l'infinita misericordia del Signore risorto."
+
+msgid "Ash Wednesday"
+msgstr "Mercoledì delle Ceneri"
+
+msgid "The beginning of Lent, 46 days before Easter. Repentance, humility, and renewal."
+msgstr "L'inizio della Quaresima, 46 giorni prima di Pasqua. Pentimento, umiltà e rinnovamento."
+
+msgid "Ascension Day"
+msgstr "Ascensione"
+
+msgid "Forty days of Eastertide. Christ's ascension into heaven and promise to return."
+msgstr "Quaranta giorni del tempo pasquale. L'ascensione di Cristo al cielo e la promessa del suo ritorno."
+
+msgid "Pentecost"
+msgstr "Pentecoste"
+
+msgid "Fifty days after Easter. The outpouring of the Holy Spirit upon the Church."
+msgstr "Cinquanta giorni dopo la Pasqua. L'effusione dello Spirito Santo sulla Chiesa."
+
+msgid "Trinity Sunday"
+msgstr "Domenica della Santissima Trinità"
+
+msgid "The Sunday after Pentecost. Worshiping the one God—Father, Son, and Holy Spirit."
+msgstr "La domenica dopo Pentecoste. Adorazione dell'unico Dio: Padre, Figlio e Spirito Santo."
+
+msgid "Corpus Christi"
+msgstr "Corpus Domini"
+
+msgid "Feast of the Body and Blood of Christ, celebrating the Bread of Life."
+msgstr "Festa del Corpo e del Sangue di Cristo, che celebra il Pane della vita."
+
+msgid "Christ the King Sunday"
+msgstr "Domenica di Cristo Re"
+
+msgid "The final Sunday of the church year, proclaiming Christ's eternal reign."
+msgstr "L'ultima domenica dell'anno liturgico, che proclama il regno eterno di Cristo."
+
+msgid "First Sunday of Advent"
+msgstr "Prima domenica di Avvento"
+
+msgid "The fourth Sunday before Christmas. Preparing with watchfulness for the coming of Christ."
+msgstr "La quarta domenica prima di Natale. Prepararsi con vigilanza alla venuta di Cristo."
+
+msgid "Baptism of the Lord"
+msgstr "Battesimo del Signore"
+
+msgid "The Sunday after Epiphany, commemorating Jesus' baptism in the Jordan."
+msgstr "La domenica dopo l'Epifania, che commemora il battesimo di Gesù nel Giordano."
+
+msgid "Solemnity of Mary & New Year"
+msgstr "Solennità di Maria e Capodanno"
+
+msgid "January 1st. Seeking God's blessing for the new year and pondering His Word."
+msgstr "1° gennaio. Chiedere la benedizione di Dio per il nuovo anno e meditare la sua Parola."
+
+msgid "Epiphany"
+msgstr "Epifania"
+
+msgid "January 6th. The visit of the Magi and Christ revealed as light to all nations."
+msgstr "6 gennaio. La visita dei Magi e Cristo rivelato come luce a tutte le nazioni."
+
+msgid "Presentation of the Lord"
+msgstr "Presentazione del Signore"
+
+msgid "February 2nd (Candlemas). Simeon's song welcoming Christ, the Light of the Gentiles."
+msgstr "2 febbraio (Candelora). Il cantico di Simeone che accoglie Cristo, luce delle genti."
+
+msgid "Annunciation of the Lord"
+msgstr "Annunciazione del Signore"
+
+msgid "March 25th. Gabriel's announcement to Mary and her faithful yes to God's promise."
+msgstr "25 marzo. L'annuncio di Gabriele a Maria e il suo sì fedele alla promessa di Dio."
+
+msgid "Transfiguration of the Lord"
+msgstr "Trasfigurazione del Signore"
+
+msgid "August 6th. The glory of Christ revealed upon the mountain."
+msgstr "6 agosto. La gloria di Cristo rivelata sul monte."
+
+msgid "Assumption of Mary"
+msgstr "Assunzione di Maria"
+
+msgid "August 15th. The Magnificat and the promise of resurrection life in Christ."
+msgstr "15 agosto. Il Magnificat e la promessa della vita risorta in Cristo."
+
+msgid "Reformation Day & All Hallows' Eve"
+msgstr "Giorno della Riforma e vigilia di Ognissanti"
+
+msgid "October 31st. Grace through faith, the authority of Scripture, and Christ's light over darkness."
+msgstr "31 ottobre. La grazia mediante la fede, l'autorità della Scrittura e la luce di Cristo sulle tenebre."
+
+msgid "All Saints' Day"
+msgstr "Ognissanti"
+
+msgid "November 1st. Honoring the great cloud of witnesses and the blessed in Christ."
+msgstr "1° novembre. In onore del gran nugolo di testimoni e dei beati in Cristo."
+
+msgid "All Souls' Day"
+msgstr "Commemorazione dei defunti"
+
+msgid "November 2nd. Remembering the faithful departed in the hope of the Resurrection."
+msgstr "2 novembre. Ricordo dei fedeli defunti nella speranza della Risurrezione."
+
+msgid "Immaculate Conception"
+msgstr "Immacolata Concezione"
+
+msgid "December 8th. God's redeeming grace prepared from the beginning."
+msgstr "8 dicembre. La grazia redentrice di Dio preparata fin dal principio."
+
+msgid "Christmas Eve"
+msgstr "Vigilia di Natale"
+
+msgid "December 24th. The prophetic promises of the Savior's birth."
+msgstr "24 dicembre. Le promesse profetiche della nascita del Salvatore."
+
+msgid "Christmas Day"
+msgstr "Natale"
+
+msgid "December 25th. Celebrating the incarnation and birth of Jesus Christ."
+msgstr "25 dicembre. Celebrazione dell'incarnazione e della nascita di Gesù Cristo."
+
+msgctxt "date"
+msgid "Sunday"
+msgstr "domenica"
+
+msgctxt "date"
+msgid "Monday"
+msgstr "lunedì"
+
+msgctxt "date"
+msgid "Tuesday"
+msgstr "martedì"
+
+msgctxt "date"
+msgid "Wednesday"
+msgstr "mercoledì"
+
+msgctxt "date"
+msgid "Thursday"
+msgstr "giovedì"
+
+msgctxt "date"
+msgid "Friday"
+msgstr "venerdì"
+
+msgctxt "date"
+msgid "Saturday"
+msgstr "sabato"
+
+msgctxt "date"
+msgid "January"
+msgstr "gennaio"
+
+msgctxt "date"
+msgid "February"
+msgstr "febbraio"
+
+msgctxt "date"
+msgid "March"
+msgstr "marzo"
+
+msgctxt "date"
+msgid "April"
+msgstr "aprile"
+
+msgctxt "date"
+msgid "May"
+msgstr "maggio"
+
+msgctxt "date"
+msgid "June"
+msgstr "giugno"
+
+msgctxt "date"
+msgid "July"
+msgstr "luglio"
+
+msgctxt "date"
+msgid "August"
+msgstr "agosto"
+
+msgctxt "date"
+msgid "September"
+msgstr "settembre"
+
+msgctxt "date"
+msgid "October"
+msgstr "ottobre"
+
+msgctxt "date"
+msgid "November"
+msgstr "novembre"
+
+msgctxt "date"
+msgid "December"
+msgstr "dicembre"
+
+msgctxt "book"
+msgid "Genesis"
+msgstr "Genesi"
+
+msgctxt "book"
+msgid "Exodus"
+msgstr "Esodo"
+
+msgctxt "book"
+msgid "Leviticus"
+msgstr "Levitico"
+
+msgctxt "book"
+msgid "Numbers"
+msgstr "Numeri"
+
+msgctxt "book"
+msgid "Deuteronomy"
+msgstr "Deuteronomio"
+
+msgctxt "book"
+msgid "Joshua"
+msgstr "Giosuè"
+
+msgctxt "book"
+msgid "Judges"
+msgstr "Giudici"
+
+msgctxt "book"
+msgid "Ruth"
+msgstr "Rut"
+
+msgctxt "book"
+msgid "1 Samuel"
+msgstr "1 Samuele"
+
+msgctxt "book"
+msgid "2 Samuel"
+msgstr "2 Samuele"
+
+msgctxt "book"
+msgid "1 Kings"
+msgstr "1 Re"
+
+msgctxt "book"
+msgid "2 Kings"
+msgstr "2 Re"
+
+msgctxt "book"
+msgid "1 Chronicles"
+msgstr "1 Cronache"
+
+msgctxt "book"
+msgid "2 Chronicles"
+msgstr "2 Cronache"
+
+msgctxt "book"
+msgid "Ezra"
+msgstr "Esdra"
+
+msgctxt "book"
+msgid "Nehemiah"
+msgstr "Neemia"
+
+msgctxt "book"
+msgid "Esther"
+msgstr "Ester"
+
+msgctxt "book"
+msgid "Job"
+msgstr "Giobbe"
+
+msgctxt "book"
+msgid "Psalms"
+msgstr "Salmi"
+
+msgctxt "book"
+msgid "Proverbs"
+msgstr "Proverbi"
+
+msgctxt "book"
+msgid "Ecclesiastes"
+msgstr "Ecclesiaste"
+
+msgctxt "book"
+msgid "Song of Solomon"
+msgstr "Cantico dei Cantici"
+
+msgctxt "book"
+msgid "Isaiah"
+msgstr "Isaia"
+
+msgctxt "book"
+msgid "Jeremiah"
+msgstr "Geremia"
+
+msgctxt "book"
+msgid "Lamentations"
+msgstr "Lamentazioni"
+
+msgctxt "book"
+msgid "Ezekiel"
+msgstr "Ezechiele"
+
+msgctxt "book"
+msgid "Daniel"
+msgstr "Daniele"
+
+msgctxt "book"
+msgid "Hosea"
+msgstr "Osea"
+
+msgctxt "book"
+msgid "Joel"
+msgstr "Gioele"
+
+msgctxt "book"
+msgid "Amos"
+msgstr "Amos"
+
+msgctxt "book"
+msgid "Obadiah"
+msgstr "Abdia"
+
+msgctxt "book"
+msgid "Jonah"
+msgstr "Giona"
+
+msgctxt "book"
+msgid "Micah"
+msgstr "Michea"
+
+msgctxt "book"
+msgid "Nahum"
+msgstr "Naum"
+
+msgctxt "book"
+msgid "Habakkuk"
+msgstr "Abacuc"
+
+msgctxt "book"
+msgid "Zephaniah"
+msgstr "Sofonia"
+
+msgctxt "book"
+msgid "Haggai"
+msgstr "Aggeo"
+
+msgctxt "book"
+msgid "Zechariah"
+msgstr "Zaccaria"
+
+msgctxt "book"
+msgid "Malachi"
+msgstr "Malachia"
+
+msgctxt "book"
+msgid "Matthew"
+msgstr "Matteo"
+
+msgctxt "book"
+msgid "Mark"
+msgstr "Marco"
+
+msgctxt "book"
+msgid "Luke"
+msgstr "Luca"
+
+msgctxt "book"
+msgid "John"
+msgstr "Giovanni"
+
+msgctxt "book"
+msgid "Acts"
+msgstr "Atti"
+
+msgctxt "book"
+msgid "Romans"
+msgstr "Romani"
+
+msgctxt "book"
+msgid "1 Corinthians"
+msgstr "1 Corinzi"
+
+msgctxt "book"
+msgid "2 Corinthians"
+msgstr "2 Corinzi"
+
+msgctxt "book"
+msgid "Galatians"
+msgstr "Galati"
+
+msgctxt "book"
+msgid "Ephesians"
+msgstr "Efesini"
+
+msgctxt "book"
+msgid "Philippians"
+msgstr "Filippesi"
+
+msgctxt "book"
+msgid "Colossians"
+msgstr "Colossesi"
+
+msgctxt "book"
+msgid "1 Thessalonians"
+msgstr "1 Tessalonicesi"
+
+msgctxt "book"
+msgid "2 Thessalonians"
+msgstr "2 Tessalonicesi"
+
+msgctxt "book"
+msgid "1 Timothy"
+msgstr "1 Timoteo"
+
+msgctxt "book"
+msgid "2 Timothy"
+msgstr "2 Timoteo"
+
+msgctxt "book"
+msgid "Titus"
+msgstr "Tito"
+
+msgctxt "book"
+msgid "Philemon"
+msgstr "Filemone"
+
+msgctxt "book"
+msgid "Hebrews"
+msgstr "Ebrei"
+
+msgctxt "book"
+msgid "James"
+msgstr "Giacomo"
+
+msgctxt "book"
+msgid "1 Peter"
+msgstr "1 Pietro"
+
+msgctxt "book"
+msgid "2 Peter"
+msgstr "2 Pietro"
+
+msgctxt "book"
+msgid "1 John"
+msgstr "1 Giovanni"
+
+msgctxt "book"
+msgid "2 John"
+msgstr "2 Giovanni"
+
+msgctxt "book"
+msgid "3 John"
+msgstr "3 Giovanni"
+
+msgctxt "book"
+msgid "Jude"
+msgstr "Giuda"
+
+msgctxt "book"
+msgid "Revelation"
+msgstr "Apocalisse"
+
+msgctxt "book"
+msgid "1 Esdras"
+msgstr "1 Esdra"
+
+msgctxt "book"
+msgid "2 Esdras"
+msgstr "2 Esdra"
+
+msgctxt "book"
+msgid "Tobit"
+msgstr "Tobia"
+
+msgctxt "book"
+msgid "Judith"
+msgstr "Giuditta"
+
+msgctxt "book"
+msgid "Additions to Esther"
+msgstr "Aggiunte a Ester"
+
+msgctxt "book"
+msgid "Wisdom"
+msgstr "Sapienza"
+
+msgctxt "book"
+msgid "Sirach"
+msgstr "Siracide"
+
+msgctxt "book"
+msgid "Baruch"
+msgstr "Baruc"
+
+msgctxt "book"
+msgid "Prayer of Azariah"
+msgstr "Preghiera di Azaria"
+
+msgctxt "book"
+msgid "Susanna"
+msgstr "Susanna"
+
+msgctxt "book"
+msgid "Bel and the Dragon"
+msgstr "Bel e il Drago"
+
+msgctxt "book"
+msgid "Prayer of Manasses"
+msgstr "Preghiera di Manasse"
+
+msgctxt "book"
+msgid "1 Maccabees"
+msgstr "1 Maccabei"
+
+msgctxt "book"
+msgid "2 Maccabees"
+msgstr "2 Maccabei"
+
+msgctxt "book"
+msgid "Esther (Greek)"
+msgstr "Ester (greco)"
+
+msgctxt "book"
+msgid "Letter of Jeremiah"
+msgstr "Lettera di Geremia"
+
+msgctxt "book"
+msgid "Additions to Daniel"
+msgstr "Aggiunte a Daniele"
+
+msgctxt "book"
+msgid "3 Maccabees"
+msgstr "3 Maccabei"
+
+msgctxt "book"
+msgid "4 Maccabees"
+msgstr "4 Maccabei"
+
+msgctxt "book"
+msgid "Psalm 151"
+msgstr "Salmo 151"
+
+msgctxt "book"
+msgid "Laodiceans"
+msgstr "Laodicesi"
+
+msgctxt "book"
+msgid "Psalms of Solomon"
+msgstr "Salmi di Salomone"
+
+msgctxt "book"
+msgid "Odes"
+msgstr "Odi"
+
+msgctxt "book"
+msgid "1 Enoch"
+msgstr "1 Enoc"
+
+msgctxt "book"
+msgid "Fourteenth Vision of Daniel"
+msgstr "Quattordicesima visione di Daniele"
+
+msgctxt "book abbreviation"
+msgid "Gen"
+msgstr "Gen"
+
+msgctxt "book abbreviation"
+msgid "Exod"
+msgstr "Es"
+
+msgctxt "book abbreviation"
+msgid "Lev"
+msgstr "Lv"
+
+msgctxt "book abbreviation"
+msgid "Num"
+msgstr "Nm"
+
+msgctxt "book abbreviation"
+msgid "Deut"
+msgstr "Dt"
+
+msgctxt "book abbreviation"
+msgid "Josh"
+msgstr "Gs"
+
+msgctxt "book abbreviation"
+msgid "Judg"
+msgstr "Gdc"
+
+msgctxt "book abbreviation"
+msgid "Ruth"
+msgstr "Rt"
+
+msgctxt "book abbreviation"
+msgid "1Sam"
+msgstr "1Sam"
+
+msgctxt "book abbreviation"
+msgid "2Sam"
+msgstr "2Sam"
+
+msgctxt "book abbreviation"
+msgid "1Kgs"
+msgstr "1Re"
+
+msgctxt "book abbreviation"
+msgid "2Kgs"
+msgstr "2Re"
+
+msgctxt "book abbreviation"
+msgid "1Chr"
+msgstr "1Cr"
+
+msgctxt "book abbreviation"
+msgid "2Chr"
+msgstr "2Cr"
+
+msgctxt "book abbreviation"
+msgid "Ezra"
+msgstr "Esd"
+
+msgctxt "book abbreviation"
+msgid "Neh"
+msgstr "Ne"
+
+msgctxt "book abbreviation"
+msgid "Esth"
+msgstr "Est"
+
+msgctxt "book abbreviation"
+msgid "Job"
+msgstr "Gb"
+
+msgctxt "book abbreviation"
+msgid "Ps"
+msgstr "Sal"
+
+msgctxt "book abbreviation"
+msgid "Prov"
+msgstr "Pr"
+
+msgctxt "book abbreviation"
+msgid "Eccl"
+msgstr "Ec"
+
+msgctxt "book abbreviation"
+msgid "Song"
+msgstr "Ct"
+
+msgctxt "book abbreviation"
+msgid "Isa"
+msgstr "Is"
+
+msgctxt "book abbreviation"
+msgid "Jer"
+msgstr "Ger"
+
+msgctxt "book abbreviation"
+msgid "Lam"
+msgstr "Lam"
+
+msgctxt "book abbreviation"
+msgid "Ezek"
+msgstr "Ez"
+
+msgctxt "book abbreviation"
+msgid "Dan"
+msgstr "Dn"
+
+msgctxt "book abbreviation"
+msgid "Hos"
+msgstr "Os"
+
+msgctxt "book abbreviation"
+msgid "Joel"
+msgstr "Gl"
+
+msgctxt "book abbreviation"
+msgid "Amos"
+msgstr "Am"
+
+msgctxt "book abbreviation"
+msgid "Obad"
+msgstr "Abd"
+
+msgctxt "book abbreviation"
+msgid "Jonah"
+msgstr "Gio"
+
+msgctxt "book abbreviation"
+msgid "Mic"
+msgstr "Mi"
+
+msgctxt "book abbreviation"
+msgid "Nah"
+msgstr "Na"
+
+msgctxt "book abbreviation"
+msgid "Hab"
+msgstr "Ab"
+
+msgctxt "book abbreviation"
+msgid "Zeph"
+msgstr "Sof"
+
+msgctxt "book abbreviation"
+msgid "Hag"
+msgstr "Ag"
+
+msgctxt "book abbreviation"
+msgid "Zech"
+msgstr "Zc"
+
+msgctxt "book abbreviation"
+msgid "Mal"
+msgstr "Ml"
+
+msgctxt "book abbreviation"
+msgid "Matt"
+msgstr "Mt"
+
+msgctxt "book abbreviation"
+msgid "Mark"
+msgstr "Mc"
+
+msgctxt "book abbreviation"
+msgid "Luke"
+msgstr "Lc"
+
+msgctxt "book abbreviation"
+msgid "John"
+msgstr "Gv"
+
+msgctxt "book abbreviation"
+msgid "Acts"
+msgstr "At"
+
+msgctxt "book abbreviation"
+msgid "Rom"
+msgstr "Rm"
+
+msgctxt "book abbreviation"
+msgid "1Cor"
+msgstr "1Cor"
+
+msgctxt "book abbreviation"
+msgid "2Cor"
+msgstr "2Cor"
+
+msgctxt "book abbreviation"
+msgid "Gal"
+msgstr "Gal"
+
+msgctxt "book abbreviation"
+msgid "Eph"
+msgstr "Ef"
+
+msgctxt "book abbreviation"
+msgid "Phil"
+msgstr "Fil"
+
+msgctxt "book abbreviation"
+msgid "Col"
+msgstr "Col"
+
+msgctxt "book abbreviation"
+msgid "1Thess"
+msgstr "1Ts"
+
+msgctxt "book abbreviation"
+msgid "2Thess"
+msgstr "2Ts"
+
+msgctxt "book abbreviation"
+msgid "1Tim"
+msgstr "1Tm"
+
+msgctxt "book abbreviation"
+msgid "2Tim"
+msgstr "2Tm"
+
+msgctxt "book abbreviation"
+msgid "Titus"
+msgstr "Tt"
+
+msgctxt "book abbreviation"
+msgid "Phlm"
+msgstr "Fm"
+
+msgctxt "book abbreviation"
+msgid "Heb"
+msgstr "Eb"
+
+msgctxt "book abbreviation"
+msgid "Jas"
+msgstr "Gc"
+
+msgctxt "book abbreviation"
+msgid "1Pet"
+msgstr "1Pt"
+
+msgctxt "book abbreviation"
+msgid "2Pet"
+msgstr "2Pt"
+
+msgctxt "book abbreviation"
+msgid "1John"
+msgstr "1Gv"
+
+msgctxt "book abbreviation"
+msgid "2John"
+msgstr "2Gv"
+
+msgctxt "book abbreviation"
+msgid "3John"
+msgstr "3Gv"
+
+msgctxt "book abbreviation"
+msgid "Jude"
+msgstr "Gd"
+
+msgctxt "book abbreviation"
+msgid "Rev"
+msgstr "Ap"
+
+msgctxt "book abbreviation"
+msgid "1Esd"
+msgstr "1Esd"
+
+msgctxt "book abbreviation"
+msgid "2Esd"
+msgstr "2Esd"
+
+msgctxt "book abbreviation"
+msgid "Tob"
+msgstr "Tb"
+
+msgctxt "book abbreviation"
+msgid "Jdt"
+msgstr "Gdt"
+
+msgctxt "book abbreviation"
+msgid "AddEsth"
+msgstr "AgEst"
+
+msgctxt "book abbreviation"
+msgid "Wis"
+msgstr "Sap"
+
+msgctxt "book abbreviation"
+msgid "Sir"
+msgstr "Sir"
+
+msgctxt "book abbreviation"
+msgid "Bar"
+msgstr "Bar"
+
+msgctxt "book abbreviation"
+msgid "PrAzar"
+msgstr "PrAz"
+
+msgctxt "book abbreviation"
+msgid "Sus"
+msgstr "Sus"
+
+msgctxt "book abbreviation"
+msgid "Bel"
+msgstr "Bel"
+
+msgctxt "book abbreviation"
+msgid "PrMan"
+msgstr "PrMan"
+
+msgctxt "book abbreviation"
+msgid "1Macc"
+msgstr "1Mac"
+
+msgctxt "book abbreviation"
+msgid "2Macc"
+msgstr "2Mac"
+
+msgctxt "book abbreviation"
+msgid "EsthGr"
+msgstr "EstGr"
+
+msgctxt "book abbreviation"
+msgid "EpJer"
+msgstr "LGer"
+
+msgctxt "book abbreviation"
+msgid "AddDan"
+msgstr "AgDn"
+
+msgctxt "book abbreviation"
+msgid "3Macc"
+msgstr "3Mac"
+
+msgctxt "book abbreviation"
+msgid "4Macc"
+msgstr "4Mac"
+
+msgctxt "book abbreviation"
+msgid "AddPs"
+msgstr "Sal151"
+
+msgctxt "book abbreviation"
+msgid "EpLao"
+msgstr "Laod"
+
+msgctxt "book abbreviation"
+msgid "PssSol"
+msgstr "SalSl"
+
+msgctxt "book abbreviation"
+msgid "Odes"
+msgstr "Odi"
+
+msgctxt "book abbreviation"
+msgid "1En"
+msgstr "1En"
+
+msgctxt "book abbreviation"
+msgid "FVD"
+msgstr "14Dn"
+
+msgid "Restart to Change the Language?"
+msgstr "Riavviare per cambiare lingua?"
+
+msgid "Spatha will use the new language after it restarts. Your bookmarks, notes, and place in the text are saved."
+msgstr "Spatha userà la nuova lingua dopo il riavvio. I segnalibri, le note e la posizione nel testo vengono salvati."
+
+msgid "Later"
+msgstr "Più tardi"
+
+msgid "Restart Now"
+msgstr "Riavvia ora"
+
+msgctxt "language"
+msgid "English"
+msgstr "Inglese"
+
+msgctxt "language"
+msgid "Spanish"
+msgstr "Spagnolo"
+
+msgctxt "language"
+msgid "French"
+msgstr "Francese"
+
+msgctxt "language"
+msgid "German"
+msgstr "Tedesco"
+
+msgctxt "language"
+msgid "Portuguese"
+msgstr "Portoghese"
+
+msgctxt "language"
+msgid "Brazilian Portuguese"
+msgstr "Portoghese brasiliano"
+
+msgctxt "language"
+msgid "Italian"
+msgstr "Italiano"
+
+msgctxt "language"
+msgid "Russian"
+msgstr "Russo"
+
+msgctxt "language"
+msgid "Turkish"
+msgstr "Turco"
+
+msgctxt "language"
+msgid "Indonesian"
+msgstr "Indonesiano"
+
+msgctxt "language"
+msgid "Vietnamese"
+msgstr "Vietnamita"
+
+msgctxt "language"
+msgid "Swahili"
+msgstr "Swahili"
+
+msgctxt "language"
+msgid "Simplified Chinese"
+msgstr "Cinese semplificato"
+
+msgctxt "language"
+msgid "Traditional Chinese"
+msgstr "Cinese tradizionale"
+
+msgctxt "language"
+msgid "Japanese"
+msgstr "Giapponese"
+
+msgctxt "language"
+msgid "Korean"
+msgstr "Coreano"
+
+msgctxt "language"
+msgid "Arabic"
+msgstr "Arabo"
+
+msgctxt "language"
+msgid "Urdu"
+msgstr "Urdu"
+
+msgctxt "language"
+msgid "Hindi"
+msgstr "Hindi"
+
+msgctxt "language"
+msgid "Bengali"
+msgstr "Bengalese"
+
+msgctxt "language"
+msgid "Marathi"
+msgstr "Marathi"
+
+msgctxt "language"
+msgid "Telugu"
+msgstr "Telugu"
+
+msgctxt "language"
+msgid "Tamil"
+msgstr "Tamil"

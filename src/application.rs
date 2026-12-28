@@ -6,11 +6,24 @@ use tracing::info;
 use crate::config;
 use crate::window::SpathaWindow;
 
+/// Styles for the blurred reader dock, or `None` when this GTK has no `backdrop-filter`
+/// (the dock then keeps its nearly opaque background).
+pub(crate) fn dock_blur_provider() -> Option<gtk::CssProvider> {
+    let supported = std::rc::Rc::new(std::cell::Cell::new(true));
+    let provider = gtk::CssProvider::new();
+    let supported_err = supported.clone();
+    provider.connect_parsing_error(move |_, _, _| supported_err.set(false));
+    provider.load_from_resource("/io/github/noremacam/Spatha/dock-blur.css");
+    supported.get().then_some(provider)
+}
+
 mod imp {
     use super::*;
 
     #[derive(Debug, Default)]
-    pub struct SpathaApplication {}
+    pub struct SpathaApplication {
+        pub restart_requested: std::cell::Cell<bool>,
+    }
 
     #[glib::object_subclass]
     impl ObjectSubclass for SpathaApplication {
@@ -52,6 +65,13 @@ mod imp {
                     &provider,
                     gtk::STYLE_PROVIDER_PRIORITY_USER,
                 );
+                if let Some(blur) = dock_blur_provider() {
+                    gtk::style_context_add_provider_for_display(
+                        &display,
+                        &blur,
+                        gtk::STYLE_PROVIDER_PRIORITY_USER,
+                    );
+                }
                 let theme = gtk::IconTheme::for_display(&display);
                 theme.add_resource_path("/io/github/noremacam/Spatha/icons");
                 for candidate in &[
@@ -93,6 +113,17 @@ impl SpathaApplication {
             .property("application-id", config::APP_ID)
             .property("flags", gio::ApplicationFlags::FLAGS_NONE)
             .build()
+    }
+
+    /// Quits; `main` then starts the application again.
+    pub fn restart(&self) {
+        self.imp().restart_requested.set(true);
+        gio::Settings::sync();
+        self.quit();
+    }
+
+    pub fn restart_requested(&self) -> bool {
+        self.imp().restart_requested.get()
     }
 
     fn setup_gactions(&self) {
@@ -269,7 +300,7 @@ impl SpathaApplication {
             .application_icon(config::APP_ID)
             .developer_name("Cameron VanNatta")
             .version(config::VERSION)
-            .comments("Spatha Bible is an open-source Bible study application designed for GNOME with modern Libadwaita ergonomics. It features multi-translation scripture reading with side-by-side split views, personal study notes and color-coded bookmarks, fast passage search, and customizable fonts with light, dark, and AMOLED themes.")
+            .comments(crate::i18n::tr("Spatha Bible is an open-source Bible study application designed for GNOME with modern Libadwaita ergonomics. It features multi-translation scripture reading with side-by-side split views, personal study notes and color-coded bookmarks, fast passage search, and customizable fonts with light, dark, and AMOLED themes."))
             .website("https://github.com/Noremacam/Spatha-Bible")
             .issue_url("https://github.com/Noremacam/Spatha-Bible/issues")
             .license_type(gtk::License::Gpl20)
@@ -279,7 +310,7 @@ impl SpathaApplication {
         let ofl_text = Self::atkinson_hyperlegible_license_text();
         let escaped_ofl = glib::markup_escape_text(&ofl_text);
         about.add_legal_section(
-            "Atkinson Hyperlegible Font",
+            &crate::i18n::tr("Atkinson Hyperlegible Font"),
             Some("Copyright (c) 2020-2024, Braille Institute of America, Inc., with Reserved Font Name Atkinson Hyperlegible."),
             gtk::License::Custom,
             Some(escaped_ofl.as_str()),
@@ -288,15 +319,15 @@ impl SpathaApplication {
         let opendyslexic_ofl = Self::open_dyslexic_license_text();
         let escaped_opendyslexic = glib::markup_escape_text(&opendyslexic_ofl);
         about.add_legal_section(
-            "OpenDyslexic Font",
+            &crate::i18n::tr("OpenDyslexic Font"),
             Some("Copyright (c) 2012-2019, Abbie Gonzalez (https://abbiecod.es), with Reserved Font Name OpenDyslexic."),
             gtk::License::Custom,
             Some(escaped_opendyslexic.as_str()),
         );
 
         about.add_legal_section(
-            "Verse of the Day Dataset",
-            Some("Verse of the Day dataset adapted from AO Lab (MIT License)."),
+            &crate::i18n::tr("Verse of the Day Dataset"),
+            Some(&crate::i18n::tr("Verse of the Day dataset adapted from AO Lab (MIT License).")),
             gtk::License::MitX11,
             None,
         );

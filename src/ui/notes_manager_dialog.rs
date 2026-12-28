@@ -19,31 +19,9 @@ pub fn format_friendly_date(sqlite_timestamp: &str) -> String {
             parts[1].parse::<u32>(),
             parts[2].parse::<u32>(),
         ) {
-            let month_str = match month {
-                1 => "Jan",
-                2 => "Feb",
-                3 => "Mar",
-                4 => "Apr",
-                5 => "May",
-                6 => "Jun",
-                7 => "Jul",
-                8 => "Aug",
-                9 => "Sep",
-                10 => "Oct",
-                11 => "Nov",
-                12 => "Dec",
-                _ => return date_part.to_string(),
-            };
-            let suffix = match day % 100 {
-                11 | 12 | 13 => "th",
-                _ => match day % 10 {
-                    1 => "st",
-                    2 => "nd",
-                    3 => "rd",
-                    _ => "th",
-                },
-            };
-            return format!("{} {}{} {}", month_str, day, suffix, year);
+            if let Some(date) = crate::i18n::format_short_date(day, month, year) {
+                return date;
+            }
         }
     }
     date_part.to_string()
@@ -282,7 +260,7 @@ impl SpathaNotesManagerDialog {
                 .build();
 
             let title_lbl = gtk::Label::builder()
-                .label(&book_name)
+                .label(&crate::i18n::book_name(&book_name))
                 .xalign(0.0)
                 .hexpand(true)
                 .build();
@@ -329,12 +307,12 @@ impl SpathaNotesManagerDialog {
         imp.selected_chapter.set(None);
 
         imp.chapters_column_title
-            .set_label(&crate::i18n::tr_fmt("{} Chapters", &[book]));
+            .set_label(&crate::i18n::tr_fmt("{} Chapters", &[&crate::i18n::book_name(book)]));
         imp.chapters_revealer.set_reveal_child(true);
         imp.chapter_notes_revealer.set_reveal_child(false);
         imp.miller_placeholder_box.set_visible(true);
         imp.miller_status_page
-            .set_title(&crate::i18n::tr_fmt("Select a Chapter in {}", &[book]));
+            .set_title(&crate::i18n::tr_fmt("Select a Chapter in {}", &[&crate::i18n::book_name(book)]));
         imp.miller_status_page.set_description(Some(&crate::i18n::tr(
             "Choose a chapter from the middle column to view its study notes.",
         )));
@@ -415,7 +393,7 @@ impl SpathaNotesManagerDialog {
         let ch_str = chapter.to_string();
         imp.selected_chapter_label.set_label(&crate::i18n::tr_fmt(
             "Study Notes for {} {}",
-            &[book, ch_str.as_str()],
+            &[&crate::i18n::book_name(book), ch_str.as_str()],
         ));
         imp.miller_placeholder_box.set_visible(false);
         imp.chapter_notes_revealer.set_reveal_child(true);
@@ -521,7 +499,7 @@ impl SpathaNotesManagerDialog {
             .build();
 
         let ref_label = gtk::Label::builder()
-            .label(&note.verse_key.to_string())
+            .label(&note.verse_key.display_label())
             .xalign(0.0)
             .hexpand(true)
             .build();
@@ -730,6 +708,19 @@ impl SpathaNotesManagerDialog {
 mod tests {
     use super::*;
     use crate::backend::VerseKey;
+
+    #[test]
+    fn test_dialog_content_is_localized() {
+        crate::ui::run_gtk_test(|| {
+            let dlg: SpathaNotesManagerDialog = glib::Object::new();
+            crate::i18n::localize_widget_tree_for_lang("es", &dlg);
+            let text = "Search study notes or verse references (e.g. faith, Matthew 5, grace)...";
+            assert_eq!(
+                dlg.imp().notes_search_entry.placeholder_text().unwrap().as_str(),
+                crate::i18n::tr_for_lang("es", text)
+            );
+        });
+    }
 
     #[test]
     fn test_format_friendly_date() {

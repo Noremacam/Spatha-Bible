@@ -529,7 +529,7 @@ msgid "Loading {}…"
 msgstr "{} ஏற்றப்படுகிறது…"
 
 msgid "Searching for “{}” in {}…"
-msgstr "{} இல் “{}” க்காகத் தேடுகிறது…"
+msgstr "{2} இல் “{1}” க்காகத் தேடுகிறது…"
 
 msgid "Searching for “{}”…"
 msgstr "“{}” க்காகத் தேடுகிறது…"
@@ -706,8 +706,1764 @@ msgid "Passage Unavailable"
 msgstr "பகுதி கிடைக்கவில்லை"
 
 msgid "Could not load <strong>{} {}</strong> in translation <strong>{}</strong>."
-msgstr "<strong>{}</strong> மொழிபெயர்ப்பில் <strong>{} {}</strong> ஐ ஏற்ற முடியவில்லை."
+msgstr "<strong>{3}</strong> மொழிபெயர்ப்பில் <strong>{1} {2}</strong> ஐ ஏற்ற முடியவில்லை."
 
 msgid "This translation is either not installed or does not contain text for this book and chapter. Please select another translation or install a complete module from the Module Manager."
 msgstr "இந்த மொழிபெயர்ப்பு நிறுவப்படவில்லை அல்லது இந்தப் புத்தகம் மற்றும் அதிகாரத்திற்கான உரை இதில் இல்லை. தயவுசெய்து வேறொரு மொழிபெயர்ப்பைத் தேர்ந்தெடுக்கவும் அல்லது தொகுதி மேலாளரிலிருந்து முழுமையான தொகுதியை நிறுவவும்."
 
+msgid "Spatha Bible is an open-source Bible study application designed for GNOME with modern Libadwaita ergonomics. It features multi-translation scripture reading with side-by-side split views, personal study notes and color-coded bookmarks, fast passage search, and customizable fonts with light, dark, and AMOLED themes."
+msgstr "Spatha வேதாகமம் என்பது நவீன Libadwaita வடிவமைப்புடன் GNOME க்காக உருவாக்கப்பட்ட திறந்த மூல வேதாகம ஆய்வுச் செயலி. பக்கவாட்டுப் பிரிப்புக் காட்சியுடன் பல மொழிபெயர்ப்புகளில் வேத வாசிப்பு, தனிப்பட்ட ஆய்வுக் குறிப்புகள் மற்றும் வண்ணப் புத்தகக்குறிகள், விரைவான பகுதித் தேடல், வெளிர், இருண்ட மற்றும் AMOLED தீம்களுடன் தனிப்பயனாக்கக்கூடிய எழுத்துருக்கள் ஆகியவற்றை இது வழங்குகிறது."
+
+msgid "Atkinson Hyperlegible Font"
+msgstr "Atkinson Hyperlegible எழுத்துரு"
+
+msgid "OpenDyslexic Font"
+msgstr "OpenDyslexic எழுத்துரு"
+
+msgid "Verse of the Day Dataset"
+msgstr "இன்றைய வசனம் தரவுத்தொகுப்பு"
+
+msgid "Verse of the Day dataset adapted from AO Lab (MIT License)."
+msgstr "இன்றைய வசனம் தரவுத்தொகுப்பு AO Lab இலிருந்து தழுவப்பட்டது (MIT உரிமம்)."
+
+msgid "This file is not a Spatha backup."
+msgstr "இந்தக் கோப்பு Spatha காப்புப்பிரதி அல்ல."
+
+msgid "This backup was made by a newer version of Spatha. Update Spatha to import it."
+msgstr "இந்தக் காப்புப்பிரதி Spatha இன் புதிய பதிப்பில் உருவாக்கப்பட்டது. இதை இறக்குமதி செய்ய Spatha ஐப் புதுப்பிக்கவும்."
+
+msgid "This backup file is damaged and could not be imported."
+msgstr "இந்தக் காப்புப்பிரதிக் கோப்பு சேதமடைந்துள்ளதால் இறக்குமதி செய்ய முடியவில்லை."
+
+msgid "Could not access the file: {}"
+msgstr "கோப்பை அணுக முடியவில்லை: {}"
+
+msgid "Could not save to the library: {}"
+msgstr "நூலகத்தில் சேமிக்க முடியவில்லை: {}"
+
+msgid "Unsupported package format. Please select a .zip, .tar.gz, or .tgz SWORD module archive."
+msgstr "ஆதரிக்கப்படாத தொகுப்பு வடிவம். .zip, .tar.gz அல்லது .tgz SWORD தொகுதிக் காப்பகத்தைத் தேர்ந்தெடுக்கவும்."
+
+msgid "Invalid module package: {}"
+msgstr "தவறான தொகுதித் தொகுப்பு: {}"
+
+msgid "Corrupt module package: {}"
+msgstr "சிதைந்த தொகுதித் தொகுப்பு: {}"
+
+msgid "Package archive contains no module configuration (.conf) file in mods.d/."
+msgstr "தொகுப்பின் mods.d/ இல் தொகுதி உள்ளமைவு (.conf) கோப்பு இல்லை."
+
+msgid "Package contains multiple module configuration (.conf) files ({}). Please install one module at a time."
+msgstr "தொகுப்பில் பல தொகுதி உள்ளமைவு (.conf) கோப்புகள் உள்ளன ({}). ஒரு நேரத்தில் ஒரு தொகுதியை மட்டும் நிறுவவும்."
+
+msgid "Unsupported SWORD module driver '{}'. Only Bible and Commentary modules are supported."
+msgstr "ஆதரிக்கப்படாத SWORD தொகுதி இயக்கி '{}'. வேதாகமம் மற்றும் விளக்கவுரைத் தொகுதிகள் மட்டுமே ஆதரிக்கப்படுகின்றன."
+
+msgid "Unsupported module type ({}). Only Bible and Commentary SWORD modules can be installed."
+msgstr "ஆதரிக்கப்படாத தொகுதி வகை ({}). வேதாகமம் மற்றும் விளக்கவுரை SWORD தொகுதிகளை மட்டுமே நிறுவ முடியும்."
+
+msgid "Package is missing module data files under '{}'."
+msgstr "தொகுப்பில் '{}' இன் கீழ் தொகுதித் தரவுக் கோப்புகள் இல்லை."
+
+msgid "Could not read package file: {}"
+msgstr "தொகுப்புக் கோப்பைப் படிக்க முடியவில்லை: {}"
+
+msgid "Selected path is not a regular file."
+msgstr "தேர்ந்தெடுத்த பாதை வழக்கமான கோப்பு அல்ல."
+
+msgid "Selected package file is empty."
+msgstr "தேர்ந்தெடுத்த தொகுப்புக் கோப்பு காலியாக உள்ளது."
+
+msgid "Could not open package file: {}"
+msgstr "தொகுப்புக் கோப்பைத் திறக்க முடியவில்லை: {}"
+
+msgid "Network error: {}"
+msgstr "பிணையப் பிழை: {}"
+
+msgid "Server returned HTTP {} for {}"
+msgstr "சேவையகம் {2} க்கு HTTP {1} ஐ அனுப்பியது"
+
+msgid "Download interrupted: {}"
+msgstr "பதிவிறக்கம் தடைபட்டது: {}"
+
+msgid "Security violation: {}"
+msgstr "பாதுகாப்பு மீறல்: {}"
+
+msgid "Module Locked"
+msgstr "தொகுதி பூட்டப்பட்டுள்ளது"
+
+msgid "<strong>{}</strong> is an encrypted module and requires an unlock key."
+msgstr "<strong>{}</strong> குறியாக்கப்பட்ட தொகுதி; இதற்குத் திறப்புச் சாவி தேவை."
+
+msgid "Open the Module Manager to enter your unlock key for {}."
+msgstr "{} க்கான உங்கள் திறப்புச் சாவியை உள்ளிட தொகுதி மேலாளரைத் திறக்கவும்."
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "{weekday}, {month} {day}, {year}"
+msgstr "{weekday}, {day} {month} {year}"
+
+msgid "{month} {day}, {year}"
+msgstr "{day} {month} {year}"
+
+msgid "Commentary"
+msgstr "விளக்கவுரை"
+
+msgid "No commentaries are installed."
+msgstr "விளக்கவுரைகள் எதுவும் நிறுவப்படவில்லை."
+
+msgid "Download Commentaries"
+msgstr "விளக்கவுரைகளைப் பதிவிறக்கு"
+
+msgid "Download Additional Commentaries…"
+msgstr "மேலும் விளக்கவுரைகளைப் பதிவிறக்கு…"
+
+msgid "Select Commentary"
+msgstr "விளக்கவுரையைத் தேர்ந்தெடு"
+
+msgid "Decrease Commentary Font Size"
+msgstr "விளக்கவுரை எழுத்துரு அளவைக் குறை"
+
+msgid "Increase Commentary Font Size"
+msgstr "விளக்கவுரை எழுத்துரு அளவை அதிகரி"
+
+msgid "Locked — open Module Manager to unlock"
+msgstr "பூட்டப்பட்டுள்ளது — திறக்க தொகுதி மேலாளரைத் திறக்கவும்"
+
+msgid "\"{}\"{} Open the Module Manager to enter your unlock key."
+msgstr "\"{}\"{} உங்கள் திறப்புச் சாவியை உள்ளிட தொகுதி மேலாளரைத் திறக்கவும்."
+
+msgid "Encrypted module"
+msgstr "குறியாக்கப்பட்ட தொகுதி"
+
+msgid "Chapter Overview"
+msgstr "அதிகார மேலோட்டம்"
+
+msgid "Verse {}"
+msgstr "வசனம் {}"
+
+msgid "Verses {}–{}"
+msgstr "வசனங்கள் {}–{}"
+
+msgid "No commentary available for {} {} in {}."
+msgstr "{3} இல் {1} {2} க்கு விளக்கவுரை இல்லை."
+
+msgid "1 Bible"
+msgstr "1 வேதாகமம்"
+
+msgid "{} Bibles"
+msgstr "{} வேதாகமங்கள்"
+
+msgid "1 Commentary"
+msgstr "1 விளக்கவுரை"
+
+msgid "{} Commentaries"
+msgstr "{} விளக்கவுரைகள்"
+
+msgid "Browse online catalog"
+msgstr "இணையப் பட்டியலை உலாவு"
+
+msgid "Safety warning required"
+msgstr "பாதுகாப்பு எச்சரிக்கைக்கு ஒப்புதல் தேவை"
+
+msgid "Locked until approved"
+msgstr "ஒப்புதல் அளிக்கும் வரை பூட்டப்பட்டுள்ளது"
+
+msgid "Filter available commentaries by language"
+msgstr "கிடைக்கும் விளக்கவுரைகளை மொழியின்படி வடிகட்டு"
+
+msgid "Search available commentaries..."
+msgstr "கிடைக்கும் விளக்கவுரைகளைத் தேடு..."
+
+msgid "Available Commentaries"
+msgstr "கிடைக்கும் விளக்கவுரைகள்"
+
+msgid "SWORD commentary modules ready to download and install (padlock indicates an unlock key is required)"
+msgstr "பதிவிறக்கி நிறுவத் தயாராக உள்ள SWORD விளக்கவுரைத் தொகுதிகள் (பூட்டுக் குறி திறப்புச் சாவி தேவை என்பதைக் குறிக்கிறது)"
+
+msgid "SWORD Bible modules ready to download and install (padlock indicates an unlock key is required)"
+msgstr "பதிவிறக்கி நிறுவத் தயாராக உள்ள SWORD வேதாகமத் தொகுதிகள் (பூட்டுக் குறி திறப்புச் சாவி தேவை என்பதைக் குறிக்கிறது)"
+
+msgid "No commentaries installed"
+msgstr "விளக்கவுரைகள் எதுவும் நிறுவப்படவில்லை"
+
+msgid "Browse available commentaries in the Download tab"
+msgstr "பதிவிறக்கு தாவலில் கிடைக்கும் விளக்கவுரைகளை உலாவவும்"
+
+msgid "Encrypted module — requires an unlock key"
+msgstr "குறியாக்கப்பட்ட தொகுதி — திறப்புச் சாவி தேவை"
+
+msgid "Encrypted module (unlocked)"
+msgstr "குறியாக்கப்பட்ட தொகுதி (திறக்கப்பட்டது)"
+
+msgid "Unlock"
+msgstr "பூட்டைத் திற"
+
+msgid "Enter unlock key"
+msgstr "திறப்புச் சாவியை உள்ளிடு"
+
+msgid "Update unlock key"
+msgstr "திறப்புச் சாவியைப் புதுப்பி"
+
+msgid "Loading commentaries…"
+msgstr "விளக்கவுரைகள் ஏற்றப்படுகின்றன…"
+
+msgid "Fetching available SWORD commentary catalogs from repositories"
+msgstr "களஞ்சியங்களிலிருந்து கிடைக்கும் SWORD விளக்கவுரைப் பட்டியல்கள் பெறப்படுகின்றன"
+
+msgid "No commentaries available"
+msgstr "விளக்கவுரைகள் எதுவும் கிடைக்கவில்லை"
+
+msgid "Connect to the internet or select another repository in the Repositories tab"
+msgstr "இணையத்துடன் இணைக்கவும் அல்லது களஞ்சியங்கள் தாவலில் வேறொரு களஞ்சியத்தைத் தேர்ந்தெடுக்கவும்"
+
+msgid "No commentaries match the selected language"
+msgstr "தேர்ந்தெடுத்த மொழியில் விளக்கவுரைகள் இல்லை"
+
+msgid "Choose another language above to browse available commentaries"
+msgstr "கிடைக்கும் விளக்கவுரைகளைப் பார்க்க மேலே வேறொரு மொழியைத் தேர்ந்தெடுக்கவும்"
+
+msgid "Loading Bible translations…"
+msgstr "வேதாகம மொழிபெயர்ப்புகள் ஏற்றப்படுகின்றன…"
+
+msgid "Fetching available SWORD Bible catalogs from repositories"
+msgstr "களஞ்சியங்களிலிருந்து கிடைக்கும் SWORD வேதாகமப் பட்டியல்கள் பெறப்படுகின்றன"
+
+msgid "No Bible translations available"
+msgstr "வேதாகம மொழிபெயர்ப்புகள் எதுவும் கிடைக்கவில்லை"
+
+msgid "No Bible translations match the selected language"
+msgstr "தேர்ந்தெடுத்த மொழியில் வேதாகம மொழிபெயர்ப்புகள் இல்லை"
+
+msgid "Choose another language above to browse available Bible translations"
+msgstr "கிடைக்கும் வேதாகம மொழிபெயர்ப்புகளைப் பார்க்க மேலே வேறொரு மொழியைத் தேர்ந்தெடுக்கவும்"
+
+msgid "Download and unlock module"
+msgstr "தொகுதியைப் பதிவிறக்கிப் பூட்டைத் திற"
+
+msgid "Network access has not been approved."
+msgstr "பிணைய அணுகலுக்கு ஒப்புதல் அளிக்கப்படவில்லை."
+
+msgid "Installation failed: {}"
+msgstr "நிறுவல் தோல்வியடைந்தது: {}"
+
+msgid "Indexing failed: {}"
+msgstr "அட்டவணைப்படுத்தல் தோல்வியடைந்தது: {}"
+
+msgid "Unlock {}"
+msgstr "{} பூட்டைத் திற"
+
+msgid "Cancel"
+msgstr "ரத்துசெய்"
+
+msgid "Enter your unlock key to decrypt and use this module."
+msgstr "இந்தத் தொகுதியைக் குறிநீக்கிப் பயன்படுத்த உங்கள் திறப்புச் சாவியை உள்ளிடவும்."
+
+msgid "Get Unlock Key"
+msgstr "திறப்புச் சாவியைப் பெறு"
+
+msgid "Unlock Key"
+msgstr "திறப்புச் சாவி"
+
+msgid "Verifying unlock key…"
+msgstr "திறப்புச் சாவி சரிபார்க்கப்படுகிறது…"
+
+msgid "Invalid unlock key. Please check your key and try again."
+msgstr "தவறான திறப்புச் சாவி. உங்கள் சாவியைச் சரிபார்த்து மீண்டும் முயலவும்."
+
+msgid "Failed to save key: {}"
+msgstr "சாவியைச் சேமிக்க முடியவில்லை: {}"
+
+msgid "Indexing module…"
+msgstr "தொகுதி அட்டவணைப்படுத்தப்படுகிறது…"
+
+msgid "SWORD Module Packages (*.zip, *.tar.gz)"
+msgstr "SWORD தொகுதித் தொகுப்புகள் (*.zip, *.tar.gz)"
+
+msgid "Install a Bible or commentary from a local .zip or .tar.gz archive"
+msgstr "உள்ளூர் .zip அல்லது .tar.gz காப்பகத்திலிருந்து வேதாகமம் அல்லது விளக்கவுரையை நிறுவு"
+
+msgid "OK"
+msgstr "சரி"
+
+msgid "Install SWORD Module Package"
+msgstr "SWORD தொகுதித் தொகுப்பை நிறுவு"
+
+msgid "Could Not Open Package"
+msgstr "தொகுப்பைத் திறக்க முடியவில்லை"
+
+msgid "Please select a local file on your computer."
+msgstr "உங்கள் கணினியில் உள்ள உள்ளூர் கோப்பைத் தேர்ந்தெடுக்கவும்."
+
+msgid "Validating package…"
+msgstr "தொகுப்பு சரிபார்க்கப்படுகிறது…"
+
+msgid "Could not create SWORD directory: {}"
+msgstr "SWORD கோப்பகத்தை உருவாக்க முடியவில்லை: {}"
+
+msgid "Invalid Module Package"
+msgstr "தவறான தொகுதித் தொகுப்பு"
+
+msgid "Installation Failed"
+msgstr "நிறுவல் தோல்வியடைந்தது"
+
+msgid "An unexpected error occurred while reading the package."
+msgstr "தொகுப்பைப் படிக்கும்போது எதிர்பாராத பிழை ஏற்பட்டது."
+
+msgid "{} Is Already Installed"
+msgstr "{} ஏற்கனவே நிறுவப்பட்டுள்ளது"
+
+msgid "This {} (v{}) is already installed. Do you want to replace it with the selected package?"
+msgstr "இந்தத் தொகுதி ({}, v{}) ஏற்கனவே நிறுவப்பட்டுள்ளது. தேர்ந்தெடுத்த தொகுப்பால் இதை மாற்ற விரும்புகிறீர்களா?"
+
+msgid "This {} is already installed (v{}). Do you want to replace it with the selected package (v{})?"
+msgstr "இந்தத் தொகுதி ({}) ஏற்கனவே நிறுவப்பட்டுள்ளது (v{}). தேர்ந்தெடுத்த தொகுப்பால் (v{}) இதை மாற்ற விரும்புகிறீர்களா?"
+
+msgid "Replace"
+msgstr "மாற்று"
+
+msgid "Installing {}…"
+msgstr "{} நிறுவப்படுகிறது…"
+
+msgid "Updated {} ({})"
+msgstr "{} புதுப்பிக்கப்பட்டது ({})"
+
+msgid "Installed {} ({})"
+msgstr "{} நிறுவப்பட்டது ({})"
+
+msgid "Could not index this package ({}). Your previously installed module was kept."
+msgstr "இந்தத் தொகுப்பை அட்டவணைப்படுத்த முடியவில்லை ({}). முன்பு நிறுவிய தொகுதி அப்படியே வைக்கப்பட்டுள்ளது."
+
+msgid "Could not index this package: {}"
+msgstr "இந்தத் தொகுப்பை அட்டவணைப்படுத்த முடியவில்லை: {}"
+
+msgid "An unexpected error occurred while indexing. Your previously installed module was kept."
+msgstr "அட்டவணைப்படுத்தும்போது எதிர்பாராத பிழை ஏற்பட்டது. முன்பு நிறுவிய தொகுதி அப்படியே வைக்கப்பட்டுள்ளது."
+
+msgid "An unexpected error occurred while indexing this package."
+msgstr "இந்தத் தொகுப்பை அட்டவணைப்படுத்தும்போது எதிர்பாராத பிழை ஏற்பட்டது."
+
+msgid "Verse of the Day"
+msgstr "இன்றைய வசனம்"
+
+msgid "Copy"
+msgstr "நகலெடு"
+
+msgid "Don't show on startup"
+msgstr "தொடக்கத்தில் காட்டாதே"
+
+msgid "Close"
+msgstr "மூடு"
+
+msgid "Verse text is unavailable in the currently installed translations."
+msgstr "தற்போது நிறுவப்பட்ட மொழிபெயர்ப்புகளில் இந்த வசனத்தின் உரை இல்லை."
+
+msgid "Open in Reader"
+msgstr "வாசிப்பானில் திற"
+
+msgid "{} is not available in {} — showing {} instead."
+msgstr "{1} {2} இல் இல்லை — அதற்குப் பதிலாக {3} காட்டப்படுகிறது."
+
+msgid "Copied"
+msgstr "நகலெடுக்கப்பட்டது"
+
+msgid "Copy Verses"
+msgstr "வசனங்களை நகலெடு"
+
+msgid "\"{}\" downloaded — enter unlock key to read"
+msgstr "\"{}\" பதிவிறக்கப்பட்டது — வாசிக்க திறப்புச் சாவியை உள்ளிடவும்"
+
+msgid "Startup"
+msgstr "தொடக்கம்"
+
+msgid "Show Verse of the Day on startup"
+msgstr "தொடக்கத்தில் இன்றைய வசனத்தைக் காட்டு"
+
+msgid "Display the daily verse dialog automatically when the application launches."
+msgstr "செயலி தொடங்கும்போது தினசரி வசன உரையாடலைத் தானாகக் காட்டு."
+
+msgid "Accent Color"
+msgstr "அழுத்த வண்ணம்"
+
+msgid "Use in reader and commentary"
+msgstr "வாசிப்பானிலும் விளக்கவுரையிலும் பயன்படுத்து"
+
+msgid "Apply the accent color to verse highlights, chapter navigation buttons, and commentary text."
+msgstr "வசன முன்னிலைப்படுத்தல், அதிகார வழிசெலுத்தல் பொத்தான்கள் மற்றும் விளக்கவுரை உரைக்கு அழுத்த வண்ணத்தைப் பயன்படுத்து."
+
+msgid "Reading"
+msgstr "வாசிப்பு"
+
+msgid "Words of Christ in red"
+msgstr "கிறிஸ்துவின் வார்த்தைகள் சிவப்பில்"
+
+msgid "Highlight the words of Jesus in red when supported by the translation."
+msgstr "மொழிபெயர்ப்பு ஆதரிக்கும்போது இயேசுவின் வார்த்தைகளைச் சிவப்பில் காட்டு."
+
+msgid "Keep poetry formatting when copying"
+msgstr "நகலெடுக்கும்போது கவிதை வடிவத்தைப் பேணு"
+
+msgid "Copy poetic passages with their line breaks, indentation and stanza breaks."
+msgstr "கவிதைப் பகுதிகளை வரி முறிவுகள், உள்தள்ளல்கள் மற்றும் பத்தி இடைவெளிகளுடன் நகலெடு."
+
+msgid "Remember navigation history"
+msgstr "வழிசெலுத்தல் வரலாற்றை நினைவில் வை"
+
+msgid "Keep Back and Forward passage history across application restarts."
+msgstr "செயலியை மறுதொடக்கம் செய்தாலும் பின் மற்றும் முன் பகுதி வரலாற்றை வைத்திரு."
+
+msgid "Two-finger swipe"
+msgstr "இரு விரல் ஸ்வைப்"
+
+msgid "Swipe left or right to go through your history or to change chapters."
+msgstr "வரலாற்றில் செல்ல அல்லது அதிகாரங்களை மாற்ற இடது அல்லது வலதுபுறம் ஸ்வைப் செய்யவும்."
+
+msgid "History"
+msgstr "வரலாறு"
+
+msgid "Network Safety"
+msgstr "பிணையப் பாதுகாப்பு"
+
+msgid "Network safety warning"
+msgstr "பிணையப் பாதுகாப்பு எச்சரிக்கை"
+
+msgid "Show Again"
+msgstr "மீண்டும் காட்டு"
+
+msgid "Warning dismissed. Online repository access is currently allowed."
+msgstr "எச்சரிக்கை நீக்கப்பட்டது. இணையக் களஞ்சிய அணுகல் தற்போது அனுமதிக்கப்பட்டுள்ளது."
+
+msgid "Warning active. Repositories are hidden and network connections are blocked until approved in the Download tab."
+msgstr "எச்சரிக்கை செயலில் உள்ளது. பதிவிறக்கு தாவலில் ஒப்புதல் அளிக்கும் வரை களஞ்சியங்கள் மறைக்கப்பட்டு, பிணைய இணைப்புகள் தடுக்கப்படும்."
+
+msgid "Backup"
+msgstr "காப்புப்பிரதி"
+
+msgid "Save your bookmarks and study notes to a file, or bring them in from one."
+msgstr "உங்கள் புத்தகக்குறிகளையும் ஆய்வுக் குறிப்புகளையும் கோப்பில் சேமிக்கவும் அல்லது கோப்பிலிருந்து கொண்டுவரவும்."
+
+msgid "Export Bookmarks & Notes…"
+msgstr "புத்தகக்குறிகள் & குறிப்புகளை ஏற்றுமதி செய்…"
+
+msgid "Save all bookmarks and study notes to a single file."
+msgstr "அனைத்துப் புத்தகக்குறிகளையும் ஆய்வுக் குறிப்புகளையும் ஒரே கோப்பில் சேமி."
+
+msgid "Import Bookmarks & Notes…"
+msgstr "புத்தகக்குறிகள் & குறிப்புகளை இறக்குமதி செய்…"
+
+msgid "Add bookmarks and study notes from a backup file."
+msgstr "காப்புப்பிரதிக் கோப்பிலிருந்து புத்தகக்குறிகளையும் ஆய்வுக் குறிப்புகளையும் சேர்."
+
+msgid "Spatha Backup"
+msgstr "Spatha காப்புப்பிரதி"
+
+msgid "Export Bookmarks & Notes"
+msgstr "புத்தகக்குறிகள் & குறிப்புகளை ஏற்றுமதி செய்"
+
+msgid "Exported {} bookmarks and {} notes"
+msgstr "{} புத்தகக்குறிகளும் {} குறிப்புகளும் ஏற்றுமதி செய்யப்பட்டன"
+
+msgid "Import Bookmarks & Notes"
+msgstr "புத்தகக்குறிகள் & குறிப்புகளை இறக்குமதி செய்"
+
+msgid "Replace Existing Items?"
+msgstr "இருக்கும் உருப்படிகளை மாற்றவா?"
+
+msgid "{} imported items would replace your bookmarks or notes on the same verses. Everything else will be added."
+msgstr "இறக்குமதி செய்யப்பட்ட {} உருப்படிகள் அதே வசனங்களில் உள்ள உங்கள் புத்தகக்குறிகள் அல்லது குறிப்புகளை மாற்றும். மற்ற அனைத்தும் சேர்க்கப்படும்."
+
+msgid "Keep Mine"
+msgstr "என்னுடையதை வைத்திரு"
+
+msgid "Replace Mine"
+msgstr "என்னுடையதை மாற்று"
+
+msgid "Nothing new to import"
+msgstr "இறக்குமதி செய்யப் புதிதாக எதுவும் இல்லை"
+
+msgid "Imported {} bookmarks and {} notes"
+msgstr "{} புத்தகக்குறிகளும் {} குறிப்புகளும் இறக்குமதி செய்யப்பட்டன"
+
+msgid "Typography & Font"
+msgstr "அச்சுக்கலை & எழுத்துரு"
+
+msgid "Preferences"
+msgstr "விருப்பத்தேர்வுகள்"
+
+msgid "Go Back"
+msgstr "பின்செல்"
+
+msgid "Back"
+msgstr "பின்"
+
+msgid "Go Forward"
+msgstr "முன்செல்"
+
+msgid "Forward"
+msgstr "முன்"
+
+msgid "\"{}\" is locked — open Module Manager to unlock"
+msgstr "\"{}\" பூட்டப்பட்டுள்ளது — திறக்க தொகுதி மேலாளரைத் திறக்கவும்"
+
+msgid "Ctrl+J"
+msgstr "Ctrl+J"
+
+msgid "Right Pane"
+msgstr "வலது பலகம்"
+
+msgid "Left Pane"
+msgstr "இடது பலகம்"
+
+msgid "Back to {} — {} (Hold for history)"
+msgstr "{} க்குத் திரும்பு — {} (வரலாற்றுக்கு அழுத்திப் பிடிக்கவும்)"
+
+msgid "Back to {} (Hold for history)"
+msgstr "{} க்குத் திரும்பு (வரலாற்றுக்கு அழுத்திப் பிடிக்கவும்)"
+
+msgid "No Back History"
+msgstr "பின் வரலாறு இல்லை"
+
+msgid "Forward to {} — {} (Hold for history)"
+msgstr "{} க்கு முன்செல் — {} (வரலாற்றுக்கு அழுத்திப் பிடிக்கவும்)"
+
+msgid "Forward to {} (Hold for history)"
+msgstr "{} க்கு முன்செல் (வரலாற்றுக்கு அழுத்திப் பிடிக்கவும்)"
+
+msgid "No Forward History"
+msgstr "முன் வரலாறு இல்லை"
+
+msgid "Forward History"
+msgstr "முன் வரலாறு"
+
+msgid "Recent Passages"
+msgstr "சமீபத்திய பகுதிகள்"
+
+msgid "Startup, appearance, reading, and backup"
+msgstr "தொடக்கம், தோற்றம், வாசிப்பு மற்றும் காப்புப்பிரதி"
+
+msgid "Install from File…"
+msgstr "கோப்பிலிருந்து நிறுவு…"
+
+msgid "Installed Commentaries"
+msgstr "நிறுவப்பட்ட விளக்கவுரைகள்"
+
+msgid "Commentary modules currently available on your local system"
+msgstr "உங்கள் கணினியில் தற்போது கிடைக்கும் விளக்கவுரைத் தொகுதிகள்"
+
+msgid "Safety Warning"
+msgstr "பாதுகாப்பு எச்சரிக்கை"
+
+msgid "If you live in a persecuted country and do not wish to risk detection, you should NOT download Bibles/Commentaries through the application!"
+msgstr "விசுவாசிகள் துன்புறுத்தப்படும் நாட்டில் நீங்கள் வசித்து, கண்டறியப்படும் ஆபத்தை விரும்பவில்லை என்றால், இந்தச் செயலி மூலம் வேதாகமங்களையோ விளக்கவுரைகளையோ பதிவிறக்க வேண்டாம்!"
+
+msgid "Continuing will allow Spatha to connect to online repositories to browse and download Bibles and commentaries. You can show this warning again anytime in Preferences."
+msgstr "தொடர்ந்தால், வேதாகமங்களையும் விளக்கவுரைகளையும் உலாவிப் பதிவிறக்க இணையக் களஞ்சியங்களுடன் இணைய Spatha அனுமதிக்கப்படும். இந்த எச்சரிக்கையை விருப்பத்தேர்வுகளில் எப்போது வேண்டுமானாலும் மீண்டும் காட்டலாம்."
+
+msgid "Stay Offline"
+msgstr "இணையமின்றி இரு"
+
+msgid "Allow Network Access"
+msgstr "பிணைய அணுகலை அனுமதி"
+
+msgid "Bibles"
+msgstr "வேதாகமங்கள்"
+
+msgid "Commentaries"
+msgstr "விளக்கவுரைகள்"
+
+msgid "Network Access Required"
+msgstr "பிணைய அணுகல் தேவை"
+
+msgid "Repositories are hidden until you approve network access in the Download tab."
+msgstr "பதிவிறக்கு தாவலில் பிணைய அணுகலுக்கு ஒப்புதல் அளிக்கும் வரை களஞ்சியங்கள் மறைக்கப்படும்."
+
+msgid "Review Warning in Download Tab"
+msgstr "பதிவிறக்கு தாவலில் எச்சரிக்கையைப் பார்"
+
+msgid "Navigate Back"
+msgstr "பின்னோக்கிச் செல்"
+
+msgid "Navigate Forward"
+msgstr "முன்னோக்கிச் செல்"
+
+msgid "Toggle Commentary Sidebar"
+msgstr "விளக்கவுரை பக்கப்பட்டியை நிலைமாற்று"
+
+msgid "Toggle Commentary Sidebar (Ctrl+Shift+C)"
+msgstr "விளக்கவுரை பக்கப்பட்டியை நிலைமாற்று (Ctrl+Shift+C)"
+
+msgid "Follow Desktop"
+msgstr "பணிமேடையைப் பின்பற்று"
+
+msgid "Blue"
+msgstr "நீலம்"
+
+msgid "Teal"
+msgstr "நீலப்பச்சை"
+
+msgid "Orange"
+msgstr "ஆரஞ்சு"
+
+msgid "Pink"
+msgstr "இளஞ்சிவப்பு"
+
+msgid "Slate"
+msgstr "சிலேட்டு"
+
+msgid "Main Repository"
+msgstr "முதன்மைக் களஞ்சியம்"
+
+msgid "1,500+ Global Translations"
+msgstr "1,500+ உலகளாவிய மொழிபெயர்ப்புகள்"
+
+msgid "NET Bible & Study Notes"
+msgstr "NET Bible & ஆய்வுக் குறிப்புகள்"
+
+msgid "Wycliffe Translations"
+msgstr "விக்லிஃப் மொழிபெயர்ப்புகள்"
+
+msgid "Scholarly & German Texts"
+msgstr "அறிவார்ந்த & ஜெர்மன் உரைகள்"
+
+msgid "Pre-Release & Testing Modules"
+msgstr "முன்வெளியீடு & சோதனைத் தொகுதிகள்"
+
+msgid "Languages of Eastern Europe & Central Asia"
+msgstr "கிழக்கு ஐரோப்பா & மத்திய ஆசிய மொழிகள்"
+
+msgid "Chinese (Simplified)"
+msgstr "சீனம் (எளிதாக்கப்பட்டது)"
+
+msgid "Chinese (Traditional)"
+msgstr "சீனம் (பாரம்பரியம்)"
+
+msgid "Read, study, and research the Bible"
+msgstr "வேதாகமத்தை வாசித்து, படித்து, ஆராயுங்கள்"
+
+msgid "New Window"
+msgstr "புதிய சாளரம்"
+
+msgid "Clean, focused Bible reading and study for GNOME"
+msgstr "GNOME க்கான எளிய, கவனச்சிதறலற்ற வேதாகம வாசிப்பும் ஆய்வும்"
+
+msgid "Comfort"
+msgstr "ஆறுதல்"
+
+msgid "Courage"
+msgstr "தைரியம்"
+
+msgid "Faith"
+msgstr "விசுவாசம்"
+
+msgid "Forgiveness"
+msgstr "மன்னிப்பு"
+
+msgid "Gratitude"
+msgstr "நன்றியுணர்வு"
+
+msgid "Guidance"
+msgstr "வழிநடத்துதல்"
+
+msgid "Hope"
+msgstr "நம்பிக்கை"
+
+msgid "Inspiration"
+msgstr "ஊக்கம்"
+
+msgid "Joy"
+msgstr "மகிழ்ச்சி"
+
+msgid "Love"
+msgstr "அன்பு"
+
+msgid "Peace"
+msgstr "சமாதானம்"
+
+msgid "Praise"
+msgstr "துதி"
+
+msgid "Prayer"
+msgstr "ஜெபம்"
+
+msgid "Provision"
+msgstr "பராமரிப்பு"
+
+msgid "Salvation"
+msgstr "இரட்சிப்பு"
+
+msgid "Strength"
+msgstr "பெலன்"
+
+msgid "Wisdom"
+msgstr "ஞானம்"
+
+msgid "Palm Sunday"
+msgstr "குருத்தோலை ஞாயிறு"
+
+msgid "The Sunday before Easter. Jesus' triumphal entry into Jerusalem."
+msgstr "ஈஸ்டருக்கு முந்தைய ஞாயிறு. எருசலேமுக்குள் இயேசுவின் வெற்றிப் பிரவேசம்."
+
+msgid "Maundy Thursday"
+msgstr "பெரிய வியாழன்"
+
+msgid "The Thursday before Easter. The Last Supper and the new commandment to love."
+msgstr "ஈஸ்டருக்கு முந்தைய வியாழன். கடைசி இராப்போஜனமும் அன்பின் புதிய கட்டளையும்."
+
+msgid "Good Friday"
+msgstr "புனித வெள்ளி"
+
+msgid "The Friday before Easter. Remembering the crucifixion and sacrifice of Christ."
+msgstr "ஈஸ்டருக்கு முந்தைய வெள்ளி. கிறிஸ்துவின் சிலுவை மரணத்தையும் தியாகத்தையும் நினைவுகூர்தல்."
+
+msgid "Holy Saturday"
+msgstr "புனித சனி"
+
+msgid "The quiet vigil between Good Friday and Easter, waiting in hope for the Resurrection."
+msgstr "புனித வெள்ளிக்கும் ஈஸ்டருக்கும் இடையிலான அமைதியான காத்திருப்பு, உயிர்த்தெழுதலின் நம்பிக்கையுடன்."
+
+msgid "Easter Sunday"
+msgstr "ஈஸ்டர் ஞாயிறு"
+
+msgid "Resurrection Sunday. Celebrating the triumph of the risen Christ."
+msgstr "உயிர்த்தெழுதல் ஞாயிறு. உயிர்த்தெழுந்த கிறிஸ்துவின் வெற்றியைக் கொண்டாடுதல்."
+
+msgid "Easter Week"
+msgstr "ஈஸ்டர் வாரம்"
+
+msgid "The days following Easter. The risen Jesus appearing to His disciples."
+msgstr "ஈஸ்டருக்குப் பிந்தைய நாட்கள். உயிர்த்தெழுந்த இயேசு தம் சீஷர்களுக்குத் தரிசனமாகுதல்."
+
+msgid "Divine Mercy Sunday"
+msgstr "இறை இரக்க ஞாயிறு"
+
+msgid "The Second Sunday of Easter, celebrating the boundless mercy of the risen Lord."
+msgstr "ஈஸ்டரின் இரண்டாம் ஞாயிறு, உயிர்த்தெழுந்த ஆண்டவரின் எல்லையற்ற இரக்கத்தைக் கொண்டாடுதல்."
+
+msgid "Ash Wednesday"
+msgstr "சாம்பல் புதன்"
+
+msgid "The beginning of Lent, 46 days before Easter. Repentance, humility, and renewal."
+msgstr "தவக்காலத்தின் தொடக்கம், ஈஸ்டருக்கு 46 நாட்களுக்கு முன். மனந்திரும்புதல், தாழ்மை, புதுப்பித்தல்."
+
+msgid "Ascension Day"
+msgstr "பரமேறுதல் நாள்"
+
+msgid "Forty days of Eastertide. Christ's ascension into heaven and promise to return."
+msgstr "ஈஸ்டர் காலத்தின் நாற்பது நாட்கள். கிறிஸ்துவின் பரமேறுதலும் திரும்பி வரும் வாக்குத்தத்தமும்."
+
+msgid "Pentecost"
+msgstr "பெந்தெகொஸ்தே"
+
+msgid "Fifty days after Easter. The outpouring of the Holy Spirit upon the Church."
+msgstr "ஈஸ்டருக்கு ஐம்பது நாட்களுக்குப் பின். சபையின்மேல் பரிசுத்த ஆவியின் பொழிவு."
+
+msgid "Trinity Sunday"
+msgstr "திரித்துவ ஞாயிறு"
+
+msgid "The Sunday after Pentecost. Worshiping the one God—Father, Son, and Holy Spirit."
+msgstr "பெந்தெகொஸ்தேக்குப் பிந்தைய ஞாயிறு. பிதா, குமாரன், பரிசுத்த ஆவி ஆகிய ஒரே தேவனை ஆராதித்தல்."
+
+msgid "Corpus Christi"
+msgstr "கிறிஸ்துவின் திருவுடல் திருநாள்"
+
+msgid "Feast of the Body and Blood of Christ, celebrating the Bread of Life."
+msgstr "கிறிஸ்துவின் சரீரம் மற்றும் இரத்தத்தின் திருநாள், ஜீவ அப்பத்தைக் கொண்டாடுதல்."
+
+msgid "Christ the King Sunday"
+msgstr "கிறிஸ்து அரசர் ஞாயிறு"
+
+msgid "The final Sunday of the church year, proclaiming Christ's eternal reign."
+msgstr "திருச்சபை ஆண்டின் கடைசி ஞாயிறு, கிறிஸ்துவின் நித்திய ஆளுகையை அறிவித்தல்."
+
+msgid "First Sunday of Advent"
+msgstr "திருவருகைக் கால முதல் ஞாயிறு"
+
+msgid "The fourth Sunday before Christmas. Preparing with watchfulness for the coming of Christ."
+msgstr "கிறிஸ்துமஸுக்கு முந்தைய நான்காம் ஞாயிறு. கிறிஸ்துவின் வருகைக்கு விழிப்புடன் ஆயத்தமாகுதல்."
+
+msgid "Baptism of the Lord"
+msgstr "ஆண்டவரின் ஞானஸ்நானம்"
+
+msgid "The Sunday after Epiphany, commemorating Jesus' baptism in the Jordan."
+msgstr "எபிபனிக்குப் பிந்தைய ஞாயிறு, யோர்தானில் இயேசுவின் ஞானஸ்நானத்தை நினைவுகூர்தல்."
+
+msgid "Solemnity of Mary & New Year"
+msgstr "மரியாளின் பெருவிழா & புத்தாண்டு"
+
+msgid "January 1st. Seeking God's blessing for the new year and pondering His Word."
+msgstr "ஜனவரி 1. புத்தாண்டுக்கு தேவனின் ஆசீர்வாதத்தை நாடி, அவருடைய வார்த்தையைத் தியானித்தல்."
+
+msgid "Epiphany"
+msgstr "எபிபனி"
+
+msgid "January 6th. The visit of the Magi and Christ revealed as light to all nations."
+msgstr "ஜனவரி 6. சாஸ்திரிகளின் வருகையும் எல்லா ஜாதிகளுக்கும் ஒளியாக வெளிப்பட்ட கிறிஸ்துவும்."
+
+msgid "Presentation of the Lord"
+msgstr "ஆண்டவரை ஆலயத்தில் ஒப்புக்கொடுத்தல்"
+
+msgid "February 2nd (Candlemas). Simeon's song welcoming Christ, the Light of the Gentiles."
+msgstr "பிப்ரவரி 2. புறஜாதிகளின் ஒளியாகிய கிறிஸ்துவை வரவேற்கும் சிமியோனின் பாடல்."
+
+msgid "Annunciation of the Lord"
+msgstr "ஆண்டவரின் பிறப்பு அறிவிப்பு"
+
+msgid "March 25th. Gabriel's announcement to Mary and her faithful yes to God's promise."
+msgstr "மார்ச் 25. மரியாளுக்குக் காபிரியேலின் அறிவிப்பும் தேவனின் வாக்குத்தத்தத்திற்கு அவள் அளித்த விசுவாசமான சம்மதமும்."
+
+msgid "Transfiguration of the Lord"
+msgstr "ஆண்டவரின் மறுரூபமாகுதல்"
+
+msgid "August 6th. The glory of Christ revealed upon the mountain."
+msgstr "ஆகஸ்ட் 6. மலையின்மேல் வெளிப்பட்ட கிறிஸ்துவின் மகிமை."
+
+msgid "Assumption of Mary"
+msgstr "மரியாளின் விண்ணேற்பு"
+
+msgid "August 15th. The Magnificat and the promise of resurrection life in Christ."
+msgstr "ஆகஸ்ட் 15. மரியாளின் துதிப்பாடலும் கிறிஸ்துவில் உயிர்த்தெழுதல் வாழ்வின் வாக்குத்தத்தமும்."
+
+msgid "Reformation Day & All Hallows' Eve"
+msgstr "சீர்திருத்த நாள் & சகல பரிசுத்தவான்கள் நாளின் முந்தைய மாலை"
+
+msgid "October 31st. Grace through faith, the authority of Scripture, and Christ's light over darkness."
+msgstr "அக்டோபர் 31. விசுவாசத்தினால் கிருபை, வேதத்தின் அதிகாரம், இருளின்மேல் கிறிஸ்துவின் ஒளி."
+
+msgid "All Saints' Day"
+msgstr "சகல பரிசுத்தவான்கள் நாள்"
+
+msgid "November 1st. Honoring the great cloud of witnesses and the blessed in Christ."
+msgstr "நவம்பர் 1. திரளான சாட்சிகளையும் கிறிஸ்துவில் பாக்கியம் பெற்றவர்களையும் கனப்படுத்துதல்."
+
+msgid "All Souls' Day"
+msgstr "சகல ஆத்துமாக்கள் நாள்"
+
+msgid "November 2nd. Remembering the faithful departed in the hope of the Resurrection."
+msgstr "நவம்பர் 2. உயிர்த்தெழுதலின் நம்பிக்கையில் மரித்த விசுவாசிகளை நினைவுகூர்தல்."
+
+msgid "Immaculate Conception"
+msgstr "மரியாளின் அமல உற்பவம்"
+
+msgid "December 8th. God's redeeming grace prepared from the beginning."
+msgstr "டிசம்பர் 8. ஆதியிலிருந்து ஆயத்தப்படுத்தப்பட்ட தேவனின் மீட்கும் கிருபை."
+
+msgid "Christmas Eve"
+msgstr "கிறிஸ்துமஸ் முந்தைய மாலை"
+
+msgid "December 24th. The prophetic promises of the Savior's birth."
+msgstr "டிசம்பர் 24. இரட்சகரின் பிறப்பைப் பற்றிய தீர்க்கதரிசன வாக்குத்தத்தங்கள்."
+
+msgid "Christmas Day"
+msgstr "கிறிஸ்துமஸ்"
+
+msgid "December 25th. Celebrating the incarnation and birth of Jesus Christ."
+msgstr "டிசம்பர் 25. இயேசு கிறிஸ்துவின் மனுவுருவேற்பையும் பிறப்பையும் கொண்டாடுதல்."
+
+msgctxt "date"
+msgid "Sunday"
+msgstr "ஞாயிறு"
+
+msgctxt "date"
+msgid "Monday"
+msgstr "திங்கள்"
+
+msgctxt "date"
+msgid "Tuesday"
+msgstr "செவ்வாய்"
+
+msgctxt "date"
+msgid "Wednesday"
+msgstr "புதன்"
+
+msgctxt "date"
+msgid "Thursday"
+msgstr "வியாழன்"
+
+msgctxt "date"
+msgid "Friday"
+msgstr "வெள்ளி"
+
+msgctxt "date"
+msgid "Saturday"
+msgstr "சனி"
+
+msgctxt "date"
+msgid "January"
+msgstr "ஜனவரி"
+
+msgctxt "date"
+msgid "February"
+msgstr "பிப்ரவரி"
+
+msgctxt "date"
+msgid "March"
+msgstr "மார்ச்"
+
+msgctxt "date"
+msgid "April"
+msgstr "ஏப்ரல்"
+
+msgctxt "date"
+msgid "May"
+msgstr "மே"
+
+msgctxt "date"
+msgid "June"
+msgstr "ஜூன்"
+
+msgctxt "date"
+msgid "July"
+msgstr "ஜூலை"
+
+msgctxt "date"
+msgid "August"
+msgstr "ஆகஸ்ட்"
+
+msgctxt "date"
+msgid "September"
+msgstr "செப்டம்பர்"
+
+msgctxt "date"
+msgid "October"
+msgstr "அக்டோபர்"
+
+msgctxt "date"
+msgid "November"
+msgstr "நவம்பர்"
+
+msgctxt "date"
+msgid "December"
+msgstr "டிசம்பர்"
+
+msgctxt "book"
+msgid "Genesis"
+msgstr "ஆதியாகமம்"
+
+msgctxt "book"
+msgid "Exodus"
+msgstr "யாத்திராகமம்"
+
+msgctxt "book"
+msgid "Leviticus"
+msgstr "லேவியராகமம்"
+
+msgctxt "book"
+msgid "Numbers"
+msgstr "எண்ணாகமம்"
+
+msgctxt "book"
+msgid "Deuteronomy"
+msgstr "உபாகமம்"
+
+msgctxt "book"
+msgid "Joshua"
+msgstr "யோசுவா"
+
+msgctxt "book"
+msgid "Judges"
+msgstr "நியாயாதிபதிகள்"
+
+msgctxt "book"
+msgid "Ruth"
+msgstr "ரூத்"
+
+msgctxt "book"
+msgid "1 Samuel"
+msgstr "1 சாமுவேல்"
+
+msgctxt "book"
+msgid "2 Samuel"
+msgstr "2 சாமுவேல்"
+
+msgctxt "book"
+msgid "1 Kings"
+msgstr "1 இராஜாக்கள்"
+
+msgctxt "book"
+msgid "2 Kings"
+msgstr "2 இராஜாக்கள்"
+
+msgctxt "book"
+msgid "1 Chronicles"
+msgstr "1 நாளாகமம்"
+
+msgctxt "book"
+msgid "2 Chronicles"
+msgstr "2 நாளாகமம்"
+
+msgctxt "book"
+msgid "Ezra"
+msgstr "எஸ்றா"
+
+msgctxt "book"
+msgid "Nehemiah"
+msgstr "நெகேமியா"
+
+msgctxt "book"
+msgid "Esther"
+msgstr "எஸ்தர்"
+
+msgctxt "book"
+msgid "Job"
+msgstr "யோபு"
+
+msgctxt "book"
+msgid "Psalms"
+msgstr "சங்கீதம்"
+
+msgctxt "book"
+msgid "Proverbs"
+msgstr "நீதிமொழிகள்"
+
+msgctxt "book"
+msgid "Ecclesiastes"
+msgstr "பிரசங்கி"
+
+msgctxt "book"
+msgid "Song of Solomon"
+msgstr "உன்னதப்பாட்டு"
+
+msgctxt "book"
+msgid "Isaiah"
+msgstr "ஏசாயா"
+
+msgctxt "book"
+msgid "Jeremiah"
+msgstr "எரேமியா"
+
+msgctxt "book"
+msgid "Lamentations"
+msgstr "புலம்பல்"
+
+msgctxt "book"
+msgid "Ezekiel"
+msgstr "எசேக்கியேல்"
+
+msgctxt "book"
+msgid "Daniel"
+msgstr "தானியேல்"
+
+msgctxt "book"
+msgid "Hosea"
+msgstr "ஓசியா"
+
+msgctxt "book"
+msgid "Joel"
+msgstr "யோவேல்"
+
+msgctxt "book"
+msgid "Amos"
+msgstr "ஆமோஸ்"
+
+msgctxt "book"
+msgid "Obadiah"
+msgstr "ஒபதியா"
+
+msgctxt "book"
+msgid "Jonah"
+msgstr "யோனா"
+
+msgctxt "book"
+msgid "Micah"
+msgstr "மீகா"
+
+msgctxt "book"
+msgid "Nahum"
+msgstr "நாகூம்"
+
+msgctxt "book"
+msgid "Habakkuk"
+msgstr "ஆபகூக்"
+
+msgctxt "book"
+msgid "Zephaniah"
+msgstr "செப்பனியா"
+
+msgctxt "book"
+msgid "Haggai"
+msgstr "ஆகாய்"
+
+msgctxt "book"
+msgid "Zechariah"
+msgstr "சகரியா"
+
+msgctxt "book"
+msgid "Malachi"
+msgstr "மல்கியா"
+
+msgctxt "book"
+msgid "Matthew"
+msgstr "மத்தேயு"
+
+msgctxt "book"
+msgid "Mark"
+msgstr "மாற்கு"
+
+msgctxt "book"
+msgid "Luke"
+msgstr "லூக்கா"
+
+msgctxt "book"
+msgid "John"
+msgstr "யோவான்"
+
+msgctxt "book"
+msgid "Acts"
+msgstr "அப்போஸ்தலர்"
+
+msgctxt "book"
+msgid "Romans"
+msgstr "ரோமர்"
+
+msgctxt "book"
+msgid "1 Corinthians"
+msgstr "1 கொரிந்தியர்"
+
+msgctxt "book"
+msgid "2 Corinthians"
+msgstr "2 கொரிந்தியர்"
+
+msgctxt "book"
+msgid "Galatians"
+msgstr "கலாத்தியர்"
+
+msgctxt "book"
+msgid "Ephesians"
+msgstr "எபேசியர்"
+
+msgctxt "book"
+msgid "Philippians"
+msgstr "பிலிப்பியர்"
+
+msgctxt "book"
+msgid "Colossians"
+msgstr "கொலோசெயர்"
+
+msgctxt "book"
+msgid "1 Thessalonians"
+msgstr "1 தெசலோனிக்கேயர்"
+
+msgctxt "book"
+msgid "2 Thessalonians"
+msgstr "2 தெசலோனிக்கேயர்"
+
+msgctxt "book"
+msgid "1 Timothy"
+msgstr "1 தீமோத்தேயு"
+
+msgctxt "book"
+msgid "2 Timothy"
+msgstr "2 தீமோத்தேயு"
+
+msgctxt "book"
+msgid "Titus"
+msgstr "தீத்து"
+
+msgctxt "book"
+msgid "Philemon"
+msgstr "பிலேமோன்"
+
+msgctxt "book"
+msgid "Hebrews"
+msgstr "எபிரெயர்"
+
+msgctxt "book"
+msgid "James"
+msgstr "யாக்கோபு"
+
+msgctxt "book"
+msgid "1 Peter"
+msgstr "1 பேதுரு"
+
+msgctxt "book"
+msgid "2 Peter"
+msgstr "2 பேதுரு"
+
+msgctxt "book"
+msgid "1 John"
+msgstr "1 யோவான்"
+
+msgctxt "book"
+msgid "2 John"
+msgstr "2 யோவான்"
+
+msgctxt "book"
+msgid "3 John"
+msgstr "3 யோவான்"
+
+msgctxt "book"
+msgid "Jude"
+msgstr "யூதா"
+
+msgctxt "book"
+msgid "Revelation"
+msgstr "வெளிப்படுத்தின விசேஷம்"
+
+msgctxt "book"
+msgid "1 Esdras"
+msgstr "1 எஸ்திராஸ்"
+
+msgctxt "book"
+msgid "2 Esdras"
+msgstr "2 எஸ்திராஸ்"
+
+msgctxt "book"
+msgid "Tobit"
+msgstr "தோபித்து"
+
+msgctxt "book"
+msgid "Judith"
+msgstr "யூதித்து"
+
+msgctxt "book"
+msgid "Additions to Esther"
+msgstr "எஸ்தர் இணைப்புகள்"
+
+msgctxt "book"
+msgid "Wisdom"
+msgstr "ஞானாகமம்"
+
+msgctxt "book"
+msgid "Sirach"
+msgstr "சீராக்"
+
+msgctxt "book"
+msgid "Baruch"
+msgstr "பாரூக்"
+
+msgctxt "book"
+msgid "Prayer of Azariah"
+msgstr "அசரியாவின் ஜெபம்"
+
+msgctxt "book"
+msgid "Susanna"
+msgstr "சூசன்னா"
+
+msgctxt "book"
+msgid "Bel and the Dragon"
+msgstr "பேலும் பறவைநாகமும்"
+
+msgctxt "book"
+msgid "Prayer of Manasses"
+msgstr "மனாசேயின் ஜெபம்"
+
+msgctxt "book"
+msgid "1 Maccabees"
+msgstr "1 மக்கபேயர்"
+
+msgctxt "book"
+msgid "2 Maccabees"
+msgstr "2 மக்கபேயர்"
+
+msgctxt "book"
+msgid "Esther (Greek)"
+msgstr "எஸ்தர் (கிரேக்கம்)"
+
+msgctxt "book"
+msgid "Letter of Jeremiah"
+msgstr "எரேமியாவின் கடிதம்"
+
+msgctxt "book"
+msgid "Additions to Daniel"
+msgstr "தானியேல் இணைப்புகள்"
+
+msgctxt "book"
+msgid "3 Maccabees"
+msgstr "3 மக்கபேயர்"
+
+msgctxt "book"
+msgid "4 Maccabees"
+msgstr "4 மக்கபேயர்"
+
+msgctxt "book"
+msgid "Psalm 151"
+msgstr "சங்கீதம் 151"
+
+msgctxt "book"
+msgid "Laodiceans"
+msgstr "லவோதிக்கேயர்"
+
+msgctxt "book"
+msgid "Psalms of Solomon"
+msgstr "சாலமோனின் சங்கீதங்கள்"
+
+msgctxt "book"
+msgid "Odes"
+msgstr "துதிப்பாடல்கள்"
+
+msgctxt "book"
+msgid "1 Enoch"
+msgstr "1 ஏனோக்"
+
+msgctxt "book"
+msgid "Fourteenth Vision of Daniel"
+msgstr "தானியேலின் பதினான்காம் தரிசனம்"
+
+msgctxt "book abbreviation"
+msgid "Gen"
+msgstr "ஆதி"
+
+msgctxt "book abbreviation"
+msgid "Exod"
+msgstr "யாத்"
+
+msgctxt "book abbreviation"
+msgid "Lev"
+msgstr "லேவி"
+
+msgctxt "book abbreviation"
+msgid "Num"
+msgstr "எண்"
+
+msgctxt "book abbreviation"
+msgid "Deut"
+msgstr "உபா"
+
+msgctxt "book abbreviation"
+msgid "Josh"
+msgstr "யோசு"
+
+msgctxt "book abbreviation"
+msgid "Judg"
+msgstr "நியா"
+
+msgctxt "book abbreviation"
+msgid "Ruth"
+msgstr "ரூத்"
+
+msgctxt "book abbreviation"
+msgid "1Sam"
+msgstr "1சாமு"
+
+msgctxt "book abbreviation"
+msgid "2Sam"
+msgstr "2சாமு"
+
+msgctxt "book abbreviation"
+msgid "1Kgs"
+msgstr "1இரா"
+
+msgctxt "book abbreviation"
+msgid "2Kgs"
+msgstr "2இரா"
+
+msgctxt "book abbreviation"
+msgid "1Chr"
+msgstr "1நாளா"
+
+msgctxt "book abbreviation"
+msgid "2Chr"
+msgstr "2நாளா"
+
+msgctxt "book abbreviation"
+msgid "Ezra"
+msgstr "எஸ்றா"
+
+msgctxt "book abbreviation"
+msgid "Neh"
+msgstr "நெகே"
+
+msgctxt "book abbreviation"
+msgid "Esth"
+msgstr "எஸ்"
+
+msgctxt "book abbreviation"
+msgid "Job"
+msgstr "யோபு"
+
+msgctxt "book abbreviation"
+msgid "Ps"
+msgstr "சங்"
+
+msgctxt "book abbreviation"
+msgid "Prov"
+msgstr "நீதி"
+
+msgctxt "book abbreviation"
+msgid "Eccl"
+msgstr "பிரச"
+
+msgctxt "book abbreviation"
+msgid "Song"
+msgstr "உன்ன"
+
+msgctxt "book abbreviation"
+msgid "Isa"
+msgstr "ஏசா"
+
+msgctxt "book abbreviation"
+msgid "Jer"
+msgstr "எரே"
+
+msgctxt "book abbreviation"
+msgid "Lam"
+msgstr "புல"
+
+msgctxt "book abbreviation"
+msgid "Ezek"
+msgstr "எசே"
+
+msgctxt "book abbreviation"
+msgid "Dan"
+msgstr "தானி"
+
+msgctxt "book abbreviation"
+msgid "Hos"
+msgstr "ஓசி"
+
+msgctxt "book abbreviation"
+msgid "Joel"
+msgstr "யோவே"
+
+msgctxt "book abbreviation"
+msgid "Amos"
+msgstr "ஆமோ"
+
+msgctxt "book abbreviation"
+msgid "Obad"
+msgstr "ஒப"
+
+msgctxt "book abbreviation"
+msgid "Jonah"
+msgstr "யோனா"
+
+msgctxt "book abbreviation"
+msgid "Mic"
+msgstr "மீகா"
+
+msgctxt "book abbreviation"
+msgid "Nah"
+msgstr "நாகூ"
+
+msgctxt "book abbreviation"
+msgid "Hab"
+msgstr "ஆப"
+
+msgctxt "book abbreviation"
+msgid "Zeph"
+msgstr "செப்"
+
+msgctxt "book abbreviation"
+msgid "Hag"
+msgstr "ஆகா"
+
+msgctxt "book abbreviation"
+msgid "Zech"
+msgstr "சக"
+
+msgctxt "book abbreviation"
+msgid "Mal"
+msgstr "மல்"
+
+msgctxt "book abbreviation"
+msgid "Matt"
+msgstr "மத்"
+
+msgctxt "book abbreviation"
+msgid "Mark"
+msgstr "மாற்"
+
+msgctxt "book abbreviation"
+msgid "Luke"
+msgstr "லூக்"
+
+msgctxt "book abbreviation"
+msgid "John"
+msgstr "யோவா"
+
+msgctxt "book abbreviation"
+msgid "Acts"
+msgstr "அப்"
+
+msgctxt "book abbreviation"
+msgid "Rom"
+msgstr "ரோம"
+
+msgctxt "book abbreviation"
+msgid "1Cor"
+msgstr "1கொரி"
+
+msgctxt "book abbreviation"
+msgid "2Cor"
+msgstr "2கொரி"
+
+msgctxt "book abbreviation"
+msgid "Gal"
+msgstr "கலா"
+
+msgctxt "book abbreviation"
+msgid "Eph"
+msgstr "எபே"
+
+msgctxt "book abbreviation"
+msgid "Phil"
+msgstr "பிலி"
+
+msgctxt "book abbreviation"
+msgid "Col"
+msgstr "கொலோ"
+
+msgctxt "book abbreviation"
+msgid "1Thess"
+msgstr "1தெச"
+
+msgctxt "book abbreviation"
+msgid "2Thess"
+msgstr "2தெச"
+
+msgctxt "book abbreviation"
+msgid "1Tim"
+msgstr "1தீமோ"
+
+msgctxt "book abbreviation"
+msgid "2Tim"
+msgstr "2தீமோ"
+
+msgctxt "book abbreviation"
+msgid "Titus"
+msgstr "தீத்"
+
+msgctxt "book abbreviation"
+msgid "Phlm"
+msgstr "பிலே"
+
+msgctxt "book abbreviation"
+msgid "Heb"
+msgstr "எபி"
+
+msgctxt "book abbreviation"
+msgid "Jas"
+msgstr "யாக்"
+
+msgctxt "book abbreviation"
+msgid "1Pet"
+msgstr "1பேது"
+
+msgctxt "book abbreviation"
+msgid "2Pet"
+msgstr "2பேது"
+
+msgctxt "book abbreviation"
+msgid "1John"
+msgstr "1யோவா"
+
+msgctxt "book abbreviation"
+msgid "2John"
+msgstr "2யோவா"
+
+msgctxt "book abbreviation"
+msgid "3John"
+msgstr "3யோவா"
+
+msgctxt "book abbreviation"
+msgid "Jude"
+msgstr "யூதா"
+
+msgctxt "book abbreviation"
+msgid "Rev"
+msgstr "வெளி"
+
+msgctxt "book abbreviation"
+msgid "1Esd"
+msgstr "1எஸ்தி"
+
+msgctxt "book abbreviation"
+msgid "2Esd"
+msgstr "2எஸ்தி"
+
+msgctxt "book abbreviation"
+msgid "Tob"
+msgstr "தோபி"
+
+msgctxt "book abbreviation"
+msgid "Jdt"
+msgstr "யூதி"
+
+msgctxt "book abbreviation"
+msgid "AddEsth"
+msgstr "எஸ்இ"
+
+msgctxt "book abbreviation"
+msgid "Wis"
+msgstr "ஞானா"
+
+msgctxt "book abbreviation"
+msgid "Sir"
+msgstr "சீரா"
+
+msgctxt "book abbreviation"
+msgid "Bar"
+msgstr "பாரூ"
+
+msgctxt "book abbreviation"
+msgid "PrAzar"
+msgstr "அசஜெ"
+
+msgctxt "book abbreviation"
+msgid "Sus"
+msgstr "சூச"
+
+msgctxt "book abbreviation"
+msgid "Bel"
+msgstr "பேல்"
+
+msgctxt "book abbreviation"
+msgid "PrMan"
+msgstr "மனாஜெ"
+
+msgctxt "book abbreviation"
+msgid "1Macc"
+msgstr "1மக்"
+
+msgctxt "book abbreviation"
+msgid "2Macc"
+msgstr "2மக்"
+
+msgctxt "book abbreviation"
+msgid "EsthGr"
+msgstr "எஸ்கி"
+
+msgctxt "book abbreviation"
+msgid "EpJer"
+msgstr "எரேக"
+
+msgctxt "book abbreviation"
+msgid "AddDan"
+msgstr "தானிஇ"
+
+msgctxt "book abbreviation"
+msgid "3Macc"
+msgstr "3மக்"
+
+msgctxt "book abbreviation"
+msgid "4Macc"
+msgstr "4மக்"
+
+msgctxt "book abbreviation"
+msgid "AddPs"
+msgstr "சங்151"
+
+msgctxt "book abbreviation"
+msgid "EpLao"
+msgstr "லவோ"
+
+msgctxt "book abbreviation"
+msgid "PssSol"
+msgstr "சாலசங்"
+
+msgctxt "book abbreviation"
+msgid "Odes"
+msgstr "துதி"
+
+msgctxt "book abbreviation"
+msgid "1En"
+msgstr "1ஏனோ"
+
+msgctxt "book abbreviation"
+msgid "FVD"
+msgstr "தானித"
+
+msgid "Restart to Change the Language?"
+msgstr "மொழியை மாற்ற மறுதொடக்கம் செய்யவா?"
+
+msgid "Spatha will use the new language after it restarts. Your bookmarks, notes, and place in the text are saved."
+msgstr "மறுதொடக்கம் செய்த பிறகு Spatha புதிய மொழியைப் பயன்படுத்தும். உங்கள் புத்தகக்குறிகள், குறிப்புகள் மற்றும் வாசிப்பு இடம் சேமிக்கப்படும்."
+
+msgid "Later"
+msgstr "பின்னர்"
+
+msgid "Restart Now"
+msgstr "இப்போதே மறுதொடக்கம் செய்"
+
+msgctxt "language"
+msgid "English"
+msgstr "ஆங்கிலம்"
+
+msgctxt "language"
+msgid "Spanish"
+msgstr "ஸ்பானிஷ்"
+
+msgctxt "language"
+msgid "French"
+msgstr "பிரெஞ்சு"
+
+msgctxt "language"
+msgid "German"
+msgstr "ஜெர்மன்"
+
+msgctxt "language"
+msgid "Portuguese"
+msgstr "போர்ச்சுகீஸ்"
+
+msgctxt "language"
+msgid "Brazilian Portuguese"
+msgstr "பிரேசிலிய போர்ச்சுகீஸ்"
+
+msgctxt "language"
+msgid "Italian"
+msgstr "இத்தாலியன்"
+
+msgctxt "language"
+msgid "Russian"
+msgstr "ரஷியன்"
+
+msgctxt "language"
+msgid "Turkish"
+msgstr "துருக்கிஷ்"
+
+msgctxt "language"
+msgid "Indonesian"
+msgstr "இந்தோனேஷியன்"
+
+msgctxt "language"
+msgid "Vietnamese"
+msgstr "வியட்நாமீஸ்"
+
+msgctxt "language"
+msgid "Swahili"
+msgstr "ஸ்வாஹிலி"
+
+msgctxt "language"
+msgid "Simplified Chinese"
+msgstr "எளிதாக்கப்பட்ட சீனம்"
+
+msgctxt "language"
+msgid "Traditional Chinese"
+msgstr "பாரம்பரிய சீனம்"
+
+msgctxt "language"
+msgid "Japanese"
+msgstr "ஜாப்பனீஸ்"
+
+msgctxt "language"
+msgid "Korean"
+msgstr "கொரியன்"
+
+msgctxt "language"
+msgid "Arabic"
+msgstr "அரபிக்"
+
+msgctxt "language"
+msgid "Urdu"
+msgstr "உருது"
+
+msgctxt "language"
+msgid "Hindi"
+msgstr "இந்தி"
+
+msgctxt "language"
+msgid "Bengali"
+msgstr "வங்காளம்"
+
+msgctxt "language"
+msgid "Marathi"
+msgstr "மராத்தி"
+
+msgctxt "language"
+msgid "Telugu"
+msgstr "தெலுங்கு"
+
+msgctxt "language"
+msgid "Tamil"
+msgstr "தமிழ்"

@@ -711,3 +711,1759 @@ msgstr "Imeshindwa kupakia <strong>{} {}</strong> katika tafsiri ya <strong>{}</
 msgid "This translation is either not installed or does not contain text for this book and chapter. Please select another translation or install a complete module from the Module Manager."
 msgstr "Tafsiri hii haijasakinishwa au haina maandishi ya kitabu na sura hii. Tafadhali chagua tafsiri nyingine au sakinisha moduli kamili kutoka kwenye Kidhibiti cha Moduli."
 
+msgid "Spatha Bible is an open-source Bible study application designed for GNOME with modern Libadwaita ergonomics. It features multi-translation scripture reading with side-by-side split views, personal study notes and color-coded bookmarks, fast passage search, and customizable fonts with light, dark, and AMOLED themes."
+msgstr "Biblia ya Spatha ni programu huria ya kujifunza Biblia iliyoundwa kwa ajili ya GNOME yenye muundo wa kisasa wa Libadwaita. Inatoa usomaji wa Maandiko katika tafsiri nyingi kwa mwonekano uliogawanywa kando kwa kando, maelezo binafsi ya mafunzo na alamisho za rangi, utafutaji wa haraka wa vifungu, na fonti zinazoweza kubadilishwa zenye mandhari ya mwangaza, giza na AMOLED."
+
+msgid "Atkinson Hyperlegible Font"
+msgstr "Fonti ya Atkinson Hyperlegible"
+
+msgid "OpenDyslexic Font"
+msgstr "Fonti ya OpenDyslexic"
+
+msgid "Verse of the Day Dataset"
+msgstr "Data ya Mstari wa Siku"
+
+msgid "Verse of the Day dataset adapted from AO Lab (MIT License)."
+msgstr "Data ya Mstari wa Siku imetoholewa kutoka AO Lab (Leseni ya MIT)."
+
+msgid "This file is not a Spatha backup."
+msgstr "Faili hii si nakala rudufu ya Spatha."
+
+msgid "This backup was made by a newer version of Spatha. Update Spatha to import it."
+msgstr "Nakala rudufu hii ilitengenezwa na toleo jipya zaidi la Spatha. Sasisha Spatha ili kuiingiza."
+
+msgid "This backup file is damaged and could not be imported."
+msgstr "Faili hii ya nakala rudufu imeharibika na haikuweza kuingizwa."
+
+msgid "Could not access the file: {}"
+msgstr "Imeshindwa kufikia faili: {}"
+
+msgid "Could not save to the library: {}"
+msgstr "Imeshindwa kuhifadhi kwenye maktaba: {}"
+
+msgid "Unsupported package format. Please select a .zip, .tar.gz, or .tgz SWORD module archive."
+msgstr "Umbizo la kifurushi halitumiki. Tafadhali chagua kumbukumbu ya moduli ya SWORD ya .zip, .tar.gz au .tgz."
+
+msgid "Invalid module package: {}"
+msgstr "Kifurushi cha moduli si halali: {}"
+
+msgid "Corrupt module package: {}"
+msgstr "Kifurushi cha moduli kimeharibika: {}"
+
+msgid "Package archive contains no module configuration (.conf) file in mods.d/."
+msgstr "Kifurushi hakina faili ya usanidi wa moduli (.conf) ndani ya mods.d/."
+
+msgid "Package contains multiple module configuration (.conf) files ({}). Please install one module at a time."
+msgstr "Kifurushi kina faili nyingi za usanidi wa moduli (.conf) ({}). Tafadhali sakinisha moduli moja kwa wakati."
+
+msgid "Unsupported SWORD module driver '{}'. Only Bible and Commentary modules are supported."
+msgstr "Kiendeshi cha moduli ya SWORD '{}' hakitumiki. Ni moduli za Biblia na Ufafanuzi pekee zinazotumika."
+
+msgid "Unsupported module type ({}). Only Bible and Commentary SWORD modules can be installed."
+msgstr "Aina ya moduli haitumiki ({}). Ni moduli za SWORD za Biblia na Ufafanuzi pekee zinazoweza kusakinishwa."
+
+msgid "Package is missing module data files under '{}'."
+msgstr "Kifurushi hakina faili za data za moduli ndani ya '{}'."
+
+msgid "Could not read package file: {}"
+msgstr "Imeshindwa kusoma faili ya kifurushi: {}"
+
+msgid "Selected path is not a regular file."
+msgstr "Njia iliyochaguliwa si faili ya kawaida."
+
+msgid "Selected package file is empty."
+msgstr "Faili ya kifurushi iliyochaguliwa ni tupu."
+
+msgid "Could not open package file: {}"
+msgstr "Imeshindwa kufungua faili ya kifurushi: {}"
+
+msgid "Network error: {}"
+msgstr "Hitilafu ya mtandao: {}"
+
+msgid "Server returned HTTP {} for {}"
+msgstr "Seva ilirudisha HTTP {} kwa {}"
+
+msgid "Download interrupted: {}"
+msgstr "Upakuaji umekatizwa: {}"
+
+msgid "Security violation: {}"
+msgstr "Ukiukaji wa usalama: {}"
+
+msgid "Module Locked"
+msgstr "Moduli Imefungwa"
+
+msgid "<strong>{}</strong> is an encrypted module and requires an unlock key."
+msgstr "<strong>{}</strong> ni moduli iliyosimbwa na inahitaji ufunguo wa kufungulia."
+
+msgid "Open the Module Manager to enter your unlock key for {}."
+msgstr "Fungua Kidhibiti cha Moduli ili kuingiza ufunguo wako wa kufungulia {}."
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "{weekday}, {month} {day}, {year}"
+msgstr "{weekday}, {day} {month} {year}"
+
+msgid "{month} {day}, {year}"
+msgstr "{day} {month} {year}"
+
+msgid "Commentary"
+msgstr "Ufafanuzi"
+
+msgid "No commentaries are installed."
+msgstr "Hakuna ufafanuzi uliosakinishwa."
+
+msgid "Download Commentaries"
+msgstr "Pakua Ufafanuzi"
+
+msgid "Download Additional Commentaries…"
+msgstr "Pakua Ufafanuzi Zaidi…"
+
+msgid "Select Commentary"
+msgstr "Chagua Ufafanuzi"
+
+msgid "Decrease Commentary Font Size"
+msgstr "Punguza Ukubwa wa Fonti ya Ufafanuzi"
+
+msgid "Increase Commentary Font Size"
+msgstr "Ongeza Ukubwa wa Fonti ya Ufafanuzi"
+
+msgid "Locked — open Module Manager to unlock"
+msgstr "Imefungwa — fungua Kidhibiti cha Moduli ili kuifungua"
+
+msgid "\"{}\"{} Open the Module Manager to enter your unlock key."
+msgstr "\"{}\"{} Fungua Kidhibiti cha Moduli ili kuingiza ufunguo wako wa kufungulia."
+
+msgid "Encrypted module"
+msgstr "Moduli iliyosimbwa"
+
+msgid "Chapter Overview"
+msgstr "Muhtasari wa Sura"
+
+msgid "Verse {}"
+msgstr "Mstari wa {}"
+
+msgid "Verses {}–{}"
+msgstr "Mistari ya {}–{}"
+
+msgid "No commentary available for {} {} in {}."
+msgstr "Hakuna ufafanuzi wa {} {} katika {}."
+
+msgid "1 Bible"
+msgstr "Biblia 1"
+
+msgid "{} Bibles"
+msgstr "Biblia {}"
+
+msgid "1 Commentary"
+msgstr "Ufafanuzi 1"
+
+msgid "{} Commentaries"
+msgstr "Ufafanuzi {}"
+
+msgid "Browse online catalog"
+msgstr "Vinjari katalogi ya mtandaoni"
+
+msgid "Safety warning required"
+msgstr "Onyo la usalama linahitaji kuthibitishwa"
+
+msgid "Locked until approved"
+msgstr "Imefungwa hadi iidhinishwe"
+
+msgid "Filter available commentaries by language"
+msgstr "Chuja ufafanuzi unaopatikana kwa lugha"
+
+msgid "Search available commentaries..."
+msgstr "Tafuta ufafanuzi unaopatikana..."
+
+msgid "Available Commentaries"
+msgstr "Ufafanuzi Unaopatikana"
+
+msgid "SWORD commentary modules ready to download and install (padlock indicates an unlock key is required)"
+msgstr "Moduli za ufafanuzi za SWORD ziko tayari kupakuliwa na kusakinishwa (kufuli inaonyesha kwamba ufunguo wa kufungulia unahitajika)"
+
+msgid "SWORD Bible modules ready to download and install (padlock indicates an unlock key is required)"
+msgstr "Moduli za Biblia za SWORD ziko tayari kupakuliwa na kusakinishwa (kufuli inaonyesha kwamba ufunguo wa kufungulia unahitajika)"
+
+msgid "No commentaries installed"
+msgstr "Hakuna ufafanuzi uliosakinishwa"
+
+msgid "Browse available commentaries in the Download tab"
+msgstr "Vinjari ufafanuzi unaopatikana kwenye kichupo cha Pakua"
+
+msgid "Encrypted module — requires an unlock key"
+msgstr "Moduli iliyosimbwa — inahitaji ufunguo wa kufungulia"
+
+msgid "Encrypted module (unlocked)"
+msgstr "Moduli iliyosimbwa (imefunguliwa)"
+
+msgid "Unlock"
+msgstr "Fungua"
+
+msgid "Enter unlock key"
+msgstr "Ingiza ufunguo wa kufungulia"
+
+msgid "Update unlock key"
+msgstr "Sasisha ufunguo wa kufungulia"
+
+msgid "Loading commentaries…"
+msgstr "Inapakia ufafanuzi…"
+
+msgid "Fetching available SWORD commentary catalogs from repositories"
+msgstr "Inaleta katalogi za ufafanuzi za SWORD kutoka kwenye hazina"
+
+msgid "No commentaries available"
+msgstr "Hakuna ufafanuzi unaopatikana"
+
+msgid "Connect to the internet or select another repository in the Repositories tab"
+msgstr "Unganisha kwenye intaneti au chagua hazina nyingine kwenye kichupo cha Hazina"
+
+msgid "No commentaries match the selected language"
+msgstr "Hakuna ufafanuzi katika lugha iliyochaguliwa"
+
+msgid "Choose another language above to browse available commentaries"
+msgstr "Chagua lugha nyingine hapo juu ili kuvinjari ufafanuzi unaopatikana"
+
+msgid "Loading Bible translations…"
+msgstr "Inapakia tafsiri za Biblia…"
+
+msgid "Fetching available SWORD Bible catalogs from repositories"
+msgstr "Inaleta katalogi za Biblia za SWORD kutoka kwenye hazina"
+
+msgid "No Bible translations available"
+msgstr "Hakuna tafsiri za Biblia zinazopatikana"
+
+msgid "No Bible translations match the selected language"
+msgstr "Hakuna tafsiri za Biblia katika lugha iliyochaguliwa"
+
+msgid "Choose another language above to browse available Bible translations"
+msgstr "Chagua lugha nyingine hapo juu ili kuvinjari tafsiri za Biblia zinazopatikana"
+
+msgid "Download and unlock module"
+msgstr "Pakua na ufungue moduli"
+
+msgid "Network access has not been approved."
+msgstr "Ufikiaji wa mtandao haujaidhinishwa."
+
+msgid "Installation failed: {}"
+msgstr "Usakinishaji umeshindwa: {}"
+
+msgid "Indexing failed: {}"
+msgstr "Uorodheshaji umeshindwa: {}"
+
+msgid "Unlock {}"
+msgstr "Fungua {}"
+
+msgid "Cancel"
+msgstr "Ghairi"
+
+msgid "Enter your unlock key to decrypt and use this module."
+msgstr "Ingiza ufunguo wako wa kufungulia ili kusimbua na kutumia moduli hii."
+
+msgid "Get Unlock Key"
+msgstr "Pata Ufunguo wa Kufungulia"
+
+msgid "Unlock Key"
+msgstr "Ufunguo wa Kufungulia"
+
+msgid "Verifying unlock key…"
+msgstr "Inathibitisha ufunguo wa kufungulia…"
+
+msgid "Invalid unlock key. Please check your key and try again."
+msgstr "Ufunguo wa kufungulia si sahihi. Tafadhali kagua ufunguo wako na ujaribu tena."
+
+msgid "Failed to save key: {}"
+msgstr "Imeshindwa kuhifadhi ufunguo: {}"
+
+msgid "Indexing module…"
+msgstr "Inaorodhesha moduli…"
+
+msgid "SWORD Module Packages (*.zip, *.tar.gz)"
+msgstr "Vifurushi vya Moduli za SWORD (*.zip, *.tar.gz)"
+
+msgid "Install a Bible or commentary from a local .zip or .tar.gz archive"
+msgstr "Sakinisha Biblia au ufafanuzi kutoka kwenye kumbukumbu ya .zip au .tar.gz ya kompyuta yako"
+
+msgid "OK"
+msgstr "Sawa"
+
+msgid "Install SWORD Module Package"
+msgstr "Sakinisha Kifurushi cha Moduli ya SWORD"
+
+msgid "Could Not Open Package"
+msgstr "Imeshindwa Kufungua Kifurushi"
+
+msgid "Please select a local file on your computer."
+msgstr "Tafadhali chagua faili iliyo kwenye kompyuta yako."
+
+msgid "Validating package…"
+msgstr "Inakagua kifurushi…"
+
+msgid "Could not create SWORD directory: {}"
+msgstr "Imeshindwa kuunda saraka ya SWORD: {}"
+
+msgid "Invalid Module Package"
+msgstr "Kifurushi cha Moduli Si Halali"
+
+msgid "Installation Failed"
+msgstr "Usakinishaji Umeshindwa"
+
+msgid "An unexpected error occurred while reading the package."
+msgstr "Hitilafu isiyotarajiwa imetokea wakati wa kusoma kifurushi."
+
+msgid "{} Is Already Installed"
+msgstr "{} Tayari Imesakinishwa"
+
+msgid "This {} (v{}) is already installed. Do you want to replace it with the selected package?"
+msgstr "Moduli hii ({}, v{}) tayari imesakinishwa. Je, ungependa kuibadilisha na kifurushi kilichochaguliwa?"
+
+msgid "This {} is already installed (v{}). Do you want to replace it with the selected package (v{})?"
+msgstr "Moduli hii ({}) tayari imesakinishwa (v{}). Je, ungependa kuibadilisha na kifurushi kilichochaguliwa (v{})?"
+
+msgid "Replace"
+msgstr "Badilisha"
+
+msgid "Installing {}…"
+msgstr "Inasakinisha {}…"
+
+msgid "Updated {} ({})"
+msgstr "{} imesasishwa ({})"
+
+msgid "Installed {} ({})"
+msgstr "{} imesakinishwa ({})"
+
+msgid "Could not index this package ({}). Your previously installed module was kept."
+msgstr "Imeshindwa kuorodhesha kifurushi hiki ({}). Moduli yako iliyosakinishwa awali imehifadhiwa."
+
+msgid "Could not index this package: {}"
+msgstr "Imeshindwa kuorodhesha kifurushi hiki: {}"
+
+msgid "An unexpected error occurred while indexing. Your previously installed module was kept."
+msgstr "Hitilafu isiyotarajiwa imetokea wakati wa kuorodhesha. Moduli yako iliyosakinishwa awali imehifadhiwa."
+
+msgid "An unexpected error occurred while indexing this package."
+msgstr "Hitilafu isiyotarajiwa imetokea wakati wa kuorodhesha kifurushi hiki."
+
+msgid "Verse of the Day"
+msgstr "Mstari wa Siku"
+
+msgid "Copy"
+msgstr "Nakili"
+
+msgid "Don't show on startup"
+msgstr "Usionyeshe wakati wa kuanza"
+
+msgid "Close"
+msgstr "Funga"
+
+msgid "Verse text is unavailable in the currently installed translations."
+msgstr "Maandishi ya mstari hayapatikani katika tafsiri zilizosakinishwa sasa."
+
+msgid "Open in Reader"
+msgstr "Fungua kwenye Kisomaji"
+
+msgid "{} is not available in {} — showing {} instead."
+msgstr "{} haipatikani katika {} — inaonyesha {} badala yake."
+
+msgid "Copied"
+msgstr "Imenakiliwa"
+
+msgid "Copy Verses"
+msgstr "Nakili Mistari"
+
+msgid "\"{}\" downloaded — enter unlock key to read"
+msgstr "\"{}\" imepakuliwa — ingiza ufunguo wa kufungulia ili kusoma"
+
+msgid "Startup"
+msgstr "Kuanza"
+
+msgid "Show Verse of the Day on startup"
+msgstr "Onyesha Mstari wa Siku wakati wa kuanza"
+
+msgid "Display the daily verse dialog automatically when the application launches."
+msgstr "Onyesha dirisha la mstari wa kila siku kiotomatiki programu inapofunguliwa."
+
+msgid "Accent Color"
+msgstr "Rangi ya Msisitizo"
+
+msgid "Use in reader and commentary"
+msgstr "Tumia kwenye kisomaji na ufafanuzi"
+
+msgid "Apply the accent color to verse highlights, chapter navigation buttons, and commentary text."
+msgstr "Tumia rangi ya msisitizo kwenye mistari iliyoangaziwa, vitufe vya kubadilisha sura, na maandishi ya ufafanuzi."
+
+msgid "Reading"
+msgstr "Kusoma"
+
+msgid "Words of Christ in red"
+msgstr "Maneno ya Kristo kwa rangi nyekundu"
+
+msgid "Highlight the words of Jesus in red when supported by the translation."
+msgstr "Angazia maneno ya Yesu kwa rangi nyekundu inapowezekana katika tafsiri."
+
+msgid "Keep poetry formatting when copying"
+msgstr "Dumisha muundo wa mashairi unaponakili"
+
+msgid "Copy poetic passages with their line breaks, indentation and stanza breaks."
+msgstr "Nakili vifungu vya kishairi pamoja na mikato ya mistari, nafasi za ndani na mapumziko ya beti."
+
+msgid "Remember navigation history"
+msgstr "Kumbuka historia ya urambazaji"
+
+msgid "Keep Back and Forward passage history across application restarts."
+msgstr "Hifadhi historia ya vifungu ya Nyuma na Mbele hata programu inapoanzishwa upya."
+
+msgid "Two-finger swipe"
+msgstr "Kutelezesha kwa vidole viwili"
+
+msgid "Swipe left or right to go through your history or to change chapters."
+msgstr "Telezesha kushoto au kulia ili kupitia historia yako au kubadilisha sura."
+
+msgid "History"
+msgstr "Historia"
+
+msgid "Network Safety"
+msgstr "Usalama wa Mtandao"
+
+msgid "Network safety warning"
+msgstr "Onyo la usalama wa mtandao"
+
+msgid "Show Again"
+msgstr "Onyesha Tena"
+
+msgid "Warning dismissed. Online repository access is currently allowed."
+msgstr "Onyo limeondolewa. Ufikiaji wa hazina za mtandaoni unaruhusiwa kwa sasa."
+
+msgid "Warning active. Repositories are hidden and network connections are blocked until approved in the Download tab."
+msgstr "Onyo linatumika. Hazina zimefichwa na miunganisho ya mtandao imezuiwa hadi uidhinishe kwenye kichupo cha Pakua."
+
+msgid "Backup"
+msgstr "Nakala Rudufu"
+
+msgid "Save your bookmarks and study notes to a file, or bring them in from one."
+msgstr "Hifadhi alamisho na maelezo yako ya mafunzo kwenye faili, au yaingize kutoka kwenye faili."
+
+msgid "Export Bookmarks & Notes…"
+msgstr "Hamisha Alamisho na Maelezo…"
+
+msgid "Save all bookmarks and study notes to a single file."
+msgstr "Hifadhi alamisho na maelezo yote ya mafunzo kwenye faili moja."
+
+msgid "Import Bookmarks & Notes…"
+msgstr "Ingiza Alamisho na Maelezo…"
+
+msgid "Add bookmarks and study notes from a backup file."
+msgstr "Ongeza alamisho na maelezo ya mafunzo kutoka kwenye faili ya nakala rudufu."
+
+msgid "Spatha Backup"
+msgstr "Nakala Rudufu ya Spatha"
+
+msgid "Export Bookmarks & Notes"
+msgstr "Hamisha Alamisho na Maelezo"
+
+msgid "Exported {} bookmarks and {} notes"
+msgstr "Imehamisha alamisho {} na maelezo {}"
+
+msgid "Import Bookmarks & Notes"
+msgstr "Ingiza Alamisho na Maelezo"
+
+msgid "Replace Existing Items?"
+msgstr "Ubadilishe Vipengee Vilivyopo?"
+
+msgid "{} imported items would replace your bookmarks or notes on the same verses. Everything else will be added."
+msgstr "Vipengee {} vinavyoingizwa vitachukua nafasi ya alamisho au maelezo yako kwenye mistari ileile. Vingine vyote vitaongezwa."
+
+msgid "Keep Mine"
+msgstr "Hifadhi Vyangu"
+
+msgid "Replace Mine"
+msgstr "Badilisha Vyangu"
+
+msgid "Nothing new to import"
+msgstr "Hakuna kipya cha kuingiza"
+
+msgid "Imported {} bookmarks and {} notes"
+msgstr "Imeingiza alamisho {} na maelezo {}"
+
+msgid "Typography & Font"
+msgstr "Taipografia na Fonti"
+
+msgid "Preferences"
+msgstr "Mapendeleo"
+
+msgid "Go Back"
+msgstr "Rudi Nyuma"
+
+msgid "Back"
+msgstr "Nyuma"
+
+msgid "Go Forward"
+msgstr "Nenda Mbele"
+
+msgid "Forward"
+msgstr "Mbele"
+
+msgid "\"{}\" is locked — open Module Manager to unlock"
+msgstr "\"{}\" imefungwa — fungua Kidhibiti cha Moduli ili kuifungua"
+
+msgid "Ctrl+J"
+msgstr "Ctrl+J"
+
+msgid "Right Pane"
+msgstr "Dirisha la Kulia"
+
+msgid "Left Pane"
+msgstr "Dirisha la Kushoto"
+
+msgid "Back to {} — {} (Hold for history)"
+msgstr "Rudi kwenye {} — {} (Shikilia kwa historia)"
+
+msgid "Back to {} (Hold for history)"
+msgstr "Rudi kwenye {} (Shikilia kwa historia)"
+
+msgid "No Back History"
+msgstr "Hakuna Historia ya Nyuma"
+
+msgid "Forward to {} — {} (Hold for history)"
+msgstr "Nenda mbele kwenye {} — {} (Shikilia kwa historia)"
+
+msgid "Forward to {} (Hold for history)"
+msgstr "Nenda mbele kwenye {} (Shikilia kwa historia)"
+
+msgid "No Forward History"
+msgstr "Hakuna Historia ya Mbele"
+
+msgid "Forward History"
+msgstr "Historia ya Mbele"
+
+msgid "Recent Passages"
+msgstr "Vifungu vya Hivi Karibuni"
+
+msgid "Startup, appearance, reading, and backup"
+msgstr "Kuanza, mwonekano, kusoma na nakala rudufu"
+
+msgid "Install from File…"
+msgstr "Sakinisha kutoka kwenye Faili…"
+
+msgid "Installed Commentaries"
+msgstr "Ufafanuzi Uliosakinishwa"
+
+msgid "Commentary modules currently available on your local system"
+msgstr "Moduli za ufafanuzi zinazopatikana sasa kwenye mfumo wako"
+
+msgid "Safety Warning"
+msgstr "Onyo la Usalama"
+
+msgid "If you live in a persecuted country and do not wish to risk detection, you should NOT download Bibles/Commentaries through the application!"
+msgstr "Ikiwa unaishi katika nchi yenye mateso kwa waamini na hutaki kuhatarisha kugunduliwa, USIPAKUE Biblia wala Ufafanuzi kupitia programu hii!"
+
+msgid "Continuing will allow Spatha to connect to online repositories to browse and download Bibles and commentaries. You can show this warning again anytime in Preferences."
+msgstr "Ukiendelea, Spatha itaruhusiwa kuunganisha kwenye hazina za mtandaoni ili kuvinjari na kupakua Biblia na ufafanuzi. Unaweza kuonyesha onyo hili tena wakati wowote kwenye Mapendeleo."
+
+msgid "Stay Offline"
+msgstr "Baki Nje ya Mtandao"
+
+msgid "Allow Network Access"
+msgstr "Ruhusu Ufikiaji wa Mtandao"
+
+msgid "Bibles"
+msgstr "Biblia"
+
+msgid "Commentaries"
+msgstr "Ufafanuzi"
+
+msgid "Network Access Required"
+msgstr "Ufikiaji wa Mtandao Unahitajika"
+
+msgid "Repositories are hidden until you approve network access in the Download tab."
+msgstr "Hazina zimefichwa hadi uidhinishe ufikiaji wa mtandao kwenye kichupo cha Pakua."
+
+msgid "Review Warning in Download Tab"
+msgstr "Kagua Onyo kwenye Kichupo cha Pakua"
+
+msgid "Navigate Back"
+msgstr "Rudi Nyuma"
+
+msgid "Navigate Forward"
+msgstr "Nenda Mbele"
+
+msgid "Toggle Commentary Sidebar"
+msgstr "Geuza Upau wa Pembeni wa Ufafanuzi"
+
+msgid "Toggle Commentary Sidebar (Ctrl+Shift+C)"
+msgstr "Geuza Upau wa Pembeni wa Ufafanuzi (Ctrl+Shift+C)"
+
+msgid "Follow Desktop"
+msgstr "Fuata Eneo-kazi"
+
+msgid "Blue"
+msgstr "Bluu"
+
+msgid "Teal"
+msgstr "Bluu-kijani"
+
+msgid "Orange"
+msgstr "Machungwa"
+
+msgid "Pink"
+msgstr "Waridi"
+
+msgid "Slate"
+msgstr "Kijivu cha Jiwe"
+
+msgid "Main Repository"
+msgstr "Hazina Kuu"
+
+msgid "1,500+ Global Translations"
+msgstr "Tafsiri 1,500+ za Ulimwenguni"
+
+msgid "NET Bible & Study Notes"
+msgstr "NET Bible na Maelezo ya Mafunzo"
+
+msgid "Wycliffe Translations"
+msgstr "Tafsiri za Wycliffe"
+
+msgid "Scholarly & German Texts"
+msgstr "Maandishi ya Kitaaluma na ya Kijerumani"
+
+msgid "Pre-Release & Testing Modules"
+msgstr "Moduli za Awali na za Majaribio"
+
+msgid "Languages of Eastern Europe & Central Asia"
+msgstr "Lugha za Ulaya Mashariki na Asia ya Kati"
+
+msgid "Chinese (Simplified)"
+msgstr "Kichina (Kilichorahisishwa)"
+
+msgid "Chinese (Traditional)"
+msgstr "Kichina (Cha Jadi)"
+
+msgid "Read, study, and research the Bible"
+msgstr "Soma, jifunze na uchunguze Biblia"
+
+msgid "New Window"
+msgstr "Dirisha Jipya"
+
+msgid "Clean, focused Bible reading and study for GNOME"
+msgstr "Usomaji na mafunzo ya Biblia yaliyo safi na makini kwa GNOME"
+
+msgid "Comfort"
+msgstr "Faraja"
+
+msgid "Courage"
+msgstr "Ujasiri"
+
+msgid "Faith"
+msgstr "Imani"
+
+msgid "Forgiveness"
+msgstr "Msamaha"
+
+msgid "Gratitude"
+msgstr "Shukrani"
+
+msgid "Guidance"
+msgstr "Mwongozo"
+
+msgid "Hope"
+msgstr "Tumaini"
+
+msgid "Inspiration"
+msgstr "Msukumo"
+
+msgid "Joy"
+msgstr "Furaha"
+
+msgid "Love"
+msgstr "Upendo"
+
+msgid "Peace"
+msgstr "Amani"
+
+msgid "Praise"
+msgstr "Sifa"
+
+msgid "Prayer"
+msgstr "Maombi"
+
+msgid "Provision"
+msgstr "Riziki"
+
+msgid "Salvation"
+msgstr "Wokovu"
+
+msgid "Strength"
+msgstr "Nguvu"
+
+msgid "Wisdom"
+msgstr "Hekima"
+
+msgid "Palm Sunday"
+msgstr "Jumapili ya Matawi"
+
+msgid "The Sunday before Easter. Jesus' triumphal entry into Jerusalem."
+msgstr "Jumapili kabla ya Pasaka. Yesu aingia Yerusalemu kwa shangwe."
+
+msgid "Maundy Thursday"
+msgstr "Alhamisi Kuu"
+
+msgid "The Thursday before Easter. The Last Supper and the new commandment to love."
+msgstr "Alhamisi kabla ya Pasaka. Karamu ya Mwisho na amri mpya ya upendo."
+
+msgid "Good Friday"
+msgstr "Ijumaa Kuu"
+
+msgid "The Friday before Easter. Remembering the crucifixion and sacrifice of Christ."
+msgstr "Ijumaa kabla ya Pasaka. Kukumbuka kusulubiwa na dhabihu ya Kristo."
+
+msgid "Holy Saturday"
+msgstr "Jumamosi Kuu"
+
+msgid "The quiet vigil between Good Friday and Easter, waiting in hope for the Resurrection."
+msgstr "Kesha la utulivu kati ya Ijumaa Kuu na Pasaka, kwa kungoja Ufufuo kwa tumaini."
+
+msgid "Easter Sunday"
+msgstr "Jumapili ya Pasaka"
+
+msgid "Resurrection Sunday. Celebrating the triumph of the risen Christ."
+msgstr "Jumapili ya Ufufuo. Kusherehekea ushindi wa Kristo aliyefufuka."
+
+msgid "Easter Week"
+msgstr "Wiki ya Pasaka"
+
+msgid "The days following Easter. The risen Jesus appearing to His disciples."
+msgstr "Siku zinazofuata Pasaka. Yesu aliyefufuka awatokea wanafunzi wake."
+
+msgid "Divine Mercy Sunday"
+msgstr "Jumapili ya Huruma ya Mungu"
+
+msgid "The Second Sunday of Easter, celebrating the boundless mercy of the risen Lord."
+msgstr "Jumapili ya Pili ya Pasaka, ikisherehekea huruma isiyo na mipaka ya Bwana aliyefufuka."
+
+msgid "Ash Wednesday"
+msgstr "Jumatano ya Majivu"
+
+msgid "The beginning of Lent, 46 days before Easter. Repentance, humility, and renewal."
+msgstr "Mwanzo wa Kwaresima, siku 46 kabla ya Pasaka. Toba, unyenyekevu na kufanywa upya."
+
+msgid "Ascension Day"
+msgstr "Siku ya Kupaa"
+
+msgid "Forty days of Eastertide. Christ's ascension into heaven and promise to return."
+msgstr "Siku arobaini za kipindi cha Pasaka. Kupaa kwa Kristo mbinguni na ahadi ya kurudi kwake."
+
+msgid "Pentecost"
+msgstr "Pentekoste"
+
+msgid "Fifty days after Easter. The outpouring of the Holy Spirit upon the Church."
+msgstr "Siku hamsini baada ya Pasaka. Kumiminwa kwa Roho Mtakatifu juu ya Kanisa."
+
+msgid "Trinity Sunday"
+msgstr "Jumapili ya Utatu"
+
+msgid "The Sunday after Pentecost. Worshiping the one God—Father, Son, and Holy Spirit."
+msgstr "Jumapili baada ya Pentekoste. Kumwabudu Mungu mmoja—Baba, Mwana na Roho Mtakatifu."
+
+msgid "Corpus Christi"
+msgstr "Sikukuu ya Mwili na Damu ya Kristo"
+
+msgid "Feast of the Body and Blood of Christ, celebrating the Bread of Life."
+msgstr "Sikukuu ya Mwili na Damu ya Kristo, ikisherehekea Mkate wa Uzima."
+
+msgid "Christ the King Sunday"
+msgstr "Jumapili ya Kristo Mfalme"
+
+msgid "The final Sunday of the church year, proclaiming Christ's eternal reign."
+msgstr "Jumapili ya mwisho ya mwaka wa kanisa, ikitangaza utawala wa milele wa Kristo."
+
+msgid "First Sunday of Advent"
+msgstr "Jumapili ya Kwanza ya Majilio"
+
+msgid "The fourth Sunday before Christmas. Preparing with watchfulness for the coming of Christ."
+msgstr "Jumapili ya nne kabla ya Krismasi. Kujiandaa kwa kukesha kwa ajili ya kuja kwa Kristo."
+
+msgid "Baptism of the Lord"
+msgstr "Ubatizo wa Bwana"
+
+msgid "The Sunday after Epiphany, commemorating Jesus' baptism in the Jordan."
+msgstr "Jumapili baada ya Epifania, ikikumbuka ubatizo wa Yesu katika mto Yordani."
+
+msgid "Solemnity of Mary & New Year"
+msgstr "Sherehe ya Maria na Mwaka Mpya"
+
+msgid "January 1st. Seeking God's blessing for the new year and pondering His Word."
+msgstr "Januari 1. Kutafuta baraka za Mungu kwa mwaka mpya na kutafakari Neno lake."
+
+msgid "Epiphany"
+msgstr "Epifania"
+
+msgid "January 6th. The visit of the Magi and Christ revealed as light to all nations."
+msgstr "Januari 6. Ziara ya Mamajusi na Kristo kufunuliwa kama nuru kwa mataifa yote."
+
+msgid "Presentation of the Lord"
+msgstr "Kutolewa kwa Bwana Hekaluni"
+
+msgid "February 2nd (Candlemas). Simeon's song welcoming Christ, the Light of the Gentiles."
+msgstr "Februari 2. Wimbo wa Simeoni ukimkaribisha Kristo, Nuru ya Mataifa."
+
+msgid "Annunciation of the Lord"
+msgstr "Kupashwa Habari kwa Maria"
+
+msgid "March 25th. Gabriel's announcement to Mary and her faithful yes to God's promise."
+msgstr "Machi 25. Tangazo la Gabrieli kwa Maria na jibu lake la uaminifu kwa ahadi ya Mungu."
+
+msgid "Transfiguration of the Lord"
+msgstr "Kugeuka Sura kwa Bwana"
+
+msgid "August 6th. The glory of Christ revealed upon the mountain."
+msgstr "Agosti 6. Utukufu wa Kristo uliofunuliwa mlimani."
+
+msgid "Assumption of Mary"
+msgstr "Kupalizwa kwa Maria Mbinguni"
+
+msgid "August 15th. The Magnificat and the promise of resurrection life in Christ."
+msgstr "Agosti 15. Wimbo wa Maria na ahadi ya uzima wa ufufuo katika Kristo."
+
+msgid "Reformation Day & All Hallows' Eve"
+msgstr "Siku ya Matengenezo na Mkesha wa Watakatifu Wote"
+
+msgid "October 31st. Grace through faith, the authority of Scripture, and Christ's light over darkness."
+msgstr "Oktoba 31. Neema kwa njia ya imani, mamlaka ya Maandiko, na nuru ya Kristo juu ya giza."
+
+msgid "All Saints' Day"
+msgstr "Siku ya Watakatifu Wote"
+
+msgid "November 1st. Honoring the great cloud of witnesses and the blessed in Christ."
+msgstr "Novemba 1. Kuheshimu wingu kubwa la mashahidi na wabarikiwa katika Kristo."
+
+msgid "All Souls' Day"
+msgstr "Siku ya Marehemu Wote"
+
+msgid "November 2nd. Remembering the faithful departed in the hope of the Resurrection."
+msgstr "Novemba 2. Kuwakumbuka waamini waliofariki kwa tumaini la Ufufuo."
+
+msgid "Immaculate Conception"
+msgstr "Maria Kukingiwa Dhambi ya Asili"
+
+msgid "December 8th. God's redeeming grace prepared from the beginning."
+msgstr "Desemba 8. Neema ya Mungu ya ukombozi iliyoandaliwa tangu mwanzo."
+
+msgid "Christmas Eve"
+msgstr "Mkesha wa Krismasi"
+
+msgid "December 24th. The prophetic promises of the Savior's birth."
+msgstr "Desemba 24. Ahadi za kinabii za kuzaliwa kwa Mwokozi."
+
+msgid "Christmas Day"
+msgstr "Siku ya Krismasi"
+
+msgid "December 25th. Celebrating the incarnation and birth of Jesus Christ."
+msgstr "Desemba 25. Kusherehekea umwilisho na kuzaliwa kwa Yesu Kristo."
+
+msgctxt "date"
+msgid "Sunday"
+msgstr "Jumapili"
+
+msgctxt "date"
+msgid "Monday"
+msgstr "Jumatatu"
+
+msgctxt "date"
+msgid "Tuesday"
+msgstr "Jumanne"
+
+msgctxt "date"
+msgid "Wednesday"
+msgstr "Jumatano"
+
+msgctxt "date"
+msgid "Thursday"
+msgstr "Alhamisi"
+
+msgctxt "date"
+msgid "Friday"
+msgstr "Ijumaa"
+
+msgctxt "date"
+msgid "Saturday"
+msgstr "Jumamosi"
+
+msgctxt "date"
+msgid "January"
+msgstr "Januari"
+
+msgctxt "date"
+msgid "February"
+msgstr "Februari"
+
+msgctxt "date"
+msgid "March"
+msgstr "Machi"
+
+msgctxt "date"
+msgid "April"
+msgstr "Aprili"
+
+msgctxt "date"
+msgid "May"
+msgstr "Mei"
+
+msgctxt "date"
+msgid "June"
+msgstr "Juni"
+
+msgctxt "date"
+msgid "July"
+msgstr "Julai"
+
+msgctxt "date"
+msgid "August"
+msgstr "Agosti"
+
+msgctxt "date"
+msgid "September"
+msgstr "Septemba"
+
+msgctxt "date"
+msgid "October"
+msgstr "Oktoba"
+
+msgctxt "date"
+msgid "November"
+msgstr "Novemba"
+
+msgctxt "date"
+msgid "December"
+msgstr "Desemba"
+
+msgctxt "book"
+msgid "Genesis"
+msgstr "Mwanzo"
+
+msgctxt "book"
+msgid "Exodus"
+msgstr "Kutoka"
+
+msgctxt "book"
+msgid "Leviticus"
+msgstr "Mambo ya Walawi"
+
+msgctxt "book"
+msgid "Numbers"
+msgstr "Hesabu"
+
+msgctxt "book"
+msgid "Deuteronomy"
+msgstr "Kumbukumbu la Torati"
+
+msgctxt "book"
+msgid "Joshua"
+msgstr "Yoshua"
+
+msgctxt "book"
+msgid "Judges"
+msgstr "Waamuzi"
+
+msgctxt "book"
+msgid "Ruth"
+msgstr "Ruthu"
+
+msgctxt "book"
+msgid "1 Samuel"
+msgstr "1 Samweli"
+
+msgctxt "book"
+msgid "2 Samuel"
+msgstr "2 Samweli"
+
+msgctxt "book"
+msgid "1 Kings"
+msgstr "1 Wafalme"
+
+msgctxt "book"
+msgid "2 Kings"
+msgstr "2 Wafalme"
+
+msgctxt "book"
+msgid "1 Chronicles"
+msgstr "1 Mambo ya Nyakati"
+
+msgctxt "book"
+msgid "2 Chronicles"
+msgstr "2 Mambo ya Nyakati"
+
+msgctxt "book"
+msgid "Ezra"
+msgstr "Ezra"
+
+msgctxt "book"
+msgid "Nehemiah"
+msgstr "Nehemia"
+
+msgctxt "book"
+msgid "Esther"
+msgstr "Esta"
+
+msgctxt "book"
+msgid "Job"
+msgstr "Ayubu"
+
+msgctxt "book"
+msgid "Psalms"
+msgstr "Zaburi"
+
+msgctxt "book"
+msgid "Proverbs"
+msgstr "Mithali"
+
+msgctxt "book"
+msgid "Ecclesiastes"
+msgstr "Mhubiri"
+
+msgctxt "book"
+msgid "Song of Solomon"
+msgstr "Wimbo Ulio Bora"
+
+msgctxt "book"
+msgid "Isaiah"
+msgstr "Isaya"
+
+msgctxt "book"
+msgid "Jeremiah"
+msgstr "Yeremia"
+
+msgctxt "book"
+msgid "Lamentations"
+msgstr "Maombolezo"
+
+msgctxt "book"
+msgid "Ezekiel"
+msgstr "Ezekieli"
+
+msgctxt "book"
+msgid "Daniel"
+msgstr "Danieli"
+
+msgctxt "book"
+msgid "Hosea"
+msgstr "Hosea"
+
+msgctxt "book"
+msgid "Joel"
+msgstr "Yoeli"
+
+msgctxt "book"
+msgid "Amos"
+msgstr "Amosi"
+
+msgctxt "book"
+msgid "Obadiah"
+msgstr "Obadia"
+
+msgctxt "book"
+msgid "Jonah"
+msgstr "Yona"
+
+msgctxt "book"
+msgid "Micah"
+msgstr "Mika"
+
+msgctxt "book"
+msgid "Nahum"
+msgstr "Nahumu"
+
+msgctxt "book"
+msgid "Habakkuk"
+msgstr "Habakuki"
+
+msgctxt "book"
+msgid "Zephaniah"
+msgstr "Sefania"
+
+msgctxt "book"
+msgid "Haggai"
+msgstr "Hagai"
+
+msgctxt "book"
+msgid "Zechariah"
+msgstr "Zekaria"
+
+msgctxt "book"
+msgid "Malachi"
+msgstr "Malaki"
+
+msgctxt "book"
+msgid "Matthew"
+msgstr "Mathayo"
+
+msgctxt "book"
+msgid "Mark"
+msgstr "Marko"
+
+msgctxt "book"
+msgid "Luke"
+msgstr "Luka"
+
+msgctxt "book"
+msgid "John"
+msgstr "Yohana"
+
+msgctxt "book"
+msgid "Acts"
+msgstr "Matendo"
+
+msgctxt "book"
+msgid "Romans"
+msgstr "Warumi"
+
+msgctxt "book"
+msgid "1 Corinthians"
+msgstr "1 Wakorintho"
+
+msgctxt "book"
+msgid "2 Corinthians"
+msgstr "2 Wakorintho"
+
+msgctxt "book"
+msgid "Galatians"
+msgstr "Wagalatia"
+
+msgctxt "book"
+msgid "Ephesians"
+msgstr "Waefeso"
+
+msgctxt "book"
+msgid "Philippians"
+msgstr "Wafilipi"
+
+msgctxt "book"
+msgid "Colossians"
+msgstr "Wakolosai"
+
+msgctxt "book"
+msgid "1 Thessalonians"
+msgstr "1 Wathesalonike"
+
+msgctxt "book"
+msgid "2 Thessalonians"
+msgstr "2 Wathesalonike"
+
+msgctxt "book"
+msgid "1 Timothy"
+msgstr "1 Timotheo"
+
+msgctxt "book"
+msgid "2 Timothy"
+msgstr "2 Timotheo"
+
+msgctxt "book"
+msgid "Titus"
+msgstr "Tito"
+
+msgctxt "book"
+msgid "Philemon"
+msgstr "Filemoni"
+
+msgctxt "book"
+msgid "Hebrews"
+msgstr "Waebrania"
+
+msgctxt "book"
+msgid "James"
+msgstr "Yakobo"
+
+msgctxt "book"
+msgid "1 Peter"
+msgstr "1 Petro"
+
+msgctxt "book"
+msgid "2 Peter"
+msgstr "2 Petro"
+
+msgctxt "book"
+msgid "1 John"
+msgstr "1 Yohana"
+
+msgctxt "book"
+msgid "2 John"
+msgstr "2 Yohana"
+
+msgctxt "book"
+msgid "3 John"
+msgstr "3 Yohana"
+
+msgctxt "book"
+msgid "Jude"
+msgstr "Yuda"
+
+msgctxt "book"
+msgid "Revelation"
+msgstr "Ufunuo"
+
+msgctxt "book"
+msgid "1 Esdras"
+msgstr "1 Esdra"
+
+msgctxt "book"
+msgid "2 Esdras"
+msgstr "2 Esdra"
+
+msgctxt "book"
+msgid "Tobit"
+msgstr "Tobiti"
+
+msgctxt "book"
+msgid "Judith"
+msgstr "Yudithi"
+
+msgctxt "book"
+msgid "Additions to Esther"
+msgstr "Nyongeza za Esta"
+
+msgctxt "book"
+msgid "Wisdom"
+msgstr "Hekima"
+
+msgctxt "book"
+msgid "Sirach"
+msgstr "Yoshua bin Sira"
+
+msgctxt "book"
+msgid "Baruch"
+msgstr "Baruku"
+
+msgctxt "book"
+msgid "Prayer of Azariah"
+msgstr "Sala ya Azaria"
+
+msgctxt "book"
+msgid "Susanna"
+msgstr "Susana"
+
+msgctxt "book"
+msgid "Bel and the Dragon"
+msgstr "Beli na Joka"
+
+msgctxt "book"
+msgid "Prayer of Manasses"
+msgstr "Sala ya Manase"
+
+msgctxt "book"
+msgid "1 Maccabees"
+msgstr "1 Wamakabayo"
+
+msgctxt "book"
+msgid "2 Maccabees"
+msgstr "2 Wamakabayo"
+
+msgctxt "book"
+msgid "Esther (Greek)"
+msgstr "Esta (Kigiriki)"
+
+msgctxt "book"
+msgid "Letter of Jeremiah"
+msgstr "Barua ya Yeremia"
+
+msgctxt "book"
+msgid "Additions to Daniel"
+msgstr "Nyongeza za Danieli"
+
+msgctxt "book"
+msgid "3 Maccabees"
+msgstr "3 Wamakabayo"
+
+msgctxt "book"
+msgid "4 Maccabees"
+msgstr "4 Wamakabayo"
+
+msgctxt "book"
+msgid "Psalm 151"
+msgstr "Zaburi 151"
+
+msgctxt "book"
+msgid "Laodiceans"
+msgstr "Walaodikia"
+
+msgctxt "book"
+msgid "Psalms of Solomon"
+msgstr "Zaburi za Sulemani"
+
+msgctxt "book"
+msgid "Odes"
+msgstr "Odi"
+
+msgctxt "book"
+msgid "1 Enoch"
+msgstr "1 Henoko"
+
+msgctxt "book"
+msgid "Fourteenth Vision of Daniel"
+msgstr "Maono ya Kumi na Nne ya Danieli"
+
+msgctxt "book abbreviation"
+msgid "Gen"
+msgstr "Mwa"
+
+msgctxt "book abbreviation"
+msgid "Exod"
+msgstr "Kut"
+
+msgctxt "book abbreviation"
+msgid "Lev"
+msgstr "Law"
+
+msgctxt "book abbreviation"
+msgid "Num"
+msgstr "Hes"
+
+msgctxt "book abbreviation"
+msgid "Deut"
+msgstr "Kum"
+
+msgctxt "book abbreviation"
+msgid "Josh"
+msgstr "Yos"
+
+msgctxt "book abbreviation"
+msgid "Judg"
+msgstr "Amu"
+
+msgctxt "book abbreviation"
+msgid "Ruth"
+msgstr "Rut"
+
+msgctxt "book abbreviation"
+msgid "1Sam"
+msgstr "1Sam"
+
+msgctxt "book abbreviation"
+msgid "2Sam"
+msgstr "2Sam"
+
+msgctxt "book abbreviation"
+msgid "1Kgs"
+msgstr "1Fal"
+
+msgctxt "book abbreviation"
+msgid "2Kgs"
+msgstr "2Fal"
+
+msgctxt "book abbreviation"
+msgid "1Chr"
+msgstr "1Nya"
+
+msgctxt "book abbreviation"
+msgid "2Chr"
+msgstr "2Nya"
+
+msgctxt "book abbreviation"
+msgid "Ezra"
+msgstr "Ezr"
+
+msgctxt "book abbreviation"
+msgid "Neh"
+msgstr "Neh"
+
+msgctxt "book abbreviation"
+msgid "Esth"
+msgstr "Est"
+
+msgctxt "book abbreviation"
+msgid "Job"
+msgstr "Ayu"
+
+msgctxt "book abbreviation"
+msgid "Ps"
+msgstr "Zab"
+
+msgctxt "book abbreviation"
+msgid "Prov"
+msgstr "Mit"
+
+msgctxt "book abbreviation"
+msgid "Eccl"
+msgstr "Mhu"
+
+msgctxt "book abbreviation"
+msgid "Song"
+msgstr "Wim"
+
+msgctxt "book abbreviation"
+msgid "Isa"
+msgstr "Isa"
+
+msgctxt "book abbreviation"
+msgid "Jer"
+msgstr "Yer"
+
+msgctxt "book abbreviation"
+msgid "Lam"
+msgstr "Mao"
+
+msgctxt "book abbreviation"
+msgid "Ezek"
+msgstr "Eze"
+
+msgctxt "book abbreviation"
+msgid "Dan"
+msgstr "Dan"
+
+msgctxt "book abbreviation"
+msgid "Hos"
+msgstr "Hos"
+
+msgctxt "book abbreviation"
+msgid "Joel"
+msgstr "Yoe"
+
+msgctxt "book abbreviation"
+msgid "Amos"
+msgstr "Amo"
+
+msgctxt "book abbreviation"
+msgid "Obad"
+msgstr "Oba"
+
+msgctxt "book abbreviation"
+msgid "Jonah"
+msgstr "Yon"
+
+msgctxt "book abbreviation"
+msgid "Mic"
+msgstr "Mik"
+
+msgctxt "book abbreviation"
+msgid "Nah"
+msgstr "Nah"
+
+msgctxt "book abbreviation"
+msgid "Hab"
+msgstr "Hab"
+
+msgctxt "book abbreviation"
+msgid "Zeph"
+msgstr "Sef"
+
+msgctxt "book abbreviation"
+msgid "Hag"
+msgstr "Hag"
+
+msgctxt "book abbreviation"
+msgid "Zech"
+msgstr "Zek"
+
+msgctxt "book abbreviation"
+msgid "Mal"
+msgstr "Mal"
+
+msgctxt "book abbreviation"
+msgid "Matt"
+msgstr "Mat"
+
+msgctxt "book abbreviation"
+msgid "Mark"
+msgstr "Mar"
+
+msgctxt "book abbreviation"
+msgid "Luke"
+msgstr "Luk"
+
+msgctxt "book abbreviation"
+msgid "John"
+msgstr "Yoh"
+
+msgctxt "book abbreviation"
+msgid "Acts"
+msgstr "Mdo"
+
+msgctxt "book abbreviation"
+msgid "Rom"
+msgstr "Rum"
+
+msgctxt "book abbreviation"
+msgid "1Cor"
+msgstr "1Kor"
+
+msgctxt "book abbreviation"
+msgid "2Cor"
+msgstr "2Kor"
+
+msgctxt "book abbreviation"
+msgid "Gal"
+msgstr "Gal"
+
+msgctxt "book abbreviation"
+msgid "Eph"
+msgstr "Efe"
+
+msgctxt "book abbreviation"
+msgid "Phil"
+msgstr "Flp"
+
+msgctxt "book abbreviation"
+msgid "Col"
+msgstr "Kol"
+
+msgctxt "book abbreviation"
+msgid "1Thess"
+msgstr "1The"
+
+msgctxt "book abbreviation"
+msgid "2Thess"
+msgstr "2The"
+
+msgctxt "book abbreviation"
+msgid "1Tim"
+msgstr "1Tim"
+
+msgctxt "book abbreviation"
+msgid "2Tim"
+msgstr "2Tim"
+
+msgctxt "book abbreviation"
+msgid "Titus"
+msgstr "Tit"
+
+msgctxt "book abbreviation"
+msgid "Phlm"
+msgstr "Flm"
+
+msgctxt "book abbreviation"
+msgid "Heb"
+msgstr "Ebr"
+
+msgctxt "book abbreviation"
+msgid "Jas"
+msgstr "Yak"
+
+msgctxt "book abbreviation"
+msgid "1Pet"
+msgstr "1Pet"
+
+msgctxt "book abbreviation"
+msgid "2Pet"
+msgstr "2Pet"
+
+msgctxt "book abbreviation"
+msgid "1John"
+msgstr "1Yoh"
+
+msgctxt "book abbreviation"
+msgid "2John"
+msgstr "2Yoh"
+
+msgctxt "book abbreviation"
+msgid "3John"
+msgstr "3Yoh"
+
+msgctxt "book abbreviation"
+msgid "Jude"
+msgstr "Yud"
+
+msgctxt "book abbreviation"
+msgid "Rev"
+msgstr "Ufu"
+
+msgctxt "book abbreviation"
+msgid "1Esd"
+msgstr "1Esd"
+
+msgctxt "book abbreviation"
+msgid "2Esd"
+msgstr "2Esd"
+
+msgctxt "book abbreviation"
+msgid "Tob"
+msgstr "Tob"
+
+msgctxt "book abbreviation"
+msgid "Jdt"
+msgstr "Ydt"
+
+msgctxt "book abbreviation"
+msgid "AddEsth"
+msgstr "NyEst"
+
+msgctxt "book abbreviation"
+msgid "Wis"
+msgstr "Hek"
+
+msgctxt "book abbreviation"
+msgid "Sir"
+msgstr "YbS"
+
+msgctxt "book abbreviation"
+msgid "Bar"
+msgstr "Bar"
+
+msgctxt "book abbreviation"
+msgid "PrAzar"
+msgstr "SAza"
+
+msgctxt "book abbreviation"
+msgid "Sus"
+msgstr "Sus"
+
+msgctxt "book abbreviation"
+msgid "Bel"
+msgstr "Bel"
+
+msgctxt "book abbreviation"
+msgid "PrMan"
+msgstr "SMan"
+
+msgctxt "book abbreviation"
+msgid "1Macc"
+msgstr "1Mak"
+
+msgctxt "book abbreviation"
+msgid "2Macc"
+msgstr "2Mak"
+
+msgctxt "book abbreviation"
+msgid "EsthGr"
+msgstr "EstKg"
+
+msgctxt "book abbreviation"
+msgid "EpJer"
+msgstr "BaYer"
+
+msgctxt "book abbreviation"
+msgid "AddDan"
+msgstr "NyDan"
+
+msgctxt "book abbreviation"
+msgid "3Macc"
+msgstr "3Mak"
+
+msgctxt "book abbreviation"
+msgid "4Macc"
+msgstr "4Mak"
+
+msgctxt "book abbreviation"
+msgid "AddPs"
+msgstr "Zab151"
+
+msgctxt "book abbreviation"
+msgid "EpLao"
+msgstr "Lao"
+
+msgctxt "book abbreviation"
+msgid "PssSol"
+msgstr "ZabSul"
+
+msgctxt "book abbreviation"
+msgid "Odes"
+msgstr "Odi"
+
+msgctxt "book abbreviation"
+msgid "1En"
+msgstr "1Hen"
+
+msgctxt "book abbreviation"
+msgid "FVD"
+msgstr "14Dan"
+
+msgid "Restart to Change the Language?"
+msgstr "Uanzishe Upya ili Kubadilisha Lugha?"
+
+msgid "Spatha will use the new language after it restarts. Your bookmarks, notes, and place in the text are saved."
+msgstr "Spatha itatumia lugha mpya baada ya kuanzishwa upya. Alamisho, maelezo na mahali ulipofika katika maandishi huhifadhiwa."
+
+msgid "Later"
+msgstr "Baadaye"
+
+msgid "Restart Now"
+msgstr "Anzisha Upya Sasa"
+
+msgctxt "language"
+msgid "English"
+msgstr "Kiingereza"
+
+msgctxt "language"
+msgid "Spanish"
+msgstr "Kihispania"
+
+msgctxt "language"
+msgid "French"
+msgstr "Kifaransa"
+
+msgctxt "language"
+msgid "German"
+msgstr "Kijerumani"
+
+msgctxt "language"
+msgid "Portuguese"
+msgstr "Kireno"
+
+msgctxt "language"
+msgid "Brazilian Portuguese"
+msgstr "Kireno (Brazili)"
+
+msgctxt "language"
+msgid "Italian"
+msgstr "Kiitaliano"
+
+msgctxt "language"
+msgid "Russian"
+msgstr "Kirusi"
+
+msgctxt "language"
+msgid "Turkish"
+msgstr "Kituruki"
+
+msgctxt "language"
+msgid "Indonesian"
+msgstr "Kiindonesia"
+
+msgctxt "language"
+msgid "Vietnamese"
+msgstr "Kivietinamu"
+
+msgctxt "language"
+msgid "Swahili"
+msgstr "Kiswahili"
+
+msgctxt "language"
+msgid "Simplified Chinese"
+msgstr "Kichina (Kilichorahisishwa)"
+
+msgctxt "language"
+msgid "Traditional Chinese"
+msgstr "Kichina (Cha Jadi)"
+
+msgctxt "language"
+msgid "Japanese"
+msgstr "Kijapani"
+
+msgctxt "language"
+msgid "Korean"
+msgstr "Kikorea"
+
+msgctxt "language"
+msgid "Arabic"
+msgstr "Kiarabu"
+
+msgctxt "language"
+msgid "Urdu"
+msgstr "Kiurdu"
+
+msgctxt "language"
+msgid "Hindi"
+msgstr "Kihindi"
+
+msgctxt "language"
+msgid "Bengali"
+msgstr "Kibengali"
+
+msgctxt "language"
+msgid "Marathi"
+msgstr "Kimarathi"
+
+msgctxt "language"
+msgid "Telugu"
+msgstr "Kitelugu"
+
+msgctxt "language"
+msgid "Tamil"
+msgstr "Kitamili"

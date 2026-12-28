@@ -529,7 +529,7 @@ msgid "Loading {}…"
 msgstr "{} yükleniyor…"
 
 msgid "Searching for “{}” in {}…"
-msgstr "{} içinde “{}” aranıyor…"
+msgstr "{2} içinde “{1}” aranıyor…"
 
 msgid "Searching for “{}”…"
 msgstr "“{}” aranıyor…"
@@ -706,8 +706,1764 @@ msgid "Passage Unavailable"
 msgstr "Pasaj Mevcut Değil"
 
 msgid "Could not load <strong>{} {}</strong> in translation <strong>{}</strong>."
-msgstr "<strong>{}</strong> çevirisinde <strong>{} {}</strong> yüklenemedi."
+msgstr "<strong>{3}</strong> çevirisinde <strong>{1} {2}</strong> yüklenemedi."
 
 msgid "This translation is either not installed or does not contain text for this book and chapter. Please select another translation or install a complete module from the Module Manager."
 msgstr "Bu çeviri ya kurulu değil ya da bu kitap ve bölüm için metin içermiyor. Lütfen başka bir çeviri seçin veya Modül Yöneticisinden eksiksiz bir modül kurun."
 
+msgid "Spatha Bible is an open-source Bible study application designed for GNOME with modern Libadwaita ergonomics. It features multi-translation scripture reading with side-by-side split views, personal study notes and color-coded bookmarks, fast passage search, and customizable fonts with light, dark, and AMOLED themes."
+msgstr "Spatha İncil, modern Libadwaita ergonomisiyle GNOME için tasarlanmış açık kaynaklı bir Kutsal Kitap inceleme uygulamasıdır. Yan yana bölünmüş görünümle birden çok çeviride okuma, kişisel çalışma notları ve renkli yer işaretleri, hızlı pasaj arama ile açık, koyu ve AMOLED temalarıyla özelleştirilebilir yazı tipleri sunar."
+
+msgid "Atkinson Hyperlegible Font"
+msgstr "Atkinson Hyperlegible Yazı Tipi"
+
+msgid "OpenDyslexic Font"
+msgstr "OpenDyslexic Yazı Tipi"
+
+msgid "Verse of the Day Dataset"
+msgstr "Günün Ayeti Veri Kümesi"
+
+msgid "Verse of the Day dataset adapted from AO Lab (MIT License)."
+msgstr "Günün Ayeti veri kümesi AO Lab'den uyarlanmıştır (MIT Lisansı)."
+
+msgid "This file is not a Spatha backup."
+msgstr "Bu dosya bir Spatha yedeği değil."
+
+msgid "This backup was made by a newer version of Spatha. Update Spatha to import it."
+msgstr "Bu yedek, Spatha'nın daha yeni bir sürümüyle oluşturulmuş. İçe aktarmak için Spatha'yı güncelleyin."
+
+msgid "This backup file is damaged and could not be imported."
+msgstr "Bu yedek dosyası hasarlı ve içe aktarılamadı."
+
+msgid "Could not access the file: {}"
+msgstr "Dosyaya erişilemedi: {}"
+
+msgid "Could not save to the library: {}"
+msgstr "Kitaplığa kaydedilemedi: {}"
+
+msgid "Unsupported package format. Please select a .zip, .tar.gz, or .tgz SWORD module archive."
+msgstr "Desteklenmeyen paket biçimi. Lütfen .zip, .tar.gz veya .tgz biçiminde bir SWORD modül arşivi seçin."
+
+msgid "Invalid module package: {}"
+msgstr "Geçersiz modül paketi: {}"
+
+msgid "Corrupt module package: {}"
+msgstr "Bozuk modül paketi: {}"
+
+msgid "Package archive contains no module configuration (.conf) file in mods.d/."
+msgstr "Paket arşivinde mods.d/ içinde modül yapılandırma (.conf) dosyası yok."
+
+msgid "Package contains multiple module configuration (.conf) files ({}). Please install one module at a time."
+msgstr "Paket birden çok modül yapılandırma (.conf) dosyası içeriyor ({}). Lütfen modülleri tek tek kurun."
+
+msgid "Unsupported SWORD module driver '{}'. Only Bible and Commentary modules are supported."
+msgstr "Desteklenmeyen SWORD modül sürücüsü: \"{}\". Yalnızca Kutsal Kitap ve yorum modülleri desteklenir."
+
+msgid "Unsupported module type ({}). Only Bible and Commentary SWORD modules can be installed."
+msgstr "Desteklenmeyen modül türü ({}). Yalnızca Kutsal Kitap ve yorum SWORD modülleri kurulabilir."
+
+msgid "Package is missing module data files under '{}'."
+msgstr "Pakette \"{}\" altındaki modül veri dosyaları eksik."
+
+msgid "Could not read package file: {}"
+msgstr "Paket dosyası okunamadı: {}"
+
+msgid "Selected path is not a regular file."
+msgstr "Seçilen yol normal bir dosya değil."
+
+msgid "Selected package file is empty."
+msgstr "Seçilen paket dosyası boş."
+
+msgid "Could not open package file: {}"
+msgstr "Paket dosyası açılamadı: {}"
+
+msgid "Network error: {}"
+msgstr "Ağ hatası: {}"
+
+msgid "Server returned HTTP {} for {}"
+msgstr "Sunucu {2} için HTTP {1} döndürdü"
+
+msgid "Download interrupted: {}"
+msgstr "İndirme kesildi: {}"
+
+msgid "Security violation: {}"
+msgstr "Güvenlik ihlali: {}"
+
+msgid "Module Locked"
+msgstr "Modül Kilitli"
+
+msgid "<strong>{}</strong> is an encrypted module and requires an unlock key."
+msgstr "<strong>{}</strong> şifreli bir modüldür ve kilit açma anahtarı gerektirir."
+
+msgid "Open the Module Manager to enter your unlock key for {}."
+msgstr "{} için kilit açma anahtarınızı girmek üzere Modül Yöneticisi'ni açın."
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "{weekday}, {month} {day}, {year}"
+msgstr "{day} {month} {year} {weekday}"
+
+msgid "{month} {day}, {year}"
+msgstr "{day} {month} {year}"
+
+msgid "Commentary"
+msgstr "Yorum"
+
+msgid "No commentaries are installed."
+msgstr "Kurulu yorum yok."
+
+msgid "Download Commentaries"
+msgstr "Yorumları İndir"
+
+msgid "Download Additional Commentaries…"
+msgstr "Daha Fazla Yorum İndir…"
+
+msgid "Select Commentary"
+msgstr "Yorum Seç"
+
+msgid "Decrease Commentary Font Size"
+msgstr "Yorum Yazı Tipi Boyutunu Küçült"
+
+msgid "Increase Commentary Font Size"
+msgstr "Yorum Yazı Tipi Boyutunu Büyüt"
+
+msgid "Locked — open Module Manager to unlock"
+msgstr "Kilitli — açmak için Modül Yöneticisi'ni kullanın"
+
+msgid "\"{}\"{} Open the Module Manager to enter your unlock key."
+msgstr "\"{}\"{} Kilit açma anahtarınızı girmek için Modül Yöneticisi'ni açın."
+
+msgid "Encrypted module"
+msgstr "Şifreli modül"
+
+msgid "Chapter Overview"
+msgstr "Bölüme Genel Bakış"
+
+msgid "Verse {}"
+msgstr "{}. ayet"
+
+msgid "Verses {}–{}"
+msgstr "{}–{}. ayetler"
+
+msgid "No commentary available for {} {} in {}."
+msgstr "{3} içinde {1} {2} için yorum yok."
+
+msgid "1 Bible"
+msgstr "1 Kutsal Kitap"
+
+msgid "{} Bibles"
+msgstr "{} Kutsal Kitap"
+
+msgid "1 Commentary"
+msgstr "1 Yorum"
+
+msgid "{} Commentaries"
+msgstr "{} Yorum"
+
+msgid "Browse online catalog"
+msgstr "Çevrimiçi kataloğa göz at"
+
+msgid "Safety warning required"
+msgstr "Güvenlik uyarısı onayı gerekli"
+
+msgid "Locked until approved"
+msgstr "Onaylanana kadar kilitli"
+
+msgid "Filter available commentaries by language"
+msgstr "Mevcut yorumları dile göre filtrele"
+
+msgid "Search available commentaries..."
+msgstr "Mevcut yorumları ara..."
+
+msgid "Available Commentaries"
+msgstr "Mevcut Yorumlar"
+
+msgid "SWORD commentary modules ready to download and install (padlock indicates an unlock key is required)"
+msgstr "İndirilmeye ve kurulmaya hazır SWORD yorum modülleri (asma kilit, kilit açma anahtarı gerektiğini gösterir)"
+
+msgid "SWORD Bible modules ready to download and install (padlock indicates an unlock key is required)"
+msgstr "İndirilmeye ve kurulmaya hazır SWORD Kutsal Kitap modülleri (asma kilit, kilit açma anahtarı gerektiğini gösterir)"
+
+msgid "No commentaries installed"
+msgstr "Kurulu yorum yok"
+
+msgid "Browse available commentaries in the Download tab"
+msgstr "Mevcut yorumlara İndir sekmesinden göz atın"
+
+msgid "Encrypted module — requires an unlock key"
+msgstr "Şifreli modül — kilit açma anahtarı gerektirir"
+
+msgid "Encrypted module (unlocked)"
+msgstr "Şifreli modül (kilidi açık)"
+
+msgid "Unlock"
+msgstr "Kilidi Aç"
+
+msgid "Enter unlock key"
+msgstr "Kilit açma anahtarını gir"
+
+msgid "Update unlock key"
+msgstr "Kilit açma anahtarını güncelle"
+
+msgid "Loading commentaries…"
+msgstr "Yorumlar yükleniyor…"
+
+msgid "Fetching available SWORD commentary catalogs from repositories"
+msgstr "Mevcut SWORD yorum katalogları depolardan alınıyor"
+
+msgid "No commentaries available"
+msgstr "Mevcut yorum yok"
+
+msgid "Connect to the internet or select another repository in the Repositories tab"
+msgstr "İnternete bağlanın veya Depolar sekmesinden başka bir depo seçin"
+
+msgid "No commentaries match the selected language"
+msgstr "Seçilen dilde yorum yok"
+
+msgid "Choose another language above to browse available commentaries"
+msgstr "Mevcut yorumlara göz atmak için yukarıdan başka bir dil seçin"
+
+msgid "Loading Bible translations…"
+msgstr "Kutsal Kitap çevirileri yükleniyor…"
+
+msgid "Fetching available SWORD Bible catalogs from repositories"
+msgstr "Mevcut SWORD Kutsal Kitap katalogları depolardan alınıyor"
+
+msgid "No Bible translations available"
+msgstr "Mevcut Kutsal Kitap çevirisi yok"
+
+msgid "No Bible translations match the selected language"
+msgstr "Seçilen dilde Kutsal Kitap çevirisi yok"
+
+msgid "Choose another language above to browse available Bible translations"
+msgstr "Mevcut Kutsal Kitap çevirilerine göz atmak için yukarıdan başka bir dil seçin"
+
+msgid "Download and unlock module"
+msgstr "Modülü indir ve kilidini aç"
+
+msgid "Network access has not been approved."
+msgstr "Ağ erişimi onaylanmadı."
+
+msgid "Installation failed: {}"
+msgstr "Kurulum başarısız: {}"
+
+msgid "Indexing failed: {}"
+msgstr "Dizinleme başarısız: {}"
+
+msgid "Unlock {}"
+msgstr "{} Kilidini Aç"
+
+msgid "Cancel"
+msgstr "İptal"
+
+msgid "Enter your unlock key to decrypt and use this module."
+msgstr "Bu modülün şifresini çözüp kullanmak için kilit açma anahtarınızı girin."
+
+msgid "Get Unlock Key"
+msgstr "Kilit Açma Anahtarı Al"
+
+msgid "Unlock Key"
+msgstr "Kilit Açma Anahtarı"
+
+msgid "Verifying unlock key…"
+msgstr "Kilit açma anahtarı doğrulanıyor…"
+
+msgid "Invalid unlock key. Please check your key and try again."
+msgstr "Geçersiz kilit açma anahtarı. Lütfen anahtarınızı kontrol edip yeniden deneyin."
+
+msgid "Failed to save key: {}"
+msgstr "Anahtar kaydedilemedi: {}"
+
+msgid "Indexing module…"
+msgstr "Modül dizinleniyor…"
+
+msgid "SWORD Module Packages (*.zip, *.tar.gz)"
+msgstr "SWORD Modül Paketleri (*.zip, *.tar.gz)"
+
+msgid "Install a Bible or commentary from a local .zip or .tar.gz archive"
+msgstr "Yerel bir .zip veya .tar.gz arşivinden Kutsal Kitap ya da yorum kurun"
+
+msgid "OK"
+msgstr "Tamam"
+
+msgid "Install SWORD Module Package"
+msgstr "SWORD Modül Paketi Kur"
+
+msgid "Could Not Open Package"
+msgstr "Paket Açılamadı"
+
+msgid "Please select a local file on your computer."
+msgstr "Lütfen bilgisayarınızdaki yerel bir dosyayı seçin."
+
+msgid "Validating package…"
+msgstr "Paket doğrulanıyor…"
+
+msgid "Could not create SWORD directory: {}"
+msgstr "SWORD dizini oluşturulamadı: {}"
+
+msgid "Invalid Module Package"
+msgstr "Geçersiz Modül Paketi"
+
+msgid "Installation Failed"
+msgstr "Kurulum Başarısız"
+
+msgid "An unexpected error occurred while reading the package."
+msgstr "Paket okunurken beklenmeyen bir hata oluştu."
+
+msgid "{} Is Already Installed"
+msgstr "{} Zaten Kurulu"
+
+msgid "This {} (v{}) is already installed. Do you want to replace it with the selected package?"
+msgstr "Bu modül ({}, v{}) zaten kurulu. Seçilen paketle değiştirmek istiyor musunuz?"
+
+msgid "This {} is already installed (v{}). Do you want to replace it with the selected package (v{})?"
+msgstr "Bu modül ({}) zaten kurulu (v{}). Seçilen paketle (v{}) değiştirmek istiyor musunuz?"
+
+msgid "Replace"
+msgstr "Değiştir"
+
+msgid "Installing {}…"
+msgstr "{} kuruluyor…"
+
+msgid "Updated {} ({})"
+msgstr "{} güncellendi ({})"
+
+msgid "Installed {} ({})"
+msgstr "{} kuruldu ({})"
+
+msgid "Could not index this package ({}). Your previously installed module was kept."
+msgstr "Bu paket dizinlenemedi ({}). Daha önce kurulu olan modülünüz korundu."
+
+msgid "Could not index this package: {}"
+msgstr "Bu paket dizinlenemedi: {}"
+
+msgid "An unexpected error occurred while indexing. Your previously installed module was kept."
+msgstr "Dizinleme sırasında beklenmeyen bir hata oluştu. Daha önce kurulu olan modülünüz korundu."
+
+msgid "An unexpected error occurred while indexing this package."
+msgstr "Bu paket dizinlenirken beklenmeyen bir hata oluştu."
+
+msgid "Verse of the Day"
+msgstr "Günün Ayeti"
+
+msgid "Copy"
+msgstr "Kopyala"
+
+msgid "Don't show on startup"
+msgstr "Başlangıçta gösterme"
+
+msgid "Close"
+msgstr "Kapat"
+
+msgid "Verse text is unavailable in the currently installed translations."
+msgstr "Ayet metni, kurulu çevirilerde mevcut değil."
+
+msgid "Open in Reader"
+msgstr "Okuyucuda Aç"
+
+msgid "{} is not available in {} — showing {} instead."
+msgstr "{1}, {2} içinde mevcut değil — bunun yerine {3} gösteriliyor."
+
+msgid "Copied"
+msgstr "Kopyalandı"
+
+msgid "Copy Verses"
+msgstr "Ayetleri Kopyala"
+
+msgid "\"{}\" downloaded — enter unlock key to read"
+msgstr "\"{}\" indirildi — okumak için kilit açma anahtarını girin"
+
+msgid "Startup"
+msgstr "Başlangıç"
+
+msgid "Show Verse of the Day on startup"
+msgstr "Başlangıçta Günün Ayetini göster"
+
+msgid "Display the daily verse dialog automatically when the application launches."
+msgstr "Uygulama açıldığında günün ayeti penceresini otomatik olarak göster."
+
+msgid "Accent Color"
+msgstr "Vurgu Rengi"
+
+msgid "Use in reader and commentary"
+msgstr "Okuyucuda ve yorumda kullan"
+
+msgid "Apply the accent color to verse highlights, chapter navigation buttons, and commentary text."
+msgstr "Vurgu rengini ayet vurgularına, bölüm gezinme düğmelerine ve yorum metnine uygula."
+
+msgid "Reading"
+msgstr "Okuma"
+
+msgid "Words of Christ in red"
+msgstr "Mesih'in sözleri kırmızı"
+
+msgid "Highlight the words of Jesus in red when supported by the translation."
+msgstr "Çeviri destekliyorsa İsa'nın sözlerini kırmızıyla vurgula."
+
+msgid "Keep poetry formatting when copying"
+msgstr "Kopyalarken şiir biçimini koru"
+
+msgid "Copy poetic passages with their line breaks, indentation and stanza breaks."
+msgstr "Şiirsel pasajları satır sonları, girintileri ve kıta aralarıyla kopyala."
+
+msgid "Remember navigation history"
+msgstr "Gezinme geçmişini hatırla"
+
+msgid "Keep Back and Forward passage history across application restarts."
+msgstr "Geri ve İleri pasaj geçmişini uygulama yeniden başlatıldığında koru."
+
+msgid "Two-finger swipe"
+msgstr "İki parmakla kaydırma"
+
+msgid "Swipe left or right to go through your history or to change chapters."
+msgstr "Geçmişte gezinmek veya bölüm değiştirmek için sola ya da sağa kaydırın."
+
+msgid "History"
+msgstr "Geçmiş"
+
+msgid "Network Safety"
+msgstr "Ağ Güvenliği"
+
+msgid "Network safety warning"
+msgstr "Ağ güvenliği uyarısı"
+
+msgid "Show Again"
+msgstr "Yeniden Göster"
+
+msgid "Warning dismissed. Online repository access is currently allowed."
+msgstr "Uyarı kapatıldı. Çevrimiçi depolara erişime şu anda izin veriliyor."
+
+msgid "Warning active. Repositories are hidden and network connections are blocked until approved in the Download tab."
+msgstr "Uyarı etkin. İndir sekmesinde onaylanana kadar depolar gizlenir ve ağ bağlantıları engellenir."
+
+msgid "Backup"
+msgstr "Yedekleme"
+
+msgid "Save your bookmarks and study notes to a file, or bring them in from one."
+msgstr "Yer işaretlerinizi ve çalışma notlarınızı bir dosyaya kaydedin veya bir dosyadan alın."
+
+msgid "Export Bookmarks & Notes…"
+msgstr "Yer İşaretlerini ve Notları Dışa Aktar…"
+
+msgid "Save all bookmarks and study notes to a single file."
+msgstr "Tüm yer işaretlerini ve çalışma notlarını tek bir dosyaya kaydet."
+
+msgid "Import Bookmarks & Notes…"
+msgstr "Yer İşaretlerini ve Notları İçe Aktar…"
+
+msgid "Add bookmarks and study notes from a backup file."
+msgstr "Bir yedek dosyasından yer işaretleri ve çalışma notları ekle."
+
+msgid "Spatha Backup"
+msgstr "Spatha Yedeği"
+
+msgid "Export Bookmarks & Notes"
+msgstr "Yer İşaretlerini ve Notları Dışa Aktar"
+
+msgid "Exported {} bookmarks and {} notes"
+msgstr "{} yer işareti ve {} not dışa aktarıldı"
+
+msgid "Import Bookmarks & Notes"
+msgstr "Yer İşaretlerini ve Notları İçe Aktar"
+
+msgid "Replace Existing Items?"
+msgstr "Mevcut Öğeler Değiştirilsin mi?"
+
+msgid "{} imported items would replace your bookmarks or notes on the same verses. Everything else will be added."
+msgstr "İçe aktarılan {} öğe, aynı ayetlerdeki yer işaretlerinizin veya notlarınızın yerini alacak. Diğer her şey eklenecek."
+
+msgid "Keep Mine"
+msgstr "Benimkileri Koru"
+
+msgid "Replace Mine"
+msgstr "Benimkileri Değiştir"
+
+msgid "Nothing new to import"
+msgstr "İçe aktarılacak yeni bir şey yok"
+
+msgid "Imported {} bookmarks and {} notes"
+msgstr "{} yer işareti ve {} not içe aktarıldı"
+
+msgid "Typography & Font"
+msgstr "Tipografi ve Yazı Tipi"
+
+msgid "Preferences"
+msgstr "Tercihler"
+
+msgid "Go Back"
+msgstr "Geri Git"
+
+msgid "Back"
+msgstr "Geri"
+
+msgid "Go Forward"
+msgstr "İleri Git"
+
+msgid "Forward"
+msgstr "İleri"
+
+msgid "\"{}\" is locked — open Module Manager to unlock"
+msgstr "\"{}\" kilitli — açmak için Modül Yöneticisi'ni kullanın"
+
+msgid "Ctrl+J"
+msgstr "Ctrl+J"
+
+msgid "Right Pane"
+msgstr "Sağ Bölme"
+
+msgid "Left Pane"
+msgstr "Sol Bölme"
+
+msgid "Back to {} — {} (Hold for history)"
+msgstr "Geri: {} — {} (geçmiş için basılı tutun)"
+
+msgid "Back to {} (Hold for history)"
+msgstr "Geri: {} (geçmiş için basılı tutun)"
+
+msgid "No Back History"
+msgstr "Geri Geçmişi Yok"
+
+msgid "Forward to {} — {} (Hold for history)"
+msgstr "İleri: {} — {} (geçmiş için basılı tutun)"
+
+msgid "Forward to {} (Hold for history)"
+msgstr "İleri: {} (geçmiş için basılı tutun)"
+
+msgid "No Forward History"
+msgstr "İleri Geçmişi Yok"
+
+msgid "Forward History"
+msgstr "İleri Geçmişi"
+
+msgid "Recent Passages"
+msgstr "Son Pasajlar"
+
+msgid "Startup, appearance, reading, and backup"
+msgstr "Başlangıç, görünüm, okuma ve yedekleme"
+
+msgid "Install from File…"
+msgstr "Dosyadan Kur…"
+
+msgid "Installed Commentaries"
+msgstr "Kurulu Yorumlar"
+
+msgid "Commentary modules currently available on your local system"
+msgstr "Yerel sisteminizde mevcut olan yorum modülleri"
+
+msgid "Safety Warning"
+msgstr "Güvenlik Uyarısı"
+
+msgid "If you live in a persecuted country and do not wish to risk detection, you should NOT download Bibles/Commentaries through the application!"
+msgstr "İnananlara zulmedilen bir ülkede yaşıyorsanız ve fark edilme riskini almak istemiyorsanız, uygulama üzerinden Kutsal Kitap veya yorum İNDİRMEMELİSİNİZ!"
+
+msgid "Continuing will allow Spatha to connect to online repositories to browse and download Bibles and commentaries. You can show this warning again anytime in Preferences."
+msgstr "Devam ederseniz Spatha, Kutsal Kitaplara ve yorumlara göz atmak ve bunları indirmek için çevrimiçi depolara bağlanabilecek. Bu uyarıyı istediğiniz zaman Tercihler'den yeniden gösterebilirsiniz."
+
+msgid "Stay Offline"
+msgstr "Çevrimdışı Kal"
+
+msgid "Allow Network Access"
+msgstr "Ağ Erişimine İzin Ver"
+
+msgid "Bibles"
+msgstr "Kutsal Kitaplar"
+
+msgid "Commentaries"
+msgstr "Yorumlar"
+
+msgid "Network Access Required"
+msgstr "Ağ Erişimi Gerekli"
+
+msgid "Repositories are hidden until you approve network access in the Download tab."
+msgstr "İndir sekmesinde ağ erişimini onaylayana kadar depolar gizlidir."
+
+msgid "Review Warning in Download Tab"
+msgstr "Uyarıyı İndir Sekmesinde İncele"
+
+msgid "Navigate Back"
+msgstr "Geri Git"
+
+msgid "Navigate Forward"
+msgstr "İleri Git"
+
+msgid "Toggle Commentary Sidebar"
+msgstr "Yorum Kenar Çubuğunu Değiştir"
+
+msgid "Toggle Commentary Sidebar (Ctrl+Shift+C)"
+msgstr "Yorum Kenar Çubuğunu Değiştir (Ctrl+Shift+C)"
+
+msgid "Follow Desktop"
+msgstr "Masaüstünü İzle"
+
+msgid "Blue"
+msgstr "Mavi"
+
+msgid "Teal"
+msgstr "Camgöbeği yeşili"
+
+msgid "Orange"
+msgstr "Turuncu"
+
+msgid "Pink"
+msgstr "Pembe"
+
+msgid "Slate"
+msgstr "Arduvaz"
+
+msgid "Main Repository"
+msgstr "Ana Depo"
+
+msgid "1,500+ Global Translations"
+msgstr "1.500'den Fazla Dünya Çevirisi"
+
+msgid "NET Bible & Study Notes"
+msgstr "NET Bible ve Çalışma Notları"
+
+msgid "Wycliffe Translations"
+msgstr "Wycliffe Çevirileri"
+
+msgid "Scholarly & German Texts"
+msgstr "Akademik ve Almanca Metinler"
+
+msgid "Pre-Release & Testing Modules"
+msgstr "Ön Sürüm ve Test Modülleri"
+
+msgid "Languages of Eastern Europe & Central Asia"
+msgstr "Doğu Avrupa ve Orta Asya Dilleri"
+
+msgid "Chinese (Simplified)"
+msgstr "Çince (Basitleştirilmiş)"
+
+msgid "Chinese (Traditional)"
+msgstr "Çince (Geleneksel)"
+
+msgid "Read, study, and research the Bible"
+msgstr "Kutsal Kitap'ı okuyun, inceleyin ve araştırın"
+
+msgid "New Window"
+msgstr "Yeni Pencere"
+
+msgid "Clean, focused Bible reading and study for GNOME"
+msgstr "GNOME için sade ve odaklı Kutsal Kitap okuma ve inceleme"
+
+msgid "Comfort"
+msgstr "Teselli"
+
+msgid "Courage"
+msgstr "Cesaret"
+
+msgid "Faith"
+msgstr "İman"
+
+msgid "Forgiveness"
+msgstr "Bağışlama"
+
+msgid "Gratitude"
+msgstr "Şükran"
+
+msgid "Guidance"
+msgstr "Yol Gösterme"
+
+msgid "Hope"
+msgstr "Umut"
+
+msgid "Inspiration"
+msgstr "İlham"
+
+msgid "Joy"
+msgstr "Sevinç"
+
+msgid "Love"
+msgstr "Sevgi"
+
+msgid "Peace"
+msgstr "Esenlik"
+
+msgid "Praise"
+msgstr "Övgü"
+
+msgid "Prayer"
+msgstr "Dua"
+
+msgid "Provision"
+msgstr "Sağlayış"
+
+msgid "Salvation"
+msgstr "Kurtuluş"
+
+msgid "Strength"
+msgstr "Güç"
+
+msgid "Wisdom"
+msgstr "Bilgelik"
+
+msgid "Palm Sunday"
+msgstr "Palmiye Pazarı"
+
+msgid "The Sunday before Easter. Jesus' triumphal entry into Jerusalem."
+msgstr "Paskalya'dan önceki pazar. İsa'nın Yeruşalim'e zaferle girişi."
+
+msgid "Maundy Thursday"
+msgstr "Kutsal Perşembe"
+
+msgid "The Thursday before Easter. The Last Supper and the new commandment to love."
+msgstr "Paskalya'dan önceki perşembe. Son Akşam Yemeği ve yeni sevgi buyruğu."
+
+msgid "Good Friday"
+msgstr "Kutsal Cuma"
+
+msgid "The Friday before Easter. Remembering the crucifixion and sacrifice of Christ."
+msgstr "Paskalya'dan önceki cuma. Mesih'in çarmıha gerilişinin ve kurbanının anılması."
+
+msgid "Holy Saturday"
+msgstr "Kutsal Cumartesi"
+
+msgid "The quiet vigil between Good Friday and Easter, waiting in hope for the Resurrection."
+msgstr "Kutsal Cuma ile Paskalya arasında, Diriliş umuduyla beklenen sessiz gece."
+
+msgid "Easter Sunday"
+msgstr "Paskalya Pazarı"
+
+msgid "Resurrection Sunday. Celebrating the triumph of the risen Christ."
+msgstr "Diriliş Pazarı. Dirilmiş Mesih'in zaferinin kutlanması."
+
+msgid "Easter Week"
+msgstr "Paskalya Haftası"
+
+msgid "The days following Easter. The risen Jesus appearing to His disciples."
+msgstr "Paskalya'yı izleyen günler. Dirilmiş İsa'nın öğrencilerine görünmesi."
+
+msgid "Divine Mercy Sunday"
+msgstr "İlahi Merhamet Pazarı"
+
+msgid "The Second Sunday of Easter, celebrating the boundless mercy of the risen Lord."
+msgstr "Dirilmiş Rab'bin sınırsız merhametini kutlayan, Paskalya'nın ikinci pazarı."
+
+msgid "Ash Wednesday"
+msgstr "Kül Çarşambası"
+
+msgid "The beginning of Lent, 46 days before Easter. Repentance, humility, and renewal."
+msgstr "Paskalya'dan 46 gün önce, Büyük Perhiz'in başlangıcı. Tövbe, alçakgönüllülük ve yenilenme."
+
+msgid "Ascension Day"
+msgstr "Göğe Yükseliş Günü"
+
+msgid "Forty days of Eastertide. Christ's ascension into heaven and promise to return."
+msgstr "Paskalya döneminin kırkıncı günü. Mesih'in göğe yükselişi ve geri dönme vaadi."
+
+msgid "Pentecost"
+msgstr "Pentikost"
+
+msgid "Fifty days after Easter. The outpouring of the Holy Spirit upon the Church."
+msgstr "Paskalya'dan elli gün sonra. Kutsal Ruh'un Kilise'nin üzerine dökülmesi."
+
+msgid "Trinity Sunday"
+msgstr "Üçlübirlik Pazarı"
+
+msgid "The Sunday after Pentecost. Worshiping the one God—Father, Son, and Holy Spirit."
+msgstr "Pentikost'tan sonraki pazar. Tek Tanrı'ya — Baba, Oğul ve Kutsal Ruh'a — tapınma."
+
+msgid "Corpus Christi"
+msgstr "Mesih'in Bedeni ve Kanı Bayramı"
+
+msgid "Feast of the Body and Blood of Christ, celebrating the Bread of Life."
+msgstr "Yaşam Ekmeği'ni kutlayan, Mesih'in Bedeni ve Kanı Bayramı."
+
+msgid "Christ the King Sunday"
+msgstr "Kral Mesih Pazarı"
+
+msgid "The final Sunday of the church year, proclaiming Christ's eternal reign."
+msgstr "Mesih'in sonsuz egemenliğini duyuran, kilise yılının son pazarı."
+
+msgid "First Sunday of Advent"
+msgstr "Advent'in İlk Pazarı"
+
+msgid "The fourth Sunday before Christmas. Preparing with watchfulness for the coming of Christ."
+msgstr "Noel'den önceki dördüncü pazar. Mesih'in gelişine uyanıklıkla hazırlanma."
+
+msgid "Baptism of the Lord"
+msgstr "Rab'bin Vaftizi"
+
+msgid "The Sunday after Epiphany, commemorating Jesus' baptism in the Jordan."
+msgstr "İsa'nın Şeria Irmağı'ndaki vaftizini anan, Epifani'den sonraki pazar."
+
+msgid "Solemnity of Mary & New Year"
+msgstr "Meryem Ana Bayramı ve Yeni Yıl"
+
+msgid "January 1st. Seeking God's blessing for the new year and pondering His Word."
+msgstr "1 Ocak. Yeni yıl için Tanrı'nın bereketini dilemek ve Sözü üzerinde düşünmek."
+
+msgid "Epiphany"
+msgstr "Epifani"
+
+msgid "January 6th. The visit of the Magi and Christ revealed as light to all nations."
+msgstr "6 Ocak. Yıldızbilimcilerin ziyareti ve Mesih'in tüm uluslara ışık olarak açıklanması."
+
+msgid "Presentation of the Lord"
+msgstr "Rab'bin Tapınağa Sunuluşu"
+
+msgid "February 2nd (Candlemas). Simeon's song welcoming Christ, the Light of the Gentiles."
+msgstr "2 Şubat. Ulusların Işığı Mesih'i karşılayan Şimon'un ezgisi."
+
+msgid "Annunciation of the Lord"
+msgstr "Rab'bin Müjdelenişi"
+
+msgid "March 25th. Gabriel's announcement to Mary and her faithful yes to God's promise."
+msgstr "25 Mart. Cebrail'in Meryem'e duyurusu ve Meryem'in Tanrı'nın vaadine imanla evet demesi."
+
+msgid "Transfiguration of the Lord"
+msgstr "Rab'bin Görünümünün Değişmesi"
+
+msgid "August 6th. The glory of Christ revealed upon the mountain."
+msgstr "6 Ağustos. Mesih'in yüceliğinin dağda açıklanması."
+
+msgid "Assumption of Mary"
+msgstr "Meryem'in Göğe Alınışı"
+
+msgid "August 15th. The Magnificat and the promise of resurrection life in Christ."
+msgstr "15 Ağustos. Meryem'in övgü ezgisi ve Mesih'te diriliş yaşamı vaadi."
+
+msgid "Reformation Day & All Hallows' Eve"
+msgstr "Reform Günü ve Azizler Günü Arifesi"
+
+msgid "October 31st. Grace through faith, the authority of Scripture, and Christ's light over darkness."
+msgstr "31 Ekim. İman yoluyla lütuf, Kutsal Yazılar'ın yetkisi ve Mesih'in karanlığı aydınlatan ışığı."
+
+msgid "All Saints' Day"
+msgstr "Tüm Azizler Günü"
+
+msgid "November 1st. Honoring the great cloud of witnesses and the blessed in Christ."
+msgstr "1 Kasım. Büyük tanıklar bulutunun ve Mesih'te kutlu olanların onurlandırılması."
+
+msgid "All Souls' Day"
+msgstr "Tüm Ölüler Günü"
+
+msgid "November 2nd. Remembering the faithful departed in the hope of the Resurrection."
+msgstr "2 Kasım. Ölen imanlıların Diriliş umuduyla anılması."
+
+msgid "Immaculate Conception"
+msgstr "Meryem'in Lekesiz Doğumu"
+
+msgid "December 8th. God's redeeming grace prepared from the beginning."
+msgstr "8 Aralık. Tanrı'nın başlangıçtan beri hazırladığı kurtarıcı lütuf."
+
+msgid "Christmas Eve"
+msgstr "Noel Arifesi"
+
+msgid "December 24th. The prophetic promises of the Savior's birth."
+msgstr "24 Aralık. Kurtarıcı'nın doğumuna ilişkin peygamberlik vaatleri."
+
+msgid "Christmas Day"
+msgstr "Noel"
+
+msgid "December 25th. Celebrating the incarnation and birth of Jesus Christ."
+msgstr "25 Aralık. İsa Mesih'in beden alışının ve doğumunun kutlanması."
+
+msgctxt "date"
+msgid "Sunday"
+msgstr "pazar"
+
+msgctxt "date"
+msgid "Monday"
+msgstr "pazartesi"
+
+msgctxt "date"
+msgid "Tuesday"
+msgstr "salı"
+
+msgctxt "date"
+msgid "Wednesday"
+msgstr "çarşamba"
+
+msgctxt "date"
+msgid "Thursday"
+msgstr "perşembe"
+
+msgctxt "date"
+msgid "Friday"
+msgstr "cuma"
+
+msgctxt "date"
+msgid "Saturday"
+msgstr "cumartesi"
+
+msgctxt "date"
+msgid "January"
+msgstr "Ocak"
+
+msgctxt "date"
+msgid "February"
+msgstr "Şubat"
+
+msgctxt "date"
+msgid "March"
+msgstr "Mart"
+
+msgctxt "date"
+msgid "April"
+msgstr "Nisan"
+
+msgctxt "date"
+msgid "May"
+msgstr "Mayıs"
+
+msgctxt "date"
+msgid "June"
+msgstr "Haziran"
+
+msgctxt "date"
+msgid "July"
+msgstr "Temmuz"
+
+msgctxt "date"
+msgid "August"
+msgstr "Ağustos"
+
+msgctxt "date"
+msgid "September"
+msgstr "Eylül"
+
+msgctxt "date"
+msgid "October"
+msgstr "Ekim"
+
+msgctxt "date"
+msgid "November"
+msgstr "Kasım"
+
+msgctxt "date"
+msgid "December"
+msgstr "Aralık"
+
+msgctxt "book"
+msgid "Genesis"
+msgstr "Yaratılış"
+
+msgctxt "book"
+msgid "Exodus"
+msgstr "Mısır'dan Çıkış"
+
+msgctxt "book"
+msgid "Leviticus"
+msgstr "Levililer"
+
+msgctxt "book"
+msgid "Numbers"
+msgstr "Çölde Sayım"
+
+msgctxt "book"
+msgid "Deuteronomy"
+msgstr "Yasa'nın Tekrarı"
+
+msgctxt "book"
+msgid "Joshua"
+msgstr "Yeşu"
+
+msgctxt "book"
+msgid "Judges"
+msgstr "Hakimler"
+
+msgctxt "book"
+msgid "Ruth"
+msgstr "Rut"
+
+msgctxt "book"
+msgid "1 Samuel"
+msgstr "1. Samuel"
+
+msgctxt "book"
+msgid "2 Samuel"
+msgstr "2. Samuel"
+
+msgctxt "book"
+msgid "1 Kings"
+msgstr "1. Krallar"
+
+msgctxt "book"
+msgid "2 Kings"
+msgstr "2. Krallar"
+
+msgctxt "book"
+msgid "1 Chronicles"
+msgstr "1. Tarihler"
+
+msgctxt "book"
+msgid "2 Chronicles"
+msgstr "2. Tarihler"
+
+msgctxt "book"
+msgid "Ezra"
+msgstr "Ezra"
+
+msgctxt "book"
+msgid "Nehemiah"
+msgstr "Nehemya"
+
+msgctxt "book"
+msgid "Esther"
+msgstr "Ester"
+
+msgctxt "book"
+msgid "Job"
+msgstr "Eyüp"
+
+msgctxt "book"
+msgid "Psalms"
+msgstr "Mezmurlar"
+
+msgctxt "book"
+msgid "Proverbs"
+msgstr "Süleyman'ın Özdeyişleri"
+
+msgctxt "book"
+msgid "Ecclesiastes"
+msgstr "Vaiz"
+
+msgctxt "book"
+msgid "Song of Solomon"
+msgstr "Ezgiler Ezgisi"
+
+msgctxt "book"
+msgid "Isaiah"
+msgstr "Yeşaya"
+
+msgctxt "book"
+msgid "Jeremiah"
+msgstr "Yeremya"
+
+msgctxt "book"
+msgid "Lamentations"
+msgstr "Ağıtlar"
+
+msgctxt "book"
+msgid "Ezekiel"
+msgstr "Hezekiel"
+
+msgctxt "book"
+msgid "Daniel"
+msgstr "Daniel"
+
+msgctxt "book"
+msgid "Hosea"
+msgstr "Hoşea"
+
+msgctxt "book"
+msgid "Joel"
+msgstr "Yoel"
+
+msgctxt "book"
+msgid "Amos"
+msgstr "Amos"
+
+msgctxt "book"
+msgid "Obadiah"
+msgstr "Ovadya"
+
+msgctxt "book"
+msgid "Jonah"
+msgstr "Yunus"
+
+msgctxt "book"
+msgid "Micah"
+msgstr "Mika"
+
+msgctxt "book"
+msgid "Nahum"
+msgstr "Nahum"
+
+msgctxt "book"
+msgid "Habakkuk"
+msgstr "Habakkuk"
+
+msgctxt "book"
+msgid "Zephaniah"
+msgstr "Sefanya"
+
+msgctxt "book"
+msgid "Haggai"
+msgstr "Hagay"
+
+msgctxt "book"
+msgid "Zechariah"
+msgstr "Zekeriya"
+
+msgctxt "book"
+msgid "Malachi"
+msgstr "Malaki"
+
+msgctxt "book"
+msgid "Matthew"
+msgstr "Matta"
+
+msgctxt "book"
+msgid "Mark"
+msgstr "Markos"
+
+msgctxt "book"
+msgid "Luke"
+msgstr "Luka"
+
+msgctxt "book"
+msgid "John"
+msgstr "Yuhanna"
+
+msgctxt "book"
+msgid "Acts"
+msgstr "Elçilerin İşleri"
+
+msgctxt "book"
+msgid "Romans"
+msgstr "Romalılar"
+
+msgctxt "book"
+msgid "1 Corinthians"
+msgstr "1. Korintliler"
+
+msgctxt "book"
+msgid "2 Corinthians"
+msgstr "2. Korintliler"
+
+msgctxt "book"
+msgid "Galatians"
+msgstr "Galatyalılar"
+
+msgctxt "book"
+msgid "Ephesians"
+msgstr "Efesliler"
+
+msgctxt "book"
+msgid "Philippians"
+msgstr "Filipililer"
+
+msgctxt "book"
+msgid "Colossians"
+msgstr "Koloseliler"
+
+msgctxt "book"
+msgid "1 Thessalonians"
+msgstr "1. Selanikliler"
+
+msgctxt "book"
+msgid "2 Thessalonians"
+msgstr "2. Selanikliler"
+
+msgctxt "book"
+msgid "1 Timothy"
+msgstr "1. Timoteos"
+
+msgctxt "book"
+msgid "2 Timothy"
+msgstr "2. Timoteos"
+
+msgctxt "book"
+msgid "Titus"
+msgstr "Titus"
+
+msgctxt "book"
+msgid "Philemon"
+msgstr "Filimon"
+
+msgctxt "book"
+msgid "Hebrews"
+msgstr "İbraniler"
+
+msgctxt "book"
+msgid "James"
+msgstr "Yakup"
+
+msgctxt "book"
+msgid "1 Peter"
+msgstr "1. Petrus"
+
+msgctxt "book"
+msgid "2 Peter"
+msgstr "2. Petrus"
+
+msgctxt "book"
+msgid "1 John"
+msgstr "1. Yuhanna"
+
+msgctxt "book"
+msgid "2 John"
+msgstr "2. Yuhanna"
+
+msgctxt "book"
+msgid "3 John"
+msgstr "3. Yuhanna"
+
+msgctxt "book"
+msgid "Jude"
+msgstr "Yahuda"
+
+msgctxt "book"
+msgid "Revelation"
+msgstr "Vahiy"
+
+msgctxt "book"
+msgid "1 Esdras"
+msgstr "1. Esdras"
+
+msgctxt "book"
+msgid "2 Esdras"
+msgstr "2. Esdras"
+
+msgctxt "book"
+msgid "Tobit"
+msgstr "Tobit"
+
+msgctxt "book"
+msgid "Judith"
+msgstr "Yudit"
+
+msgctxt "book"
+msgid "Additions to Esther"
+msgstr "Ester'e Ekler"
+
+msgctxt "book"
+msgid "Wisdom"
+msgstr "Bilgelik"
+
+msgctxt "book"
+msgid "Sirach"
+msgstr "Sirak"
+
+msgctxt "book"
+msgid "Baruch"
+msgstr "Baruk"
+
+msgctxt "book"
+msgid "Prayer of Azariah"
+msgstr "Azarya'nın Duası"
+
+msgctxt "book"
+msgid "Susanna"
+msgstr "Suzanna"
+
+msgctxt "book"
+msgid "Bel and the Dragon"
+msgstr "Bel ve Ejderha"
+
+msgctxt "book"
+msgid "Prayer of Manasses"
+msgstr "Manaşşe'nin Duası"
+
+msgctxt "book"
+msgid "1 Maccabees"
+msgstr "1. Makabeler"
+
+msgctxt "book"
+msgid "2 Maccabees"
+msgstr "2. Makabeler"
+
+msgctxt "book"
+msgid "Esther (Greek)"
+msgstr "Ester (Grekçe)"
+
+msgctxt "book"
+msgid "Letter of Jeremiah"
+msgstr "Yeremya'nın Mektubu"
+
+msgctxt "book"
+msgid "Additions to Daniel"
+msgstr "Daniel'e Ekler"
+
+msgctxt "book"
+msgid "3 Maccabees"
+msgstr "3. Makabeler"
+
+msgctxt "book"
+msgid "4 Maccabees"
+msgstr "4. Makabeler"
+
+msgctxt "book"
+msgid "Psalm 151"
+msgstr "Mezmur 151"
+
+msgctxt "book"
+msgid "Laodiceans"
+msgstr "Laodikyalılar"
+
+msgctxt "book"
+msgid "Psalms of Solomon"
+msgstr "Süleyman'ın Mezmurları"
+
+msgctxt "book"
+msgid "Odes"
+msgstr "Odlar"
+
+msgctxt "book"
+msgid "1 Enoch"
+msgstr "1. Hanok"
+
+msgctxt "book"
+msgid "Fourteenth Vision of Daniel"
+msgstr "Daniel'in On Dördüncü Görümü"
+
+msgctxt "book abbreviation"
+msgid "Gen"
+msgstr "Yar"
+
+msgctxt "book abbreviation"
+msgid "Exod"
+msgstr "Çık"
+
+msgctxt "book abbreviation"
+msgid "Lev"
+msgstr "Lev"
+
+msgctxt "book abbreviation"
+msgid "Num"
+msgstr "Say"
+
+msgctxt "book abbreviation"
+msgid "Deut"
+msgstr "Yas"
+
+msgctxt "book abbreviation"
+msgid "Josh"
+msgstr "Yşu"
+
+msgctxt "book abbreviation"
+msgid "Judg"
+msgstr "Hak"
+
+msgctxt "book abbreviation"
+msgid "Ruth"
+msgstr "Rut"
+
+msgctxt "book abbreviation"
+msgid "1Sam"
+msgstr "1Sa"
+
+msgctxt "book abbreviation"
+msgid "2Sam"
+msgstr "2Sa"
+
+msgctxt "book abbreviation"
+msgid "1Kgs"
+msgstr "1Kr"
+
+msgctxt "book abbreviation"
+msgid "2Kgs"
+msgstr "2Kr"
+
+msgctxt "book abbreviation"
+msgid "1Chr"
+msgstr "1Ta"
+
+msgctxt "book abbreviation"
+msgid "2Chr"
+msgstr "2Ta"
+
+msgctxt "book abbreviation"
+msgid "Ezra"
+msgstr "Ezr"
+
+msgctxt "book abbreviation"
+msgid "Neh"
+msgstr "Neh"
+
+msgctxt "book abbreviation"
+msgid "Esth"
+msgstr "Est"
+
+msgctxt "book abbreviation"
+msgid "Job"
+msgstr "Eyü"
+
+msgctxt "book abbreviation"
+msgid "Ps"
+msgstr "Mez"
+
+msgctxt "book abbreviation"
+msgid "Prov"
+msgstr "Özd"
+
+msgctxt "book abbreviation"
+msgid "Eccl"
+msgstr "Vai"
+
+msgctxt "book abbreviation"
+msgid "Song"
+msgstr "Ezg"
+
+msgctxt "book abbreviation"
+msgid "Isa"
+msgstr "Yşa"
+
+msgctxt "book abbreviation"
+msgid "Jer"
+msgstr "Yer"
+
+msgctxt "book abbreviation"
+msgid "Lam"
+msgstr "Ağı"
+
+msgctxt "book abbreviation"
+msgid "Ezek"
+msgstr "Hez"
+
+msgctxt "book abbreviation"
+msgid "Dan"
+msgstr "Dan"
+
+msgctxt "book abbreviation"
+msgid "Hos"
+msgstr "Hoş"
+
+msgctxt "book abbreviation"
+msgid "Joel"
+msgstr "Yoe"
+
+msgctxt "book abbreviation"
+msgid "Amos"
+msgstr "Amo"
+
+msgctxt "book abbreviation"
+msgid "Obad"
+msgstr "Ova"
+
+msgctxt "book abbreviation"
+msgid "Jonah"
+msgstr "Yun"
+
+msgctxt "book abbreviation"
+msgid "Mic"
+msgstr "Mik"
+
+msgctxt "book abbreviation"
+msgid "Nah"
+msgstr "Nah"
+
+msgctxt "book abbreviation"
+msgid "Hab"
+msgstr "Hab"
+
+msgctxt "book abbreviation"
+msgid "Zeph"
+msgstr "Sef"
+
+msgctxt "book abbreviation"
+msgid "Hag"
+msgstr "Hag"
+
+msgctxt "book abbreviation"
+msgid "Zech"
+msgstr "Zek"
+
+msgctxt "book abbreviation"
+msgid "Mal"
+msgstr "Mal"
+
+msgctxt "book abbreviation"
+msgid "Matt"
+msgstr "Mat"
+
+msgctxt "book abbreviation"
+msgid "Mark"
+msgstr "Mar"
+
+msgctxt "book abbreviation"
+msgid "Luke"
+msgstr "Luk"
+
+msgctxt "book abbreviation"
+msgid "John"
+msgstr "Yu"
+
+msgctxt "book abbreviation"
+msgid "Acts"
+msgstr "Elç"
+
+msgctxt "book abbreviation"
+msgid "Rom"
+msgstr "Rom"
+
+msgctxt "book abbreviation"
+msgid "1Cor"
+msgstr "1Ko"
+
+msgctxt "book abbreviation"
+msgid "2Cor"
+msgstr "2Ko"
+
+msgctxt "book abbreviation"
+msgid "Gal"
+msgstr "Gal"
+
+msgctxt "book abbreviation"
+msgid "Eph"
+msgstr "Ef"
+
+msgctxt "book abbreviation"
+msgid "Phil"
+msgstr "Flp"
+
+msgctxt "book abbreviation"
+msgid "Col"
+msgstr "Kol"
+
+msgctxt "book abbreviation"
+msgid "1Thess"
+msgstr "1Se"
+
+msgctxt "book abbreviation"
+msgid "2Thess"
+msgstr "2Se"
+
+msgctxt "book abbreviation"
+msgid "1Tim"
+msgstr "1Ti"
+
+msgctxt "book abbreviation"
+msgid "2Tim"
+msgstr "2Ti"
+
+msgctxt "book abbreviation"
+msgid "Titus"
+msgstr "Tit"
+
+msgctxt "book abbreviation"
+msgid "Phlm"
+msgstr "Flm"
+
+msgctxt "book abbreviation"
+msgid "Heb"
+msgstr "İbr"
+
+msgctxt "book abbreviation"
+msgid "Jas"
+msgstr "Yak"
+
+msgctxt "book abbreviation"
+msgid "1Pet"
+msgstr "1Pe"
+
+msgctxt "book abbreviation"
+msgid "2Pet"
+msgstr "2Pe"
+
+msgctxt "book abbreviation"
+msgid "1John"
+msgstr "1Yu"
+
+msgctxt "book abbreviation"
+msgid "2John"
+msgstr "2Yu"
+
+msgctxt "book abbreviation"
+msgid "3John"
+msgstr "3Yu"
+
+msgctxt "book abbreviation"
+msgid "Jude"
+msgstr "Yah"
+
+msgctxt "book abbreviation"
+msgid "Rev"
+msgstr "Va"
+
+msgctxt "book abbreviation"
+msgid "1Esd"
+msgstr "1Esd"
+
+msgctxt "book abbreviation"
+msgid "2Esd"
+msgstr "2Esd"
+
+msgctxt "book abbreviation"
+msgid "Tob"
+msgstr "Tob"
+
+msgctxt "book abbreviation"
+msgid "Jdt"
+msgstr "Ydt"
+
+msgctxt "book abbreviation"
+msgid "AddEsth"
+msgstr "EstEk"
+
+msgctxt "book abbreviation"
+msgid "Wis"
+msgstr "Bil"
+
+msgctxt "book abbreviation"
+msgid "Sir"
+msgstr "Sir"
+
+msgctxt "book abbreviation"
+msgid "Bar"
+msgstr "Bar"
+
+msgctxt "book abbreviation"
+msgid "PrAzar"
+msgstr "AzaDua"
+
+msgctxt "book abbreviation"
+msgid "Sus"
+msgstr "Suz"
+
+msgctxt "book abbreviation"
+msgid "Bel"
+msgstr "Bel"
+
+msgctxt "book abbreviation"
+msgid "PrMan"
+msgstr "ManDua"
+
+msgctxt "book abbreviation"
+msgid "1Macc"
+msgstr "1Ma"
+
+msgctxt "book abbreviation"
+msgid "2Macc"
+msgstr "2Ma"
+
+msgctxt "book abbreviation"
+msgid "EsthGr"
+msgstr "EstGr"
+
+msgctxt "book abbreviation"
+msgid "EpJer"
+msgstr "YerMk"
+
+msgctxt "book abbreviation"
+msgid "AddDan"
+msgstr "DanEk"
+
+msgctxt "book abbreviation"
+msgid "3Macc"
+msgstr "3Ma"
+
+msgctxt "book abbreviation"
+msgid "4Macc"
+msgstr "4Ma"
+
+msgctxt "book abbreviation"
+msgid "AddPs"
+msgstr "Mez151"
+
+msgctxt "book abbreviation"
+msgid "EpLao"
+msgstr "Lao"
+
+msgctxt "book abbreviation"
+msgid "PssSol"
+msgstr "SülMez"
+
+msgctxt "book abbreviation"
+msgid "Odes"
+msgstr "Odl"
+
+msgctxt "book abbreviation"
+msgid "1En"
+msgstr "1Han"
+
+msgctxt "book abbreviation"
+msgid "FVD"
+msgstr "14Dan"
+
+msgid "Restart to Change the Language?"
+msgstr "Dili değiştirmek için yeniden başlatılsın mı?"
+
+msgid "Spatha will use the new language after it restarts. Your bookmarks, notes, and place in the text are saved."
+msgstr "Spatha yeni dili yeniden başlatıldıktan sonra kullanacak. Yer işaretleriniz, notlarınız ve metindeki yeriniz kaydedilir."
+
+msgid "Later"
+msgstr "Daha Sonra"
+
+msgid "Restart Now"
+msgstr "Şimdi Yeniden Başlat"
+
+msgctxt "language"
+msgid "English"
+msgstr "İngilizce"
+
+msgctxt "language"
+msgid "Spanish"
+msgstr "İspanyolca"
+
+msgctxt "language"
+msgid "French"
+msgstr "Fransızca"
+
+msgctxt "language"
+msgid "German"
+msgstr "Almanca"
+
+msgctxt "language"
+msgid "Portuguese"
+msgstr "Portekizce"
+
+msgctxt "language"
+msgid "Brazilian Portuguese"
+msgstr "Brezilya Portekizcesi"
+
+msgctxt "language"
+msgid "Italian"
+msgstr "İtalyanca"
+
+msgctxt "language"
+msgid "Russian"
+msgstr "Rusça"
+
+msgctxt "language"
+msgid "Turkish"
+msgstr "Türkçe"
+
+msgctxt "language"
+msgid "Indonesian"
+msgstr "Endonezce"
+
+msgctxt "language"
+msgid "Vietnamese"
+msgstr "Vietnamca"
+
+msgctxt "language"
+msgid "Swahili"
+msgstr "Svahili"
+
+msgctxt "language"
+msgid "Simplified Chinese"
+msgstr "Basitleştirilmiş Çince"
+
+msgctxt "language"
+msgid "Traditional Chinese"
+msgstr "Geleneksel Çince"
+
+msgctxt "language"
+msgid "Japanese"
+msgstr "Japonca"
+
+msgctxt "language"
+msgid "Korean"
+msgstr "Korece"
+
+msgctxt "language"
+msgid "Arabic"
+msgstr "Arapça"
+
+msgctxt "language"
+msgid "Urdu"
+msgstr "Urduca"
+
+msgctxt "language"
+msgid "Hindi"
+msgstr "Hintçe"
+
+msgctxt "language"
+msgid "Bengali"
+msgstr "Bengalce"
+
+msgctxt "language"
+msgid "Marathi"
+msgstr "Marathi"
+
+msgctxt "language"
+msgid "Telugu"
+msgstr "Telugu"
+
+msgctxt "language"
+msgid "Tamil"
+msgstr "Tamilce"
