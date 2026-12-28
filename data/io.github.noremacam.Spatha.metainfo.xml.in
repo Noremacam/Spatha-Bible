@@ -52,6 +52,22 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.5.0" date="2026-12-27">
+      <description>
+        <p>Makes the interface fully translated in 22 languages besides English, adds a language selector in Preferences, and lets you drag to select whole verses.</p>
+        <ul>
+          <li>Added a Language selector at the top of Preferences, so the interface language can differ from your system language</li>
+          <li>Translated much more of the interface, including Bible book names, dates, Verse of the Day holidays and topics, dialogs, and error messages</li>
+          <li>Bible references can be typed in your interface language (for example "Juan 3:16") as well as in English</li>
+          <li>Click and drag in the reader to select a range of whole verses</li>
+          <li>The Compact Mode reader dock can blur the text behind it when supported by GTK and the graphics hardware</li>
+          <li>The minimum window width now follows the reader dock so its buttons are never cut off</li>
+          <li>The Verse of the Day dialog now fits narrow windows</li>
+          <li>Fixed the Back and Forward buttons in the main menu being enabled with no history to go to</li>
+        </ul>
+        <p>All interface translations were made by machine. Corrections from people who speak these languages are welcome in the issue tracker.</p>
+      </description>
+    </release>
     <release version="0.4.0" date="2026-12-20">
       <description>
         <p>Introduces Compact Mode — the first steps toward making Spatha Bible viable on mobile — with a 380px minimum width for edge snapping and narrow screens, a unified passage pill, a floating reader dock, vertical split views, a scrollable translation picker, and a narrow-mode Module Manager hub.</p>
