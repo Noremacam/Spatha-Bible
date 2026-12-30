@@ -19,12 +19,8 @@
 | | |
 | :---: | :---: |
 | ![Dual-translation split view in Light mode with RTL script support](data/screenshots/split-view-light.png)<br>**Dual-Translation Split View & RTL Support** | ![AMOLED mode with commentary sidebar](data/screenshots/amoled-commentary.png)<br>**AMOLED Mode & Commentary Sidebar** |
-| ![Verse of the Day dialog](data/screenshots/verse-of-the-day.png)<br>**Verse of the Day & Bookmarks** | ![Module Manager](data/screenshots/module-manager.png)<br>**Multi-Repository Module Manager** |
-
-<p align="center">
-  <img src="data/screenshots/preferences.png" width="415" alt="Preferences" /><br />
-  <strong>Accent Colors &amp; Reading Preferences</strong>
-</p>
+| ![Study Notes Manager dialog with notes list and rich-text editor](data/screenshots/study-notes-manager.png)<br>**Study Notes Manager** | ![Verse of the Day dialog with purple accent and multi-color bookmarks](data/screenshots/verse-of-the-day.png)<br>**Verse of the Day & Bookmarks** |
+| ![Module Manager](data/screenshots/module-manager.png)<br>**Multi-Repository Module Manager** | ![Preferences dialog in Light mode with language selector and accent colors](data/screenshots/preferences.png)<br>**Accent Colors, Language & Reading Preferences** |
 
 ---
 
