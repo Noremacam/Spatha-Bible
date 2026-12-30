@@ -131,5 +131,14 @@
       <summary>Allow network connections for remote repositories</summary>
       <description>Whether the user has acknowledged the safety warning and approved connecting to remote SWORD repositories to browse and download modules.</description>
     </key>
+    <key name="notes-manager-view-mode" type="s">
+      <choices>
+        <choice value='list'/>
+        <choice value='cards'/>
+      </choices>
+      <default>'list'</default>
+      <summary>Study Notes dialog view mode</summary>
+      <description>Remembered layout for the Study Notes dialog: list (master-detail) or cards (grid with slide-over editor).</description>
+    </key>
   </schema>
 </schemalist>

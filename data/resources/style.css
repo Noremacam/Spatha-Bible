@@ -248,20 +248,27 @@ headerbar .spatha-passage-capsule menubutton.spatha-passage-button > button:acti
 }
 
 .amoled-mode .spatha-notes-textview,
-.amoled-mode textview.spatha-notes-textview {
-  border: 1px solid #1a1a1a;
-  border-radius: 8px;
-  background-color: #000000;
+.amoled-mode textview.spatha-notes-textview,
+.amoled-mode .spatha-notes-textview text,
+.amoled-mode textview.spatha-notes-textview text,
+.amoled-mode .spatha-notes-textview > text,
+.amoled-mode textview.spatha-notes-textview > text,
+.amoled-mode .amoled-notes,
+.amoled-mode .amoled-notes text,
+.amoled-mode .amoled-notes > text {
+  border: none;
+  border-radius: 0;
+  background-color: #050506;
 }
 
 .amoled-mode .spatha-notes-textview:focus,
 .amoled-mode textview.spatha-notes-textview:focus {
-  border-color: #3584e4;
+  border: none;
 }
 
 .use-desktop-accent.amoled-mode .spatha-notes-textview:focus,
 .use-desktop-accent.amoled-mode textview.spatha-notes-textview:focus {
-  border-color: @accent_bg_color;
+  border: none;
 }
 
 .study-resize-handle {
@@ -277,11 +284,6 @@ headerbar .spatha-passage-capsule menubutton.spatha-passage-button > button:acti
 }
 
 /* Compact book, chapter, and verse selector grids (passage picker + search filter) */
-.amoled-mode .spatha-book-picker-popover contents {
-  background-color: #0d0d0d;
-  border-color: #242424;
-}
-
 .spatha-book-section-label {
   font-size: 14.5px;
   font-weight: 700;
@@ -647,9 +649,200 @@ button.spatha-font-option-btn:active {
   font-size: 14px;
 }
 
-.chapter-note-verse-num {
+/* Left Sidebar Segmented Tabs, Scope Pills, Active Verse Note Card & Live Feed */
+.spatha-sidebar-tabs,
+.spatha-scope-pill {
+  border-radius: 9px;
+  padding: 2px;
+  background-color: alpha(@theme_fg_color, 0.055);
+  border: 1px solid alpha(@theme_fg_color, 0.09);
+}
+
+.spatha-sidebar-tabs > button {
+  min-height: 28px;
+  padding: 2px 8px;
+  border-radius: 7px;
+  border: none;
+  box-shadow: none;
+  background-image: none;
+  background-color: transparent;
+  font-size: 12px;
+  font-weight: 600;
+  color: alpha(@theme_fg_color, 0.68);
+  transition: background-color 130ms ease, color 130ms ease;
+}
+
+.spatha-sidebar-tabs > button:hover {
+  color: @theme_fg_color;
+  background-color: alpha(@theme_fg_color, 0.06);
+}
+
+.spatha-sidebar-tabs > button:checked {
+  background-color: @card_bg_color;
+  color: @theme_fg_color;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+}
+
+.spatha-scope-pill {
+  border-radius: 8px;
+}
+
+.spatha-scope-pill > button {
+  min-height: 24px;
+  padding: 1px 8px;
+  border-radius: 6px;
+  border: none;
+  box-shadow: none;
+  background-image: none;
+  background-color: transparent;
+  font-size: 11px;
+  font-weight: 600;
+  color: alpha(@theme_fg_color, 0.65);
+  transition: background-color 130ms ease, color 130ms ease;
+}
+
+.spatha-scope-pill > button:hover {
+  color: @theme_fg_color;
+  background-color: alpha(@theme_fg_color, 0.06);
+}
+
+.spatha-scope-pill > button:checked {
+  background-color: alpha(@accent_bg_color, 0.2);
+  color: @accent_color;
+}
+
+.spatha-note-compose-card {
+  border-radius: 11px;
+  border: 1px solid alpha(@theme_fg_color, 0.13);
+  background-color: @card_bg_color;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.spatha-note-compose-card.focused {
+  border-color: alpha(@accent_bg_color, 0.55);
+  box-shadow: 0 0 0 1px alpha(@accent_bg_color, 0.18);
+}
+
+.spatha-note-compose-header {
+  padding: 6px 8px 6px 9px;
+  border-radius: 10px 10px 0 0;
+  background-color: alpha(@theme_fg_color, 0.04);
+  border-bottom: 1px solid alpha(@borders, 0.45);
+}
+
+.spatha-verse-chip {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
   font-weight: 700;
-  min-width: 20px;
+  font-feature-settings: "tnum";
+  background-color: alpha(@accent_bg_color, 0.18);
+  color: @accent_color;
+}
+
+.spatha-note-status-label {
+  font-size: 10.5px;
+  font-weight: 500;
+  opacity: 0.56;
+}
+
+button.spatha-note-expand-btn {
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+  border-radius: 6px;
+  opacity: 0.7;
+}
+
+button.spatha-note-expand-btn:hover {
+  opacity: 1;
+}
+
+.spatha-notes-textview,
+textview.spatha-notes-textview,
+.spatha-notes-textview text,
+textview.spatha-notes-textview text,
+.spatha-notes-textview > text,
+textview.spatha-notes-textview > text {
+  background-color: @view_bg_color;
+  border: none;
+  border-radius: 0;
+}
+
+.spatha-note-placeholder {
+  font-size: 13px;
+  opacity: 0.46;
+}
+
+.spatha-note-compose-toolbar {
+  padding: 3px 6px;
+  border-radius: 0 0 10px 10px;
+  background-color: alpha(@theme_fg_color, 0.04);
+  border-top: 1px solid alpha(@borders, 0.45);
+}
+
+.spatha-note-compose-toolbar button {
+  min-width: 26px;
+  min-height: 26px;
+  padding: 0 4px;
+  border-radius: 6px;
+}
+
+.spatha-note-compose-toolbar button:checked {
+  background-color: alpha(@accent_bg_color, 0.2);
+  color: @accent_color;
+}
+
+.spatha-notes-feed-heading {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.62;
+}
+
+list.spatha-note-feed-list {
+  background-color: transparent;
+}
+
+list.spatha-note-feed-list > row.chapter-note-row {
+  border-radius: 9px;
+  margin-bottom: 6px;
+  background-color: alpha(@theme_fg_color, 0.04);
+  border: 1px solid alpha(@theme_fg_color, 0.08);
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+list.spatha-note-feed-list > row.chapter-note-row:hover {
+  background-color: alpha(@theme_fg_color, 0.075);
+  border-color: alpha(@theme_fg_color, 0.14);
+}
+
+list.spatha-note-feed-list > row.chapter-note-row.active-note {
+  background-color: alpha(@accent_bg_color, 0.14);
+  border-color: alpha(@accent_bg_color, 0.42);
+}
+
+list.spatha-note-feed-list > row.spatha-note-empty-row,
+list.spatha-note-feed-list > row.spatha-note-empty-row:hover {
+  background-color: transparent;
+  border: none;
+}
+
+.spatha-note-empty-label {
+  font-size: 12px;
+  opacity: 0.55;
+  padding: 10px 4px;
+}
+
+.chapter-note-verse-num {
+  font-size: 11px;
+  font-weight: 700;
+  font-feature-settings: "tnum";
+  min-width: 22px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background-color: alpha(@accent_bg_color, 0.15);
 }
 
 .chapter-note-content {
@@ -658,21 +851,161 @@ button.spatha-font-option-btn:active {
 
 .book-notes-chapter-heading {
   font-weight: 700;
-  font-size: 13px;
-  opacity: 0.85;
+  font-size: 12px;
+  opacity: 0.78;
 }
 
 .book-notes-chapter-divider separator {
-  opacity: 0.6;
+  opacity: 0.5;
+}
+
+.spatha-section-count {
+  font-size: 10.5px;
+  font-weight: 700;
+  font-feature-settings: "tnum";
+  padding: 1px 6px;
+  border-radius: 999px;
+  background-color: alpha(@theme_fg_color, 0.08);
+  color: alpha(@theme_fg_color, 0.65);
 }
 
 .notes-bottom-bar {
-  padding-top: 6px;
+  padding-top: 8px;
   border-top: 1px solid alpha(@borders, 0.4);
+}
+
+button.spatha-all-notes-row {
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background-color: alpha(@theme_fg_color, 0.045);
+  border: 1px solid alpha(@theme_fg_color, 0.09);
+  background-image: none;
+  box-shadow: none;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+button.spatha-all-notes-row:hover {
+  background-color: alpha(@theme_fg_color, 0.085);
+  border-color: alpha(@theme_fg_color, 0.15);
+}
+
+button.spatha-all-notes-row:active {
+  background-color: alpha(@theme_fg_color, 0.13);
+}
+
+.spatha-all-notes-title {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.spatha-all-notes-count {
+  font-size: 11px;
+  font-weight: 600;
+  font-feature-settings: "tnum";
+  opacity: 0.65;
+}
+
+/* Clean Bookmarks rows */
+.spatha-bm-color-bar {
+  min-width: 3px;
+  min-height: 28px;
+  border-radius: 999px;
+  margin-right: 2px;
+}
+
+.spatha-bm-color-bar.swatch-yellow {
+  background-color: #f5c211;
+}
+.spatha-bm-color-bar.swatch-cyan {
+  background-color: #38bdf8;
+}
+.spatha-bm-color-bar.swatch-purple {
+  background-color: #c084fc;
+}
+.spatha-bm-color-bar.swatch-red {
+  background-color: #f87171;
+}
+.spatha-bm-color-bar.swatch-green {
+  background-color: #4ade80;
+}
+
+.spatha-bm-date-label {
+  font-size: 10.5px;
+  font-feature-settings: "tnum";
+  opacity: 0.56;
+  margin-right: 2px;
+}
+
+/* AMOLED overrides for left sidebar controls and cards */
+.amoled-mode .spatha-sidebar-tabs,
+.amoled-mode .spatha-scope-pill {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: #202026;
+}
+
+.amoled-mode .spatha-sidebar-tabs > button:checked {
+  background-color: #16161b;
+  color: #f6f5f4;
+  box-shadow: none;
+}
+
+.amoled-mode .spatha-note-compose-card {
+  background-color: #0e0e11;
+  border-color: #24242b;
+}
+
+.amoled-mode .spatha-note-compose-card.focused {
+  border-color: alpha(@accent_bg_color, 0.65);
+}
+
+.amoled-mode .spatha-note-compose-header {
+  background-color: rgba(255, 255, 255, 0.045);
+  border-bottom-color: #1e1e24;
+}
+
+.amoled-mode .spatha-note-compose-toolbar {
+  background-color: rgba(255, 255, 255, 0.045);
+  border-top-color: #1e1e24;
+}
+
+.amoled-mode .spatha-sidebar list.spatha-note-feed-list {
+  background-color: transparent;
+}
+
+.amoled-mode .spatha-sidebar list.spatha-note-feed-list > row.chapter-note-row {
+  background-color: #0d0d10;
+  border-color: #1e1e24;
+}
+
+.amoled-mode .spatha-sidebar list.spatha-note-feed-list > row.chapter-note-row:hover {
+  background-color: #15151a;
+  border-color: #2a2a33;
+}
+
+.amoled-mode .spatha-sidebar list.spatha-note-feed-list > row.chapter-note-row.active-note {
+  background-color: alpha(@accent_bg_color, 0.16);
+  border-color: alpha(@accent_bg_color, 0.48);
+}
+
+.amoled-mode .spatha-sidebar list.spatha-note-feed-list > row.spatha-note-empty-row,
+.amoled-mode .spatha-sidebar list.spatha-note-feed-list > row.spatha-note-empty-row:hover {
+  background-color: transparent;
+  border: none;
 }
 
 .amoled-mode .notes-bottom-bar {
   border-top-color: #1a1a1a;
+}
+
+.amoled-mode button.spatha-all-notes-row {
+  background-color: #0e0e11;
+  border-color: #1f1f26;
+}
+
+.amoled-mode button.spatha-all-notes-row:hover {
+  background-color: #16161c;
+  border-color: #2c2c36;
 }
 
 .notes-miller-row {
@@ -681,6 +1014,439 @@ button.spatha-font-option-btn:active {
 
 .notes-miller-item-title {
   font-weight: 500;
+}
+
+/* Study Notes Modal Dialog (Option A Master–Detail + Option C Cards) */
+.notes-manager-dialog.amoled-mode {
+  background: none;
+}
+
+.notes-manager-dialog.amoled-mode sheet {
+  background-color: #000000;
+  color: #f6f5f4;
+}
+
+.notes-modal-title {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.notes-view-switcher > button {
+  min-height: 26px;
+  padding: 2px 11px;
+  font-size: 12px;
+}
+
+button.notes-header-action-btn,
+menubutton.notes-header-action-btn > button {
+  min-height: 28px;
+  padding: 0 11px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  background-color: alpha(@theme_fg_color, 0.06);
+  border: 1px solid alpha(@theme_fg_color, 0.11);
+  background-image: none;
+  box-shadow: none;
+}
+
+menubutton.notes-header-action-btn {
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+menubutton.notes-header-action-btn > button:hover,
+menubutton.notes-header-action-btn > button:checked {
+  background-color: alpha(@theme_fg_color, 0.11);
+  border-color: alpha(@theme_fg_color, 0.16);
+}
+
+menubutton.notes-header-icon-btn > button,
+button.notes-sort-dir-btn {
+  min-width: 28px;
+  min-height: 28px;
+  border-radius: 7px;
+}
+
+menubutton.notes-book-filter-btn > button {
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  background-color: alpha(@theme_fg_color, 0.055);
+  border: 1px solid alpha(@theme_fg_color, 0.1);
+  background-image: none;
+  box-shadow: none;
+}
+
+menubutton.notes-book-filter-btn {
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+menubutton.notes-book-filter-btn > button:hover,
+menubutton.notes-book-filter-btn > button:checked {
+  background-color: alpha(@theme_fg_color, 0.1);
+}
+
+button.notes-book-filter-row {
+  padding: 6px 9px;
+  border-radius: 7px;
+  font-weight: 500;
+}
+
+button.notes-book-filter-row.selected {
+  background-color: alpha(@accent_bg_color, 0.18);
+  color: @accent_color;
+  font-weight: 600;
+}
+
+.notes-modal-filter-bar {
+  padding: 8px 12px;
+  background-color: alpha(@theme_fg_color, 0.025);
+  border-bottom: 1px solid alpha(@borders, 0.6);
+}
+
+.notes-master-rail {
+  background-color: alpha(@theme_fg_color, 0.02);
+  border-right: 1px solid alpha(@borders, 0.55);
+}
+
+list.notes-master-list {
+  background-color: transparent;
+  padding: 4px 6px 8px 6px;
+}
+
+list.notes-master-list > row.notes-group-header-row,
+list.notes-master-list > row.notes-group-header-row:hover,
+list.notes-master-list > row.notes-group-header-row:selected {
+  background-color: transparent;
+  border: none;
+  padding: 8px 6px 3px 6px;
+  min-height: 0;
+}
+
+.notes-group-header-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+
+list.notes-master-list > row.notes-master-row {
+  border-radius: 9px;
+  margin-bottom: 3px;
+  padding: 0;
+  border: 1px solid transparent;
+  background-color: transparent;
+  transition: background-color 110ms ease, border-color 110ms ease;
+}
+
+list.notes-master-list > row.notes-master-row:hover {
+  background-color: alpha(@theme_fg_color, 0.055);
+}
+
+list.notes-master-list > row.notes-master-row:selected {
+  background-color: alpha(@accent_bg_color, 0.16);
+  border-color: alpha(@accent_bg_color, 0.42);
+}
+
+.notes-master-row-date {
+  font-size: 10.5px;
+  font-feature-settings: "tnum";
+  opacity: 0.55;
+}
+
+.notes-master-row-snippet {
+  font-size: 12px;
+  line-height: 1.38;
+  opacity: 0.78;
+}
+
+row:selected .notes-master-row-snippet {
+  opacity: 0.94;
+}
+
+.notes-master-footer {
+  padding: 8px 12px;
+  border-top: 1px solid alpha(@borders, 0.5);
+  background-color: alpha(@theme_fg_color, 0.02);
+}
+
+.notes-detail-pane {
+  background-color: @view_bg_color;
+}
+
+.notes-detail-header {
+  padding: 10px 14px;
+  border-bottom: 1px solid alpha(@borders, 0.55);
+  background-color: alpha(@theme_fg_color, 0.015);
+}
+
+.notes-detail-ref {
+  font-size: 15px;
+  font-weight: 700;
+  font-feature-settings: "tnum";
+}
+
+.notes-detail-status {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.62;
+}
+
+.notes-detail-status.saved {
+  color: @success_color;
+  opacity: 0.92;
+}
+
+.notes-detail-status.draft {
+  color: @accent_color;
+  opacity: 0.9;
+}
+
+button.notes-detail-subtle-btn {
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  background-color: alpha(@theme_fg_color, 0.055);
+  border: 1px solid alpha(@theme_fg_color, 0.1);
+  background-image: none;
+  box-shadow: none;
+}
+
+button.notes-detail-subtle-btn:hover {
+  background-color: alpha(@theme_fg_color, 0.1);
+}
+
+button.notes-detail-subtle-btn.copied {
+  color: @success_color;
+}
+
+button.notes-detail-open-btn {
+  min-height: 28px;
+  padding: 0 12px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+button.notes-drawer-close-btn {
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  border-radius: 7px;
+}
+
+.notes-verse-context-card {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background-color: @card_bg_color;
+  border: 1px solid alpha(@theme_fg_color, 0.1);
+  border-left: 3px solid @accent_bg_color;
+}
+
+.notes-context-kicker {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.56;
+}
+
+.notes-trans-pill {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background-color: alpha(@theme_fg_color, 0.09);
+  opacity: 0.78;
+}
+
+.notes-verse-context-text {
+  font-family: "Noto Serif", "Liberation Serif", Georgia, serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.notes-verse-context-text.font-classic-serif {
+  font-family: "Liberation Serif", Georgia, serif;
+  font-size: 14px;
+}
+
+.notes-verse-context-text.font-sans {
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+}
+
+.notes-verse-context-text.font-atkinson {
+  font-family: "Atkinson Hyperlegible", sans-serif;
+  font-size: 13px;
+}
+
+.notes-verse-context-text.font-dyslexic {
+  font-family: "OpenDyslexic", sans-serif;
+  font-size: 12.5px;
+}
+
+.notes-modal-editor-card {
+  min-height: 180px;
+}
+
+.notes-modal-textview,
+textview.notes-modal-textview {
+  font-size: 14px;
+}
+
+.notes-detail-footer {
+  padding: 8px 14px;
+  border-top: 1px solid alpha(@borders, 0.55);
+  background-color: alpha(@theme_fg_color, 0.02);
+}
+
+button.notes-delete-btn {
+  min-height: 26px;
+  padding: 0 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Cards View (Option C) */
+flowbox.notes-cards-grid > flowboxchild,
+flowbox.notes-cards-grid > flowboxchild:hover,
+flowbox.notes-cards-grid > flowboxchild:active {
+  padding: 0;
+  margin: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.notes-card-tile {
+  padding: 11px 12px;
+  border-radius: 11px;
+  background-color: @card_bg_color;
+  border: 1px solid alpha(@theme_fg_color, 0.11);
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.notes-card-tile:hover {
+  border-color: alpha(@theme_fg_color, 0.22);
+}
+
+.notes-card-tile.selected {
+  background-color: alpha(@accent_bg_color, 0.13);
+  border-color: alpha(@accent_bg_color, 0.48);
+}
+
+.notes-card-verse-preview {
+  font-family: "Noto Serif", "Liberation Serif", Georgia, serif;
+  font-style: italic;
+  font-size: 11.5px;
+  opacity: 0.65;
+}
+
+.notes-card-snippet {
+  font-size: 12.5px;
+  line-height: 1.44;
+  min-height: 52px;
+}
+
+.notes-card-footer {
+  padding-top: 4px;
+  border-top: 1px solid alpha(@borders, 0.35);
+}
+
+button.notes-card-open-btn {
+  min-height: 22px;
+  padding: 0 7px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: @accent_color;
+}
+
+.notes-cards-drawer {
+  border-left: 1px solid alpha(@borders, 0.65);
+  background-color: @view_bg_color;
+}
+
+/* AMOLED overrides for Study Notes Modal Dialog */
+.notes-manager-dialog.amoled-mode .notes-modal-filter-bar {
+  background-color: #08080b;
+  border-bottom-color: #1c1c22;
+}
+
+.notes-manager-dialog.amoled-mode .notes-master-rail,
+.notes-manager-dialog.amoled-mode .notes-master-footer {
+  background-color: #050507;
+  border-color: #1a1a20;
+}
+
+.notes-manager-dialog.amoled-mode .notes-detail-pane,
+.notes-manager-dialog.amoled-mode .notes-cards-drawer {
+  background-color: #000000;
+  border-left-color: #1d1d24;
+}
+
+.notes-manager-dialog.amoled-mode .notes-detail-header,
+.notes-manager-dialog.amoled-mode .notes-detail-footer {
+  background-color: #08080b;
+  border-color: #1a1a20;
+}
+
+.notes-manager-dialog.amoled-mode .notes-verse-context-card,
+.notes-manager-dialog.amoled-mode .notes-card-tile {
+  background-color: #0c0c10;
+  border-color: #202028;
+}
+
+.notes-manager-dialog.amoled-mode .notes-verse-context-card {
+  border-left-color: @accent_bg_color;
+}
+
+.notes-manager-dialog.amoled-mode .notes-card-tile:hover {
+  background-color: #131319;
+  border-color: #2c2c38;
+}
+
+.notes-manager-dialog.amoled-mode .notes-card-tile.selected {
+  background-color: alpha(@accent_bg_color, 0.16);
+  border-color: alpha(@accent_bg_color, 0.52);
+}
+
+.notes-manager-dialog.amoled-mode .notes-modal-editor-card {
+  background-color: #0c0c10;
+  border-color: #24242b;
+}
+
+.notes-manager-dialog.amoled-mode .notes-modal-textview,
+.notes-manager-dialog.amoled-mode textview.notes-modal-textview,
+.notes-manager-dialog.amoled-mode .notes-modal-textview text,
+.notes-manager-dialog.amoled-mode textview.notes-modal-textview text {
+  background-color: #050506;
+}
+
+.notes-manager-dialog.amoled-mode menubutton.notes-header-action-btn > button,
+.notes-manager-dialog.amoled-mode menubutton.notes-book-filter-btn > button,
+.notes-manager-dialog.amoled-mode button.notes-detail-subtle-btn {
+  background-color: rgba(255, 255, 255, 0.07);
+  border-color: #23232c;
+}
+
+.notes-manager-dialog.amoled-mode list.notes-master-list > row.notes-master-row:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.notes-manager-dialog.amoled-mode list.notes-master-list > row.notes-master-row:selected {
+  background-color: alpha(@accent_bg_color, 0.18);
+  border-color: alpha(@accent_bg_color, 0.48);
 }
 
 .notes-count-badge {
@@ -1170,11 +1936,6 @@ headerbar button.bookmark-btn-active.bookmark-btn-green:active {
   border-radius: 6px;
 }
 
-.amoled-mode .spatha-history-popover contents {
-  background-color: #0d0d0d;
-  border-color: #242424;
-}
-
 /* GNOME Settings-style Accent Color Picker */
 .accent-color-flowbox flowboxchild,
 .accent-color-flowbox flowboxchild:hover,
@@ -1376,7 +2137,7 @@ headerbar menubutton.spatha-unified-pill > button:checked {
 .spatha-reader-dock {
   border-radius: 9999px;
   padding: 4px 6px;
-  background-color: alpha(@popover_bg_color, 0.92);
+  background-color: @popover_bg_color;
   border: 1px solid alpha(@theme_fg_color, 0.14);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24);
   transition: opacity 160ms ease, background-color 150ms ease, border-color 150ms ease;
@@ -1387,9 +2148,39 @@ headerbar menubutton.spatha-unified-pill > button:checked {
 }
 
 .amoled-mode .spatha-reader-dock {
-  background-color: rgba(24, 24, 28, 0.94);
+  background-color: rgb(24, 24, 28);
   border-color: rgba(255, 255, 255, 0.14);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+}
+
+/* Opaque AMOLED popover defaults; GPU translucency + backdrop blur are layered on
+ * in backdrop-blur.css only on GPU-rendered windows (disabled under Cairo). */
+.amoled-mode popover:not(.touch-selection):not(.magnifier) > contents,
+.amoled-mode popover:not(.touch-selection):not(.magnifier) > arrow {
+  background-color: rgb(24, 24, 28);
+}
+
+.amoled-mode popover:not(.touch-selection):not(.magnifier) > contents {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 2px 10px 1px rgba(0, 0, 0, 0.45),
+    0 4px 20px 3px rgba(0, 0, 0, 0.35);
+}
+
+.amoled-mode popover:not(.touch-selection):not(.magnifier) > arrow {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Prevent AMOLED sidebar/study-panel opaque black background rules from painting
+ * over dropdowns hosted inside those panels (e.g. commentary selector). */
+.amoled-mode .spatha-sidebar popover scrolledwindow,
+.amoled-mode .spatha-sidebar popover scrolledwindow viewport,
+.amoled-mode .spatha-sidebar popover list,
+.amoled-mode .spatha-sidebar popover listbox,
+.amoled-mode .spatha-sidebar popover row:not(:hover):not(:active):not(:selected),
+.amoled-mode .spatha-study-panel popover scrolledwindow,
+.amoled-mode .spatha-study-panel popover scrolledwindow viewport {
+  background-color: transparent;
 }
 
 .spatha-reader-dock button.spatha-dock-btn,
@@ -1483,6 +2274,38 @@ toastoverlay.spatha-compact-toast toast {
 
 .spatha-translation-fade-end {
   background-image: linear-gradient(to right, alpha(@popover_bg_color, 0), @popover_bg_color);
+}
+
+.amoled-mode .spatha-translation-fade-start {
+  background-image: linear-gradient(to left, rgba(24, 24, 28, 0), rgb(24, 24, 28));
+}
+
+.amoled-mode .spatha-translation-fade-end {
+  background-image: linear-gradient(to right, rgba(24, 24, 28, 0), rgb(24, 24, 28));
+}
+
+/* High Contrast: disable all transparency effects (backdrop blur and translucent
+ * popover/dock backgrounds are also disabled in SpathaWindow::sync_backdrop_blur). */
+.spatha-high-contrast .spatha-reader-dock,
+.spatha-high-contrast .spatha-reader-dock:backdrop {
+  background-color: @popover_bg_color;
+  opacity: 1;
+}
+
+.spatha-high-contrast.amoled-mode .spatha-reader-dock,
+.spatha-high-contrast.amoled-mode .spatha-reader-dock:backdrop {
+  background-color: rgb(24, 24, 28);
+  opacity: 1;
+}
+
+.spatha-high-contrast .spatha-passage-capsule:backdrop,
+.spatha-high-contrast .spatha-control-group:backdrop {
+  opacity: 1;
+}
+
+.spatha-high-contrast .spatha-translation-fade-start,
+.spatha-high-contrast .spatha-translation-fade-end {
+  background-image: none;
 }
 
 button.spatha-translation-chip {

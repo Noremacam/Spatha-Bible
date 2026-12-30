@@ -6,14 +6,14 @@ use tracing::info;
 use crate::config;
 use crate::window::SpathaWindow;
 
-/// Styles for the blurred reader dock, or `None` when this GTK has no `backdrop-filter`
-/// (the dock then keeps its nearly opaque background).
-pub(crate) fn dock_blur_provider() -> Option<gtk::CssProvider> {
+/// Styles for the blurred reader dock and dropdown popovers, or `None` when this GTK has no
+/// `backdrop-filter` (those surfaces then keep their opaque backgrounds).
+pub(crate) fn backdrop_blur_provider() -> Option<gtk::CssProvider> {
     let supported = std::rc::Rc::new(std::cell::Cell::new(true));
     let provider = gtk::CssProvider::new();
     let supported_err = supported.clone();
     provider.connect_parsing_error(move |_, _, _| supported_err.set(false));
-    provider.load_from_resource("/io/github/noremacam/Spatha/dock-blur.css");
+    provider.load_from_resource("/io/github/noremacam/Spatha/backdrop-blur.css");
     supported.get().then_some(provider)
 }
 
@@ -65,7 +65,7 @@ mod imp {
                     &provider,
                     gtk::STYLE_PROVIDER_PRIORITY_USER,
                 );
-                if let Some(blur) = dock_blur_provider() {
+                if let Some(blur) = backdrop_blur_provider() {
                     gtk::style_context_add_provider_for_display(
                         &display,
                         &blur,
@@ -384,6 +384,33 @@ mod tests {
             let od_ofl = SpathaApplication::open_dyslexic_license_text();
             assert!(od_ofl.contains("Abbie Gonzalez"));
             assert!(od_ofl.contains("SIL OPEN FONT LICENSE Version 1.1"));
+        });
+    }
+
+    #[test]
+    fn test_css_providers_parse_cleanly() {
+        crate::ui::run_gtk_test(|| {
+            let errors = std::rc::Rc::new(std::cell::RefCell::new(Vec::new()));
+            let provider = gtk::CssProvider::new();
+            let errors_cb = errors.clone();
+            provider.connect_parsing_error(move |_, section, err| {
+                errors_cb.borrow_mut().push(format!("{section}: {err}"));
+            });
+            provider.load_from_resource("/io/github/noremacam/Spatha/style.css");
+            assert!(
+                errors.borrow().is_empty(),
+                "style.css parsing errors: {:?}",
+                *errors.borrow()
+            );
+
+            let has_backdrop_filter = gtk::major_version() > 4
+                || (gtk::major_version() == 4 && gtk::minor_version() >= 22);
+            if has_backdrop_filter {
+                assert!(
+                    backdrop_blur_provider().is_some(),
+                    "backdrop-blur.css should parse cleanly on GTK 4.22+"
+                );
+            }
         });
     }
 

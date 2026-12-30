@@ -18,6 +18,64 @@ pub use search_dialog::SpathaSearchDialog;
 pub use study_panel::SpathaStudyPanel;
 pub use verse_of_the_day_dialog::SpathaVerseOfTheDayDialog;
 
+pub fn a11y_interface_settings() -> Option<gtk::gio::Settings> {
+    let schema = gtk::gio::SettingsSchemaSource::default()
+        .and_then(|source| source.lookup("org.gnome.desktop.a11y.interface", true))?;
+    schema
+        .has_key("reduced-motion")
+        .then(|| gtk::gio::Settings::new("org.gnome.desktop.a11y.interface"))
+}
+
+/// Returns whether the desktop "reduced motion" accessibility preference is enabled.
+///
+/// Checks GTK 4.22+'s `GtkSettings:gtk-interface-reduced-motion` property first
+/// (matching GNOME's Accessibility → Reduced Animation / Reduced Motion setting),
+/// and falls back to `org.gnome.desktop.a11y.interface`'s `reduced-motion` key on
+/// older GTK versions.
+pub fn prefers_reduced_motion() -> bool {
+    use adw::prelude::*;
+    use gtk::glib;
+
+    if let Some(settings) = gtk::Settings::default() {
+        if settings.find_property("gtk-interface-reduced-motion").is_some() {
+            let value = settings.property_value("gtk-interface-reduced-motion");
+            if let Some((_, enum_value)) = glib::EnumValue::from_value(&value) {
+                return enum_value.nick() == "reduce";
+            }
+        }
+    }
+
+    if let Some(a11y_settings) = a11y_interface_settings() {
+        return a11y_settings.string("reduced-motion") == "reduce";
+    }
+
+    false
+}
+
+/// Returns whether the desktop "high contrast" accessibility preference is enabled.
+///
+/// Checks `AdwStyleManager:high-contrast` (GNOME Accessibility → High Contrast) as well
+/// as GTK 4.22+'s `GtkSettings:gtk-interface-contrast` (`"more"`) when available.
+pub fn prefers_high_contrast() -> bool {
+    use adw::prelude::*;
+    use gtk::glib;
+
+    if adw::StyleManager::default().is_high_contrast() {
+        return true;
+    }
+
+    if let Some(settings) = gtk::Settings::default() {
+        if settings.find_property("gtk-interface-contrast").is_some() {
+            let value = settings.property_value("gtk-interface-contrast");
+            if let Some((_, enum_value)) = glib::EnumValue::from_value(&value) {
+                return enum_value.nick() == "more";
+            }
+        }
+    }
+
+    false
+}
+
 /// Lets Ctrl+W close an `adw::Dialog`, matching the usual GNOME
 /// "close this window" shortcut. The shortcut fires while focus is
 /// anywhere inside the dialog.

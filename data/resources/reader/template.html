@@ -787,6 +787,61 @@
       display: none;
     }
 
+    /* Reduced-motion Firefox-style edge arrow indicator for swipes & Back/Forward */
+    .swipe-arrow-indicator {
+      position: fixed;
+      top: 50%;
+      width: 44px;
+      height: 44px;
+      margin-top: -22px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--page-bg);
+      color: var(--heading-color);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 95;
+      will-change: opacity;
+      transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+    }
+
+    body.theme-dark .swipe-arrow-indicator,
+    body.theme-amoled .swipe-arrow-indicator {
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.50);
+    }
+
+    .swipe-arrow-indicator.prev {
+      left: 16px;
+    }
+
+    .swipe-arrow-indicator.next {
+      right: 16px;
+    }
+
+    .swipe-arrow-indicator svg {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+
+    .swipe-arrow-indicator.ready {
+      background-color: var(--overscroll-btn-bg);
+      color: var(--overscroll-btn-fg, #ffffff);
+      border-color: transparent;
+      box-shadow: var(--overscroll-btn-shadow);
+    }
+
+    .swipe-arrow-indicator.disabled {
+      color: var(--verse-num-color);
+      background-color: var(--border-color);
+      border-color: rgba(127, 127, 127, 0.22);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
     /* Passage Error Card (User-facing error when module text is missing or unavailable) */
     .passage-error-card {
       margin: 3.5rem auto;
@@ -870,6 +925,20 @@
     </div>
   </div>
 
+  <!-- Reduced-motion edge arrow indicators for chapter/history swipes & Back/Forward -->
+  <div id="swipe-indicator-prev" class="swipe-arrow-indicator prev" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 12H5"/>
+      <path d="M12 19l-7-7 7-7"/>
+    </svg>
+  </div>
+  <div id="swipe-indicator-next" class="swipe-arrow-indicator next" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14"/>
+      <path d="M12 5l7 7-7 7"/>
+    </svg>
+  </div>
+
   <!-- Overscroll Chapter Buttons -->
   <button type="button" id="overscroll-top-btn" class="overscroll-btn top" aria-hidden="true" tabindex="-1">
     <span class="overscroll-btn-icon" aria-hidden="true">↑</span>
@@ -890,11 +959,15 @@
     var passageContent = document.getElementById('passage-content');
     var topBtn = document.getElementById('overscroll-top-btn');
     var bottomBtn = document.getElementById('overscroll-bottom-btn');
+    var swipeIndicatorPrev = document.getElementById('swipe-indicator-prev');
+    var swipeIndicatorNext = document.getElementById('swipe-indicator-next');
 
     var hasPrevChapter = true;
     var hasNextChapter = true;
     var isTransitioning = false;
     var isSwiping = false;
+    var reducedMotion = false;
+    var indicatorAnimations = [];
     var overscrollY = 0;
     var revealedEdge = null;
     var dismissCooldownUntil = 0;
@@ -921,6 +994,8 @@
     var swipeUsesHistory = false;
     // Set while a Back/Forward button press plays the swipe animation (in either swipe mode).
     var historyStepOverride = false;
+    // Set while a Next/Previous chapter button press plays the swipe animation (in either swipe mode).
+    var chapterStepOverride = false;
     var historyBackData = null;
     var historyForwardData = null;
     var pendingSwipeTargetsAfterSwipe = null;
@@ -928,6 +1003,7 @@
     var nextSheetNeedsScroll = false;
 
     function swipeTargetsAreHistory() {
+      if (chapterStepOverride) return false;
       return swipeUsesHistory || historyStepOverride;
     }
 
@@ -955,8 +1031,87 @@
       historyForwardData = forwardData || null;
     }
 
+    function clearIndicatorAnimations() {
+      for (var i = 0; i < indicatorAnimations.length; i++) {
+        try { indicatorAnimations[i].cancel(); } catch (e) { }
+      }
+      indicatorAnimations = [];
+    }
+
+    function resetSwipeIndicators() {
+      clearIndicatorAnimations();
+      [swipeIndicatorPrev, swipeIndicatorNext].forEach(function (el) {
+        if (!el) return;
+        el.style.opacity = '0';
+        el.classList.remove('ready', 'disabled');
+      });
+    }
+
+    function setReducedMotion(enabled) {
+      reducedMotion = !!enabled;
+      document.body.classList.toggle('reduced-motion', reducedMotion);
+      if (!isSwiping) {
+        resetSwipeIndicators();
+      }
+    }
+
+    function swipeCommitThreshold() {
+      var W = window.innerWidth || document.documentElement.clientWidth || 1;
+      return Math.max(110, Math.min(220, W * 0.32));
+    }
+
+    function fadeOutSwipeIndicator(el, durationMs) {
+      if (!el) return;
+      var currentOpacity = parseFloat(getComputedStyle(el).opacity);
+      if (!(currentOpacity > 0.01)) {
+        el.style.opacity = '0';
+        el.classList.remove('ready', 'disabled');
+        return;
+      }
+      var dur = Math.max(80, Math.min(240, parseInt(durationMs, 10) || 160));
+      var anim = el.animate(
+        [{ opacity: String(currentOpacity) }, { opacity: '0' }],
+        { duration: dur, easing: 'ease-out', fill: 'forwards' }
+      );
+      indicatorAnimations.push(anim);
+      var done = function () {
+        if (indicatorAnimations.indexOf(anim) !== -1) {
+          indicatorAnimations = indicatorAnimations.filter(function (a) { return a !== anim; });
+        }
+        el.style.opacity = '0';
+        el.classList.remove('ready', 'disabled');
+        try { anim.cancel(); } catch (e) { }
+      };
+      anim.onfinish = done;
+      anim.oncancel = function () {
+        indicatorAnimations = indicatorAnimations.filter(function (a) { return a !== anim; });
+      };
+    }
+
+    function playReducedPassageFade() {
+      if (currentAnimation) {
+        try { currentAnimation.cancel(); } catch (e) { }
+        currentAnimation = null;
+      }
+      currentAnimation = passageContainer.animate(
+        [{ opacity: 0.35 }, { opacity: 1 }],
+        { duration: 120, easing: 'ease-out', fill: 'both' }
+      );
+      var finishFade = function () {
+        passageContainer.style.transform = '';
+        passageContainer.style.opacity = '';
+        enableScroll();
+        isTransitioning = false;
+        overscrollY = 0;
+        currentAnimation = null;
+      };
+      currentAnimation.onfinish = finishFade;
+      currentAnimation.oncancel = finishFade;
+    }
+
     // Plays the swipe animation for a Back (-1) or Forward (+1) button press: the same
-    // sheet slide as a finished two-finger swipe, just driven from start to end.
+    // sheet slide as a finished two-finger swipe, just driven from start to end. Under
+    // reduced motion it flashes the matching edge arrow badge with a gentle opacity fade.
     function animateHistoryStep(delta, durationMs, notifyCommit) {
       var target = (delta < 0) ? historyBackData : historyForwardData;
       if (isSwiping || !target) {
@@ -965,10 +1120,85 @@
         }
         return;
       }
+      var dir = delta > 0 ? 1 : -1;
+      if (reducedMotion) {
+        clearIndicatorAnimations();
+        dismissOverscrollButtons(true);
+        historyStepOverride = true;
+        isSwiping = true;
+        var activeEl = (dir > 0) ? swipeIndicatorNext : swipeIndicatorPrev;
+        var otherEl = (dir > 0) ? swipeIndicatorPrev : swipeIndicatorNext;
+        if (otherEl) {
+          otherEl.style.opacity = '0';
+          otherEl.classList.remove('ready', 'disabled');
+        }
+        if (activeEl) {
+          activeEl.classList.remove('disabled');
+          activeEl.classList.add('ready');
+          activeEl.style.opacity = '1';
+        }
+        promoteSwipeTarget(dir, target, true);
+        cleanupSwipeVisualState(true);
+        playReducedPassageFade();
+        fadeOutSwipeIndicator(activeEl, Math.max(140, Math.min(220, parseInt(durationMs, 10) || 180)));
+        finishSwipeNavigation(dir, target, true, notifyCommit);
+        return;
+      }
       historyStepOverride = true;
       beginChapterSwipe();
-      updateChapterSwipe(delta > 0 ? 1 : -1);
-      endChapterSwipe(delta > 0 ? 1 : -1, durationMs, notifyCommit);
+      updateChapterSwipe(dir);
+      endChapterSwipe(dir, durationMs, notifyCommit);
+    }
+
+    // Plays the sliding-sheet swipe animation for a Previous (-1) or Next (+1) chapter button
+    // press (even when two-finger swipes are set to history mode).
+    function animateChapterStep(delta, durationMs, notifyCommit) {
+      var dir = delta > 0 ? 1 : -1;
+      var target = (dir < 0)
+        ? ((hasPrevChapter && prevChapterData) ? prevChapterData : null)
+        : ((hasNextChapter && nextChapterData) ? nextChapterData : null);
+      if (isSwiping) {
+        if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.chapterSwipeFinished) {
+          window.webkit.messageHandlers.chapterSwipeFinished.postMessage(0);
+        }
+        return;
+      }
+      if (!target) {
+        if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.chapterSwipeFinished) {
+          window.webkit.messageHandlers.chapterSwipeFinished.postMessage(0);
+        }
+        if (notifyCommit && window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.requestChapterStep) {
+          window.webkit.messageHandlers.requestChapterStep.postMessage(dir);
+        }
+        return;
+      }
+      if (reducedMotion) {
+        clearIndicatorAnimations();
+        dismissOverscrollButtons(true);
+        chapterStepOverride = true;
+        isSwiping = true;
+        var activeEl = (dir > 0) ? swipeIndicatorNext : swipeIndicatorPrev;
+        var otherEl = (dir > 0) ? swipeIndicatorPrev : swipeIndicatorNext;
+        if (otherEl) {
+          otherEl.style.opacity = '0';
+          otherEl.classList.remove('ready', 'disabled');
+        }
+        if (activeEl) {
+          activeEl.classList.remove('disabled');
+          activeEl.classList.add('ready');
+          activeEl.style.opacity = '1';
+        }
+        promoteSwipeTarget(dir, target, false);
+        cleanupSwipeVisualState(true);
+        playReducedPassageFade();
+        fadeOutSwipeIndicator(activeEl, Math.max(140, Math.min(220, parseInt(durationMs, 10) || 180)));
+        finishSwipeNavigation(dir, target, false, notifyCommit);
+        return;
+      }
+      chapterStepOverride = true;
+      beginChapterSwipe();
+      updateChapterSwipe(dir);
+      endChapterSwipe(dir, durationMs, notifyCommit);
     }
 
     // Vertical offset that puts the given verse near the top of a sheet, matching loadPassage.
@@ -1352,6 +1582,13 @@
       if (slideDirection === 1 || slideDirection === -1) {
         isTransitioning = true;
         disableScroll();
+
+        if (reducedMotion) {
+          requestAnimationFrame(function () {
+            playReducedPassageFade();
+          });
+          return;
+        }
 
         // 140px slide offset: next chapter slides up from below, previous chapter slides down from above
         var startY = (slideDirection === 1) ? 140 : -140;
@@ -2027,8 +2264,11 @@
       settleAnimations = [];
     }
 
-    function cleanupSwipeVisualState() {
+    function cleanupSwipeVisualState(keepIndicatorFade) {
       clearSettleAnimations();
+      if (!keepIndicatorFade) {
+        resetSwipeIndicators();
+      }
       sheetPrev.style.display = 'none';
       sheetPrev.style.transform = '';
       sheetPrev.style.zIndex = '';
@@ -2058,12 +2298,104 @@
       populatedNextForSwipe = false;
       lastSwipeOffsetPx = 0;
       historyStepOverride = false;
+      chapterStepOverride = false;
 
       // Swipe targets are never discarded (Rust only resends them when history changes).
       if (pendingSwipeTargetsAfterSwipe) {
         var queuedTargets = pendingSwipeTargetsAfterSwipe;
         pendingSwipeTargetsAfterSwipe = null;
         setSwipeTargets(queuedTargets.useHistory, queuedTargets.back, queuedTargets.forward);
+      }
+    }
+
+    function promoteSwipeTarget(effectiveDelta, chosenChapter, usingHistory) {
+      if ((effectiveDelta !== 1 && effectiveDelta !== -1) || !chosenChapter) return;
+      var chosen = chosenChapter;
+      var oldMeta = currentChapterMeta;
+      if (oldMeta) {
+        oldMeta.verse = lastReportedTopVerse || anchorVerse || 1;
+      }
+      var chosenVerse = parseInt(chosen.verse, 10) || 1;
+      markProgrammaticScroll();
+      clearMultiSelection();
+      anchorVerse = chosenVerse;
+      lastReportedTopVerse = chosenVerse;
+
+      document.getElementById('passage-title').textContent = chosen.title || '';
+      document.getElementById('translation-badge').textContent = chosen.translation || '';
+      setPassageLocale(chosen.lang || 'en', chosen.dir || 'auto', passageContent);
+      passageContent.innerHTML = chosen.html || '';
+      applyAnnotations(chosen.bookmarks || [], chosen.notes || [], passageContent, document.getElementById('passage-title'));
+      attachEventListeners();
+
+      currentChapterMeta = {
+        title: chosen.title || '',
+        translation: chosen.translation || '',
+        html: chosen.html || '',
+        bookmarks: Array.isArray(chosen.bookmarks) ? chosen.bookmarks : [],
+        notes: Array.isArray(chosen.notes) ? chosen.notes : [],
+        lang: chosen.lang || 'en',
+        dir: chosen.dir || 'auto',
+        verse: chosenVerse
+      };
+
+      // Keep the old sheet temporarily available for immediate reverse swipes until Rust refreshes neighbors
+      if (usingHistory) {
+        if (effectiveDelta === 1) {
+          historyBackData = oldMeta;
+          historyForwardData = null;
+        } else {
+          historyForwardData = oldMeta;
+          historyBackData = null;
+        }
+        // Chapter neighbors are unknown until Rust refreshes them; keep the
+        // overscroll buttons usable (Rust decides the actual chapter step).
+        prevChapterData = null;
+        nextChapterData = null;
+        hasPrevChapter = true;
+        hasNextChapter = true;
+      } else {
+        if (effectiveDelta === 1) {
+          prevChapterData = oldMeta;
+          nextChapterData = null;
+        } else {
+          nextChapterData = oldMeta;
+          prevChapterData = null;
+        }
+        hasPrevChapter = !!prevChapterData;
+        hasNextChapter = !!nextChapterData;
+      }
+      updateOverscrollButtonSubtitles();
+    }
+
+    function finishSwipeNavigation(effectiveDelta, chosenChapter, usingHistory, notifyCommit) {
+      if (effectiveDelta !== 0) {
+        sheetCurrent.scrollTop = 0;
+        if (chosenChapter) {
+          sheetCurrent.scrollTop = verseScrollOffset(sheetCurrent, passageContent, chosenChapter.verse);
+        }
+        sheetCurrent.focus({ preventScroll: true });
+      }
+
+      if (pendingAnnotationsAfterSwipe) {
+        var queuedAnn = pendingAnnotationsAfterSwipe;
+        pendingAnnotationsAfterSwipe = null;
+        syncCurrentAnnotations(queuedAnn.bookmarks, queuedAnn.notes);
+      }
+      if (pendingAdjacentAfterSwipe) {
+        var queuedAdj = pendingAdjacentAfterSwipe;
+        pendingAdjacentAfterSwipe = null;
+        setAdjacentChapters(queuedAdj.prev, queuedAdj.next);
+      }
+
+      if (notifyCommit && effectiveDelta !== 0) {
+        var commitHandler = usingHistory ? 'historySwipeCommitted' : 'chapterSwipeCommitted';
+        if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers[commitHandler]) {
+          window.webkit.messageHandlers[commitHandler].postMessage(effectiveDelta);
+        }
+      }
+      if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.chapterSwipeFinished) {
+        window.webkit.messageHandlers.chapterSwipeFinished.postMessage(effectiveDelta);
       }
     }
 
@@ -2081,6 +2413,7 @@
         isTransitioning = false;
       }
       clearSettleAnimations();
+      clearIndicatorAnimations();
       dismissOverscrollButtons(true);
       isSwiping = true;
       populatedPrevForSwipe = false;
@@ -2095,6 +2428,51 @@
         beginChapterSwipe();
       }
       lastSwipeOffsetPx = offsetPx;
+
+      if (reducedMotion) {
+        // Keep the passage sheet stationary and show a Firefox-style edge arrow badge.
+        sheetNext.style.display = 'none';
+        sheetPrev.style.display = 'none';
+        sheetScrim.style.display = 'none';
+        sheetCurrent.style.transform = '';
+        sheetCurrent.style.zIndex = '';
+        sheetCurrent.classList.remove('sheet-elevated');
+
+        var threshold = swipeCommitThreshold();
+        if (offsetPx > 0) {
+          var nextHasTarget = !!swipeNextTarget();
+          var nextProgress = Math.min(1, offsetPx / threshold);
+          if (swipeIndicatorPrev) {
+            swipeIndicatorPrev.style.opacity = '0';
+            swipeIndicatorPrev.classList.remove('ready', 'disabled');
+          }
+          if (swipeIndicatorNext) {
+            swipeIndicatorNext.style.opacity = nextHasTarget
+              ? (0.18 + 0.82 * nextProgress).toFixed(3)
+              : (0.15 + 0.27 * nextProgress).toFixed(3);
+            swipeIndicatorNext.classList.toggle('ready', nextHasTarget && offsetPx >= threshold);
+            swipeIndicatorNext.classList.toggle('disabled', !nextHasTarget);
+          }
+        } else if (offsetPx < 0) {
+          var prevHasTarget = !!swipePrevTarget();
+          var prevAbs = -offsetPx;
+          var prevProgressReduced = Math.min(1, prevAbs / threshold);
+          if (swipeIndicatorNext) {
+            swipeIndicatorNext.style.opacity = '0';
+            swipeIndicatorNext.classList.remove('ready', 'disabled');
+          }
+          if (swipeIndicatorPrev) {
+            swipeIndicatorPrev.style.opacity = prevHasTarget
+              ? (0.18 + 0.82 * prevProgressReduced).toFixed(3)
+              : (0.15 + 0.27 * prevProgressReduced).toFixed(3);
+            swipeIndicatorPrev.classList.toggle('ready', prevHasTarget && prevAbs >= threshold);
+            swipeIndicatorPrev.classList.toggle('disabled', !prevHasTarget);
+          }
+        } else {
+          resetSwipeIndicators();
+        }
+        return;
+      }
 
       var W = window.innerWidth || document.documentElement.clientWidth || 1;
       var maxParallax = Math.min(36, W * 0.04);
@@ -2217,6 +2595,34 @@
         ? endNextTarget
         : ((effectiveDelta === -1) ? endPrevTarget : null);
 
+      if (reducedMotion) {
+        var activeIndicator = (effectiveDelta === 1)
+          ? swipeIndicatorNext
+          : ((effectiveDelta === -1) ? swipeIndicatorPrev : (lastSwipeOffsetPx > 0 ? swipeIndicatorNext : swipeIndicatorPrev));
+        var otherIndicator = (activeIndicator === swipeIndicatorNext) ? swipeIndicatorPrev : swipeIndicatorNext;
+        if (otherIndicator) {
+          otherIndicator.style.opacity = '0';
+          otherIndicator.classList.remove('ready', 'disabled');
+        }
+        if ((effectiveDelta === 1 || effectiveDelta === -1) && chosenChapter) {
+          if (activeIndicator) {
+            activeIndicator.classList.remove('disabled');
+            activeIndicator.classList.add('ready');
+            activeIndicator.style.opacity = '1';
+          }
+          promoteSwipeTarget(effectiveDelta, chosenChapter, usingHistory);
+          cleanupSwipeVisualState(true);
+          playReducedPassageFade();
+          fadeOutSwipeIndicator(activeIndicator, 180);
+          finishSwipeNavigation(effectiveDelta, chosenChapter, usingHistory, notifyCommit);
+        } else {
+          cleanupSwipeVisualState(true);
+          fadeOutSwipeIndicator(activeIndicator, 120);
+          finishSwipeNavigation(0, null, usingHistory, false);
+        }
+        return;
+      }
+
       var W = window.innerWidth || document.documentElement.clientWidth || 1;
       var maxParallax = Math.min(36, W * 0.04);
       var maxScrim = parseFloat(getComputedStyle(document.body).getPropertyValue('--scrim-max-opacity')) || 0.22;
@@ -2228,95 +2634,9 @@
         if (settled) return;
         settled = true;
 
-        if ((effectiveDelta === 1 || effectiveDelta === -1) && chosenChapter) {
-          var chosen = chosenChapter;
-          var oldMeta = currentChapterMeta;
-          if (oldMeta) {
-            oldMeta.verse = lastReportedTopVerse || anchorVerse || 1;
-          }
-          var chosenVerse = parseInt(chosen.verse, 10) || 1;
-          markProgrammaticScroll();
-          clearMultiSelection();
-          anchorVerse = chosenVerse;
-          lastReportedTopVerse = chosenVerse;
-
-          document.getElementById('passage-title').textContent = chosen.title || '';
-          document.getElementById('translation-badge').textContent = chosen.translation || '';
-          setPassageLocale(chosen.lang || 'en', chosen.dir || 'auto', passageContent);
-          passageContent.innerHTML = chosen.html || '';
-          applyAnnotations(chosen.bookmarks || [], chosen.notes || [], passageContent, document.getElementById('passage-title'));
-          attachEventListeners();
-
-          currentChapterMeta = {
-            title: chosen.title || '',
-            translation: chosen.translation || '',
-            html: chosen.html || '',
-            bookmarks: Array.isArray(chosen.bookmarks) ? chosen.bookmarks : [],
-            notes: Array.isArray(chosen.notes) ? chosen.notes : [],
-            lang: chosen.lang || 'en',
-            dir: chosen.dir || 'auto',
-            verse: chosenVerse
-          };
-
-          // Keep the old sheet temporarily available for immediate reverse swipes until Rust refreshes neighbors
-          if (usingHistory) {
-            if (effectiveDelta === 1) {
-              historyBackData = oldMeta;
-              historyForwardData = null;
-            } else {
-              historyForwardData = oldMeta;
-              historyBackData = null;
-            }
-            // Chapter neighbors are unknown until Rust refreshes them; keep the
-            // overscroll buttons usable (Rust decides the actual chapter step).
-            prevChapterData = null;
-            nextChapterData = null;
-            hasPrevChapter = true;
-            hasNextChapter = true;
-          } else {
-            if (effectiveDelta === 1) {
-              prevChapterData = oldMeta;
-              nextChapterData = null;
-            } else {
-              nextChapterData = oldMeta;
-              prevChapterData = null;
-            }
-            hasPrevChapter = !!prevChapterData;
-            hasNextChapter = !!nextChapterData;
-          }
-          updateOverscrollButtonSubtitles();
-        }
-
-        cleanupSwipeVisualState();
-
-        if (effectiveDelta !== 0) {
-          sheetCurrent.scrollTop = 0;
-          if (chosenChapter) {
-            sheetCurrent.scrollTop = verseScrollOffset(sheetCurrent, passageContent, chosenChapter.verse);
-          }
-          sheetCurrent.focus({ preventScroll: true });
-        }
-
-        if (pendingAnnotationsAfterSwipe) {
-          var queuedAnn = pendingAnnotationsAfterSwipe;
-          pendingAnnotationsAfterSwipe = null;
-          syncCurrentAnnotations(queuedAnn.bookmarks, queuedAnn.notes);
-        }
-        if (pendingAdjacentAfterSwipe) {
-          var queuedAdj = pendingAdjacentAfterSwipe;
-          pendingAdjacentAfterSwipe = null;
-          setAdjacentChapters(queuedAdj.prev, queuedAdj.next);
-        }
-
-        if (notifyCommit && effectiveDelta !== 0) {
-          var commitHandler = usingHistory ? 'historySwipeCommitted' : 'chapterSwipeCommitted';
-          if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers[commitHandler]) {
-            window.webkit.messageHandlers[commitHandler].postMessage(effectiveDelta);
-          }
-        }
-        if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.chapterSwipeFinished) {
-          window.webkit.messageHandlers.chapterSwipeFinished.postMessage(effectiveDelta);
-        }
+        promoteSwipeTarget(effectiveDelta, chosenChapter, usingHistory);
+        cleanupSwipeVisualState(false);
+        finishSwipeNavigation(effectiveDelta, chosenChapter, usingHistory, notifyCommit);
       };
 
       if (effectiveDelta === 0 && Math.abs(lastSwipeOffsetPx) < 0.5) {

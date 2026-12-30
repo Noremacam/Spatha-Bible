@@ -2,7 +2,7 @@
 <gresources>
   <gresource prefix="/io/github/noremacam/Spatha">
     <file compressed="true">style.css</file>
-    <file compressed="true">dock-blur.css</file>
+    <file compressed="true">backdrop-blur.css</file>
     <file compressed="true">verse-of-the-day.json</file>
     <file compressed="true" preprocess="xml-stripblanks">ui/window.ui</file>
     <file compressed="true" preprocess="xml-stripblanks">ui/passage_picker.ui</file>

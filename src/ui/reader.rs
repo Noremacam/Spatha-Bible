@@ -328,6 +328,7 @@ mod imp {
         pub current_font_family: RefCell<String>,
         pub red_letter_enabled: Cell<bool>,
         pub floating_dock_active: Cell<bool>,
+        pub reduced_motion: Cell<bool>,
         pub use_desktop_accent: Cell<bool>,
         pub accent_choice: Cell<crate::ui::accent::AccentChoice>,
         pub template_loaded: RefCell<bool>,
@@ -364,6 +365,7 @@ mod imp {
                 current_font_family: RefCell::new("system".to_string()),
                 red_letter_enabled: Cell::new(true),
                 floating_dock_active: Cell::new(false),
+                reduced_motion: Cell::new(crate::ui::prefers_reduced_motion()),
                 use_desktop_accent: Cell::new(true),
                 accent_choice: Cell::new(crate::ui::accent::AccentChoice::System),
                 template_loaded: RefCell::new(false),
@@ -504,6 +506,7 @@ impl SpathaReaderView {
                 view_clone.set_font_family(&family);
                 view_clone.set_red_letter_enabled(view_clone.imp().red_letter_enabled.get());
                 view_clone.set_floating_dock_active(view_clone.imp().floating_dock_active.get());
+                view_clone.set_reduced_motion(view_clone.imp().reduced_motion.get());
                 view_clone.apply_current_theme();
                 view_clone.apply_current_accent();
                 view_clone.flush_pending_passage();
@@ -904,6 +907,24 @@ impl SpathaReaderView {
         resolved
     }
 
+    pub fn set_reduced_motion(&self, enabled: bool) {
+        let imp = self.imp();
+        imp.reduced_motion.set(enabled);
+        if !*imp.template_loaded.borrow() {
+            return;
+        }
+        let script = format!(
+            "if (typeof setReducedMotion === 'function') {{ setReducedMotion({}); }}",
+            enabled
+        );
+        imp.web_view
+            .evaluate_javascript(&script, None, None, gio::Cancellable::NONE, |_| {});
+    }
+
+    pub fn reduced_motion(&self) -> bool {
+        self.imp().reduced_motion.get()
+    }
+
     fn apply_current_theme(&self) {
         let scheme = *self.imp().current_color_scheme.borrow();
         let theme_str = scheme.theme_script_arg();
@@ -956,8 +977,8 @@ impl SpathaReaderView {
     /// direction), so the caller should navigate without animating. When `notify` is
     /// true, the reader emits `history-swipe-committed` once the animation lands.
     pub fn animate_history_step(&self, delta: i32, notify: bool) -> bool {
-        const DURATION_MS: u32 = 300;
         let imp = self.imp();
+        let duration_ms: u32 = if imp.reduced_motion.get() { 140 } else { 300 };
         if !*imp.template_loaded.borrow() {
             return false;
         }
@@ -973,9 +994,47 @@ impl SpathaReaderView {
             }
             st.is_settling = true;
         }
-        self.start_swipe_settle_timer(DURATION_MS);
+        self.start_swipe_settle_timer(duration_ms);
         let script = format!(
             "if (typeof animateHistoryStep === 'function') {{ animateHistoryStep({}, {}, {}); }}",
+            delta.signum(),
+            duration_ms,
+            notify
+        );
+        imp.web_view
+            .evaluate_javascript(&script, None, None, gio::Cancellable::NONE, |_| {});
+        true
+    }
+
+    /// Plays the sliding-sheet swipe animation for a Previous (-1) or Next (+1) chapter button
+    /// press when reduced motion is disabled. Returns false when it can't (reduced motion is
+    /// active, page not loaded yet, or no chapter exists in that direction), so the caller
+    /// should fall back to normal navigation. When `notify` is true, the reader emits
+    /// `chapter-swipe-committed` once the slide lands.
+    pub fn animate_chapter_step(&self, delta: i32, notify: bool) -> bool {
+        const DURATION_MS: u32 = 300;
+        let imp = self.imp();
+        if imp.reduced_motion.get() || !*imp.template_loaded.borrow() {
+            return false;
+        }
+        let (has_prev, has_next) = imp.chapter_bounds.get();
+        if (delta < 0 && !has_prev) || (delta > 0 && !has_next) {
+            return false;
+        }
+        {
+            let mut st = imp.swipe_state.borrow_mut();
+            if st.in_gesture || st.is_settling {
+                // Another slide is still running; swallow this press rather than skip ahead.
+                return true;
+            }
+            st.is_settling = true;
+        }
+        if !notify {
+            imp.mirrored_swipe_promoted.set(true);
+        }
+        self.start_swipe_settle_timer(DURATION_MS);
+        let script = format!(
+            "if (typeof animateChapterStep === 'function') {{ animateChapterStep({}, {}, {}); }}",
             delta.signum(),
             DURATION_MS,
             notify
@@ -1659,6 +1718,52 @@ mod tests {
         assert!(
             set_theme_body.contains("applyDesktopAccent();"),
             "setTheme must re-apply desktop accent for the newly active theme"
+        );
+    }
+
+    #[test]
+    fn test_reader_template_reduced_motion_swipe_arrows() {
+        let html = include_str!("../../data/resources/reader/template.html");
+
+        assert!(html.contains("id=\"swipe-indicator-prev\""));
+        assert!(html.contains("id=\"swipe-indicator-next\""));
+        assert!(html.contains("function setReducedMotion(enabled)"));
+        assert!(html.contains("function playReducedPassageFade()"));
+        assert!(html.contains("function promoteSwipeTarget("));
+        assert!(html.contains("function finishSwipeNavigation("));
+        assert!(html.contains(".swipe-arrow-indicator.ready"));
+        assert!(html.contains(".swipe-arrow-indicator.disabled"));
+
+        // Reduced-motion fade animates opacity only (no translate/slide).
+        let fade_start = html
+            .find("function playReducedPassageFade()")
+            .expect("playReducedPassageFade");
+        let fade_end = html[fade_start..]
+            .find("function animateHistoryStep(")
+            .expect("end of playReducedPassageFade");
+        let fade_body = &html[fade_start..fade_start + fade_end];
+        assert!(fade_body.contains("opacity: 0.35"));
+        assert!(
+            !fade_body.contains("translateY") && !fade_body.contains("translateX"),
+            "reduced-motion fade must not translate the passage"
+        );
+    }
+
+    #[test]
+    fn test_reader_template_chapter_step_sheet_animation() {
+        let html = include_str!("../../data/resources/reader/template.html");
+
+        assert!(html.contains("var chapterStepOverride = false;"));
+        assert!(html.contains("function animateChapterStep("));
+        let targets_start = html
+            .find("function swipeTargetsAreHistory()")
+            .expect("swipeTargetsAreHistory");
+        let targets_end = html[targets_start..]
+            .find("function swipePrevTarget()")
+            .expect("swipeTargetsAreHistory end");
+        assert!(
+            html[targets_start..targets_start + targets_end].contains("if (chapterStepOverride) return false;"),
+            "chapterStepOverride must force chapter targets even in history swipe mode"
         );
     }
 }

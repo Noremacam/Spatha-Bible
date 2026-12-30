@@ -53,6 +53,33 @@ pub fn parse_bookmark_year_month(created_at: &str) -> (i32, u32, String) {
     (0, 0, crate::i18n::tr("Unknown Date"))
 }
 
+pub fn format_bookmark_short_date(created_at: &str) -> String {
+    let date_part = created_at
+        .split(|c: char| c.is_whitespace() || c == 'T')
+        .next()
+        .unwrap_or(created_at)
+        .trim();
+    let parts: Vec<&str> = date_part.split('-').collect();
+    if parts.len() >= 3 {
+        if let (Ok(year), Ok(month), Ok(day)) = (
+            parts[0].parse::<i32>(),
+            parts[1].parse::<u32>(),
+            parts[2].parse::<u32>(),
+        ) {
+            if (1..=31).contains(&day) {
+                if let Some(label) = crate::i18n::format_short_date(day, month, year) {
+                    return label;
+                }
+            }
+        }
+    }
+    if !date_part.is_empty() {
+        date_part.to_string()
+    } else {
+        crate::i18n::tr("Unknown Date")
+    }
+}
+
 #[derive(Debug, Clone)]
 pub struct Bookmark {
     pub id: i64,
@@ -388,6 +415,34 @@ impl UserDataManager {
         }
     }
 
+    pub fn save_note_with_timestamp(&self, vk: &VerseKey, content: &str, updated_at: &str) -> bool {
+        let plain_text = strip_markup(content);
+        if let Ok(conn) = self.get_connection() {
+            let res = conn.execute(
+                "INSERT INTO notes (book, chapter, verse, content, plain_text, updated_at)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6)
+                 ON CONFLICT(book, chapter, verse)
+                 DO UPDATE SET content = excluded.content, plain_text = excluded.plain_text, updated_at = excluded.updated_at",
+                params![vk.book, vk.chapter, vk.verse, content, plain_text, updated_at],
+            );
+            res.is_ok()
+        } else {
+            false
+        }
+    }
+
+    pub fn delete_note(&self, vk: &VerseKey) -> bool {
+        if let Ok(conn) = self.get_connection() {
+            conn.execute(
+                "DELETE FROM notes WHERE book = ?1 AND chapter = ?2 AND verse = ?3",
+                params![vk.book, vk.chapter, vk.verse],
+            )
+            .is_ok()
+        } else {
+            false
+        }
+    }
+
     pub fn get_note(&self, vk: &VerseKey) -> Option<String> {
         if let Ok(conn) = self.get_connection() {
             conn.query_row(
@@ -398,6 +453,38 @@ impl UserDataManager {
         } else {
             None
         }
+    }
+
+    pub fn get_note_detailed(&self, vk: &VerseKey) -> Option<VerseNote> {
+        let conn = self.get_connection().ok()?;
+        conn.query_row(
+            "SELECT id, book, chapter, verse, content, plain_text, updated_at
+             FROM notes
+             WHERE book = ?1 AND chapter = ?2 AND verse = ?3 AND length(trim(content)) > 0",
+            params![vk.book, vk.chapter, vk.verse],
+            |row| {
+                let id: i64 = row.get(0)?;
+                let book_str: String = row.get(1)?;
+                let ch: u32 = row.get(2)?;
+                let verse: u32 = row.get(3)?;
+                let content: String = row.get(4)?;
+                let raw_plain: String = row.get::<_, String>(5).unwrap_or_default();
+                let updated_at: String = row.get(6)?;
+                let plain_text = if raw_plain.is_empty() {
+                    strip_markup(&content)
+                } else {
+                    raw_plain
+                };
+                Ok(VerseNote {
+                    id,
+                    verse_key: VerseKey::new(&book_str, ch, verse),
+                    content,
+                    plain_text,
+                    updated_at,
+                })
+            },
+        )
+        .ok()
     }
 
     pub fn get_bookmarked_verses(&self, book: &str, chapter: u32) -> Vec<u32> {
@@ -482,6 +569,19 @@ impl UserDataManager {
             }
         }
         list
+    }
+
+    pub fn get_total_note_count(&self) -> usize {
+        if let Ok(conn) = self.get_connection() {
+            if let Ok(count) = conn.query_row(
+                "SELECT COUNT(*) FROM notes WHERE length(trim(content)) > 0",
+                [],
+                |row| row.get::<_, i64>(0),
+            ) {
+                return count.max(0) as usize;
+            }
+        }
+        0
     }
 
     pub fn get_books_with_notes(&self) -> Vec<(String, u32)> {
@@ -1642,6 +1742,41 @@ mod tests {
         assert!(mgr.load_navigation_history("primary").is_none());
         assert!(mgr.load_navigation_history("secondary").is_none());
         assert!(mgr.get_recent_history(10).is_empty());
+
+        let _ = fs::remove_file(db_file);
+    }
+
+    #[test]
+    fn test_note_detailed_delete_and_save_with_timestamp() {
+        let (mgr, db_file) = temp_test_mgr();
+        let vk = VerseKey::new("Romans", 8, 28);
+
+        assert!(mgr.get_note_detailed(&vk).is_none());
+        assert!(mgr.save_note_with_timestamp(
+            &vk,
+            "<b>All</b> things work together",
+            "2026-05-14 09:30:00",
+        ));
+
+        let loaded = mgr.get_note_detailed(&vk).expect("note should exist");
+        assert_eq!(loaded.verse_key, vk);
+        assert_eq!(loaded.content, "<b>All</b> things work together");
+        assert_eq!(loaded.plain_text, "All things work together");
+        assert_eq!(loaded.updated_at, "2026-05-14 09:30:00");
+
+        assert!(mgr.delete_note(&vk));
+        assert!(mgr.get_note_detailed(&vk).is_none());
+        assert!(mgr.get_note(&vk).is_none());
+
+        // Restoring with the saved timestamp keeps the exact updated_at
+        assert!(mgr.save_note_with_timestamp(&vk, &loaded.content, &loaded.updated_at));
+        let restored = mgr.get_note_detailed(&vk).expect("note should be restored");
+        assert_eq!(restored.content, loaded.content);
+        assert_eq!(restored.updated_at, "2026-05-14 09:30:00");
+
+        // Whitespace-only content is treated as absent by get_note_detailed
+        assert!(mgr.save_note(&vk, "   "));
+        assert!(mgr.get_note_detailed(&vk).is_none());
 
         let _ = fs::remove_file(db_file);
     }

@@ -20,6 +20,78 @@ use crate::ui::{
     SpathaStudyPanel, SpathaVerseOfTheDayDialog,
 };
 
+struct EnableAnimationsGuard {
+    settings: gtk::Settings,
+    _freeze_guard: glib::object::PropertyNotificationFreezeGuard,
+}
+
+impl Drop for EnableAnimationsGuard {
+    fn drop(&mut self) {
+        self.settings.set_gtk_enable_animations(true);
+    }
+}
+
+/// Runs `f` with `gtk-enable-animations` temporarily disabled when GNOME's
+/// reduced-motion preference is active, so `AdwOverlaySplitView` skips its
+/// sidebar slide animation without disabling animations across the rest of the app.
+fn with_sidebar_animations_suppressed<R>(f: impl FnOnce() -> R) -> R {
+    let _guard = if crate::ui::prefers_reduced_motion() {
+        gtk::Settings::default()
+            .filter(|s| s.is_gtk_enable_animations())
+            .map(|settings| {
+                let freeze_guard = settings.freeze_notify();
+                settings.set_gtk_enable_animations(false);
+                EnableAnimationsGuard {
+                    settings,
+                    _freeze_guard: freeze_guard,
+                }
+            })
+    } else {
+        None
+    };
+    f()
+}
+
+fn set_sidebar_shown(sv: &adw::OverlaySplitView, shown: bool) {
+    if sv.shows_sidebar() != shown {
+        with_sidebar_animations_suppressed(|| sv.set_show_sidebar(shown));
+    }
+}
+
+fn set_sidebar_collapsed(sv: &adw::OverlaySplitView, collapsed: bool) {
+    if sv.is_collapsed() != collapsed {
+        with_sidebar_animations_suppressed(|| sv.set_collapsed(collapsed));
+    }
+}
+
+fn install_reduced_motion_dimming_handler(sv: &adw::OverlaySplitView) {
+    let gesture = gtk::GestureClick::builder()
+        .button(gdk::BUTTON_PRIMARY)
+        .propagation_phase(gtk::PropagationPhase::Capture)
+        .build();
+    let sv_weak = sv.downgrade();
+    gesture.connect_pressed(move |g, _, x, y| {
+        if !crate::ui::prefers_reduced_motion() {
+            return;
+        }
+        let Some(sv) = sv_weak.upgrade() else {
+            return;
+        };
+        if !sv.is_collapsed() || !sv.shows_sidebar() {
+            return;
+        }
+        let in_sidebar = sv.sidebar().is_some_and(|sidebar| {
+            sv.pick(x, y, gtk::PickFlags::DEFAULT)
+                .is_some_and(|picked| picked == sidebar || picked.is_ancestor(&sidebar))
+        });
+        if !in_sidebar {
+            g.set_state(gtk::EventSequenceState::Claimed);
+            set_sidebar_shown(&sv, false);
+        }
+    });
+    sv.add_controller(gesture);
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum HistoryRecording {
     Record(NavigationKind),
@@ -324,7 +396,11 @@ mod imp {
         #[template_child]
         pub dock_next_button: TemplateChild<gtk::Button>,
         #[template_child]
-        pub sidebar_switcher: TemplateChild<adw::ViewSwitcher>,
+        pub sidebar_tabs: TemplateChild<gtk::Box>,
+        #[template_child]
+        pub sidebar_bookmarks_tab: TemplateChild<gtk::ToggleButton>,
+        #[template_child]
+        pub sidebar_notes_tab: TemplateChild<gtk::ToggleButton>,
         #[template_child]
         pub sidebar_stack: TemplateChild<adw::ViewStack>,
         #[template_child]
@@ -444,7 +520,7 @@ mod imp {
         pub is_updating_bookmarks_sort: Cell<bool>,
         pub suppress_commentary_collapse_save: Cell<bool>,
         pub last_allocated_width: Cell<i32>,
-        pub sidebar_switcher_wide_width: Cell<i32>,
+        pub is_syncing_sidebar_tabs: Cell<bool>,
         pub state_dirty: Cell<bool>,
         pub last_saved_state: RefCell<Option<AppStateSnapshot>>,
         pub idle_save_source: RefCell<Option<glib::SourceId>>,
@@ -492,7 +568,9 @@ mod imp {
                 dock_link_toggle: TemplateChild::default(),
                 dock_commentary_toggle: TemplateChild::default(),
                 dock_next_button: TemplateChild::default(),
-                sidebar_switcher: TemplateChild::default(),
+                sidebar_tabs: TemplateChild::default(),
+                sidebar_bookmarks_tab: TemplateChild::default(),
+                sidebar_notes_tab: TemplateChild::default(),
                 sidebar_stack: TemplateChild::default(),
                 bookmarks_sort_bar: TemplateChild::default(),
                 bookmarks_sort_color_btn: TemplateChild::default(),
@@ -577,7 +655,7 @@ mod imp {
                 is_updating_bookmarks_sort: Cell::new(false),
                 suppress_commentary_collapse_save: Cell::new(false),
                 last_allocated_width: Cell::new(0),
-                sidebar_switcher_wide_width: Cell::new(0),
+                is_syncing_sidebar_tabs: Cell::new(false),
                 state_dirty: Cell::new(false),
                 last_saved_state: RefCell::new(None),
                 idle_save_source: RefCell::new(None),
@@ -614,13 +692,16 @@ mod imp {
             set_passage_button_label(&self.primary_passage_button, "John 1:1");
             set_passage_button_label(&self.secondary_passage_button, "John 1:1");
             obj.setup_actions();
+            obj.setup_sidebar_reduced_motion();
+            obj.setup_high_contrast_monitor();
             obj.setup_reader();
             obj.setup_study_panel();
+            obj.setup_sidebar_tabs();
             obj.setup_commentary_panel();
             obj.setup_navigation();
             obj.setup_primary_menu();
             obj.setup_responsive_breakpoints();
-            obj.connect_realize(|win| win.sync_dock_blur());
+            obj.connect_realize(|win| win.sync_backdrop_blur());
             obj.populate_bookmarks();
             obj.restore_window_state();
             obj.populate_library();
@@ -1098,13 +1179,43 @@ impl SpathaWindow {
     }
 
     pub fn open_notes_manager_dialog(&self) {
-        if let Some(ref panel) = *self.imp().study_panel.borrow() {
+        let imp = self.imp();
+        if let Some(ref panel) = *imp.study_panel.borrow() {
             panel.save_current_note();
         }
-        let dialog = SpathaNotesManagerDialog::new(self.imp().user_data.clone());
+        let is_sec = imp.split_view_enabled.get() && imp.last_focused_secondary.get();
+        let active_vk = if is_sec {
+            imp.secondary_verse.borrow().clone()
+        } else {
+            imp.active_verse.borrow().clone()
+        };
+        let active_translation = if is_sec {
+            imp.secondary_bible.borrow().clone()
+        } else {
+            imp.active_bible.borrow().clone()
+        };
+        let color_scheme = *imp.current_color_scheme.borrow();
+        let font_family = imp.current_font_family.borrow().clone();
+
+        let dialog = SpathaNotesManagerDialog::new_with_context(
+            imp.user_data.clone(),
+            &active_translation,
+            Some(active_vk),
+            color_scheme,
+            &font_family,
+        );
         let win = self.clone();
-        dialog.connect_note_selected(move |_, book, chapter, verse| {
+        dialog.connect_note_selected(move |dlg, book, chapter, verse| {
             win.select_chapter_note_verse(book, chapter, verse);
+            dlg.close();
+        });
+        let win_sync = self.clone();
+        dialog.connect_note_mutated(move |_, book, chapter, verse, has_note| {
+            win_sync.update_verse_note_indicator(book, chapter, verse, has_note);
+            if let Some(ref panel) = *win_sync.imp().study_panel.borrow() {
+                panel.reload_from_database();
+            }
+            win_sync.mark_state_changed();
         });
         dialog.present(Some(self));
     }
@@ -1223,7 +1334,7 @@ impl SpathaWindow {
             imp.active_verse.borrow().clone()
         };
 
-        imp.split_view.set_show_sidebar(true);
+        set_sidebar_shown(&imp.split_view, true);
         imp.sidebar_stack.set_visible_child_name("notes");
 
         if let Some(ref panel) = *imp.study_panel.borrow() {
@@ -1305,7 +1416,7 @@ impl SpathaWindow {
             is_secondary && imp.split_view_enabled.get() && !imp.split_view_linked.get();
         self.update_current_history_verse(history_secondary, verse);
 
-        imp.split_view.set_show_sidebar(true);
+        set_sidebar_shown(&imp.split_view, true);
         imp.sidebar_stack.set_visible_child_name("notes");
         self.update_bookmark_buttons_state();
 
@@ -1694,9 +1805,7 @@ impl SpathaWindow {
 
         let split_view = imp.split_view.clone();
         imp.sidebar_toggle.connect_toggled(move |btn| {
-            if split_view.shows_sidebar() != btn.is_active() {
-                split_view.set_show_sidebar(btn.is_active());
-            }
+            set_sidebar_shown(&split_view, btn.is_active());
         });
 
         let sidebar_toggle = imp.sidebar_toggle.clone();
@@ -1708,8 +1817,8 @@ impl SpathaWindow {
             }
             if shown && sv.is_collapsed() {
                 let com_sv = &win_sidebar_notify.imp().commentary_split_view;
-                if com_sv.is_collapsed() && com_sv.shows_sidebar() {
-                    com_sv.set_show_sidebar(false);
+                if com_sv.is_collapsed() {
+                    set_sidebar_shown(com_sv, false);
                 }
             }
             win_sidebar_notify.update_split_view_ui();
@@ -1717,16 +1826,12 @@ impl SpathaWindow {
 
         let commentary_split_view = imp.commentary_split_view.clone();
         imp.commentary_toggle.connect_toggled(move |btn| {
-            if commentary_split_view.shows_sidebar() != btn.is_active() {
-                commentary_split_view.set_show_sidebar(btn.is_active());
-            }
+            set_sidebar_shown(&commentary_split_view, btn.is_active());
         });
 
         let commentary_split_view_dock = imp.commentary_split_view.clone();
         imp.dock_commentary_toggle.connect_toggled(move |btn| {
-            if commentary_split_view_dock.shows_sidebar() != btn.is_active() {
-                commentary_split_view_dock.set_show_sidebar(btn.is_active());
-            }
+            set_sidebar_shown(&commentary_split_view_dock, btn.is_active());
         });
 
         let commentary_toggle = imp.commentary_toggle.clone();
@@ -1749,8 +1854,8 @@ impl SpathaWindow {
             if shown {
                 if sv.is_collapsed() {
                     let left_sv = &win_com_notify.imp().split_view;
-                    if left_sv.is_collapsed() && left_sv.shows_sidebar() {
-                        left_sv.set_show_sidebar(false);
+                    if left_sv.is_collapsed() {
+                        set_sidebar_shown(left_sv, false);
                     }
                 }
                 win_com_notify.refresh_commentary_display();
@@ -2167,18 +2272,66 @@ impl SpathaWindow {
         self.clamp_sidebar_for_allocated_width(cur_alloc_w);
     }
 
-    /// Blurs what's behind the reader dock only when the GPU draws the window. GTK uses the
-    /// Cairo renderer whenever it would otherwise be rendering in software.
-    fn sync_dock_blur(&self) {
+    /// Blurs what's behind the reader dock and dropdown popovers only when the GPU draws the
+    /// window and high contrast is off. GTK uses the Cairo renderer whenever it would
+    /// otherwise be rendering in software.
+    fn sync_backdrop_blur(&self) {
+        let high_contrast = crate::ui::prefers_high_contrast();
         let on_gpu = self
             .renderer()
             .is_some_and(|r| !r.is::<gtk::gsk::CairoRenderer>());
+        let allow_blur = on_gpu && !high_contrast;
         let dock = &self.imp().reader_dock;
-        if on_gpu {
+        if high_contrast {
+            self.add_css_class("spatha-high-contrast");
+        } else {
+            self.remove_css_class("spatha-high-contrast");
+        }
+        if allow_blur {
+            self.add_css_class("spatha-gpu-blur");
             dock.add_css_class("spatha-dock-blur");
         } else {
+            self.remove_css_class("spatha-gpu-blur");
             dock.remove_css_class("spatha-dock-blur");
         }
+    }
+
+    fn setup_high_contrast_monitor(&self) {
+        self.sync_backdrop_blur();
+
+        let style_mgr = adw::StyleManager::default();
+        let win_weak = self.downgrade();
+        let hc_id = style_mgr.connect_high_contrast_notify(move |_| {
+            if let Some(win) = win_weak.upgrade() {
+                win.sync_backdrop_blur();
+            }
+        });
+        let hc_cell = RefCell::new(Some(hc_id));
+        let style_mgr_destroy = style_mgr.clone();
+
+        let gtk_contrast_cell = gtk::Settings::default().and_then(|settings| {
+            if settings.find_property("gtk-interface-contrast").is_none() {
+                return None;
+            }
+            let win_weak = self.downgrade();
+            let id = settings.connect_notify_local(Some("gtk-interface-contrast"), move |_, _| {
+                if let Some(win) = win_weak.upgrade() {
+                    win.sync_backdrop_blur();
+                }
+            });
+            Some((settings, RefCell::new(Some(id))))
+        });
+
+        self.connect_destroy(move |_| {
+            if let Some(id) = hc_cell.borrow_mut().take() {
+                style_mgr_destroy.disconnect(id);
+            }
+            if let Some((settings, cell)) = &gtk_contrast_cell {
+                if let Some(id) = cell.borrow_mut().take() {
+                    settings.disconnect(id);
+                }
+            }
+        });
     }
 
     /// Smallest minimum window size; narrow enough for GNOME/Mutter edge snapping.
@@ -2419,74 +2572,61 @@ impl SpathaWindow {
         }
     }
 
-    fn sidebar_switcher_wide_natural_width(&self) -> i32 {
+    fn setup_sidebar_tabs(&self) {
         let imp = self.imp();
-        if imp.sidebar_switcher.policy() == adw::ViewSwitcherPolicy::Wide {
-            let (_, nat_w, _, _) = imp.sidebar_switcher.measure(gtk::Orientation::Horizontal, -1);
-            if nat_w > 0 {
-                imp.sidebar_switcher_wide_width.set(nat_w);
-                return nat_w;
+
+        let sync_from_stack = |win: &SpathaWindow| {
+            let imp = win.imp();
+            if imp.is_syncing_sidebar_tabs.get() {
+                return;
             }
-        }
+            let show_notes = imp.sidebar_stack.visible_child_name().as_deref() == Some("notes");
+            imp.is_syncing_sidebar_tabs.set(true);
+            imp.sidebar_bookmarks_tab.set_active(!show_notes);
+            imp.sidebar_notes_tab.set_active(show_notes);
+            imp.is_syncing_sidebar_tabs.set(false);
+        };
 
-        let cached = imp.sidebar_switcher_wide_width.get();
-        if cached > 0 {
-            return cached;
-        }
+        sync_from_stack(self);
 
-        let probe_stack = adw::ViewStack::new();
-        let pages = imp.sidebar_stack.pages();
-        for i in 0..pages.n_items() {
-            if let Some(page) = pages.item(i).and_downcast::<adw::ViewStackPage>() {
-                let dummy = gtk::Box::new(gtk::Orientation::Vertical, 0);
-                let title = page.title().unwrap_or_default();
-                let name = page.name();
-                let added = probe_stack.add_titled(&dummy, name.as_deref(), title.as_str());
-                if let Some(icon_name) = page.icon_name() {
-                    added.set_icon_name(Some(icon_name.as_str()));
-                }
+        let win_bm = self.clone();
+        imp.sidebar_bookmarks_tab.connect_clicked(move |_| {
+            let imp = win_bm.imp();
+            if imp.is_syncing_sidebar_tabs.get() {
+                return;
             }
-        }
-        let probe_switcher = adw::ViewSwitcher::builder()
-            .stack(&probe_stack)
-            .policy(adw::ViewSwitcherPolicy::Wide)
-            .build();
-        let (_, nat_w, _, _) = probe_switcher.measure(gtk::Orientation::Horizontal, -1);
-        if nat_w > 0 {
-            imp.sidebar_switcher_wide_width.set(nat_w);
-            nat_w
-        } else {
-            280
-        }
-    }
+            imp.is_syncing_sidebar_tabs.set(true);
+            imp.sidebar_bookmarks_tab.set_active(true);
+            imp.sidebar_notes_tab.set_active(false);
+            imp.sidebar_stack.set_visible_child_name("bookmarks");
+            imp.is_syncing_sidebar_tabs.set(false);
+        });
 
-    fn planned_left_sidebar_width(&self, win_w: f64, max_left: f64) -> f64 {
-        let imp = self.imp();
-        let min_w = imp.split_view.min_sidebar_width().max(Self::MIN_LEFT_SIDEBAR_W);
-        let frac = imp.split_view.sidebar_width_fraction();
-        let raw = if frac > 0.0 { win_w * frac } else { min_w };
-        raw.clamp(min_w, max_left.max(min_w))
-    }
+        let win_notes = self.clone();
+        imp.sidebar_notes_tab.connect_clicked(move |_| {
+            let imp = win_notes.imp();
+            if imp.is_syncing_sidebar_tabs.get() {
+                return;
+            }
+            imp.is_syncing_sidebar_tabs.set(true);
+            imp.sidebar_bookmarks_tab.set_active(false);
+            imp.sidebar_notes_tab.set_active(true);
+            imp.sidebar_stack.set_visible_child_name("notes");
+            imp.is_syncing_sidebar_tabs.set(false);
+        });
 
-    pub fn update_sidebar_switcher_policy_for_sidebar_width(&self, sidebar_width: f64) {
-        let imp = self.imp();
-        let handle_w = if !imp.split_view.is_collapsed() && imp.sidebar_resize_handle.is_visible() {
-            let (min_h, _, _, _) = imp.sidebar_resize_handle.measure(gtk::Orientation::Horizontal, -1);
-            min_h.max(8)
-        } else {
-            0
-        };
-        let margins = imp.sidebar_switcher.margin_start() + imp.sidebar_switcher.margin_end();
-        let available = (sidebar_width.floor() as i32) - handle_w - margins;
-        let wide_needed = self.sidebar_switcher_wide_natural_width() + 4;
-        let target = if available >= wide_needed {
-            adw::ViewSwitcherPolicy::Wide
-        } else {
-            adw::ViewSwitcherPolicy::Narrow
-        };
-        if imp.sidebar_switcher.policy() != target {
-            imp.sidebar_switcher.set_policy(target);
-        }
+        let win_stack = self.clone();
+        imp.sidebar_stack.connect_visible_child_name_notify(move |_| {
+            let imp = win_stack.imp();
+            if imp.is_syncing_sidebar_tabs.get() {
+                return;
+            }
+            let show_notes = imp.sidebar_stack.visible_child_name().as_deref() == Some("notes");
+            imp.is_syncing_sidebar_tabs.set(true);
+            imp.sidebar_bookmarks_tab.set_active(!show_notes);
+            imp.sidebar_notes_tab.set_active(show_notes);
+            imp.is_syncing_sidebar_tabs.set(false);
+        });
     }
 
     pub fn clamp_sidebar_for_allocated_width(&self, allocated_width: i32) {
@@ -2506,14 +2646,14 @@ impl SpathaWindow {
         {
             imp.suppress_commentary_collapse_save.set(true);
             if imp.split_view.is_collapsed() != left_collapse {
-                imp.split_view.set_collapsed(left_collapse);
+                set_sidebar_collapsed(&imp.split_view, left_collapse);
             }
             if imp.commentary_split_view.is_collapsed() != right_collapse {
                 let was_shown = imp.commentary_split_view.shows_sidebar();
                 let wants_shown = imp.settings.boolean("commentary-sidebar-visible");
-                imp.commentary_split_view.set_collapsed(right_collapse);
+                set_sidebar_collapsed(&imp.commentary_split_view, right_collapse);
                 if !right_collapse && !was_shown && !wants_shown {
-                    imp.commentary_split_view.set_show_sidebar(false);
+                    set_sidebar_shown(&imp.commentary_split_view, false);
                 }
             }
             imp.suppress_commentary_collapse_save.set(false);
@@ -2531,9 +2671,6 @@ impl SpathaWindow {
         if (imp.commentary_split_view.max_sidebar_width() - max_right).abs() > 0.5 {
             imp.commentary_split_view.set_max_sidebar_width(max_right);
         }
-
-        let left_sidebar_w = self.planned_left_sidebar_width(win_w, max_left);
-        self.update_sidebar_switcher_policy_for_sidebar_width(left_sidebar_w);
     }
 
     fn clamp_sidebar_and_paned_for_width(&self) {
@@ -2701,16 +2838,76 @@ impl SpathaWindow {
         }
     }
 
+    fn sync_reduced_motion(&self) {
+        let reduced = crate::ui::prefers_reduced_motion();
+        let allow_gestures = !reduced;
+        let imp = self.imp();
+        for sv in [&*imp.split_view, &*imp.commentary_split_view] {
+            sv.set_enable_show_gesture(allow_gestures);
+            sv.set_enable_hide_gesture(allow_gestures);
+        }
+        if let Some(ref reader) = *imp.reader_view.borrow() {
+            reader.set_reduced_motion(reduced);
+        }
+        if let Some(ref sec_reader) = *imp.secondary_reader_view.borrow() {
+            sec_reader.set_reduced_motion(reduced);
+        }
+    }
+
+    fn setup_sidebar_reduced_motion(&self) {
+        let imp = self.imp();
+        install_reduced_motion_dimming_handler(&imp.split_view);
+        install_reduced_motion_dimming_handler(&imp.commentary_split_view);
+        self.sync_reduced_motion();
+
+        if let Some(settings) = gtk::Settings::default() {
+            if settings.find_property("gtk-interface-reduced-motion").is_some() {
+                let win_weak = self.downgrade();
+                let handler_id = settings.connect_notify_local(
+                    Some("gtk-interface-reduced-motion"),
+                    move |_, _| {
+                        if let Some(win) = win_weak.upgrade() {
+                            win.sync_reduced_motion();
+                        }
+                    },
+                );
+                let settings_destroy = settings.clone();
+                let handler_cell = RefCell::new(Some(handler_id));
+                self.connect_destroy(move |_| {
+                    if let Some(id) = handler_cell.borrow_mut().take() {
+                        settings_destroy.disconnect(id);
+                    }
+                });
+                return;
+            }
+        }
+
+        if let Some(a11y_settings) = crate::ui::a11y_interface_settings() {
+            let win_weak = self.downgrade();
+            let handler_id = a11y_settings.connect_changed(Some("reduced-motion"), move |_, _| {
+                if let Some(win) = win_weak.upgrade() {
+                    win.sync_reduced_motion();
+                }
+            });
+            let handler_cell = RefCell::new(Some(handler_id));
+            self.connect_destroy(move |_| {
+                if let Some(id) = handler_cell.borrow_mut().take() {
+                    a11y_settings.disconnect(id);
+                }
+            });
+        }
+    }
+
     pub fn toggle_sidebar(&self) {
         let imp = self.imp();
         let cur = imp.split_view.shows_sidebar();
-        imp.split_view.set_show_sidebar(!cur);
+        set_sidebar_shown(&imp.split_view, !cur);
     }
 
     pub fn toggle_commentary_sidebar(&self) {
         let imp = self.imp();
         let cur = imp.commentary_split_view.shows_sidebar();
-        imp.commentary_split_view.set_show_sidebar(!cur);
+        set_sidebar_shown(&imp.commentary_split_view, !cur);
     }
 
     fn setup_commentary_panel(&self) {
@@ -2871,7 +3068,7 @@ impl SpathaWindow {
 
         if imp.commentary_split_view.is_collapsed() && imp.commentary_split_view.shows_sidebar() {
             imp.suppress_commentary_collapse_save.set(true);
-            imp.commentary_split_view.set_show_sidebar(false);
+            set_sidebar_shown(&imp.commentary_split_view, false);
             imp.suppress_commentary_collapse_save.set(false);
         }
     }
@@ -3020,7 +3217,7 @@ impl SpathaWindow {
     pub fn toggle_study_panel(&self) {
         let imp = self.imp();
         if !imp.split_view.shows_sidebar() {
-            imp.split_view.set_show_sidebar(true);
+            set_sidebar_shown(&imp.split_view, true);
             imp.sidebar_stack.set_visible_child_name("notes");
         } else if imp.sidebar_stack.visible_child_name().as_deref() != Some("notes") {
             imp.sidebar_stack.set_visible_child_name("notes");
@@ -4922,12 +5119,12 @@ impl SpathaWindow {
         // Wide Main Header Prev/Next
         let win_prev = self.clone();
         imp.prev_chapter_button.connect_clicked(move |_| {
-            win_prev.step_chapter(-1);
+            win_prev.request_chapter_step(-1, false);
         });
 
         let win_next = self.clone();
         imp.next_chapter_button.connect_clicked(move |_| {
-            win_next.step_chapter(1);
+            win_next.request_chapter_step(1, false);
         });
 
         // Floating Dock Prev/Next (targets last focused pane in unlinked split view)
@@ -4965,26 +5162,26 @@ impl SpathaWindow {
         let win_pri_prev = self.clone();
         imp.primary_prev_button.connect_clicked(move |_| {
             win_pri_prev.set_last_focused_secondary(false);
-            win_pri_prev.step_chapter(-1);
+            win_pri_prev.request_chapter_step(-1, false);
         });
 
         let win_pri_next = self.clone();
         imp.primary_next_button.connect_clicked(move |_| {
             win_pri_next.set_last_focused_secondary(false);
-            win_pri_next.step_chapter(1);
+            win_pri_next.request_chapter_step(1, false);
         });
 
         // Right / Secondary Pane Prev/Next
         let win_sec_prev = self.clone();
         imp.secondary_prev_button.connect_clicked(move |_| {
             win_sec_prev.set_last_focused_secondary(true);
-            win_sec_prev.step_secondary_chapter(-1);
+            win_sec_prev.request_chapter_step(-1, true);
         });
 
         let win_sec_next = self.clone();
         imp.secondary_next_button.connect_clicked(move |_| {
             win_sec_next.set_last_focused_secondary(true);
-            win_sec_next.step_secondary_chapter(1);
+            win_sec_next.request_chapter_step(1, true);
         });
 
         // Dedicated Bookmark Buttons
@@ -5609,6 +5806,69 @@ impl SpathaWindow {
             }
         } else {
             Some(vk)
+        }
+    }
+
+    /// Steps to the previous (-1) or next (+1) chapter from a top header/pane button,
+    /// using the sliding-sheet swipe animation when reduced motion is disabled. Falls back
+    /// to `step_chapter` / `step_secondary_chapter` when animating isn't possible.
+    pub fn request_chapter_step(&self, delta: i32, is_secondary: bool) {
+        if delta != 1 && delta != -1 {
+            return;
+        }
+        let imp = self.imp();
+        let (cur, bible) = if is_secondary {
+            (
+                imp.secondary_verse.borrow().clone(),
+                imp.secondary_bible.borrow().clone(),
+            )
+        } else {
+            (
+                imp.active_verse.borrow().clone(),
+                imp.active_bible.borrow().clone(),
+            )
+        };
+        let Some(target_vk) = Self::compute_stepped_verse_key(&cur, delta, &bible) else {
+            return;
+        };
+
+        let split = imp.split_view_enabled.get();
+        let linked = imp.split_view_linked.get();
+        let animated = if is_secondary {
+            if split && !linked {
+                imp.secondary_reader_view
+                    .borrow()
+                    .as_ref()
+                    .is_some_and(|r| r.animate_chapter_step(delta, true))
+            } else {
+                false
+            }
+        } else {
+            let ok = imp
+                .reader_view
+                .borrow()
+                .as_ref()
+                .is_some_and(|r| r.animate_chapter_step(delta, true));
+            if ok && split && linked {
+                let sec_bible = imp.secondary_bible.borrow().clone();
+                let sec_cur = imp.secondary_verse.borrow().clone();
+                if Self::compute_stepped_verse_key(&sec_cur, delta, &sec_bible).as_ref()
+                    == Some(&target_vk)
+                {
+                    if let Some(ref sec) = *imp.secondary_reader_view.borrow() {
+                        sec.animate_chapter_step(delta, false);
+                    }
+                }
+            }
+            ok
+        };
+
+        if !animated {
+            if is_secondary {
+                self.step_secondary_chapter(delta);
+            } else {
+                self.step_chapter(delta);
+            }
         }
     }
 
@@ -6277,16 +6537,49 @@ impl SpathaWindow {
             colors_box.append(&color_btn);
         }
 
+        colors_box.append(&gtk::Separator::new(gtk::Orientation::Horizontal));
+
+        let del_btn = gtk::Button::builder().has_frame(false).build();
+        del_btn.add_css_class("destructive-action");
+        let del_row = gtk::Box::builder()
+            .orientation(gtk::Orientation::Horizontal)
+            .spacing(8)
+            .build();
+        del_row.append(&gtk::Image::from_icon_name("user-trash-symbolic"));
+        let del_lbl = gtk::Label::new(Some(&tr("Delete Bookmark")));
+        del_lbl.set_xalign(0.0);
+        del_lbl.set_hexpand(true);
+        del_row.append(&del_lbl);
+        del_btn.set_child(Some(&del_row));
+
+        let win_del = self.clone();
+        let popover_del = popover.clone();
+        let vk_del = bm_vk.clone();
+        del_btn.connect_clicked(move |_| {
+            let bm_title = vk_del.display_label();
+            win_del.imp().user_data.borrow().delete_bookmark(bm_id);
+            win_del.populate_bookmarks();
+            win_del.update_verse_bookmark_indicator(&vk_del, None);
+            win_del.show_toast(&tr_fmt("Removed bookmark for {}", &[&bm_title]));
+            popover_del.popdown();
+        });
+        colors_box.append(&del_btn);
+
         popover.set_child(Some(&colors_box));
         popover.popup();
     }
 
-    fn build_bookmark_row(&self, bm: &Bookmark) -> adw::ActionRow {
+    fn build_bookmark_row(&self, bm: &Bookmark, verse_excerpt: Option<&str>) -> adw::ActionRow {
+        let short_date = crate::backend::user_data::format_bookmark_short_date(&bm.created_at);
+        let subtitle_text = verse_excerpt.unwrap_or(&short_date);
         let row = adw::ActionRow::builder()
-            .title(tr_reference(&bm.name))
-            .subtitle(&bm.created_at)
+            .title(glib::markup_escape_text(&tr_reference(&bm.name)))
+            .subtitle(glib::markup_escape_text(subtitle_text))
+            .title_lines(1)
+            .subtitle_lines(1)
             .activatable(true)
             .build();
+        row.add_css_class("spatha-bm-row");
 
         let win = self.clone();
         let vk = bm.verse_key.clone();
@@ -6295,32 +6588,43 @@ impl SpathaWindow {
         });
 
         let color_id = normalize_bookmark_color(&bm.color);
-        let color_name = BOOKMARK_COLORS
-            .iter()
-            .find(|(id, _)| *id == color_id)
-            .map(|(_, name)| *name)
-            .unwrap_or("Yellow");
-
-        let swatch_btn = gtk::Button::builder()
+        let color_bar = gtk::Box::builder()
             .valign(gtk::Align::Center)
-            .tooltip_text(tr_fmt("Change bookmark color ({})", &[&tr(color_name)]))
             .build();
-        swatch_btn.add_css_class("bookmark-swatch-btn");
-        swatch_btn.add_css_class(&format!("swatch-{}", color_id));
+        color_bar.add_css_class("spatha-bm-color-bar");
+        color_bar.add_css_class(&format!("swatch-{}", color_id));
+        row.add_prefix(&color_bar);
 
-        let win_swatch = self.clone();
+        if verse_excerpt.is_some() {
+            let date_lbl = gtk::Label::builder()
+                .label(&short_date)
+                .valign(gtk::Align::Center)
+                .build();
+            date_lbl.add_css_class("spatha-bm-date-label");
+            row.add_suffix(&date_lbl);
+        }
+
         let bm_id = bm.id;
-        let bm_vk_swatch = bm.verse_key.clone();
-        swatch_btn.connect_clicked(move |btn| {
-            win_swatch.show_bookmark_color_popover(
+        let more_btn = gtk::Button::builder()
+            .icon_name("view-more-symbolic")
+            .valign(gtk::Align::Center)
+            .tooltip_text(tr("Bookmark options"))
+            .build();
+        more_btn.add_css_class("flat");
+        more_btn.add_css_class("circular");
+
+        let win_more = self.clone();
+        let bm_vk_more = bm.verse_key.clone();
+        more_btn.connect_clicked(move |btn| {
+            win_more.show_bookmark_color_popover(
                 btn.upcast_ref::<gtk::Widget>(),
                 bm_id,
-                &bm_vk_swatch,
+                &bm_vk_more,
                 color_id,
                 None,
             );
         });
-        row.add_suffix(&swatch_btn);
+        row.add_suffix(&more_btn);
 
         let right_click = gtk::GestureClick::builder().button(3).build();
         let win_rc = self.clone();
@@ -6337,25 +6641,6 @@ impl SpathaWindow {
             );
         });
         row.add_controller(right_click);
-
-        let del_btn = gtk::Button::builder()
-            .icon_name("user-trash-symbolic")
-            .valign(gtk::Align::Center)
-            .tooltip_text(tr("Delete bookmark"))
-            .build();
-        del_btn.add_css_class("flat");
-        del_btn.add_css_class("circular");
-
-        let win_del = self.clone();
-        let bm_title = tr_reference(&bm.name);
-        let bm_vk = bm.verse_key.clone();
-        del_btn.connect_clicked(move |_| {
-            win_del.imp().user_data.borrow().delete_bookmark(bm_id);
-            win_del.populate_bookmarks();
-            win_del.update_verse_bookmark_indicator(&bm_vk, None);
-            win_del.show_toast(&tr_fmt("Removed bookmark for {}", &[&bm_title]));
-        });
-        row.add_suffix(&del_btn);
 
         row
     }
@@ -6415,6 +6700,30 @@ impl SpathaWindow {
             return;
         }
 
+        let active_bible = imp.active_bible.borrow().clone();
+        let can_load_excerpts = !active_bible.is_empty()
+            && !imp.sword_mgr.borrow().is_module_locked(&active_bible);
+        let mut chapter_cache: std::collections::HashMap<(String, u32), Vec<(u32, String)>> =
+            std::collections::HashMap::new();
+        let mut lookup_excerpt = |vk: &VerseKey| -> Option<String> {
+            if !can_load_excerpts {
+                return None;
+            }
+            let verses = chapter_cache
+                .entry((vk.book.clone(), vk.chapter))
+                .or_insert_with(|| {
+                    crate::backend::sample_data::get_chapter_verses(
+                        &active_bible,
+                        &vk.book,
+                        vk.chapter,
+                    )
+                });
+            let (_, raw) = verses.iter().find(|(num, _)| *num == vk.verse)?;
+            let cleaned = crate::backend::bible_db::clean_verse_text(raw);
+            let collapsed = cleaned.split_whitespace().collect::<Vec<_>>().join(" ");
+            (!collapsed.is_empty()).then_some(collapsed)
+        };
+
         if imp.bookmarks_sort_by_date.get() {
             let ascending = imp.bookmarks_date_ascending.get();
             let mut sorted_bookmarks = bookmarks;
@@ -6468,6 +6777,12 @@ impl SpathaWindow {
                 date_label.add_css_class("heading");
                 date_label.add_css_class("book-notes-chapter-heading");
 
+                let count_label = gtk::Label::builder()
+                    .label(&group_bookmarks.len().to_string())
+                    .valign(gtk::Align::Center)
+                    .build();
+                count_label.add_css_class("spatha-section-count");
+
                 let sep = gtk::Separator::builder()
                     .orientation(gtk::Orientation::Horizontal)
                     .hexpand(true)
@@ -6475,6 +6790,7 @@ impl SpathaWindow {
                     .build();
 
                 divider_box.append(&date_label);
+                divider_box.append(&count_label);
                 divider_box.append(&sep);
                 date_section.append(&divider_box);
 
@@ -6484,7 +6800,8 @@ impl SpathaWindow {
                 list.add_css_class("boxed-list");
 
                 for bm in group_bookmarks {
-                    let row = self.build_bookmark_row(&bm);
+                    let excerpt = lookup_excerpt(&bm.verse_key);
+                    let row = self.build_bookmark_row(&bm, excerpt.as_deref());
                     list.append(&row);
                 }
 
@@ -6524,6 +6841,12 @@ impl SpathaWindow {
                 color_label.add_css_class("heading");
                 color_label.add_css_class("book-notes-chapter-heading");
 
+                let count_label = gtk::Label::builder()
+                    .label(&group_bookmarks.len().to_string())
+                    .valign(gtk::Align::Center)
+                    .build();
+                count_label.add_css_class("spatha-section-count");
+
                 let sep = gtk::Separator::builder()
                     .orientation(gtk::Orientation::Horizontal)
                     .hexpand(true)
@@ -6531,6 +6854,7 @@ impl SpathaWindow {
                     .build();
 
                 divider_box.append(&color_label);
+                divider_box.append(&count_label);
                 divider_box.append(&sep);
                 color_section.append(&divider_box);
 
@@ -6540,7 +6864,8 @@ impl SpathaWindow {
                 list.add_css_class("boxed-list");
 
                 for bm in group_bookmarks {
-                    let row = self.build_bookmark_row(bm);
+                    let excerpt = lookup_excerpt(&bm.verse_key);
+                    let row = self.build_bookmark_row(bm, excerpt.as_deref());
                     list.append(&row);
                 }
 
@@ -6593,7 +6918,7 @@ impl SpathaWindow {
         *imp.active_commentary.borrow_mut() = saved_commentary;
 
         let commentary_visible = imp.settings.boolean("commentary-sidebar-visible");
-        imp.commentary_split_view.set_show_sidebar(commentary_visible);
+        set_sidebar_shown(&imp.commentary_split_view, commentary_visible);
         imp.commentary_toggle.set_active(commentary_visible);
 
         if let Some(ref panel) = *imp.commentary_panel.borrow() {
@@ -7378,12 +7703,6 @@ impl SpathaWindow {
 
     fn setup_sidebar_resizing(&self) {
         let imp = self.imp();
-        let win_weak = self.downgrade();
-        imp.sidebar_switcher.connect_realize(move |_| {
-            if let Some(win) = win_weak.upgrade() {
-                win.imp().sidebar_switcher_wide_width.set(0);
-            }
-        });
         self.setup_split_view_resizing(
             &imp.split_view,
             &imp.sidebar_resize_handle,
@@ -7730,12 +8049,16 @@ mod tests {
             win.set_secondary_bible("KJV");
             win.set_active_passage(gen_1_1.clone());
 
-            // 7. Study Notes is a tab inside the left panel
+            // 7. Study Notes is a tab inside the left panel (active verse card + live feed)
             win.open_verse_notes(1);
             assert!(imp.split_view.shows_sidebar());
             assert_eq!(imp.sidebar_stack.visible_child_name().as_deref(), Some("notes"));
             if let Some(ref panel) = *imp.study_panel.borrow() {
-                assert!(!panel.is_showing_chapter_notes());
+                assert!(panel.is_showing_chapter_notes());
+                assert_eq!(
+                    panel.imp().notes_verse_chip.label().as_str(),
+                    "Genesis 1:1"
+                );
             }
 
             // 7b. Chapter Study Notes view and selecting a note from the chapter list
@@ -7758,8 +8081,8 @@ mod tests {
             if let Some(ref panel) = *imp.study_panel.borrow() {
                 assert!(panel.is_showing_chapter_notes());
                 assert_eq!(
-                    panel.imp().notes_verse_label.label().as_str(),
-                    "Study Notes for Matthew 28"
+                    panel.imp().notes_feed_heading.label().as_str(),
+                    "Notes in Matthew 28"
                 );
                 // Verify two rows exist in chapter_notes_list (verses 1 and 19)
                 let row1 = panel.imp().chapter_notes_list.row_at_index(0);
@@ -7772,13 +8095,13 @@ mod tests {
                 row2.unwrap().emit_activate();
             }
 
-            // Selecting a note takes us to that verse and replaces the list with the single editable note
+            // Selecting a note takes us to that verse and loads it in the active card while keeping the live chapter feed visible
             assert_eq!(*imp.active_verse.borrow(), matt_28_19);
             if let Some(ref panel) = *imp.study_panel.borrow() {
-                assert!(!panel.is_showing_chapter_notes());
+                assert!(panel.is_showing_chapter_notes());
                 assert_eq!(
-                    panel.imp().notes_verse_label.label().as_str(),
-                    "Study Notes for Matthew 28:19"
+                    panel.imp().notes_verse_chip.label().as_str(),
+                    "Matthew 28:19"
                 );
                 let buf = panel.imp().notes_textview.buffer();
                 let (s, e) = buf.bounds();
@@ -7786,30 +8109,29 @@ mod tests {
                     buf.text(&s, &e, false).as_str(),
                     "Go ye therefore, and teach all nations"
                 );
+                let active_row = panel.imp().chapter_notes_list.row_at_index(1).unwrap();
+                assert!(active_row.has_css_class("active-note"));
             }
             // Clean up test notes
             imp.user_data.borrow().save_note(&matt_28_1, "");
             imp.user_data.borrow().save_note(&matt_28_19, "");
 
-            // 7c. "All Notes in Chapter" and "All Notes in Book" buttons at the bottom of Study Notes tab
+            // 7c. Top Chapter/Book scope toggle + unified bottom "All Study Notes" row
             if let Some(ref panel) = *imp.study_panel.borrow() {
-                // Verify both buttons are always present in the persistent bottom bar outside the scrolled area
+                // Verify the unified bottom bar holds All Study Notes outside the scrolled area
                 assert!(panel.imp().notes_bottom_bar.property::<bool>("visible"));
                 assert!(!panel.imp().notes_bottom_bar.property::<bool>("vexpand"));
+                assert!(panel.imp().all_study_notes_button.property::<bool>("visible"));
                 assert_eq!(
-                    panel.imp().all_chapter_notes_button.label().as_deref(),
-                    Some("All Notes in Chapter")
+                    panel.imp().chapter_scope_button.label().as_deref(),
+                    Some("Chapter")
                 );
                 assert_eq!(
-                    panel.imp().all_book_notes_button.label().as_deref(),
-                    Some("All Notes in Book")
-                );
-                assert_eq!(
-                    panel.imp().all_study_notes_button.label().as_deref(),
-                    Some("All Study Notes...")
+                    panel.imp().book_scope_button.label().as_deref(),
+                    Some("Book")
                 );
 
-                // Navigate to Philemon 1 (and ensure no pre-existing notes in Malachi for book test)
+                // Ensure no pre-existing notes in Malachi for book test
                 for (_, ch, v) in imp
                     .user_data
                     .borrow()
@@ -7823,18 +8145,21 @@ mod tests {
                 let mal_2_1 = VerseKey::new("Malachi", 2, 1);
                 win.set_active_passage(mal_2_1.clone());
 
-                // Clicking "All Notes in Chapter" when there are no notes displays empty message
-                panel.imp().all_chapter_notes_button.emit_clicked();
+                // Clicking "Chapter" scope when there are no notes displays empty message
+                panel.imp().chapter_scope_button.emit_clicked();
                 assert!(panel.is_showing_chapter_notes());
                 let empty_row = panel
                     .imp()
                     .chapter_notes_list
                     .row_at_index(0)
-                    .and_then(|r| r.downcast::<adw::ActionRow>().ok())
-                    .expect("expected empty ActionRow");
+                    .expect("expected empty row");
+                let empty_label = empty_row
+                    .child()
+                    .and_downcast::<gtk::Label>()
+                    .expect("expected empty label");
                 assert_eq!(
-                    empty_row.title().as_str(),
-                    "There are no study notes for this chapter"
+                    empty_label.label().as_str(),
+                    "No notes in this chapter yet"
                 );
                 assert!(panel.imp().chapter_notes_list.row_at_index(1).is_none());
 
@@ -7844,12 +8169,12 @@ mod tests {
                 imp.user_data.borrow().save_note(&mal_1_2, "I have loved you, saith the Lord");
                 imp.user_data.borrow().save_note(&mal_4_2, "The Sun of righteousness arise");
 
-                // Click "All Notes in Book": should show only chapters 1 and 4 (no stacked dividers for chapters 2 & 3)
-                panel.imp().all_book_notes_button.emit_clicked();
+                // Click "Book" scope: should show only chapters 1 and 4 (no stacked dividers for chapters 2 & 3)
+                panel.imp().book_scope_button.emit_clicked();
                 assert!(panel.is_showing_book_notes());
                 assert_eq!(
-                    panel.imp().notes_verse_label.label().as_str(),
-                    "Study Notes for Malachi"
+                    panel.imp().notes_feed_heading.label().as_str(),
+                    "Notes in Malachi"
                 );
 
                 let mut section_count = 0;
@@ -7879,16 +8204,15 @@ mod tests {
                 assert_eq!(section_count, 2);
                 assert_eq!(headings, vec!["Malachi 1".to_string(), "Malachi 4".to_string()]);
 
-                // Clicking the note row in Malachi 4 jumps to Malachi 4:2 and opens the single-verse note editor
+                // Clicking the note row in Malachi 4 jumps to Malachi 4:2 and loads it in the active card while keeping book feed active
                 second_section_first_row
                     .expect("expected note row in Malachi 4")
                     .emit_activate();
                 assert_eq!(*imp.active_verse.borrow(), mal_4_2);
-                assert!(!panel.is_showing_book_notes());
-                assert!(!panel.is_showing_chapter_notes());
+                assert!(panel.is_showing_book_notes());
                 assert_eq!(
-                    panel.imp().notes_verse_label.label().as_str(),
-                    "Study Notes for Malachi 4:2"
+                    panel.imp().notes_verse_chip.label().as_str(),
+                    "Malachi 4:2"
                 );
 
                 // Clean up Malachi test notes
@@ -9133,17 +9457,35 @@ mod tests {
     }
 
     #[test]
-    fn test_dock_blur_follows_renderer() {
+    fn test_backdrop_blur_follows_renderer() {
         crate::ui::run_gtk_test(|| {
             let win: SpathaWindow = glib::Object::builder().build();
             let dock = win.imp().reader_dock.get();
+            assert!(!win.has_css_class("spatha-gpu-blur"));
             assert!(!dock.has_css_class("spatha-dock-blur"));
             win.present();
             let renderer = win.renderer().expect("realized window has a renderer");
+            let on_gpu = !renderer.is::<gtk::gsk::CairoRenderer>();
+            let allow_blur = on_gpu && !crate::ui::prefers_high_contrast();
+            assert_eq!(win.has_css_class("spatha-gpu-blur"), allow_blur);
+            assert_eq!(dock.has_css_class("spatha-dock-blur"), allow_blur);
             assert_eq!(
-                dock.has_css_class("spatha-dock-blur"),
-                !renderer.is::<gtk::gsk::CairoRenderer>()
+                win.has_css_class("spatha-high-contrast"),
+                crate::ui::prefers_high_contrast()
             );
+
+            let passage_popover = win
+                .imp()
+                .passage_button
+                .popover()
+                .expect("passage_button should have a popover");
+            let menu_popover = win
+                .imp()
+                .primary_menu_button
+                .popover()
+                .expect("primary_menu_button should have a popover");
+            assert!(passage_popover.is_ancestor(&win));
+            assert!(menu_popover.is_ancestor(&win));
             win.destroy();
         });
     }
@@ -11475,7 +11817,7 @@ mod tests {
     }
 
     #[test]
-    fn test_sidebar_switcher_adapts_policy_to_sidebar_width() {
+    fn test_sidebar_tabs_fit_minimum_width_and_sync_with_stack() {
         crate::ui::run_gtk_test(|| {
             let win: SpathaWindow = glib::Object::builder().build();
             let imp = win.imp();
@@ -11484,22 +11826,26 @@ mod tests {
             win.set_split_view_enabled(false);
             imp.split_view.set_show_sidebar(true);
 
-            win.update_sidebar_switcher_policy_for_sidebar_width(260.0);
-            assert_eq!(imp.sidebar_switcher.policy(), adw::ViewSwitcherPolicy::Narrow);
+            let (tabs_min_w, _, _, _) = imp.sidebar_tabs.measure(gtk::Orientation::Horizontal, -1);
+            assert!(
+                tabs_min_w <= 236,
+                "sidebar_tabs min width {tabs_min_w}px should fit within 260px sidebar with margins"
+            );
 
-            win.update_sidebar_switcher_policy_for_sidebar_width(480.0);
-            assert_eq!(imp.sidebar_switcher.policy(), adw::ViewSwitcherPolicy::Wide);
+            imp.sidebar_notes_tab.emit_clicked();
+            assert_eq!(imp.sidebar_stack.visible_child_name().as_deref(), Some("notes"));
+            assert!(imp.sidebar_notes_tab.is_active());
+            assert!(!imp.sidebar_bookmarks_tab.is_active());
 
-            win.update_sidebar_switcher_policy_for_sidebar_width(260.0);
-            assert_eq!(imp.sidebar_switcher.policy(), adw::ViewSwitcherPolicy::Narrow);
+            imp.sidebar_bookmarks_tab.emit_clicked();
+            assert_eq!(imp.sidebar_stack.visible_child_name().as_deref(), Some("bookmarks"));
+            assert!(imp.sidebar_bookmarks_tab.is_active());
+            assert!(!imp.sidebar_notes_tab.is_active());
 
-            imp.split_view.set_sidebar_width_fraction(260.0 / 1080.0);
-            win.clamp_sidebar_for_allocated_width(1080);
-            assert_eq!(imp.sidebar_switcher.policy(), adw::ViewSwitcherPolicy::Narrow);
-
-            imp.split_view.set_sidebar_width_fraction(460.0 / 1200.0);
-            win.clamp_sidebar_for_allocated_width(1200);
-            assert_eq!(imp.sidebar_switcher.policy(), adw::ViewSwitcherPolicy::Wide);
+            win.toggle_study_panel();
+            assert_eq!(imp.sidebar_stack.visible_child_name().as_deref(), Some("notes"));
+            assert!(imp.sidebar_notes_tab.is_active());
+            assert!(!imp.sidebar_bookmarks_tab.is_active());
 
             win.close();
         });
@@ -11597,6 +11943,197 @@ mod tests {
             assert_eq!(imp.commentary_split_view.max_sidebar_width(), 454.0);
 
             win.close();
+        });
+    }
+
+    #[test]
+    fn test_sidebars_disable_slide_animation_under_reduced_motion() {
+        crate::ui::run_gtk_test(|| {
+            let settings = gtk::Settings::default().expect("gtk settings");
+            if settings.find_property("gtk-interface-reduced-motion").is_none() {
+                return;
+            }
+
+            let original_motion = settings.property_value("gtk-interface-reduced-motion");
+            let original_enable = settings.is_gtk_enable_animations();
+            struct RestoreGtkSettings {
+                settings: gtk::Settings,
+                motion: glib::Value,
+                enable: bool,
+            }
+            impl Drop for RestoreGtkSettings {
+                fn drop(&mut self) {
+                    self.settings
+                        .set_property_from_value("gtk-interface-reduced-motion", &self.motion);
+                    self.settings.set_gtk_enable_animations(self.enable);
+                }
+            }
+            let _restore_settings = RestoreGtkSettings {
+                settings: settings.clone(),
+                motion: original_motion,
+                enable: original_enable,
+            };
+
+            let (_, reduce_val) = glib::EnumClass::with_type(
+                settings
+                    .find_property("gtk-interface-reduced-motion")
+                    .unwrap()
+                    .value_type(),
+            )
+            .and_then(|cls| cls.value_by_nick("reduce").map(|v| (cls.clone(), v.to_value(&cls))))
+            .expect("GtkReducedMotion::reduce enum value");
+            let no_pref_val = glib::EnumClass::with_type(
+                settings
+                    .find_property("gtk-interface-reduced-motion")
+                    .unwrap()
+                    .value_type(),
+            )
+            .and_then(|cls| cls.value_by_nick("no-preference").map(|v| v.to_value(&cls)))
+            .expect("GtkReducedMotion::no-preference enum value");
+
+            settings.set_gtk_enable_animations(true);
+            settings.set_property_from_value("gtk-interface-reduced-motion", &no_pref_val);
+
+            let win: SpathaWindow = glib::Object::builder().build();
+            let imp = win.imp();
+            let _restore_com = RestoreSettingOnDrop::new(&imp.settings, "commentary-sidebar-visible");
+            win.set_default_size(1280, 720);
+            win.present();
+            let ctx = glib::MainContext::default();
+            while ctx.iteration(false) {}
+
+            // With no-preference, gestures remain enabled and readers are not in reduced motion.
+            assert!(!crate::ui::prefers_reduced_motion());
+            assert!(imp.split_view.enables_show_gesture());
+            assert!(imp.split_view.enables_hide_gesture());
+            assert!(imp.commentary_split_view.enables_show_gesture());
+            assert!(imp.commentary_split_view.enables_hide_gesture());
+            assert!(!imp.reader_view.borrow().as_ref().unwrap().reduced_motion());
+            assert!(!imp.secondary_reader_view.borrow().as_ref().unwrap().reduced_motion());
+
+            // Switching to reduced motion disables swipe gestures and enables reduced motion on readers.
+            settings.set_property_from_value("gtk-interface-reduced-motion", &reduce_val);
+            assert!(crate::ui::prefers_reduced_motion());
+            assert!(!imp.split_view.enables_show_gesture());
+            assert!(!imp.split_view.enables_hide_gesture());
+            assert!(!imp.commentary_split_view.enables_show_gesture());
+            assert!(!imp.commentary_split_view.enables_hide_gesture());
+            assert!(imp.reader_view.borrow().as_ref().unwrap().reduced_motion());
+            assert!(imp.secondary_reader_view.borrow().as_ref().unwrap().reduced_motion());
+
+            // Toggling left sidebar off skips animation immediately while preserving global enable-animations.
+            assert!(imp.split_view.shows_sidebar());
+            win.toggle_sidebar();
+            assert!(settings.is_gtk_enable_animations());
+            let left_sidebar = imp.split_view.sidebar().expect("left sidebar");
+            assert!(!left_sidebar.is_mapped(), "left sidebar should unmap immediately when hiding under reduced motion");
+
+            // Toggling right sidebar on & off skips animation immediately while preserving global enable-animations.
+            assert!(!imp.commentary_split_view.shows_sidebar());
+            win.toggle_commentary_sidebar();
+            assert!(settings.is_gtk_enable_animations());
+            while ctx.iteration(false) {}
+            let right_sidebar = imp.commentary_split_view.sidebar().expect("right sidebar");
+            assert!(right_sidebar.is_mapped());
+            win.toggle_commentary_sidebar();
+            assert!(settings.is_gtk_enable_animations());
+            assert!(!right_sidebar.is_mapped(), "right sidebar should unmap immediately when hiding under reduced motion");
+
+            // Turning reduced motion off restores gestures, reader animations, and normal sidebar animations.
+            settings.set_property_from_value("gtk-interface-reduced-motion", &no_pref_val);
+            assert!(!crate::ui::prefers_reduced_motion());
+            assert!(imp.split_view.enables_show_gesture());
+            assert!(imp.split_view.enables_hide_gesture());
+            assert!(imp.commentary_split_view.enables_show_gesture());
+            assert!(imp.commentary_split_view.enables_hide_gesture());
+            assert!(!imp.reader_view.borrow().as_ref().unwrap().reduced_motion());
+            assert!(!imp.secondary_reader_view.borrow().as_ref().unwrap().reduced_motion());
+
+            win.toggle_sidebar();
+            while ctx.iteration(false) {}
+            assert!(left_sidebar.is_mapped());
+            win.toggle_sidebar();
+            assert!(
+                left_sidebar.is_mapped(),
+                "left sidebar should still animate (remain mapped initially) when reduced motion is off"
+            );
+
+            // If gtk-enable-animations was already false, toggling a sidebar must leave it false.
+            settings.set_property_from_value("gtk-interface-reduced-motion", &reduce_val);
+            settings.set_gtk_enable_animations(false);
+            win.toggle_sidebar();
+            assert!(!settings.is_gtk_enable_animations());
+
+            win.destroy();
+        });
+    }
+
+    #[test]
+    fn test_high_contrast_disables_transparency_effects() {
+        crate::ui::run_gtk_test(|| {
+            let settings = gtk::Settings::default().expect("gtk settings");
+            if settings.find_property("gtk-interface-contrast").is_none() {
+                return;
+            }
+            if adw::StyleManager::default().is_high_contrast() {
+                return;
+            }
+
+            let original = settings.property_value("gtk-interface-contrast");
+            struct RestoreContrast {
+                settings: gtk::Settings,
+                value: glib::Value,
+            }
+            impl Drop for RestoreContrast {
+                fn drop(&mut self) {
+                    self.settings
+                        .set_property_from_value("gtk-interface-contrast", &self.value);
+                }
+            }
+            let _restore = RestoreContrast {
+                settings: settings.clone(),
+                value: original,
+            };
+
+            let contrast_type = settings
+                .find_property("gtk-interface-contrast")
+                .unwrap()
+                .value_type();
+            let more_val = glib::EnumClass::with_type(contrast_type)
+                .and_then(|cls| cls.value_by_nick("more").map(|v| v.to_value(&cls)))
+                .expect("GtkInterfaceContrast::more");
+            let no_pref_val = glib::EnumClass::with_type(contrast_type)
+                .and_then(|cls| cls.value_by_nick("no-preference").map(|v| v.to_value(&cls)))
+                .expect("GtkInterfaceContrast::no-preference");
+
+            settings.set_property_from_value("gtk-interface-contrast", &no_pref_val);
+
+            let win: SpathaWindow = glib::Object::builder().build();
+            let dock = win.imp().reader_dock.get();
+            win.present();
+            let renderer = win.renderer().expect("realized window has a renderer");
+            let on_gpu = !renderer.is::<gtk::gsk::CairoRenderer>();
+
+            assert!(!crate::ui::prefers_high_contrast());
+            assert!(!win.has_css_class("spatha-high-contrast"));
+            assert_eq!(win.has_css_class("spatha-gpu-blur"), on_gpu);
+            assert_eq!(dock.has_css_class("spatha-dock-blur"), on_gpu);
+
+            // Enabling high contrast immediately removes blur/translucency classes and adds spatha-high-contrast.
+            settings.set_property_from_value("gtk-interface-contrast", &more_val);
+            assert!(crate::ui::prefers_high_contrast());
+            assert!(win.has_css_class("spatha-high-contrast"));
+            assert!(!win.has_css_class("spatha-gpu-blur"));
+            assert!(!dock.has_css_class("spatha-dock-blur"));
+
+            // Turning high contrast back off restores GPU blur state.
+            settings.set_property_from_value("gtk-interface-contrast", &no_pref_val);
+            assert!(!crate::ui::prefers_high_contrast());
+            assert!(!win.has_css_class("spatha-high-contrast"));
+            assert_eq!(win.has_css_class("spatha-gpu-blur"), on_gpu);
+            assert_eq!(dock.has_css_class("spatha-dock-blur"), on_gpu);
+
+            win.destroy();
         });
     }
 }

@@ -25,9 +25,17 @@ mod imp {
     #[template(resource = "/io/github/noremacam/Spatha/ui/study_panel.ui")]
     pub struct SpathaStudyPanel {
         #[template_child]
-        pub notes_verse_label: TemplateChild<gtk::Label>,
+        pub notes_compose_card: TemplateChild<gtk::Box>,
         #[template_child]
-        pub notes_mode_stack: TemplateChild<gtk::Stack>,
+        pub notes_verse_chip: TemplateChild<gtk::Label>,
+        #[template_child]
+        pub notes_status_label: TemplateChild<gtk::Label>,
+        #[template_child]
+        pub expand_editor_button: TemplateChild<gtk::Button>,
+        #[template_child]
+        pub notes_editor_scrolled: TemplateChild<gtk::ScrolledWindow>,
+        #[template_child]
+        pub notes_placeholder_label: TemplateChild<gtk::Label>,
         #[template_child]
         pub notes_toolbar: TemplateChild<gtk::Box>,
         #[template_child]
@@ -45,22 +53,33 @@ mod imp {
         #[template_child]
         pub notes_textview: TemplateChild<gtk::TextView>,
         #[template_child]
+        pub notes_feed_section: TemplateChild<gtk::Box>,
+        #[template_child]
+        pub notes_feed_heading: TemplateChild<gtk::Label>,
+        #[template_child]
+        pub chapter_scope_button: TemplateChild<gtk::ToggleButton>,
+        #[template_child]
+        pub book_scope_button: TemplateChild<gtk::ToggleButton>,
+        #[template_child]
+        pub notes_feed_stack: TemplateChild<gtk::Stack>,
+        #[template_child]
         pub chapter_notes_list: TemplateChild<gtk::ListBox>,
         #[template_child]
         pub book_notes_container: TemplateChild<gtk::Box>,
         #[template_child]
         pub notes_bottom_bar: TemplateChild<gtk::Box>,
         #[template_child]
-        pub all_chapter_notes_button: TemplateChild<gtk::Button>,
-        #[template_child]
-        pub all_book_notes_button: TemplateChild<gtk::Button>,
-        #[template_child]
         pub all_study_notes_button: TemplateChild<gtk::Button>,
+        #[template_child]
+        pub notes_total_count_label: TemplateChild<gtk::Label>,
 
         pub user_data: RefCell<Option<Rc<RefCell<UserDataManager>>>>,
         pub current_verse: RefCell<Option<VerseKey>>,
+        pub feed_context: RefCell<Option<(String, u32)>>,
         pub is_loading_note: Cell<bool>,
         pub is_syncing_toolbar: Cell<bool>,
+        pub is_syncing_scope: Cell<bool>,
+        pub editor_expanded: Cell<bool>,
         pub pending_formatting: Cell<Option<PendingFormatting>>,
         pub just_inserted: Cell<bool>,
     }
@@ -133,6 +152,9 @@ mod imp {
                             );
                         }
                     }
+                    panel.sync_editor_status();
+                    panel.refresh_notes_feed();
+                    panel.refresh_total_notes_count();
                 }
             });
 
@@ -347,22 +369,80 @@ mod imp {
             });
             self.notes_textview.add_controller(key_ctrl);
 
+            let focus_ctrl = gtk::EventControllerFocus::new();
+            let obj_weak_enter = obj.downgrade();
+            focus_ctrl.connect_enter(move |_| {
+                if let Some(panel) = obj_weak_enter.upgrade() {
+                    panel.imp().notes_compose_card.add_css_class("focused");
+                }
+            });
+            let obj_weak_leave = obj.downgrade();
+            focus_ctrl.connect_leave(move |_| {
+                if let Some(panel) = obj_weak_leave.upgrade() {
+                    panel.imp().notes_compose_card.remove_css_class("focused");
+                }
+            });
+            self.notes_textview.add_controller(focus_ctrl);
+
+            let obj_weak_expand = obj.downgrade();
+            self.expand_editor_button.connect_clicked(move |_| {
+                if let Some(panel) = obj_weak_expand.upgrade() {
+                    let expanded = !panel.imp().editor_expanded.get();
+                    panel.set_editor_expanded(expanded);
+                }
+            });
+
             let obj_weak_chap = obj.downgrade();
-            self.all_chapter_notes_button.connect_clicked(move |_| {
+            self.chapter_scope_button.connect_clicked(move |_| {
                 if let Some(panel) = obj_weak_chap.upgrade() {
-                    let cur = panel.imp().current_verse.borrow().clone();
-                    if let Some(vk) = cur {
-                        panel.show_chapter_notes(&vk.book, vk.chapter);
+                    if panel.imp().is_syncing_scope.get() {
+                        return;
+                    }
+                    let target = panel
+                        .imp()
+                        .feed_context
+                        .borrow()
+                        .clone()
+                        .or_else(|| {
+                            panel
+                                .imp()
+                                .current_verse
+                                .borrow()
+                                .as_ref()
+                                .map(|vk| (vk.book.clone(), vk.chapter))
+                        });
+                    if let Some((book, chapter)) = target {
+                        panel.show_chapter_notes(&book, chapter);
+                    } else {
+                        panel.sync_scope_buttons(false);
                     }
                 }
             });
 
             let obj_weak_book = obj.downgrade();
-            self.all_book_notes_button.connect_clicked(move |_| {
+            self.book_scope_button.connect_clicked(move |_| {
                 if let Some(panel) = obj_weak_book.upgrade() {
-                    let cur = panel.imp().current_verse.borrow().clone();
-                    if let Some(vk) = cur {
-                        panel.show_book_notes(&vk.book);
+                    if panel.imp().is_syncing_scope.get() {
+                        return;
+                    }
+                    let target_book = panel
+                        .imp()
+                        .feed_context
+                        .borrow()
+                        .as_ref()
+                        .map(|(b, _)| b.clone())
+                        .or_else(|| {
+                            panel
+                                .imp()
+                                .current_verse
+                                .borrow()
+                                .as_ref()
+                                .map(|vk| vk.book.clone())
+                        });
+                    if let Some(book) = target_book {
+                        panel.show_book_notes(&book);
+                    } else {
+                        panel.sync_scope_buttons(true);
                     }
                 }
             });
@@ -374,6 +454,8 @@ mod imp {
                     panel.emit_by_name::<()>("open-notes-manager-requested", &[]);
                 }
             });
+
+            obj.sync_editor_status();
         }
     }
 
@@ -840,6 +922,95 @@ impl SpathaStudyPanel {
             imp.is_loading_note.set(false);
             sync_toolbar_states(imp);
         }
+        self.sync_editor_status();
+        self.refresh_notes_feed();
+        self.refresh_total_notes_count();
+    }
+
+    fn sync_scope_buttons(&self, show_book: bool) {
+        let imp = self.imp();
+        if imp.is_syncing_scope.get() {
+            return;
+        }
+        imp.is_syncing_scope.set(true);
+        imp.chapter_scope_button.set_active(!show_book);
+        imp.book_scope_button.set_active(show_book);
+        imp.is_syncing_scope.set(false);
+    }
+
+    fn sync_editor_status(&self) {
+        let imp = self.imp();
+        let buf = imp.notes_textview.buffer();
+        let (start, end) = buf.bounds();
+        let text = buf.text(&start, &end, false);
+        let is_empty = text.trim().is_empty();
+        imp.notes_placeholder_label.set_visible(is_empty);
+        if is_empty {
+            imp.notes_status_label.set_visible(false);
+        } else {
+            imp.notes_status_label.set_label(&crate::i18n::tr("Saved"));
+            imp.notes_status_label.set_visible(true);
+        }
+    }
+
+    fn refresh_total_notes_count(&self) {
+        let imp = self.imp();
+        let count = imp
+            .user_data
+            .borrow()
+            .as_ref()
+            .map(|ud| ud.borrow().get_total_note_count())
+            .unwrap_or(0);
+        if count == 0 {
+            imp.notes_total_count_label.set_visible(false);
+        } else {
+            let label = if count == 1 {
+                crate::i18n::tr("1 note")
+            } else {
+                crate::i18n::tr_fmt("{} notes", &[&count.to_string()])
+            };
+            imp.notes_total_count_label.set_label(&label);
+            imp.notes_total_count_label.set_visible(true);
+        }
+    }
+
+    pub fn set_editor_expanded(&self, expanded: bool) {
+        let imp = self.imp();
+        imp.editor_expanded.set(expanded);
+        imp.notes_feed_section.set_visible(!expanded);
+        imp.notes_compose_card.set_vexpand(expanded);
+        imp.notes_editor_scrolled.set_vexpand(expanded);
+        imp.notes_editor_scrolled
+            .set_max_content_height(if expanded { -1 } else { 176 });
+        if expanded {
+            imp.expand_editor_button
+                .set_icon_name("view-restore-symbolic");
+            imp.expand_editor_button
+                .set_tooltip_text(Some(&crate::i18n::tr("Show notes list")));
+        } else {
+            imp.expand_editor_button
+                .set_icon_name("view-fullscreen-symbolic");
+            imp.expand_editor_button
+                .set_tooltip_text(Some(&crate::i18n::tr("Expand editor")));
+        }
+    }
+
+    fn load_verse_into_editor(&self, vk: &VerseKey) {
+        let imp = self.imp();
+        *imp.current_verse.borrow_mut() = Some(vk.clone());
+        imp.notes_verse_chip.set_label(&vk.display_label());
+        imp.pending_formatting.set(None);
+        imp.just_inserted.set(false);
+        imp.is_loading_note.set(true);
+        let note_text = if let Some(ref ud) = *imp.user_data.borrow() {
+            ud.borrow().get_note(vk).unwrap_or_default()
+        } else {
+            String::new()
+        };
+        load_markup_into_buffer(&imp.notes_textview.buffer(), &note_text);
+        imp.is_loading_note.set(false);
+        sync_toolbar_states(imp);
+        self.sync_editor_status();
     }
 
     pub fn set_active_verse(&self, vk: &VerseKey) {
@@ -856,48 +1027,46 @@ impl SpathaStudyPanel {
             }
         }
 
-        // 2. Switch to single-verse editor mode and set current verse
-        imp.notes_mode_stack.set_visible_child_name("verse");
-        *imp.current_verse.borrow_mut() = Some(vk.clone());
-        let vk_str = vk.display_label();
-        imp.notes_verse_label
-            .set_label(&crate::i18n::tr_fmt("Study Notes for {}", &[vk_str.as_str()]));
+        // 2. Update active verse and live feed context
+        *imp.feed_context.borrow_mut() = Some((vk.book.clone(), vk.chapter));
 
-        // 3. Load note for new verse
-        imp.pending_formatting.set(None);
-        imp.just_inserted.set(false);
-        imp.is_loading_note.set(true);
-        let note_text = if let Some(ref ud) = *imp.user_data.borrow() {
-            ud.borrow().get_note(vk).unwrap_or_default()
-        } else {
-            String::new()
-        };
-        load_markup_into_buffer(&imp.notes_textview.buffer(), &note_text);
-        imp.is_loading_note.set(false);
-        sync_toolbar_states(imp);
+        // 3. Load note into always-available compose card and sync feed
+        self.load_verse_into_editor(vk);
+        self.refresh_notes_feed();
+        self.refresh_total_notes_count();
     }
 
-    fn build_note_row(&self, book: &str, chapter: u32, verse: u32, content: &str) -> gtk::ListBoxRow {
+    fn build_note_row(
+        &self,
+        book: &str,
+        chapter: u32,
+        verse: u32,
+        content: &str,
+        is_active: bool,
+    ) -> gtk::ListBoxRow {
         let row = gtk::ListBoxRow::builder()
             .activatable(true)
             .selectable(false)
             .build();
         row.add_css_class("chapter-note-row");
+        if is_active {
+            row.add_css_class("active-note");
+        }
         row.set_cursor_from_name(Some("pointer"));
 
         let box_layout = gtk::Box::builder()
             .orientation(gtk::Orientation::Horizontal)
             .spacing(8)
-            .margin_top(10)
-            .margin_bottom(10)
-            .margin_start(12)
-            .margin_end(12)
+            .margin_top(8)
+            .margin_bottom(8)
+            .margin_start(10)
+            .margin_end(10)
             .build();
 
         let verse_badge = gtk::Label::builder()
             .label(&format!("{}", verse))
             .valign(gtk::Align::Start)
-            .xalign(0.0)
+            .xalign(0.5)
             .build();
         verse_badge.add_css_class("chapter-note-verse-num");
         verse_badge.add_css_class("accent");
@@ -947,35 +1116,12 @@ impl SpathaStudyPanel {
         row
     }
 
-    pub fn show_chapter_notes(&self, book: &str, chapter: u32) {
+    fn populate_chapter_feed(&self, book: &str, chapter: u32) {
         let imp = self.imp();
-
-        // 1. Save any current single-verse note in progress
-        self.save_current_note();
-
-        // 2. Ensure current_verse reflects this book/chapter if none or different
-        let needs_update = match *imp.current_verse.borrow() {
-            Some(ref cur) => cur.book != book || cur.chapter != chapter,
-            None => true,
-        };
-        if needs_update {
-            *imp.current_verse.borrow_mut() = Some(VerseKey::new(book, chapter, 1));
-        }
-
-        // 3. Update header label and switch stack to chapter notes list
-        let ch_str = chapter.to_string();
-        imp.notes_verse_label.set_label(&crate::i18n::tr_fmt(
-            "Study Notes for {} {}",
-            &[&crate::i18n::book_name(book), ch_str.as_str()],
-        ));
-        imp.notes_mode_stack.set_visible_child_name("chapter");
-
-        // 4. Clear existing rows
         while let Some(child) = imp.chapter_notes_list.first_child() {
             imp.chapter_notes_list.remove(&child);
         }
 
-        // 5. Query all notes in this chapter
         let notes = if let Some(ref ud) = *imp.user_data.borrow() {
             ud.borrow().get_chapter_notes(book, chapter)
         } else {
@@ -983,37 +1129,38 @@ impl SpathaStudyPanel {
         };
 
         if notes.is_empty() {
-            let empty_row = adw::ActionRow::builder()
-                .title(crate::i18n::tr("There are no study notes for this chapter"))
-                .subtitle(crate::i18n::tr("Select a verse to write a note"))
+            let empty_row = gtk::ListBoxRow::builder()
+                .activatable(false)
+                .selectable(false)
                 .build();
+            empty_row.add_css_class("spatha-note-empty-row");
+            let empty_label = gtk::Label::builder()
+                .label(crate::i18n::tr("No notes in this chapter yet"))
+                .wrap(true)
+                .xalign(0.0)
+                .build();
+            empty_label.add_css_class("spatha-note-empty-label");
+            empty_row.set_child(Some(&empty_label));
             imp.chapter_notes_list.append(&empty_row);
             return;
         }
 
+        let cur = imp.current_verse.borrow().clone();
         for (verse, content) in notes {
-            let row = self.build_note_row(book, chapter, verse, &content);
+            let is_active = cur
+                .as_ref()
+                .is_some_and(|v| v.book == book && v.chapter == chapter && v.verse == verse);
+            let row = self.build_note_row(book, chapter, verse, &content, is_active);
             imp.chapter_notes_list.append(&row);
         }
     }
 
-    pub fn show_book_notes(&self, book: &str) {
+    fn populate_book_feed(&self, book: &str) {
         let imp = self.imp();
-
-        // 1. Save any current single-verse note in progress
-        self.save_current_note();
-
-        // 2. Update header label and switch stack to book notes view
-        imp.notes_verse_label
-            .set_label(&crate::i18n::tr_fmt("Study Notes for {}", &[&crate::i18n::book_name(book)]));
-        imp.notes_mode_stack.set_visible_child_name("book");
-
-        // 3. Clear existing children in book_notes_container
         while let Some(child) = imp.book_notes_container.first_child() {
             imp.book_notes_container.remove(&child);
         }
 
-        // 4. Query all notes in this book
         let notes = if let Some(ref ud) = *imp.user_data.borrow() {
             ud.borrow().get_book_notes(book)
         } else {
@@ -1021,24 +1168,17 @@ impl SpathaStudyPanel {
         };
 
         if notes.is_empty() {
-            let group = adw::PreferencesGroup::new();
-            let list = gtk::ListBox::builder()
-                .selection_mode(gtk::SelectionMode::None)
+            let empty_label = gtk::Label::builder()
+                .label(crate::i18n::tr("No notes in this book yet"))
+                .wrap(true)
+                .xalign(0.0)
                 .build();
-            list.add_css_class("boxed-list");
-            list.add_css_class("chapter-notes-list");
-
-            let empty_row = adw::ActionRow::builder()
-                .title(crate::i18n::tr("There are no study notes for this book"))
-                .subtitle(crate::i18n::tr("Select a verse to write a note"))
-                .build();
-            list.append(&empty_row);
-            group.add(&list);
-            imp.book_notes_container.append(&group);
+            empty_label.add_css_class("spatha-note-empty-label");
+            imp.book_notes_container.append(&empty_label);
             return;
         }
 
-        // Group notes by chapter (only chapters with at least one note are present)
+        let cur = imp.current_verse.borrow().clone();
         let mut current_chapter: Option<u32> = None;
         let mut current_list: Option<gtk::ListBox> = None;
 
@@ -1056,7 +1196,7 @@ impl SpathaStudyPanel {
                     .orientation(gtk::Orientation::Horizontal)
                     .spacing(8)
                     .valign(gtk::Align::Center)
-                    .margin_top(4)
+                    .margin_top(2)
                     .margin_bottom(2)
                     .build();
                 divider_box.add_css_class("book-notes-chapter-divider");
@@ -1081,7 +1221,7 @@ impl SpathaStudyPanel {
                 let list = gtk::ListBox::builder()
                     .selection_mode(gtk::SelectionMode::None)
                     .build();
-                list.add_css_class("boxed-list");
+                list.add_css_class("spatha-note-feed-list");
                 list.add_css_class("chapter-notes-list");
 
                 chapter_section.append(&list);
@@ -1090,10 +1230,105 @@ impl SpathaStudyPanel {
             }
 
             if let Some(ref list) = current_list {
-                let row = self.build_note_row(book, chapter, verse, &content);
+                let is_active = cur
+                    .as_ref()
+                    .is_some_and(|v| v.book == book && v.chapter == chapter && v.verse == verse);
+                let row = self.build_note_row(book, chapter, verse, &content, is_active);
                 list.append(&row);
             }
         }
+    }
+
+    fn refresh_notes_feed(&self) {
+        let imp = self.imp();
+        let target = imp.feed_context.borrow().clone().or_else(|| {
+            imp.current_verse
+                .borrow()
+                .as_ref()
+                .map(|vk| (vk.book.clone(), vk.chapter))
+        });
+        let Some((book, chapter)) = target else {
+            return;
+        };
+
+        if imp.notes_feed_stack.visible_child_name().as_deref() == Some("book") {
+            imp.notes_feed_heading.set_label(&crate::i18n::tr_fmt(
+                "Notes in {}",
+                &[&crate::i18n::book_name(&book)],
+            ));
+            self.populate_book_feed(&book);
+        } else {
+            let ch_str = chapter.to_string();
+            imp.notes_feed_heading.set_label(&crate::i18n::tr_fmt(
+                "Notes in {} {}",
+                &[&crate::i18n::book_name(&book), ch_str.as_str()],
+            ));
+            self.populate_chapter_feed(&book, chapter);
+        }
+    }
+
+    pub fn show_chapter_notes(&self, book: &str, chapter: u32) {
+        let imp = self.imp();
+
+        // 1. Save any current single-verse note in progress
+        self.save_current_note();
+
+        // 2. Keep active verse card aligned if none or in another chapter
+        let needs_update = match *imp.current_verse.borrow() {
+            Some(ref cur) => cur.book != book || cur.chapter != chapter,
+            None => true,
+        };
+        if needs_update {
+            let vk = VerseKey::new(book, chapter, 1);
+            self.load_verse_into_editor(&vk);
+        }
+
+        // 3. Switch feed scope to Chapter and populate
+        *imp.feed_context.borrow_mut() = Some((book.to_string(), chapter));
+        self.set_editor_expanded(false);
+        self.sync_scope_buttons(false);
+        imp.notes_feed_stack.set_visible_child_name("chapter");
+
+        let ch_str = chapter.to_string();
+        imp.notes_feed_heading.set_label(&crate::i18n::tr_fmt(
+            "Notes in {} {}",
+            &[&crate::i18n::book_name(book), ch_str.as_str()],
+        ));
+        self.populate_chapter_feed(book, chapter);
+        self.refresh_total_notes_count();
+    }
+
+    pub fn show_book_notes(&self, book: &str) {
+        let imp = self.imp();
+
+        // 1. Save any current single-verse note in progress
+        self.save_current_note();
+
+        // 2. Preserve chapter in feed_context if already in this book
+        let chapter = imp
+            .feed_context
+            .borrow()
+            .as_ref()
+            .filter(|(b, _)| b == book)
+            .map(|(_, c)| *c)
+            .or_else(|| {
+                imp.current_verse
+                    .borrow()
+                    .as_ref()
+                    .filter(|vk| vk.book == book)
+                    .map(|vk| vk.chapter)
+            })
+            .unwrap_or(1);
+        *imp.feed_context.borrow_mut() = Some((book.to_string(), chapter));
+
+        // 3. Switch feed scope to Book and populate
+        self.set_editor_expanded(false);
+        self.sync_scope_buttons(true);
+        imp.notes_feed_stack.set_visible_child_name("book");
+        imp.notes_feed_heading
+            .set_label(&crate::i18n::tr_fmt("Notes in {}", &[&crate::i18n::book_name(book)]));
+        self.populate_book_feed(book);
+        self.refresh_total_notes_count();
     }
 
     /// Re-reads the panel's notes from the database after they changed elsewhere (e.g. an
@@ -1104,8 +1339,6 @@ impl SpathaStudyPanel {
         let Some(vk) = imp.current_verse.borrow().clone() else {
             return;
         };
-        let showing_chapter = self.is_showing_chapter_notes();
-        let showing_book = self.is_showing_book_notes();
 
         imp.pending_formatting.set(None);
         imp.just_inserted.set(false);
@@ -1117,20 +1350,19 @@ impl SpathaStudyPanel {
         load_markup_into_buffer(&imp.notes_textview.buffer(), &note_text);
         imp.is_loading_note.set(false);
         sync_toolbar_states(imp);
-
-        if showing_chapter {
-            self.show_chapter_notes(&vk.book, vk.chapter);
-        } else if showing_book {
-            self.show_book_notes(&vk.book);
-        }
+        self.sync_editor_status();
+        self.refresh_notes_feed();
+        self.refresh_total_notes_count();
     }
 
     pub fn is_showing_chapter_notes(&self) -> bool {
-        self.imp().notes_mode_stack.visible_child_name().as_deref() == Some("chapter")
+        !self.imp().editor_expanded.get()
+            && self.imp().notes_feed_stack.visible_child_name().as_deref() == Some("chapter")
     }
 
     pub fn is_showing_book_notes(&self) -> bool {
-        self.imp().notes_mode_stack.visible_child_name().as_deref() == Some("book")
+        !self.imp().editor_expanded.get()
+            && self.imp().notes_feed_stack.visible_child_name().as_deref() == Some("book")
     }
 
     pub fn focus_notes(&self) {
@@ -1397,6 +1629,64 @@ mod tests {
                 buffer_to_markup(&imp.notes_textview.buffer()),
                 "<small>small text </small><big>big text</big>"
             );
+        });
+    }
+
+    #[test]
+    fn test_active_card_and_live_feed_sync() {
+        crate::ui::run_gtk_test(|| {
+            let temp_db = std::env::temp_dir().join(format!(
+                "spatha_study_panel_live_feed_{}.db",
+                glib::random_int()
+            ));
+            let ud = Rc::new(RefCell::new(UserDataManager::new_with_path(temp_db.clone())));
+            let panel = SpathaStudyPanel::new();
+            panel.set_user_data(ud.clone());
+
+            let vk1 = VerseKey::new("Acts", 1, 1);
+            let vk11 = VerseKey::new("Acts", 1, 11);
+            ud.borrow().save_note(&vk1, "First note");
+            panel.set_active_verse(&vk11);
+
+            let imp = panel.imp();
+            assert_eq!(imp.notes_verse_chip.label().as_str(), "Acts 1:11");
+            assert!(imp.notes_placeholder_label.property::<bool>("visible"));
+            assert!(!imp.notes_status_label.property::<bool>("visible"));
+            assert!(imp.notes_total_count_label.property::<bool>("visible"));
+            assert_eq!(imp.notes_total_count_label.label().as_str(), "1 note");
+            assert!(panel.is_showing_chapter_notes());
+
+            // Typing immediately updates placeholder, status, live chapter feed, and total count
+            imp.notes_textview.buffer().insert_at_cursor("Angels note");
+            assert!(!imp.notes_placeholder_label.property::<bool>("visible"));
+            assert!(imp.notes_status_label.property::<bool>("visible"));
+            assert_eq!(imp.notes_status_label.label().as_str(), "Saved");
+            assert_eq!(imp.notes_total_count_label.label().as_str(), "2 notes");
+
+            let row0 = imp.chapter_notes_list.row_at_index(0).expect("row 0");
+            let row1 = imp.chapter_notes_list.row_at_index(1).expect("row 1");
+            assert!(!row0.has_css_class("active-note"));
+            assert!(row1.has_css_class("active-note"));
+
+            // Book scope switches feed view and heading
+            imp.book_scope_button.emit_clicked();
+            assert!(panel.is_showing_book_notes());
+            assert!(imp.book_scope_button.is_active());
+            assert!(!imp.chapter_scope_button.is_active());
+            assert_eq!(imp.notes_feed_heading.label().as_str(), "Notes in Acts");
+
+            // Expand hides feed and collapses restores it
+            imp.expand_editor_button.emit_clicked();
+            assert!(!imp.notes_feed_section.property::<bool>("visible"));
+            assert!(imp.notes_compose_card.vexpands());
+            assert!(!panel.is_showing_book_notes());
+
+            imp.expand_editor_button.emit_clicked();
+            assert!(imp.notes_feed_section.property::<bool>("visible"));
+            assert!(!imp.notes_compose_card.vexpands());
+            assert!(panel.is_showing_book_notes());
+
+            let _ = std::fs::remove_file(&temp_db);
         });
     }
 }
