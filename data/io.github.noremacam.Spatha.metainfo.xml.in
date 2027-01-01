@@ -52,6 +52,23 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.6.0" date="2027-01-01">
+      <description>
+        <p>Rebuilds the Study Notes Manager so you can read, write, search, and export all your notes in one place, and refreshes the Study Notes and Bookmarks sidebar.</p>
+        <ul>
+          <li>Redesigned the Study Notes Manager with List and Cards views and a built-in editor that shows the verse next to your note</li>
+          <li>Create a note for any verse, filter by Bible book, and undo a deleted note from the Study Notes Manager</li>
+          <li>Copy or export all your study notes as Markdown</li>
+          <li>The Study Notes sidebar now shows the note editor and the other notes in the chapter or book together</li>
+          <li>Bookmarks now show a preview of the verse text</li>
+          <li>The Previous and Next chapter buttons now slide the page like a two-finger swipe</li>
+          <li>Spatha now follows the desktop's reduced motion and high contrast accessibility settings</li>
+          <li>The network safety warning can now be answered directly on the Repositories tab</li>
+          <li>Translated the new Study Notes text into all 22 languages besides English</li>
+        </ul>
+        <p>All interface translations were made by machine. Corrections from people who speak these languages are welcome in the issue tracker.</p>
+      </description>
+    </release>
     <release version="0.5.0" date="2026-12-27">
       <description>
         <p>Makes the interface fully translated in 22 languages besides English, adds a language selector in Preferences, and lets you drag to select whole verses.</p>
