@@ -52,6 +52,11 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.6.1" date="2027-01-01">
+      <description>
+        <p>Re-release of 0.6.0 that fixes the right-click menu and other pop-up menus being see-through and hard to read on some desktops.</p>
+      </description>
+    </release>
     <release version="0.6.0" date="2027-01-01">
       <description>
         <p>Rebuilds the Study Notes Manager so you can read, write, search, and export all your notes in one place, and refreshes the Study Notes and Bookmarks sidebar.</p>

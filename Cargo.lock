@@ -1033,7 +1033,7 @@ dependencies = [
 
 [[package]]
 name = "spatha"
-version = "0.6.0"
+version = "0.6.1"
 dependencies = [
  "flate2",
  "gdk4-wayland",
