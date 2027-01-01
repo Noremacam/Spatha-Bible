@@ -12166,4 +12166,159 @@ mod tests {
             win.destroy();
         });
     }
+
+    #[test]
+    fn test_primary_menu_popover_keeps_size_when_switching_to_amoled() {
+        crate::ui::run_gtk_test(|| {
+            let display = gdk::Display::default().expect("display");
+            let style_mgr = adw::StyleManager::default();
+            let original_scheme = style_mgr.color_scheme();
+
+            let mut providers = Vec::new();
+            let style_provider = gtk::CssProvider::new();
+            style_provider.load_from_resource("/io/github/noremacam/Spatha/style.css");
+            gtk::style_context_add_provider_for_display(
+                &display,
+                &style_provider,
+                gtk::STYLE_PROVIDER_PRIORITY_USER,
+            );
+            providers.push(style_provider);
+
+            if let Some(blur_provider) = crate::application::backdrop_blur_provider() {
+                gtk::style_context_add_provider_for_display(
+                    &display,
+                    &blur_provider,
+                    gtk::STYLE_PROVIDER_PRIORITY_USER,
+                );
+                providers.push(blur_provider);
+            }
+
+            struct RestoreStyle {
+                display: gdk::Display,
+                providers: Vec<gtk::CssProvider>,
+                original_scheme: adw::ColorScheme,
+            }
+            impl Drop for RestoreStyle {
+                fn drop(&mut self) {
+                    for provider in self.providers.drain(..) {
+                        gtk::style_context_remove_provider_for_display(&self.display, &provider);
+                    }
+                    adw::StyleManager::default().set_color_scheme(self.original_scheme);
+                }
+            }
+            let _restore = RestoreStyle {
+                display,
+                providers,
+                original_scheme,
+            };
+
+            let pump_frames = |widget: &gtk::Widget, frames: u32| {
+                let ctx = glib::MainContext::default();
+                let remaining = std::rc::Rc::new(std::cell::Cell::new(frames));
+                let timed_out = std::rc::Rc::new(std::cell::Cell::new(false));
+                let timer_id = std::rc::Rc::new(std::cell::RefCell::new(None::<glib::SourceId>));
+
+                let rem_cb = remaining.clone();
+                let tick_id = widget.add_tick_callback(move |_, _| {
+                    let left = rem_cb.get().saturating_sub(1);
+                    rem_cb.set(left);
+                    if left == 0 {
+                        glib::ControlFlow::Break
+                    } else {
+                        glib::ControlFlow::Continue
+                    }
+                });
+
+                let timed_out_cb = timed_out.clone();
+                let timer_id_cb = timer_id.clone();
+                let sid = glib::timeout_add_local_once(
+                    std::time::Duration::from_millis(500),
+                    move || {
+                        timer_id_cb.borrow_mut().take();
+                        timed_out_cb.set(true);
+                    },
+                );
+                *timer_id.borrow_mut() = Some(sid);
+
+                while remaining.get() > 0 && !timed_out.get() {
+                    ctx.iteration(true);
+                }
+                if remaining.get() > 0 {
+                    tick_id.remove();
+                }
+                let pending_sid = timer_id.borrow_mut().take();
+                if let Some(sid) = pending_sid {
+                    sid.remove();
+                }
+            };
+
+            let win: SpathaWindow = glib::Object::builder().build();
+            win.set_default_size(900, 700);
+            win.apply_color_scheme("dark");
+            win.present();
+
+            let popover = win
+                .imp()
+                .primary_menu_button
+                .popover()
+                .expect("primary_menu_button should have a popover");
+            popover.popup();
+            pump_frames(popover.upcast_ref(), 2);
+
+            let mut scrolled_windows: Vec<gtk::ScrolledWindow> = Vec::new();
+            collect_descendants(popover.upcast_ref(), &mut scrolled_windows);
+            let scrolled = scrolled_windows
+                .into_iter()
+                .next()
+                .expect("primary menu popover should contain a ScrolledWindow");
+
+            let dark_w = popover.measure(gtk::Orientation::Horizontal, -1);
+            let dark_h = popover.measure(gtk::Orientation::Vertical, -1);
+            let dark_sw_h = scrolled.height();
+            if dark_sw_h > 0 {
+                let adj = scrolled.vadjustment();
+                assert!(
+                    adj.upper() <= adj.page_size() + 0.5,
+                    "dark menu should not overflow vertically: upper={}, page_size={}",
+                    adj.upper(),
+                    adj.page_size()
+                );
+            }
+
+            for scheme in ["amoled", "light", "dark"] {
+                win.apply_color_scheme(scheme);
+                pump_frames(popover.upcast_ref(), 2);
+
+                let (min_w, nat_w, _, _) = popover.measure(gtk::Orientation::Horizontal, -1);
+                let (min_h, nat_h, _, _) = popover.measure(gtk::Orientation::Vertical, -1);
+                assert_eq!(
+                    (min_w, nat_w),
+                    (dark_w.0, dark_w.1),
+                    "popover width changed when switching to {scheme}"
+                );
+                assert_eq!(
+                    (min_h, nat_h),
+                    (dark_h.0, dark_h.1),
+                    "popover height changed when switching to {scheme}"
+                );
+                if dark_sw_h > 0 {
+                    assert_eq!(
+                        scrolled.height(),
+                        dark_sw_h,
+                        "popover scrolled content height changed when switching to {scheme}"
+                    );
+                    let adj = scrolled.vadjustment();
+                    assert!(
+                        adj.upper() <= adj.page_size() + 0.5,
+                        "{scheme} menu should not overflow vertically: upper={}, page_size={}",
+                        adj.upper(),
+                        adj.page_size()
+                    );
+                }
+            }
+
+            popover.popdown();
+            win.destroy();
+        });
+    }
 }
