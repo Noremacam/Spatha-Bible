@@ -24,7 +24,7 @@ tracing-subscriber = "0.3"
 soup3 = "0.7"
 flate2 = "1"
 tar = { version = "0.4", default-features = false }
-zip = { version = "2", default-features = false, features = ["deflate"] }
+zip = { version = "9", default-features = false, features = ["deflate"] }
 isolang = "2.4"
 
 [profile.release]
