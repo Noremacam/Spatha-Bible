@@ -803,15 +803,19 @@ fn extract_zip_reader_to_staging<R: Read + std::io::Seek>(
             .by_index(i)
             .map_err(|e| tr_fmt("Corrupt module package: {}", &[&e.to_string()]))?;
 
-        let raw_name = file.name().to_string();
-        let Some(enclosed) = file.enclosed_name().map(|p| p.to_path_buf()) else {
+        let raw_name = file
+            .name()
+            .map_err(|e| tr_fmt("Corrupt module package: {}", &[&e.to_string()]))?
+            .into_owned();
+        if file.enclosed_name().is_none() {
             return Err(format!(
                 "Security violation: Invalid or unsafe path in package: {:?}",
                 raw_name
             ));
-        };
+        }
 
-        let Some(rel) = normalize_archive_entry_path(&raw_name, &enclosed)? else {
+        // Check the stored name, not `enclosed_name()`, which strips roots and resolves `..`.
+        let Some(rel) = normalize_archive_entry_path(&raw_name, Path::new(&raw_name))? else {
             if file.is_dir() {
                 continue;
             }
@@ -1989,6 +1993,63 @@ mod tests {
         let res = extract_module_zip(&zip_buf, &temp_dir);
         assert!(res.is_err(), "Files with executable bit set must be rejected");
         assert!(res.unwrap_err().to_lowercase().contains("executable permissions"));
+
+        let _ = std::fs::remove_dir_all(&temp_dir);
+    }
+
+    #[test]
+    fn test_extract_module_zip_symlink_rejection() {
+        let temp_dir = std::env::temp_dir().join(format!("spatha-sec-symlink-{}", std::process::id()));
+        let _ = std::fs::create_dir_all(&temp_dir);
+
+        let mut zip_buf = Vec::new();
+        {
+            let mut writer = zip::ZipWriter::new(std::io::Cursor::new(&mut zip_buf));
+            let options = zip::write::SimpleFileOptions::default();
+            writer.add_symlink("mods.d/kjv.conf", "/etc/passwd", options).unwrap();
+            writer.finish().unwrap();
+        }
+
+        let err = extract_module_zip(&zip_buf, &temp_dir).expect_err("Symlinks must be rejected");
+        assert!(err.contains("Symbolic link forbidden"), "unexpected error: {err}");
+        assert!(temp_dir.join("mods.d/kjv.conf").symlink_metadata().is_err());
+
+        let _ = std::fs::remove_dir_all(&temp_dir);
+    }
+
+    /// `ZipFile::enclosed_name` cleans up absolute and `..` names instead of refusing them, so
+    /// these must be rejected based on the name stored in the archive.
+    #[test]
+    fn test_extract_module_zip_rejects_names_that_normalize_into_allowed_dirs() {
+        use std::io::Write;
+        let temp_dir = std::env::temp_dir().join(format!("spatha-sec-names-{}", std::process::id()));
+        let _ = std::fs::create_dir_all(&temp_dir);
+
+        for name in [
+            "/mods.d/kjv.conf",
+            "//server/share/mods.d/kjv.conf",
+            "C:/mods.d/kjv.conf",
+            "modules/../mods.d/kjv.conf",
+            "other/../mods.d/kjv.conf",
+        ] {
+            let mut zip_buf = Vec::new();
+            {
+                let mut writer = zip::ZipWriter::new(std::io::Cursor::new(&mut zip_buf));
+                let options = zip::write::SimpleFileOptions::default().unix_permissions(0o644);
+                writer.start_file(name, options).unwrap();
+                writer.write_all(SAMPLE_CONF.as_bytes()).unwrap();
+                writer.finish().unwrap();
+            }
+
+            // Guard against the writer cleaning up the name, which would make this test vacuous.
+            let mut archive = zip::ZipArchive::new(std::io::Cursor::new(&zip_buf)).unwrap();
+            assert_eq!(archive.by_index(0).unwrap().name().unwrap(), name);
+
+            let res = extract_module_zip(&zip_buf, &temp_dir);
+            assert!(res.is_err(), "{name:?} must be rejected");
+            assert!(res.unwrap_err().contains("Security violation"));
+            assert!(!temp_dir.join("mods.d/kjv.conf").exists());
+        }
 
         let _ = std::fs::remove_dir_all(&temp_dir);
     }
