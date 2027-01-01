@@ -2,7 +2,8 @@
  * backdrop-filter, and matched only on GPU-rendered windows when high contrast is off
  * (see application.rs and SpathaWindow::sync_backdrop_blur). Software-rendered (Cairo)
  * and high-contrast windows keep opaque backgrounds from style.css with no blur or
- * transparency. */
+ * transparency. Popovers also stay opaque where GTK or the compositor can't blur behind them
+ * (see ui::popovers_can_blur). */
 .spatha-reader-dock.spatha-dock-blur {
   background-color: alpha(@popover_bg_color, 0.7);
   backdrop-filter: blur(12px);
@@ -21,29 +22,29 @@
   opacity: 0.78;
 }
 
-.spatha-gpu-blur popover:not(.touch-selection):not(.magnifier) > contents,
-.spatha-gpu-blur popover:not(.touch-selection):not(.magnifier) > arrow {
+.spatha-popover-blur popover:not(.touch-selection):not(.magnifier) > contents,
+.spatha-popover-blur popover:not(.touch-selection):not(.magnifier) > arrow {
   background-color: alpha(@popover_bg_color, 0.72);
   backdrop-filter: blur(12px);
 }
 
-.amoled-mode.spatha-gpu-blur popover:not(.touch-selection):not(.magnifier) > contents,
-.amoled-mode.spatha-gpu-blur popover:not(.touch-selection):not(.magnifier) > arrow {
+.amoled-mode.spatha-popover-blur popover:not(.touch-selection):not(.magnifier) > contents,
+.amoled-mode.spatha-popover-blur popover:not(.touch-selection):not(.magnifier) > arrow {
   background-color: rgba(24, 24, 28, 0.72);
 }
 
-.spatha-gpu-blur .spatha-translation-fade-start {
+.spatha-popover-blur .spatha-translation-fade-start {
   background-image: linear-gradient(to left, alpha(@popover_bg_color, 0), alpha(@popover_bg_color, 0.72));
 }
 
-.spatha-gpu-blur .spatha-translation-fade-end {
+.spatha-popover-blur .spatha-translation-fade-end {
   background-image: linear-gradient(to right, alpha(@popover_bg_color, 0), alpha(@popover_bg_color, 0.72));
 }
 
-.amoled-mode.spatha-gpu-blur .spatha-translation-fade-start {
+.amoled-mode.spatha-popover-blur .spatha-translation-fade-start {
   background-image: linear-gradient(to left, rgba(24, 24, 28, 0), rgba(24, 24, 28, 0.72));
 }
 
-.amoled-mode.spatha-gpu-blur .spatha-translation-fade-end {
+.amoled-mode.spatha-popover-blur .spatha-translation-fade-end {
   background-image: linear-gradient(to right, rgba(24, 24, 28, 0), rgba(24, 24, 28, 0.72));
 }

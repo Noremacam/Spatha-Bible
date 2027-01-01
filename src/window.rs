@@ -2274,7 +2274,8 @@ impl SpathaWindow {
 
     /// Blurs what's behind the reader dock and dropdown popovers only when the GPU draws the
     /// window and high contrast is off. GTK uses the Cairo renderer whenever it would
-    /// otherwise be rendering in software.
+    /// otherwise be rendering in software. Popovers also need the compositor's help (see
+    /// [`crate::ui::popovers_can_blur`]); without it they stay opaque.
     fn sync_backdrop_blur(&self) {
         let high_contrast = crate::ui::prefers_high_contrast();
         let on_gpu = self
@@ -2288,11 +2289,14 @@ impl SpathaWindow {
             self.remove_css_class("spatha-high-contrast");
         }
         if allow_blur {
-            self.add_css_class("spatha-gpu-blur");
             dock.add_css_class("spatha-dock-blur");
         } else {
-            self.remove_css_class("spatha-gpu-blur");
             dock.remove_css_class("spatha-dock-blur");
+        }
+        if allow_blur && crate::ui::popovers_can_blur(&WidgetExt::display(self)) {
+            self.add_css_class("spatha-popover-blur");
+        } else {
+            self.remove_css_class("spatha-popover-blur");
         }
     }
 
@@ -9483,13 +9487,16 @@ mod tests {
         crate::ui::run_gtk_test(|| {
             let win: SpathaWindow = glib::Object::builder().build();
             let dock = win.imp().reader_dock.get();
-            assert!(!win.has_css_class("spatha-gpu-blur"));
+            assert!(!win.has_css_class("spatha-popover-blur"));
             assert!(!dock.has_css_class("spatha-dock-blur"));
             win.present();
             let renderer = win.renderer().expect("realized window has a renderer");
             let on_gpu = !renderer.is::<gtk::gsk::CairoRenderer>();
             let allow_blur = on_gpu && !crate::ui::prefers_high_contrast();
-            assert_eq!(win.has_css_class("spatha-gpu-blur"), allow_blur);
+            assert_eq!(
+                win.has_css_class("spatha-popover-blur"),
+                allow_blur && crate::ui::popovers_can_blur(&WidgetExt::display(&win))
+            );
             assert_eq!(dock.has_css_class("spatha-dock-blur"), allow_blur);
             assert_eq!(
                 win.has_css_class("spatha-high-contrast"),
@@ -12135,24 +12142,25 @@ mod tests {
             win.present();
             let renderer = win.renderer().expect("realized window has a renderer");
             let on_gpu = !renderer.is::<gtk::gsk::CairoRenderer>();
+            let popover_blur = on_gpu && crate::ui::popovers_can_blur(&WidgetExt::display(&win));
 
             assert!(!crate::ui::prefers_high_contrast());
             assert!(!win.has_css_class("spatha-high-contrast"));
-            assert_eq!(win.has_css_class("spatha-gpu-blur"), on_gpu);
+            assert_eq!(win.has_css_class("spatha-popover-blur"), popover_blur);
             assert_eq!(dock.has_css_class("spatha-dock-blur"), on_gpu);
 
             // Enabling high contrast immediately removes blur/translucency classes and adds spatha-high-contrast.
             settings.set_property_from_value("gtk-interface-contrast", &more_val);
             assert!(crate::ui::prefers_high_contrast());
             assert!(win.has_css_class("spatha-high-contrast"));
-            assert!(!win.has_css_class("spatha-gpu-blur"));
+            assert!(!win.has_css_class("spatha-popover-blur"));
             assert!(!dock.has_css_class("spatha-dock-blur"));
 
             // Turning high contrast back off restores GPU blur state.
             settings.set_property_from_value("gtk-interface-contrast", &no_pref_val);
             assert!(!crate::ui::prefers_high_contrast());
             assert!(!win.has_css_class("spatha-high-contrast"));
-            assert_eq!(win.has_css_class("spatha-gpu-blur"), on_gpu);
+            assert_eq!(win.has_css_class("spatha-popover-blur"), popover_blur);
             assert_eq!(dock.has_css_class("spatha-dock-blur"), on_gpu);
 
             win.destroy();

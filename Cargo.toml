@@ -9,6 +9,7 @@ repository = "https://github.com/Noremacam/Spatha-Bible"
 
 [dependencies]
 gtk = { package = "gtk4", version = "0.9", features = ["v4_16"] }
+gdk-wayland = { package = "gdk4-wayland", version = "0.9" }
 adw = { package = "libadwaita", version = "0.7", features = ["v1_6"] }
 webkit6 = { version = "0.4", features = ["v2_46"] }
 glib = "0.20"

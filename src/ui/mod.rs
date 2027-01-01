@@ -76,6 +76,29 @@ pub fn prefers_high_contrast() -> bool {
     false
 }
 
+/// Returns whether what's behind a popover on `display` can be blurred.
+///
+/// Popovers are separate surfaces, so `backdrop-filter` can't see the window beneath them.
+/// GTK 4.23.3+ asks the Wayland compositor for that blur instead, which needs
+/// `ext-background-effect` support there too (GNOME Shell 51+). A Flatpak brings its own GTK
+/// but not the compositor, so check both. Without blur, a translucent popover would show
+/// sharp text through it.
+pub fn popovers_can_blur(display: &gtk::gdk::Display) -> bool {
+    use gtk::prelude::*;
+
+    gtk_requests_popover_blur((
+        gtk::major_version(),
+        gtk::minor_version(),
+        gtk::micro_version(),
+    )) && display
+        .downcast_ref::<gdk_wayland::WaylandDisplay>()
+        .is_some_and(|d| d.query_registry("ext_background_effect_manager_v1"))
+}
+
+fn gtk_requests_popover_blur(gtk_version: (u32, u32, u32)) -> bool {
+    gtk_version >= (4, 23, 3)
+}
+
 /// Lets Ctrl+W close an `adw::Dialog`, matching the usual GNOME
 /// "close this window" shortcut. The shortcut fires while focus is
 /// anywhere inside the dialog.
@@ -481,6 +504,15 @@ mod tests {
     use gtk::glib;
     use std::cell::Cell;
     use std::rc::Rc;
+
+    #[test]
+    fn test_popover_blur_needs_recent_gtk() {
+        // GTK 4.22 (GNOME 50) parses backdrop-filter but can't blur behind popovers.
+        assert!(!gtk_requests_popover_blur((4, 22, 5)));
+        assert!(!gtk_requests_popover_blur((4, 23, 2)));
+        assert!(gtk_requests_popover_blur((4, 23, 3)));
+        assert!(gtk_requests_popover_blur((4, 24, 0)));
+    }
 
     #[test]
     fn test_close_shortcut_closes_dialog() {

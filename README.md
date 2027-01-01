@@ -52,7 +52,7 @@
 - **Storage**: SQLite via `rusqlite`
 - **Networking**: `libsoup` 3 (`soup3`)
 - **Build System**: Meson (`>= 0.62.0`) + Cargo
-- **Target Platform**: GNOME 50 (`org.gnome.Platform//50`)
+- **Target Platform**: GNOME 51 (`org.gnome.Platform//51`)
 
 ---
 
@@ -60,9 +60,9 @@
 
 ### Building & Installing Locally with Flatpak
 
-1. Install the GNOME 50 SDK and Rust extension:
+1. Install the GNOME 51 SDK and Rust extension:
    ```bash
-   flatpak install flathub org.gnome.Platform//50 org.gnome.Sdk//50 org.freedesktop.Sdk.Extension.rust-stable//25.08
+   flatpak install flathub org.gnome.Platform//51 org.gnome.Sdk//51 org.freedesktop.Sdk.Extension.rust-stable//26.08
    ```
 2. Build and install Spatha:
    ```bash

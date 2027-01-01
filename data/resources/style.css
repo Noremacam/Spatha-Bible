@@ -2154,7 +2154,7 @@ headerbar menubutton.spatha-unified-pill > button:checked {
 }
 
 /* Opaque AMOLED popover defaults; GPU translucency + backdrop blur are layered on
- * in backdrop-blur.css only on GPU-rendered windows (disabled under Cairo). */
+ * in backdrop-blur.css only where popovers can be blurred (never under Cairo). */
 .amoled-mode popover:not(.touch-selection):not(.magnifier) > contents,
 .amoled-mode popover:not(.touch-selection):not(.magnifier) > arrow {
   background-color: rgb(24, 24, 28);
