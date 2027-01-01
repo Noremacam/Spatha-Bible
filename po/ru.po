@@ -1560,6 +1560,215 @@ msgstr "Рождество Христово"
 msgid "December 25th. Celebrating the incarnation and birth of Jesus Christ."
 msgstr "25 декабря. Празднование воплощения и рождения Иисуса Христа."
 
+msgid "Today"
+msgstr "Сегодня"
+
+msgid "Yesterday"
+msgstr "Вчера"
+
+msgid "1 word"
+msgstr "1 слово"
+
+msgid "{} words"
+msgstr "Слов: {}"
+
+msgid "Back to notes"
+msgstr "Назад к заметкам"
+
+msgid "Copy verse and note"
+msgstr "Копировать стих и заметку"
+
+msgid "Jump to this verse in the reader and close"
+msgstr "Перейти к этому стиху в окне чтения и закрыть"
+
+msgid "Scripture Context"
+msgstr "Контекст Писания"
+
+msgid "Write a study note for this verse…"
+msgstr "Напишите учебную заметку к этому стиху…"
+
+msgid "Delete Note"
+msgstr "Удалить заметку"
+
+msgid "Close note drawer"
+msgstr "Закрыть панель заметки"
+
+msgid "Back to notes list"
+msgstr "Назад к списку заметок"
+
+msgid "Export All as Markdown…"
+msgstr "Экспортировать все в Markdown…"
+
+msgid "Copy All as Markdown"
+msgstr "Копировать все как Markdown"
+
+msgid "{} books · {} chapters"
+msgstr "Книг: {} · Глав: {}"
+
+msgid "1 matching note"
+msgstr "Найдена 1 заметка"
+
+msgid "{} matching notes"
+msgstr "Найдено заметок: {}"
+
+msgid "1 study note"
+msgstr "1 учебная заметка"
+
+msgid "{} study notes"
+msgstr "Учебных заметок: {}"
+
+msgid "Open"
+msgstr "Открыть"
+
+msgid "Draft"
+msgstr "Черновик"
+
+msgid "Empty"
+msgstr "Пусто"
+
+msgid "Saved"
+msgstr "Сохранено"
+
+msgid "{} Ch. {}"
+msgstr "{}, гл. {}"
+
+msgid "Updated {} · {}"
+msgstr "Обновлено {} · {}"
+
+msgid "New note draft · {}"
+msgstr "Новый черновик заметки · {}"
+
+msgid "Deleted note for {}"
+msgstr "Удалена заметка для {}"
+
+msgid "Undo"
+msgstr "Отменить"
+
+msgid "No study notes to copy"
+msgstr "Нет заметок для копирования"
+
+msgid "Copied 1 note as Markdown"
+msgstr "Скопирована 1 заметка в формате Markdown"
+
+msgid "Copied {} notes as Markdown"
+msgstr "Скопировано заметок в формате Markdown: {}"
+
+msgid "No study notes to export"
+msgstr "Нет заметок для экспорта"
+
+msgid "Markdown"
+msgstr "Markdown"
+
+msgid "Export Study Notes as Markdown"
+msgstr "Экспорт заметок в Markdown"
+
+msgid "Exported 1 note to Markdown"
+msgstr "Экспортирована 1 заметка в Markdown"
+
+msgid "Exported {} notes to Markdown"
+msgstr "Экспортировано заметок в Markdown: {}"
+
+msgid "Could not export notes: {}"
+msgstr "Не удалось экспортировать заметки: {}"
+
+msgid "Updated {}"
+msgstr "Обновлено {}"
+
+msgid "Other"
+msgstr "Прочее"
+
+msgid "Show notes list"
+msgstr "Показать список заметок"
+
+msgid "Expand editor"
+msgstr "Развернуть редактор"
+
+msgid "No notes in this chapter yet"
+msgstr "В этой главе пока нет заметок"
+
+msgid "No notes in this book yet"
+msgstr "В этой книге пока нет заметок"
+
+msgid "Notes in {}"
+msgstr "Заметки: {}"
+
+msgid "Notes in {} {}"
+msgstr "Заметки: {} {}"
+
+msgid "Warning active. Repositories are hidden and network connections are blocked until approved."
+msgstr "Предупреждение активно. Репозитории скрыты, а сетевые подключения заблокированы, пока вы не разрешите их."
+
+msgid "Delete Bookmark"
+msgstr "Удалить закладку"
+
+msgid "Bookmark options"
+msgstr "Параметры закладки"
+
+msgid "List view (Master–Detail)"
+msgstr "Список (Список–Просмотр)"
+
+msgid "List"
+msgstr "Список"
+
+msgid "Cards view (Grid + Drawer)"
+msgstr "Карточки (Сетка + Панель)"
+
+msgid "Cards"
+msgstr "Карточки"
+
+msgid "Create or open a study note for any verse"
+msgstr "Создать или открыть заметку для любого стиха"
+
+msgid "New Note"
+msgstr "Новая заметка"
+
+msgid "Export Study Notes"
+msgstr "Экспорт заметок"
+
+msgid "Search study notes or verse references… (Ctrl+F)"
+msgstr "Поиск заметок или ссылок на стихи… (Ctrl+F)"
+
+msgid "Recent"
+msgstr "Недавние"
+
+msgid "Group and order notes by date"
+msgstr "Группировать и сортировать заметки по дате"
+
+msgid "Group and order notes canonically by Bible book"
+msgstr "Группировать и сортировать заметки в каноническом порядке по книгам Библии"
+
+msgid "Reverse sort order"
+msgstr "Изменить порядок сортировки"
+
+msgid "Filter notes by Bible book"
+msgstr "Фильтр заметок по книге Библии"
+
+msgid "Select a verse in the reader or click New Note above to write your first study note."
+msgstr "Выберите стих в окне чтения или нажмите «Новая заметка» выше, чтобы создать первую заметку."
+
+msgid "Try searching for different words or clearing your book filter."
+msgstr "Попробуйте другие слова или сбросьте фильтр по книге."
+
+msgid "Clear Filters"
+msgstr "Сбросить фильтры"
+
+msgid "Notes"
+msgstr "Заметки"
+
+msgid "Note"
+msgstr "Заметка"
+
+msgid "Write a note for this verse…"
+msgstr "Напишите заметку к этому стиху…"
+
+msgid "Chapter"
+msgstr "Глава"
+
+msgid "Book"
+msgstr "Книга"
+
+msgid "All Study Notes"
+msgstr "Все учебные заметки"
 msgctxt "date"
 msgid "Sunday"
 msgstr "воскресенье"

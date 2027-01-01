@@ -246,7 +246,7 @@ pub fn format_notes_as_markdown(
             .then_with(|| a.verse_key.verse.cmp(&b.verse_key.verse))
     });
 
-    let mut md = String::from("# Study Notes\n");
+    let mut md = format!("# {}\n", tr("Study Notes"));
     let mut current_book: Option<&str> = None;
     let trans_clean = translation.trim();
 
@@ -273,7 +273,7 @@ pub fn format_notes_as_markdown(
         }
         let date_str = format_friendly_date(&note.updated_at);
         if !date_str.is_empty() {
-            md.push_str(&format!("_Updated {}_\n", date_str));
+            md.push_str(&format!("_{}_\n", tr_fmt("Updated {}", &[&date_str])));
         }
     }
 
@@ -1682,7 +1682,7 @@ impl SpathaNotesManagerDialog {
                     return;
                 }
                 let hdr = gtk::Label::builder()
-                    .label(tr(title))
+                    .label(title)
                     .xalign(0.0)
                     .margin_start(8)
                     .margin_top(4)
@@ -1736,10 +1736,10 @@ impl SpathaNotesManagerDialog {
                 }
             };
 
-            add_section("Old Testament", ot);
-            add_section("Apocrypha / Deuterocanon", apo);
-            add_section("New Testament", nt);
-            add_section("Other", other);
+            add_section(&tr("Old Testament"), ot);
+            add_section(&tr("Apocrypha / Deuterocanon"), apo);
+            add_section(&tr("New Testament"), nt);
+            add_section(&tr("Other"), other);
 
             scrolled.set_child(Some(&list_box));
             outer.append(&scrolled);
@@ -2724,11 +2724,32 @@ mod tests {
         crate::ui::run_gtk_test(|| {
             let dlg: SpathaNotesManagerDialog = glib::Object::new();
             crate::i18n::localize_widget_tree_for_lang("es", &dlg);
-            let text = "Search study notes or verse references… (Ctrl+F)";
-            assert_eq!(
-                dlg.imp().notes_search_entry.placeholder_text().unwrap().as_str(),
-                crate::i18n::tr_for_lang("es", text)
+            let imp = dlg.imp();
+            let check = |actual: Option<glib::GString>, text: &str| {
+                let translated = crate::i18n::tr_for_lang("es", text);
+                assert_ne!(translated, text, "missing Spanish translation for {text:?}");
+                assert_eq!(actual.as_deref(), Some(translated.as_str()), "widget text for {text:?}");
+            };
+
+            check(
+                imp.notes_search_entry.placeholder_text(),
+                "Search study notes or verse references… (Ctrl+F)",
             );
+            check(imp.view_list_btn.tooltip_text(), "List view (Master–Detail)");
+            check(imp.view_cards_btn.tooltip_text(), "Cards view (Grid + Drawer)");
+            check(
+                imp.new_note_button.tooltip_text(),
+                "Create or open a study note for any verse",
+            );
+            check(imp.mode_recent_btn.label(), "Recent");
+            check(imp.mode_book_btn.label(), "By Book");
+            check(
+                imp.empty_status_page.description(),
+                "Select a verse in the reader or click New Note above to write your first study note.",
+            );
+            check(imp.clear_filters_btn.label(), "Clear Filters");
+            check(Some(imp.list_detail_nav_page.title()), "Note");
+            check(imp.list_split_view.sidebar().map(|s| s.title()), "Notes");
         });
     }
 

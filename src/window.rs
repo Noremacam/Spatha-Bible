@@ -3482,10 +3482,19 @@ impl SpathaWindow {
         let accent_flow = gtk::FlowBox::builder()
             .selection_mode(gtk::SelectionMode::None)
             .homogeneous(true)
-            .max_children_per_line(if owner_dialog.is_narrow() { 5 } else { 10 })
+            .max_children_per_line(if owner_dialog.is_narrow() { 5 } else { 9 })
             .min_children_per_line(5)
             .column_spacing(4)
             .row_spacing(6)
+            .valign(gtk::Align::Center)
+            .build();
+        accent_flow.add_css_class("accent-color-flowbox");
+
+        // "Follow Desktop" sits outside the flow so the divider keeps it apart
+        // from the fixed colors even when those wrap onto a second line.
+        let accent_box = gtk::Box::builder()
+            .orientation(gtk::Orientation::Horizontal)
+            .spacing(8)
             .halign(gtk::Align::Center)
             .valign(gtk::Align::Center)
             .margin_top(14)
@@ -3493,12 +3502,11 @@ impl SpathaWindow {
             .margin_start(12)
             .margin_end(12)
             .build();
-        accent_flow.add_css_class("accent-color-flowbox");
 
         let accent_flow_weak = accent_flow.downgrade();
         owner_dialog.connect_narrow_changed(move |_, narrow| {
             if let Some(flow) = accent_flow_weak.upgrade() {
-                flow.set_max_children_per_line(if narrow { 5 } else { 10 });
+                flow.set_max_children_per_line(if narrow { 5 } else { 9 });
             }
         });
 
@@ -3549,20 +3557,34 @@ impl SpathaWindow {
                 }
             });
 
-            accent_flow.insert(&btn, -1);
-            if let Some(flow_child) = btn
-                .parent()
-                .and_then(|p| p.downcast::<gtk::FlowBoxChild>().ok())
-            {
-                flow_child.set_focusable(false);
+            if choice == AccentChoice::System {
+                btn.set_valign(gtk::Align::Center);
+                accent_box.append(&btn);
+                accent_box.append(
+                    &gtk::Separator::builder()
+                        .orientation(gtk::Orientation::Vertical)
+                        .margin_top(4)
+                        .margin_bottom(4)
+                        .build(),
+                );
+            } else {
+                accent_flow.insert(&btn, -1);
+                if let Some(flow_child) = btn
+                    .parent()
+                    .and_then(|p| p.downcast::<gtk::FlowBoxChild>().ok())
+                {
+                    flow_child.set_focusable(false);
+                }
             }
             swatch_btns.push((choice, btn.downgrade()));
         }
 
+        accent_box.append(&accent_flow);
+
         let accent_picker_row = adw::PreferencesRow::builder()
             .activatable(false)
             .focusable(false)
-            .child(&accent_flow)
+            .child(&accent_box)
             .build();
         accent_group.add(&accent_picker_row);
 
@@ -3777,7 +3799,7 @@ impl SpathaWindow {
                 btn.set_sensitive(true);
             } else {
                 row.set_subtitle(&tr(
-                    "Warning active. Repositories are hidden and network connections are blocked until approved in the Download tab.",
+                    "Warning active. Repositories are hidden and network connections are blocked until approved.",
                 ));
                 btn.set_sensitive(false);
             }
@@ -11799,7 +11821,7 @@ mod tests {
                 .into_iter()
                 .find(|f| f.has_css_class("accent-color-flowbox"))
                 .expect("Preferences tab must contain accent-color-flowbox");
-            assert_eq!(accent_flow.max_children_per_line(), 10);
+            assert_eq!(accent_flow.max_children_per_line(), 9);
             default_dialog.apply_narrow_mode(true);
             assert_eq!(accent_flow.max_children_per_line(), 5);
             let (prefs_min, _, _, _) = default_dialog
@@ -11810,7 +11832,7 @@ mod tests {
                 "preferences_page min width {prefs_min}px exceeds 360dp"
             );
             default_dialog.apply_narrow_mode(false);
-            assert_eq!(accent_flow.max_children_per_line(), 10);
+            assert_eq!(accent_flow.max_children_per_line(), 9);
 
             win.close();
         });

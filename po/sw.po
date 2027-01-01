@@ -1560,6 +1560,215 @@ msgstr "Siku ya Krismasi"
 msgid "December 25th. Celebrating the incarnation and birth of Jesus Christ."
 msgstr "Desemba 25. Kusherehekea umwilisho na kuzaliwa kwa Yesu Kristo."
 
+msgid "Today"
+msgstr "Leo"
+
+msgid "Yesterday"
+msgstr "Jana"
+
+msgid "1 word"
+msgstr "neno 1"
+
+msgid "{} words"
+msgstr "maneno {}"
+
+msgid "Back to notes"
+msgstr "Rudi kwenye maelezo"
+
+msgid "Copy verse and note"
+msgstr "Nakili mstari na maelezo"
+
+msgid "Jump to this verse in the reader and close"
+msgstr "Nenda kwenye mstari huu kwenye kisomaji na funga"
+
+msgid "Scripture Context"
+msgstr "Muktadha wa Maandiko"
+
+msgid "Write a study note for this verse…"
+msgstr "Andika maelezo ya mafunzo kwa mstari huu…"
+
+msgid "Delete Note"
+msgstr "Futa Maelezo"
+
+msgid "Close note drawer"
+msgstr "Funga droo ya maelezo"
+
+msgid "Back to notes list"
+msgstr "Rudi kwenye orodha ya maelezo"
+
+msgid "Export All as Markdown…"
+msgstr "Hamisha Yote kama Markdown…"
+
+msgid "Copy All as Markdown"
+msgstr "Nakili Yote kama Markdown"
+
+msgid "{} books · {} chapters"
+msgstr "vitabu {} · sura {}"
+
+msgid "1 matching note"
+msgstr "maelezo 1 yanayolingana"
+
+msgid "{} matching notes"
+msgstr "maelezo {} yanayolingana"
+
+msgid "1 study note"
+msgstr "maelezo 1 ya mafunzo"
+
+msgid "{} study notes"
+msgstr "maelezo {} ya mafunzo"
+
+msgid "Open"
+msgstr "Fungua"
+
+msgid "Draft"
+msgstr "Rasimu"
+
+msgid "Empty"
+msgstr "Tupu"
+
+msgid "Saved"
+msgstr "Imehifadhiwa"
+
+msgid "{} Ch. {}"
+msgstr "{} Sur. {}"
+
+msgid "Updated {} · {}"
+msgstr "Imesasishwa {} · {}"
+
+msgid "New note draft · {}"
+msgstr "Rasimu mpya ya maelezo · {}"
+
+msgid "Deleted note for {}"
+msgstr "Maelezo ya {} yamefutwa"
+
+msgid "Undo"
+msgstr "Tendua"
+
+msgid "No study notes to copy"
+msgstr "Hakuna maelezo ya mafunzo ya kunakili"
+
+msgid "Copied 1 note as Markdown"
+msgstr "Maelezo 1 yamenakiliwa kama Markdown"
+
+msgid "Copied {} notes as Markdown"
+msgstr "Maelezo {} yamenakiliwa kama Markdown"
+
+msgid "No study notes to export"
+msgstr "Hakuna maelezo ya mafunzo ya kuhamisha"
+
+msgid "Markdown"
+msgstr "Markdown"
+
+msgid "Export Study Notes as Markdown"
+msgstr "Hamisha Maelezo ya Mafunzo kama Markdown"
+
+msgid "Exported 1 note to Markdown"
+msgstr "Maelezo 1 yamehamishwa kwenda Markdown"
+
+msgid "Exported {} notes to Markdown"
+msgstr "Maelezo {} yamehamishwa kwenda Markdown"
+
+msgid "Could not export notes: {}"
+msgstr "Haikuweza kuhamisha maelezo: {}"
+
+msgid "Updated {}"
+msgstr "Imesasishwa {}"
+
+msgid "Other"
+msgstr "Mengine"
+
+msgid "Show notes list"
+msgstr "Onyesha orodha ya maelezo"
+
+msgid "Expand editor"
+msgstr "Panua kihariri"
+
+msgid "No notes in this chapter yet"
+msgstr "Bado hakuna maelezo katika sura hii"
+
+msgid "No notes in this book yet"
+msgstr "Bado hakuna maelezo katika kitabu hiki"
+
+msgid "Notes in {}"
+msgstr "Maelezo katika {}"
+
+msgid "Notes in {} {}"
+msgstr "Maelezo katika {} {}"
+
+msgid "Warning active. Repositories are hidden and network connections are blocked until approved."
+msgstr "Onyo linatumika. Hazina zimefichwa na miunganisho ya mtandao imezuiwa hadi uidhinishe."
+
+msgid "Delete Bookmark"
+msgstr "Futa Alamisho"
+
+msgid "Bookmark options"
+msgstr "Chaguo za alamisho"
+
+msgid "List view (Master–Detail)"
+msgstr "Mwonekano wa orodha (Kuu–Maelezo)"
+
+msgid "List"
+msgstr "Orodha"
+
+msgid "Cards view (Grid + Drawer)"
+msgstr "Mwonekano wa kadi (Gridi + Droo)"
+
+msgid "Cards"
+msgstr "Kadi"
+
+msgid "Create or open a study note for any verse"
+msgstr "Unda au fungua maelezo ya mafunzo kwa mstari wowote"
+
+msgid "New Note"
+msgstr "Maelezo Mapya"
+
+msgid "Export Study Notes"
+msgstr "Hamisha Maelezo ya Mafunzo"
+
+msgid "Search study notes or verse references… (Ctrl+F)"
+msgstr "Tafuta maelezo ya mafunzo au marejeleo ya mistari… (Ctrl+F)"
+
+msgid "Recent"
+msgstr "Za Karibuni"
+
+msgid "Group and order notes by date"
+msgstr "Panga na kundi maelezo kwa tarehe"
+
+msgid "Group and order notes canonically by Bible book"
+msgstr "Panga na kundi maelezo kwa mpangilio wa kikanoni wa vitabu vya Biblia"
+
+msgid "Reverse sort order"
+msgstr "Geuza mpangilio"
+
+msgid "Filter notes by Bible book"
+msgstr "Chuja maelezo kwa kitabu cha Biblia"
+
+msgid "Select a verse in the reader or click New Note above to write your first study note."
+msgstr "Chagua mstari kwenye kisomaji au bofya Maelezo Mapya hapo juu ili kuandika maelezo yako ya kwanza ya mafunzo."
+
+msgid "Try searching for different words or clearing your book filter."
+msgstr "Jaribu kutafuta maneno mengine au kuondoa kichujio chako cha kitabu."
+
+msgid "Clear Filters"
+msgstr "Ondoa Vichujio"
+
+msgid "Notes"
+msgstr "Maelezo"
+
+msgid "Note"
+msgstr "Maelezo"
+
+msgid "Write a note for this verse…"
+msgstr "Andika maelezo kwa mstari huu…"
+
+msgid "Chapter"
+msgstr "Sura"
+
+msgid "Book"
+msgstr "Kitabu"
+
+msgid "All Study Notes"
+msgstr "Maelezo Yote ya Mafunzo"
 msgctxt "date"
 msgid "Sunday"
 msgstr "Jumapili"

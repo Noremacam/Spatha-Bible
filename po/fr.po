@@ -1560,6 +1560,215 @@ msgstr "Noël"
 msgid "December 25th. Celebrating the incarnation and birth of Jesus Christ."
 msgstr "25 décembre. Célébration de l’incarnation et de la naissance de Jésus-Christ."
 
+msgid "Today"
+msgstr "Aujourd’hui"
+
+msgid "Yesterday"
+msgstr "Hier"
+
+msgid "1 word"
+msgstr "1 mot"
+
+msgid "{} words"
+msgstr "{} mots"
+
+msgid "Back to notes"
+msgstr "Retour aux notes"
+
+msgid "Copy verse and note"
+msgstr "Copier le verset et la note"
+
+msgid "Jump to this verse in the reader and close"
+msgstr "Aller à ce verset dans le lecteur et fermer"
+
+msgid "Scripture Context"
+msgstr "Contexte biblique"
+
+msgid "Write a study note for this verse…"
+msgstr "Rédigez une note d’étude pour ce verset…"
+
+msgid "Delete Note"
+msgstr "Supprimer la note"
+
+msgid "Close note drawer"
+msgstr "Fermer le panneau de note"
+
+msgid "Back to notes list"
+msgstr "Retour à la liste des notes"
+
+msgid "Export All as Markdown…"
+msgstr "Tout exporter en Markdown…"
+
+msgid "Copy All as Markdown"
+msgstr "Tout copier en Markdown"
+
+msgid "{} books · {} chapters"
+msgstr "{} livres · {} chapitres"
+
+msgid "1 matching note"
+msgstr "1 note correspondante"
+
+msgid "{} matching notes"
+msgstr "{} notes correspondantes"
+
+msgid "1 study note"
+msgstr "1 note d’étude"
+
+msgid "{} study notes"
+msgstr "{} notes d’étude"
+
+msgid "Open"
+msgstr "Ouvrir"
+
+msgid "Draft"
+msgstr "Brouillon"
+
+msgid "Empty"
+msgstr "Vide"
+
+msgid "Saved"
+msgstr "Enregistrée"
+
+msgid "{} Ch. {}"
+msgstr "{} ch. {}"
+
+msgid "Updated {} · {}"
+msgstr "Mise à jour {} · {}"
+
+msgid "New note draft · {}"
+msgstr "Nouveau brouillon de note · {}"
+
+msgid "Deleted note for {}"
+msgstr "Note supprimée pour {}"
+
+msgid "Undo"
+msgstr "Annuler"
+
+msgid "No study notes to copy"
+msgstr "Aucune note d’étude à copier"
+
+msgid "Copied 1 note as Markdown"
+msgstr "1 note copiée en Markdown"
+
+msgid "Copied {} notes as Markdown"
+msgstr "{} notes copiées en Markdown"
+
+msgid "No study notes to export"
+msgstr "Aucune note d’étude à exporter"
+
+msgid "Markdown"
+msgstr "Markdown"
+
+msgid "Export Study Notes as Markdown"
+msgstr "Exporter les notes d’étude en Markdown"
+
+msgid "Exported 1 note to Markdown"
+msgstr "1 note exportée en Markdown"
+
+msgid "Exported {} notes to Markdown"
+msgstr "{} notes exportées en Markdown"
+
+msgid "Could not export notes: {}"
+msgstr "Impossible d’exporter les notes : {}"
+
+msgid "Updated {}"
+msgstr "Mise à jour {}"
+
+msgid "Other"
+msgstr "Autres"
+
+msgid "Show notes list"
+msgstr "Afficher la liste des notes"
+
+msgid "Expand editor"
+msgstr "Agrandir l’éditeur"
+
+msgid "No notes in this chapter yet"
+msgstr "Aucune note dans ce chapitre pour le moment"
+
+msgid "No notes in this book yet"
+msgstr "Aucune note dans ce livre pour le moment"
+
+msgid "Notes in {}"
+msgstr "Notes dans {}"
+
+msgid "Notes in {} {}"
+msgstr "Notes dans {} {}"
+
+msgid "Warning active. Repositories are hidden and network connections are blocked until approved."
+msgstr "Avertissement actif. Les dépôts sont masqués et les connexions réseau bloquées jusqu’à votre approbation."
+
+msgid "Delete Bookmark"
+msgstr "Supprimer le marque-page"
+
+msgid "Bookmark options"
+msgstr "Options du marque-page"
+
+msgid "List view (Master–Detail)"
+msgstr "Vue liste (Maître–Détail)"
+
+msgid "List"
+msgstr "Liste"
+
+msgid "Cards view (Grid + Drawer)"
+msgstr "Vue cartes (Grille + Panneau)"
+
+msgid "Cards"
+msgstr "Cartes"
+
+msgid "Create or open a study note for any verse"
+msgstr "Créer ou ouvrir une note d’étude pour n’importe quel verset"
+
+msgid "New Note"
+msgstr "Nouvelle note"
+
+msgid "Export Study Notes"
+msgstr "Exporter les notes d’étude"
+
+msgid "Search study notes or verse references… (Ctrl+F)"
+msgstr "Rechercher des notes d’étude ou des références… (Ctrl+F)"
+
+msgid "Recent"
+msgstr "Récentes"
+
+msgid "Group and order notes by date"
+msgstr "Regrouper et trier les notes par date"
+
+msgid "Group and order notes canonically by Bible book"
+msgstr "Regrouper et trier les notes dans l’ordre canonique par livre biblique"
+
+msgid "Reverse sort order"
+msgstr "Inverser l’ordre de tri"
+
+msgid "Filter notes by Bible book"
+msgstr "Filtrer les notes par livre biblique"
+
+msgid "Select a verse in the reader or click New Note above to write your first study note."
+msgstr "Sélectionnez un verset dans le lecteur ou cliquez sur Nouvelle note ci-dessus pour rédiger votre première note d’étude."
+
+msgid "Try searching for different words or clearing your book filter."
+msgstr "Essayez de rechercher d’autres mots ou d’effacer votre filtre de livre."
+
+msgid "Clear Filters"
+msgstr "Effacer les filtres"
+
+msgid "Notes"
+msgstr "Notes"
+
+msgid "Note"
+msgstr "Note"
+
+msgid "Write a note for this verse…"
+msgstr "Rédigez une note pour ce verset…"
+
+msgid "Chapter"
+msgstr "Chapitre"
+
+msgid "Book"
+msgstr "Livre"
+
+msgid "All Study Notes"
+msgstr "Toutes les notes d’étude"
 msgctxt "date"
 msgid "Sunday"
 msgstr "dimanche"

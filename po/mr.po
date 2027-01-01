@@ -1560,6 +1560,215 @@ msgstr "नाताळ"
 msgid "December 25th. Celebrating the incarnation and birth of Jesus Christ."
 msgstr "25 डिसेंबर. येशू ख्रिस्ताच्या देहधारणाचा आणि जन्माचा उत्सव."
 
+msgid "Today"
+msgstr "आज"
+
+msgid "Yesterday"
+msgstr "काल"
+
+msgid "1 word"
+msgstr "1 शब्द"
+
+msgid "{} words"
+msgstr "{} शब्द"
+
+msgid "Back to notes"
+msgstr "टिपांवर परत जा"
+
+msgid "Copy verse and note"
+msgstr "वचन आणि टीप कॉपी करा"
+
+msgid "Jump to this verse in the reader and close"
+msgstr "रीडरमध्ये या वचनावर जा आणि बंद करा"
+
+msgid "Scripture Context"
+msgstr "शास्त्र संदर्भ"
+
+msgid "Write a study note for this verse…"
+msgstr "या वचनासाठी अभ्यास टीप लिहा…"
+
+msgid "Delete Note"
+msgstr "टीप हटवा"
+
+msgid "Close note drawer"
+msgstr "टीप पॅनेल बंद करा"
+
+msgid "Back to notes list"
+msgstr "टिपांच्या यादीवर परत जा"
+
+msgid "Export All as Markdown…"
+msgstr "सर्व Markdown म्हणून निर्यात करा…"
+
+msgid "Copy All as Markdown"
+msgstr "सर्व Markdown म्हणून कॉपी करा"
+
+msgid "{} books · {} chapters"
+msgstr "{} पुस्तके · {} अध्याय"
+
+msgid "1 matching note"
+msgstr "1 जुळणारी टीप"
+
+msgid "{} matching notes"
+msgstr "{} जुळणाऱ्या टिपा"
+
+msgid "1 study note"
+msgstr "1 अभ्यास टीप"
+
+msgid "{} study notes"
+msgstr "{} अभ्यास टिपा"
+
+msgid "Open"
+msgstr "उघडा"
+
+msgid "Draft"
+msgstr "मसुदा"
+
+msgid "Empty"
+msgstr "रिकामे"
+
+msgid "Saved"
+msgstr "जतन केले"
+
+msgid "{} Ch. {}"
+msgstr "{} अ. {}"
+
+msgid "Updated {} · {}"
+msgstr "अद्यतनित {} · {}"
+
+msgid "New note draft · {}"
+msgstr "नवीन टीप मसुदा · {}"
+
+msgid "Deleted note for {}"
+msgstr "{} ची टीप हटवली"
+
+msgid "Undo"
+msgstr "पूर्ववत करा"
+
+msgid "No study notes to copy"
+msgstr "कॉपी करण्यासाठी कोणत्याही अभ्यास टिपा नाहीत"
+
+msgid "Copied 1 note as Markdown"
+msgstr "1 टीप Markdown म्हणून कॉपी केली"
+
+msgid "Copied {} notes as Markdown"
+msgstr "{} टिपा Markdown म्हणून कॉपी केल्या"
+
+msgid "No study notes to export"
+msgstr "निर्यात करण्यासाठी कोणत्याही अभ्यास टिपा नाहीत"
+
+msgid "Markdown"
+msgstr "Markdown"
+
+msgid "Export Study Notes as Markdown"
+msgstr "अभ्यास टिपा Markdown म्हणून निर्यात करा"
+
+msgid "Exported 1 note to Markdown"
+msgstr "1 टीप Markdown मध्ये निर्यात केली"
+
+msgid "Exported {} notes to Markdown"
+msgstr "{} टिपा Markdown मध्ये निर्यात केल्या"
+
+msgid "Could not export notes: {}"
+msgstr "टिपा निर्यात करता आल्या नाहीत: {}"
+
+msgid "Updated {}"
+msgstr "अद्यतनित {}"
+
+msgid "Other"
+msgstr "इतर"
+
+msgid "Show notes list"
+msgstr "टिपांची यादी दाखवा"
+
+msgid "Expand editor"
+msgstr "संपादक मोठा करा"
+
+msgid "No notes in this chapter yet"
+msgstr "या अध्यायात अद्याप कोणत्याही टिपा नाहीत"
+
+msgid "No notes in this book yet"
+msgstr "या पुस्तकात अद्याप कोणत्याही टिपा नाहीत"
+
+msgid "Notes in {}"
+msgstr "{} मधील टिपा"
+
+msgid "Notes in {} {}"
+msgstr "{} {} मधील टिपा"
+
+msgid "Warning active. Repositories are hidden and network connections are blocked until approved."
+msgstr "इशारा सक्रिय आहे. मान्यता मिळेपर्यंत रिपॉझिटरीज लपवलेल्या आणि नेटवर्क कनेक्शन अवरोधित राहतील."
+
+msgid "Delete Bookmark"
+msgstr "बुकमार्क हटवा"
+
+msgid "Bookmark options"
+msgstr "बुकमार्क पर्याय"
+
+msgid "List view (Master–Detail)"
+msgstr "यादी दृश्य (मुख्य–तपशील)"
+
+msgid "List"
+msgstr "यादी"
+
+msgid "Cards view (Grid + Drawer)"
+msgstr "कार्ड दृश्य (ग्रिड + पॅनेल)"
+
+msgid "Cards"
+msgstr "कार्ड्स"
+
+msgid "Create or open a study note for any verse"
+msgstr "कोणत्याही वचनासाठी अभ्यास टीप तयार करा किंवा उघडा"
+
+msgid "New Note"
+msgstr "नवीन टीप"
+
+msgid "Export Study Notes"
+msgstr "अभ्यास टिपा निर्यात करा"
+
+msgid "Search study notes or verse references… (Ctrl+F)"
+msgstr "अभ्यास टिपा किंवा वचन संदर्भ शोधा… (Ctrl+F)"
+
+msgid "Recent"
+msgstr "अलीकडील"
+
+msgid "Group and order notes by date"
+msgstr "तारखेनुसार टिपा गटबद्ध आणि क्रमबद्ध करा"
+
+msgid "Group and order notes canonically by Bible book"
+msgstr "बायबल पुस्तकानुसार कॅनॉनिकल क्रमाने टिपा गटबद्ध आणि क्रमबद्ध करा"
+
+msgid "Reverse sort order"
+msgstr "क्रम उलटा करा"
+
+msgid "Filter notes by Bible book"
+msgstr "बायबल पुस्तकानुसार टिपा फिल्टर करा"
+
+msgid "Select a verse in the reader or click New Note above to write your first study note."
+msgstr "तुमची पहिली अभ्यास टीप लिहिण्यासाठी रीडरमध्ये एक वचन निवडा किंवा वरील नवीन टीप वर क्लिक करा."
+
+msgid "Try searching for different words or clearing your book filter."
+msgstr "वेगळे शब्द शोधून पहा किंवा पुस्तक फिल्टर काढून टाका."
+
+msgid "Clear Filters"
+msgstr "फिल्टर्स काढा"
+
+msgid "Notes"
+msgstr "टिपा"
+
+msgid "Note"
+msgstr "टीप"
+
+msgid "Write a note for this verse…"
+msgstr "या वचनासाठी टीप लिहा…"
+
+msgid "Chapter"
+msgstr "अध्याय"
+
+msgid "Book"
+msgstr "पुस्तक"
+
+msgid "All Study Notes"
+msgstr "सर्व अभ्यास टिपा"
 msgctxt "date"
 msgid "Sunday"
 msgstr "रविवार"

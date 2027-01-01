@@ -1560,6 +1560,215 @@ msgstr "Noel"
 msgid "December 25th. Celebrating the incarnation and birth of Jesus Christ."
 msgstr "25 Aralık. İsa Mesih'in beden alışının ve doğumunun kutlanması."
 
+msgid "Today"
+msgstr "Bugün"
+
+msgid "Yesterday"
+msgstr "Dün"
+
+msgid "1 word"
+msgstr "1 kelime"
+
+msgid "{} words"
+msgstr "{} kelime"
+
+msgid "Back to notes"
+msgstr "Notlara dön"
+
+msgid "Copy verse and note"
+msgstr "Ayeti ve notu kopyala"
+
+msgid "Jump to this verse in the reader and close"
+msgstr "Okuyucuda bu ayete git ve kapat"
+
+msgid "Scripture Context"
+msgstr "Kutsal Kitap Bağlamı"
+
+msgid "Write a study note for this verse…"
+msgstr "Bu ayet için çalışma notu yazın…"
+
+msgid "Delete Note"
+msgstr "Notu Sil"
+
+msgid "Close note drawer"
+msgstr "Not çekmecesini kapat"
+
+msgid "Back to notes list"
+msgstr "Not listesine dön"
+
+msgid "Export All as Markdown…"
+msgstr "Tümünü Markdown Olarak Dışa Aktar…"
+
+msgid "Copy All as Markdown"
+msgstr "Tümünü Markdown Olarak Kopyala"
+
+msgid "{} books · {} chapters"
+msgstr "{} kitap · {} bölüm"
+
+msgid "1 matching note"
+msgstr "1 eşleşen not"
+
+msgid "{} matching notes"
+msgstr "{} eşleşen not"
+
+msgid "1 study note"
+msgstr "1 çalışma notu"
+
+msgid "{} study notes"
+msgstr "{} çalışma notu"
+
+msgid "Open"
+msgstr "Aç"
+
+msgid "Draft"
+msgstr "Taslak"
+
+msgid "Empty"
+msgstr "Boş"
+
+msgid "Saved"
+msgstr "Kaydedildi"
+
+msgid "{} Ch. {}"
+msgstr "{} Böl. {}"
+
+msgid "Updated {} · {}"
+msgstr "Güncellendi {} · {}"
+
+msgid "New note draft · {}"
+msgstr "Yeni not taslağı · {}"
+
+msgid "Deleted note for {}"
+msgstr "{} için not silindi"
+
+msgid "Undo"
+msgstr "Geri Al"
+
+msgid "No study notes to copy"
+msgstr "Kopyalanacak çalışma notu yok"
+
+msgid "Copied 1 note as Markdown"
+msgstr "1 not Markdown olarak kopyalandı"
+
+msgid "Copied {} notes as Markdown"
+msgstr "{} not Markdown olarak kopyalandı"
+
+msgid "No study notes to export"
+msgstr "Dışa aktarılacak çalışma notu yok"
+
+msgid "Markdown"
+msgstr "Markdown"
+
+msgid "Export Study Notes as Markdown"
+msgstr "Çalışma Notlarını Markdown Olarak Dışa Aktar"
+
+msgid "Exported 1 note to Markdown"
+msgstr "1 not Markdown olarak dışa aktarıldı"
+
+msgid "Exported {} notes to Markdown"
+msgstr "{} not Markdown olarak dışa aktarıldı"
+
+msgid "Could not export notes: {}"
+msgstr "Notlar dışa aktarılamadı: {}"
+
+msgid "Updated {}"
+msgstr "Güncellendi {}"
+
+msgid "Other"
+msgstr "Diğer"
+
+msgid "Show notes list"
+msgstr "Not listesini göster"
+
+msgid "Expand editor"
+msgstr "Düzenleyiciyi genişlet"
+
+msgid "No notes in this chapter yet"
+msgstr "Bu bölümde henüz not yok"
+
+msgid "No notes in this book yet"
+msgstr "Bu kitapta henüz not yok"
+
+msgid "Notes in {}"
+msgstr "{} Notları"
+
+msgid "Notes in {} {}"
+msgstr "{} {} Notları"
+
+msgid "Warning active. Repositories are hidden and network connections are blocked until approved."
+msgstr "Uyarı etkin. Onaylanana kadar depolar gizlenir ve ağ bağlantıları engellenir."
+
+msgid "Delete Bookmark"
+msgstr "Yer İşaretini Sil"
+
+msgid "Bookmark options"
+msgstr "Yer işareti seçenekleri"
+
+msgid "List view (Master–Detail)"
+msgstr "Liste görünümü (Ana–Ayrıntı)"
+
+msgid "List"
+msgstr "Liste"
+
+msgid "Cards view (Grid + Drawer)"
+msgstr "Kart görünümü (Izgara + Çekmece)"
+
+msgid "Cards"
+msgstr "Kartlar"
+
+msgid "Create or open a study note for any verse"
+msgstr "Herhangi bir ayet için çalışma notu oluştur veya aç"
+
+msgid "New Note"
+msgstr "Yeni Not"
+
+msgid "Export Study Notes"
+msgstr "Çalışma Notlarını Dışa Aktar"
+
+msgid "Search study notes or verse references… (Ctrl+F)"
+msgstr "Çalışma notlarını veya ayet referanslarını arayın… (Ctrl+F)"
+
+msgid "Recent"
+msgstr "Son"
+
+msgid "Group and order notes by date"
+msgstr "Notları tarihe göre grupla ve sırala"
+
+msgid "Group and order notes canonically by Bible book"
+msgstr "Notları Kutsal Kitap kitaplarına göre kanonik olarak grupla ve sırala"
+
+msgid "Reverse sort order"
+msgstr "Sıralama yönünü ters çevir"
+
+msgid "Filter notes by Bible book"
+msgstr "Notları Kutsal Kitap kitabına göre filtrele"
+
+msgid "Select a verse in the reader or click New Note above to write your first study note."
+msgstr "İlk çalışma notunuzu yazmak için okuyucuda bir ayet seçin veya yukarıdaki Yeni Not düğmesine tıklayın."
+
+msgid "Try searching for different words or clearing your book filter."
+msgstr "Farklı kelimeler aramayı veya kitap filtresini temizlemeyi deneyin."
+
+msgid "Clear Filters"
+msgstr "Filtreleri Temizle"
+
+msgid "Notes"
+msgstr "Notlar"
+
+msgid "Note"
+msgstr "Not"
+
+msgid "Write a note for this verse…"
+msgstr "Bu ayet için bir not yazın…"
+
+msgid "Chapter"
+msgstr "Bölüm"
+
+msgid "Book"
+msgstr "Kitap"
+
+msgid "All Study Notes"
+msgstr "Tüm Çalışma Notları"
 msgctxt "date"
 msgid "Sunday"
 msgstr "pazar"

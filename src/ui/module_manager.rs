@@ -80,7 +80,11 @@ mod imp {
         #[template_child]
         pub sources_stack: TemplateChild<gtk::Stack>,
         #[template_child]
-        pub sources_go_download_btn: TemplateChild<gtk::Button>,
+        pub sources_network_btns_box: TemplateChild<gtk::Box>,
+        #[template_child]
+        pub sources_network_allow_btn: TemplateChild<gtk::Button>,
+        #[template_child]
+        pub sources_network_decline_btn: TemplateChild<gtk::Button>,
         #[template_child]
         pub repositories_list: TemplateChild<gtk::ListBox>,
         #[template_child]
@@ -138,7 +142,9 @@ mod imp {
                 remote_modules_group: Default::default(),
                 remote_modules_list: Default::default(),
                 sources_stack: Default::default(),
-                sources_go_download_btn: Default::default(),
+                sources_network_btns_box: Default::default(),
+                sources_network_allow_btn: Default::default(),
+                sources_network_decline_btn: Default::default(),
                 repositories_list: Default::default(),
                 preferences_page: Default::default(),
                 sword_mgr: Default::default(),
@@ -415,7 +421,7 @@ impl SpathaModuleManager {
             imp.hub_download_row
                 .set_subtitle(&crate::i18n::tr("Safety warning required"));
             imp.hub_sources_row
-                .set_subtitle(&crate::i18n::tr("Locked until approved"));
+                .set_subtitle(&crate::i18n::tr("Safety warning required"));
         }
     }
 
@@ -483,6 +489,16 @@ impl SpathaModuleManager {
             Some(&gtk::Orientation::Vertical.to_value()),
         );
         breakpoint.add_setter(&*imp.network_btns_box, "spacing", Some(&8i32.to_value()));
+        breakpoint.add_setter(
+            &*imp.sources_network_btns_box,
+            "orientation",
+            Some(&gtk::Orientation::Vertical.to_value()),
+        );
+        breakpoint.add_setter(
+            &*imp.sources_network_btns_box,
+            "spacing",
+            Some(&8i32.to_value()),
+        );
 
         let dialog_weak = self.downgrade();
         breakpoint.connect_apply(move |_| {
@@ -602,9 +618,16 @@ impl SpathaModuleManager {
         });
 
         let dialog_weak = self.downgrade();
-        imp.sources_go_download_btn.connect_clicked(move |_| {
+        imp.sources_network_allow_btn.connect_clicked(move |_| {
             if let Some(dlg) = dialog_weak.upgrade() {
-                dlg.show_tab("catalog");
+                dlg.set_network_access_approved(true);
+            }
+        });
+
+        let dialog_weak = self.downgrade();
+        imp.sources_network_decline_btn.connect_clicked(move |_| {
+            if let Some(dlg) = dialog_weak.upgrade() {
+                dlg.show_tab("installed");
             }
         });
 
@@ -2410,6 +2433,8 @@ mod tests {
             assert_eq!(imp.hub_installed_row.title().as_str(), es("Installed"));
             assert_eq!(imp.install_local_row.title().as_str(), es("Install from File…"));
             assert_eq!(imp.network_allow_btn.label().unwrap().as_str(), es("Allow Network Access"));
+            assert_eq!(imp.sources_network_allow_btn.label().unwrap().as_str(), es("Allow Network Access"));
+            assert_eq!(imp.sources_network_decline_btn.label().unwrap().as_str(), es("Stay Offline"));
             let pages = imp.mod_stack.pages();
             let titles: Vec<String> = (0..pages.n_items())
                 .filter_map(|i| pages.item(i).and_downcast::<adw::ViewStackPage>())
@@ -2811,7 +2836,7 @@ mod tests {
                 .unwrap_err()
                 .contains("Network access blocked"));
 
-            // Warning page contains the anti-persecution warning text
+            // Warning page contains the anti-persecution warning text and matches on Repositories tab
             let status_page = imp
                 .catalog_stack
                 .child_by_name("permission")
@@ -2824,17 +2849,32 @@ mod tests {
             assert!(warning_text.contains("persecuted country"));
             assert!(warning_text.contains("should NOT download Bibles/Commentaries"));
 
-            // Clicking "Review Warning in Download Tab" from Repositories jumps to Download tab
+            let sources_status_page = imp
+                .sources_stack
+                .child_by_name("permission")
+                .and_downcast::<adw::StatusPage>()
+                .expect("sources permission child should be AdwStatusPage");
+            assert_eq!(sources_status_page.icon_name(), status_page.icon_name());
+            assert_eq!(sources_status_page.title(), status_page.title());
+            assert_eq!(sources_status_page.description(), status_page.description());
+            assert!(sources_status_page.has_css_class("network-warning-page"));
+
+            // Clicking "Stay Offline" on Repositories keeps permission false and returns to Installed tab
             dlg.show_tab("sources");
             assert_eq!(dlg.visible_tab_name().as_deref(), Some("sources"));
             assert_eq!(
                 imp.sources_stack.visible_child_name().as_deref(),
                 Some("permission")
             );
-            imp.sources_go_download_btn.emit_clicked();
-            assert_eq!(dlg.visible_tab_name().as_deref(), Some("catalog"));
+            imp.sources_network_decline_btn.emit_clicked();
+            assert_eq!(dlg.visible_tab_name().as_deref(), Some("installed"));
+            assert!(!dlg.is_network_access_approved());
+            assert!(!repository::is_network_access_approved());
+            assert!(imp.repositories_list.first_child().is_none());
 
-            // Clicking "Stay Offline" keeps permission false and returns to Installed tab
+            // Clicking "Stay Offline" on Download keeps permission false and returns to Installed tab
+            dlg.show_tab("catalog");
+            assert_eq!(dlg.visible_tab_name().as_deref(), Some("catalog"));
             imp.network_decline_btn.emit_clicked();
             assert_eq!(dlg.visible_tab_name().as_deref(), Some("installed"));
             assert!(!dlg.is_network_access_approved());
@@ -2911,6 +2951,29 @@ mod tests {
                 Some("permission")
             );
 
+            // Clicking the Allow button directly on the Repositories tab grants permission
+            // (revoke again immediately before main loop iterates so no socket is opened)
+            dlg.show_tab("sources");
+            imp.sources_network_allow_btn.emit_clicked();
+            assert!(dlg.is_network_access_approved());
+            assert_eq!(dlg.visible_tab_name().as_deref(), Some("sources"));
+            assert_eq!(
+                imp.sources_stack.visible_child_name().as_deref(),
+                Some("content")
+            );
+            assert_eq!(
+                imp.catalog_stack.visible_child_name().as_deref(),
+                Some("content")
+            );
+            assert!(imp.repositories_list.first_child().is_some());
+            let _ = imp.settings.set_boolean("network-access-approved", false);
+            assert!(!repository::is_network_access_approved());
+            while ctx.iteration(false) {}
+            assert_eq!(
+                imp.sources_stack.visible_child_name().as_deref(),
+                Some("permission")
+            );
+
             let _ = std::fs::remove_dir_all(&temp);
         });
     }
@@ -2940,6 +3003,10 @@ mod tests {
                 crate::i18n::tr("Installed").as_str()
             );
             assert!(!imp.hub_installed_row.subtitle().unwrap_or_default().is_empty());
+            assert_eq!(
+                imp.hub_sources_row.subtitle().as_deref(),
+                Some(crate::i18n::tr("Safety warning required").as_str())
+            );
 
             // Activating a Hub row pushes detail_page onto the NavigationView.
             ActionRowExt::activate(&*imp.hub_preferences_row);
@@ -2981,8 +3048,11 @@ mod tests {
                 hub_min <= 360,
                 "hub_page min width {hub_min}px exceeds 360dp"
             );
-            // Simulate breakpoint stacking of network_btns_box
+            // Simulate breakpoint stacking of network_btns_box and sources_network_btns_box
             direct_imp.network_btns_box.set_orientation(gtk::Orientation::Vertical);
+            direct_imp
+                .sources_network_btns_box
+                .set_orientation(gtk::Orientation::Vertical);
             for tab in ["installed", "catalog", "sources", "preferences"] {
                 direct_dlg.show_tab(tab);
                 let (w_min, _, _, _) = direct_imp.mod_stack.measure(gtk::Orientation::Horizontal, -1);

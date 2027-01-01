@@ -1560,6 +1560,215 @@ msgstr "বড়দিন"
 msgid "December 25th. Celebrating the incarnation and birth of Jesus Christ."
 msgstr "২৫ ডিসেম্বর। যীশু খ্রীষ্টের দেহধারণ ও জন্মের উদ্‌যাপন।"
 
+msgid "Today"
+msgstr "আজ"
+
+msgid "Yesterday"
+msgstr "গতকাল"
+
+msgid "1 word"
+msgstr "1টি শব্দ"
+
+msgid "{} words"
+msgstr "{}টি শব্দ"
+
+msgid "Back to notes"
+msgstr "নোটে ফিরে যান"
+
+msgid "Copy verse and note"
+msgstr "পদ ও নোট কপি করুন"
+
+msgid "Jump to this verse in the reader and close"
+msgstr "রিডারে এই পদে যান এবং বন্ধ করুন"
+
+msgid "Scripture Context"
+msgstr "শাস্ত্রের প্রসঙ্গ"
+
+msgid "Write a study note for this verse…"
+msgstr "এই পদের জন্য একটি অধ্যয়ন নোট লিখুন…"
+
+msgid "Delete Note"
+msgstr "নোট মুছুন"
+
+msgid "Close note drawer"
+msgstr "নোট ড্রয়ার বন্ধ করুন"
+
+msgid "Back to notes list"
+msgstr "নোটের তালিকায় ফিরে যান"
+
+msgid "Export All as Markdown…"
+msgstr "সবগুলো Markdown হিসেবে রপ্তানি করুন…"
+
+msgid "Copy All as Markdown"
+msgstr "সবগুলো Markdown হিসেবে কপি করুন"
+
+msgid "{} books · {} chapters"
+msgstr "{}টি পুস্তক · {}টি অধ্যায়"
+
+msgid "1 matching note"
+msgstr "1টি মিলে যাওয়া নোট"
+
+msgid "{} matching notes"
+msgstr "{}টি মিলে যাওয়া নোট"
+
+msgid "1 study note"
+msgstr "1টি অধ্যয়ন নোট"
+
+msgid "{} study notes"
+msgstr "{}টি অধ্যয়ন নোট"
+
+msgid "Open"
+msgstr "খুলুন"
+
+msgid "Draft"
+msgstr "খসড়া"
+
+msgid "Empty"
+msgstr "খালি"
+
+msgid "Saved"
+msgstr "সংরক্ষিত"
+
+msgid "{} Ch. {}"
+msgstr "{} অধ্যায় {}"
+
+msgid "Updated {} · {}"
+msgstr "আপডেট {} · {}"
+
+msgid "New note draft · {}"
+msgstr "নতুন নোটের খসড়া · {}"
+
+msgid "Deleted note for {}"
+msgstr "{}-এর নোট মুছে ফেলা হয়েছে"
+
+msgid "Undo"
+msgstr "পূর্বাবস্থায় ফেরান"
+
+msgid "No study notes to copy"
+msgstr "কপি করার মতো কোনো অধ্যয়ন নোট নেই"
+
+msgid "Copied 1 note as Markdown"
+msgstr "1টি নোট Markdown হিসেবে কপি হয়েছে"
+
+msgid "Copied {} notes as Markdown"
+msgstr "{}টি নোট Markdown হিসেবে কপি হয়েছে"
+
+msgid "No study notes to export"
+msgstr "রপ্তানি করার মতো কোনো অধ্যয়ন নোট নেই"
+
+msgid "Markdown"
+msgstr "Markdown"
+
+msgid "Export Study Notes as Markdown"
+msgstr "অধ্যয়ন নোট Markdown হিসেবে রপ্তানি করুন"
+
+msgid "Exported 1 note to Markdown"
+msgstr "1টি নোট Markdown-এ রপ্তানি হয়েছে"
+
+msgid "Exported {} notes to Markdown"
+msgstr "{}টি নোট Markdown-এ রপ্তানি হয়েছে"
+
+msgid "Could not export notes: {}"
+msgstr "নোট রপ্তানি করা যায়নি: {}"
+
+msgid "Updated {}"
+msgstr "আপডেট {}"
+
+msgid "Other"
+msgstr "অন্যান্য"
+
+msgid "Show notes list"
+msgstr "নোটের তালিকা দেখান"
+
+msgid "Expand editor"
+msgstr "সম্পাদক বড় করুন"
+
+msgid "No notes in this chapter yet"
+msgstr "এই অধ্যায়ে এখনও কোনো নোট নেই"
+
+msgid "No notes in this book yet"
+msgstr "এই পুস্তকে এখনও কোনো নোট নেই"
+
+msgid "Notes in {}"
+msgstr "{}-এর নোট"
+
+msgid "Notes in {} {}"
+msgstr "{} {}-এর নোট"
+
+msgid "Warning active. Repositories are hidden and network connections are blocked until approved."
+msgstr "সতর্কতা সক্রিয়। অনুমোদন না করা পর্যন্ত রিপোজিটরি লুকানো ও নেটওয়ার্ক সংযোগ বন্ধ থাকবে।"
+
+msgid "Delete Bookmark"
+msgstr "বুকমার্ক মুছুন"
+
+msgid "Bookmark options"
+msgstr "বুকমার্ক বিকল্প"
+
+msgid "List view (Master–Detail)"
+msgstr "তালিকা দৃশ্য (মূল–বিবরণ)"
+
+msgid "List"
+msgstr "তালিকা"
+
+msgid "Cards view (Grid + Drawer)"
+msgstr "কার্ড দৃশ্য (গ্রিড + ড্রয়ার)"
+
+msgid "Cards"
+msgstr "কার্ড"
+
+msgid "Create or open a study note for any verse"
+msgstr "যেকোনো পদের জন্য অধ্যয়ন নোট তৈরি করুন বা খুলুন"
+
+msgid "New Note"
+msgstr "নতুন নোট"
+
+msgid "Export Study Notes"
+msgstr "অধ্যয়ন নোট রপ্তানি করুন"
+
+msgid "Search study notes or verse references… (Ctrl+F)"
+msgstr "অধ্যয়ন নোট বা পদের রেফারেন্স খুঁজুন… (Ctrl+F)"
+
+msgid "Recent"
+msgstr "সাম্প্রতিক"
+
+msgid "Group and order notes by date"
+msgstr "তারিখ অনুসারে নোট দলবদ্ধ ও সাজান"
+
+msgid "Group and order notes canonically by Bible book"
+msgstr "বাইবেলের পুস্তক অনুসারে ক্যানোনিকাল ক্রমে নোট দলবদ্ধ ও সাজান"
+
+msgid "Reverse sort order"
+msgstr "সাজানোর ক্রম উল্টান"
+
+msgid "Filter notes by Bible book"
+msgstr "বাইবেলের পুস্তক অনুসারে নোট ফিল্টার করুন"
+
+msgid "Select a verse in the reader or click New Note above to write your first study note."
+msgstr "আপনার প্রথম অধ্যয়ন নোট লিখতে রিডারে একটি পদ নির্বাচন করুন অথবা উপরের নতুন নোট-এ ক্লিক করুন।"
+
+msgid "Try searching for different words or clearing your book filter."
+msgstr "ভিন্ন শব্দ দিয়ে অনুসন্ধান করুন বা পুস্তক ফিল্টার মুছে ফেলুন।"
+
+msgid "Clear Filters"
+msgstr "ফিল্টার মুছুন"
+
+msgid "Notes"
+msgstr "নোট"
+
+msgid "Note"
+msgstr "নোট"
+
+msgid "Write a note for this verse…"
+msgstr "এই পদের জন্য একটি নোট লিখুন…"
+
+msgid "Chapter"
+msgstr "অধ্যায়"
+
+msgid "Book"
+msgstr "পুস্তক"
+
+msgid "All Study Notes"
+msgstr "সব অধ্যয়ন নোট"
 msgctxt "date"
 msgid "Sunday"
 msgstr "রবিবার"

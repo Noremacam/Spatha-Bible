@@ -1560,6 +1560,215 @@ msgstr "Hari Natal"
 msgid "December 25th. Celebrating the incarnation and birth of Jesus Christ."
 msgstr "25 Desember. Merayakan inkarnasi dan kelahiran Yesus Kristus."
 
+msgid "Today"
+msgstr "Hari Ini"
+
+msgid "Yesterday"
+msgstr "Kemarin"
+
+msgid "1 word"
+msgstr "1 kata"
+
+msgid "{} words"
+msgstr "{} kata"
+
+msgid "Back to notes"
+msgstr "Kembali ke catatan"
+
+msgid "Copy verse and note"
+msgstr "Salin ayat dan catatan"
+
+msgid "Jump to this verse in the reader and close"
+msgstr "Lompat ke ayat ini di pembaca dan tutup"
+
+msgid "Scripture Context"
+msgstr "Konteks Alkitab"
+
+msgid "Write a study note for this verse…"
+msgstr "Tulis catatan studi untuk ayat ini…"
+
+msgid "Delete Note"
+msgstr "Hapus Catatan"
+
+msgid "Close note drawer"
+msgstr "Tutup laci catatan"
+
+msgid "Back to notes list"
+msgstr "Kembali ke daftar catatan"
+
+msgid "Export All as Markdown…"
+msgstr "Ekspor Semua sebagai Markdown…"
+
+msgid "Copy All as Markdown"
+msgstr "Salin Semua sebagai Markdown"
+
+msgid "{} books · {} chapters"
+msgstr "{} kitab · {} pasal"
+
+msgid "1 matching note"
+msgstr "1 catatan cocok"
+
+msgid "{} matching notes"
+msgstr "{} catatan cocok"
+
+msgid "1 study note"
+msgstr "1 catatan studi"
+
+msgid "{} study notes"
+msgstr "{} catatan studi"
+
+msgid "Open"
+msgstr "Buka"
+
+msgid "Draft"
+msgstr "Draf"
+
+msgid "Empty"
+msgstr "Kosong"
+
+msgid "Saved"
+msgstr "Tersimpan"
+
+msgid "{} Ch. {}"
+msgstr "{} Psl. {}"
+
+msgid "Updated {} · {}"
+msgstr "Diperbarui {} · {}"
+
+msgid "New note draft · {}"
+msgstr "Draf catatan baru · {}"
+
+msgid "Deleted note for {}"
+msgstr "Catatan untuk {} dihapus"
+
+msgid "Undo"
+msgstr "Urungkan"
+
+msgid "No study notes to copy"
+msgstr "Tidak ada catatan studi untuk disalin"
+
+msgid "Copied 1 note as Markdown"
+msgstr "1 catatan disalin sebagai Markdown"
+
+msgid "Copied {} notes as Markdown"
+msgstr "{} catatan disalin sebagai Markdown"
+
+msgid "No study notes to export"
+msgstr "Tidak ada catatan studi untuk diekspor"
+
+msgid "Markdown"
+msgstr "Markdown"
+
+msgid "Export Study Notes as Markdown"
+msgstr "Ekspor Catatan Studi sebagai Markdown"
+
+msgid "Exported 1 note to Markdown"
+msgstr "1 catatan diekspor ke Markdown"
+
+msgid "Exported {} notes to Markdown"
+msgstr "{} catatan diekspor ke Markdown"
+
+msgid "Could not export notes: {}"
+msgstr "Tidak dapat mengekspor catatan: {}"
+
+msgid "Updated {}"
+msgstr "Diperbarui {}"
+
+msgid "Other"
+msgstr "Lainnya"
+
+msgid "Show notes list"
+msgstr "Tampilkan daftar catatan"
+
+msgid "Expand editor"
+msgstr "Perluas editor"
+
+msgid "No notes in this chapter yet"
+msgstr "Belum ada catatan di pasal ini"
+
+msgid "No notes in this book yet"
+msgstr "Belum ada catatan di kitab ini"
+
+msgid "Notes in {}"
+msgstr "Catatan di {}"
+
+msgid "Notes in {} {}"
+msgstr "Catatan di {} {}"
+
+msgid "Warning active. Repositories are hidden and network connections are blocked until approved."
+msgstr "Peringatan aktif. Repositori disembunyikan dan koneksi jaringan diblokir sampai disetujui."
+
+msgid "Delete Bookmark"
+msgstr "Hapus Penanda"
+
+msgid "Bookmark options"
+msgstr "Opsi penanda"
+
+msgid "List view (Master–Detail)"
+msgstr "Tampilan daftar (Utama–Detail)"
+
+msgid "List"
+msgstr "Daftar"
+
+msgid "Cards view (Grid + Drawer)"
+msgstr "Tampilan kartu (Kisi + Laci)"
+
+msgid "Cards"
+msgstr "Kartu"
+
+msgid "Create or open a study note for any verse"
+msgstr "Buat atau buka catatan studi untuk ayat mana pun"
+
+msgid "New Note"
+msgstr "Catatan Baru"
+
+msgid "Export Study Notes"
+msgstr "Ekspor Catatan Studi"
+
+msgid "Search study notes or verse references… (Ctrl+F)"
+msgstr "Cari catatan studi atau referensi ayat… (Ctrl+F)"
+
+msgid "Recent"
+msgstr "Terbaru"
+
+msgid "Group and order notes by date"
+msgstr "Kelompokkan dan urutkan catatan menurut tanggal"
+
+msgid "Group and order notes canonically by Bible book"
+msgstr "Kelompokkan dan urutkan catatan secara kanonik menurut kitab Alkitab"
+
+msgid "Reverse sort order"
+msgstr "Balik urutan"
+
+msgid "Filter notes by Bible book"
+msgstr "Saring catatan berdasarkan kitab Alkitab"
+
+msgid "Select a verse in the reader or click New Note above to write your first study note."
+msgstr "Pilih sebuah ayat di pembaca atau klik Catatan Baru di atas untuk menulis catatan studi pertama Anda."
+
+msgid "Try searching for different words or clearing your book filter."
+msgstr "Coba cari kata lain atau hapus saringan kitab Anda."
+
+msgid "Clear Filters"
+msgstr "Hapus Saringan"
+
+msgid "Notes"
+msgstr "Catatan"
+
+msgid "Note"
+msgstr "Catatan"
+
+msgid "Write a note for this verse…"
+msgstr "Tulis catatan untuk ayat ini…"
+
+msgid "Chapter"
+msgstr "Pasal"
+
+msgid "Book"
+msgstr "Kitab"
+
+msgid "All Study Notes"
+msgstr "Semua Catatan Studi"
 msgctxt "date"
 msgid "Sunday"
 msgstr "Minggu"

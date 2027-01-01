@@ -1560,6 +1560,215 @@ msgstr "கிறிஸ்துமஸ்"
 msgid "December 25th. Celebrating the incarnation and birth of Jesus Christ."
 msgstr "டிசம்பர் 25. இயேசு கிறிஸ்துவின் மனுவுருவேற்பையும் பிறப்பையும் கொண்டாடுதல்."
 
+msgid "Today"
+msgstr "இன்று"
+
+msgid "Yesterday"
+msgstr "நேற்று"
+
+msgid "1 word"
+msgstr "1 சொல்"
+
+msgid "{} words"
+msgstr "{} சொற்கள்"
+
+msgid "Back to notes"
+msgstr "குறிப்புகளுக்குத் திரும்பு"
+
+msgid "Copy verse and note"
+msgstr "வசனம் மற்றும் குறிப்பை நகலெடு"
+
+msgid "Jump to this verse in the reader and close"
+msgstr "வாசிப்பானில் இந்த வசனத்திற்குச் சென்று மூடு"
+
+msgid "Scripture Context"
+msgstr "வேதாகமப் பின்னணி"
+
+msgid "Write a study note for this verse…"
+msgstr "இந்த வசனத்திற்கான ஆய்வுக் குறிப்பை எழுதுங்கள்…"
+
+msgid "Delete Note"
+msgstr "குறிப்பை நீக்கு"
+
+msgid "Close note drawer"
+msgstr "குறிப்புப் பலகையை மூடு"
+
+msgid "Back to notes list"
+msgstr "குறிப்புப் பட்டியலுக்குத் திரும்பு"
+
+msgid "Export All as Markdown…"
+msgstr "அனைத்தையும் Markdown ஆக ஏற்றுமதி செய்…"
+
+msgid "Copy All as Markdown"
+msgstr "அனைத்தையும் Markdown ஆக நகலெடு"
+
+msgid "{} books · {} chapters"
+msgstr "{} புத்தகங்கள் · {} அதிகாரங்கள்"
+
+msgid "1 matching note"
+msgstr "1 பொருந்தும் குறிப்பு"
+
+msgid "{} matching notes"
+msgstr "{} பொருந்தும் குறிப்புகள்"
+
+msgid "1 study note"
+msgstr "1 ஆய்வுக் குறிப்பு"
+
+msgid "{} study notes"
+msgstr "{} ஆய்வுக் குறிப்புகள்"
+
+msgid "Open"
+msgstr "திற"
+
+msgid "Draft"
+msgstr "வரைவு"
+
+msgid "Empty"
+msgstr "காலி"
+
+msgid "Saved"
+msgstr "சேமிக்கப்பட்டது"
+
+msgid "{} Ch. {}"
+msgstr "{} அதி. {}"
+
+msgid "Updated {} · {}"
+msgstr "புதுப்பிக்கப்பட்டது {} · {}"
+
+msgid "New note draft · {}"
+msgstr "புதிய குறிப்பு வரைவு · {}"
+
+msgid "Deleted note for {}"
+msgstr "{} குறிப்பு நீக்கப்பட்டது"
+
+msgid "Undo"
+msgstr "செயல்தவிர்"
+
+msgid "No study notes to copy"
+msgstr "நகலெடுக்க ஆய்வுக் குறிப்புகள் இல்லை"
+
+msgid "Copied 1 note as Markdown"
+msgstr "1 குறிப்பு Markdown ஆக நகலெடுக்கப்பட்டது"
+
+msgid "Copied {} notes as Markdown"
+msgstr "{} குறிப்புகள் Markdown ஆக நகலெடுக்கப்பட்டன"
+
+msgid "No study notes to export"
+msgstr "ஏற்றுமதி செய்ய ஆய்வுக் குறிப்புகள் இல்லை"
+
+msgid "Markdown"
+msgstr "Markdown"
+
+msgid "Export Study Notes as Markdown"
+msgstr "ஆய்வுக் குறிப்புகளை Markdown ஆக ஏற்றுமதி செய்"
+
+msgid "Exported 1 note to Markdown"
+msgstr "1 குறிப்பு Markdown ஆக ஏற்றுமதி செய்யப்பட்டது"
+
+msgid "Exported {} notes to Markdown"
+msgstr "{} குறிப்புகள் Markdown ஆக ஏற்றுமதி செய்யப்பட்டன"
+
+msgid "Could not export notes: {}"
+msgstr "குறிப்புகளை ஏற்றுமதி செய்ய முடியவில்லை: {}"
+
+msgid "Updated {}"
+msgstr "புதுப்பிக்கப்பட்டது {}"
+
+msgid "Other"
+msgstr "மற்றவை"
+
+msgid "Show notes list"
+msgstr "குறிப்புப் பட்டியலைக் காட்டு"
+
+msgid "Expand editor"
+msgstr "திருத்தியை விரிவாக்கு"
+
+msgid "No notes in this chapter yet"
+msgstr "இந்த அதிகாரத்தில் இன்னும் குறிப்புகள் இல்லை"
+
+msgid "No notes in this book yet"
+msgstr "இந்த புத்தகத்தில் இன்னும் குறிப்புகள் இல்லை"
+
+msgid "Notes in {}"
+msgstr "{} குறிப்புகள்"
+
+msgid "Notes in {} {}"
+msgstr "{} {} குறிப்புகள்"
+
+msgid "Warning active. Repositories are hidden and network connections are blocked until approved."
+msgstr "எச்சரிக்கை செயலில் உள்ளது. ஒப்புதல் அளிக்கும் வரை களஞ்சியங்கள் மறைக்கப்பட்டு, பிணைய இணைப்புகள் தடுக்கப்படும்."
+
+msgid "Delete Bookmark"
+msgstr "புத்தகக்குறியை நீக்கு"
+
+msgid "Bookmark options"
+msgstr "புத்தகக்குறி விருப்பங்கள்"
+
+msgid "List view (Master–Detail)"
+msgstr "பட்டியல் காட்சி (முதன்மை–விவரம்)"
+
+msgid "List"
+msgstr "பட்டியல்"
+
+msgid "Cards view (Grid + Drawer)"
+msgstr "அட்டை காட்சி (கட்டம் + பலகை)"
+
+msgid "Cards"
+msgstr "அட்டைகள்"
+
+msgid "Create or open a study note for any verse"
+msgstr "எந்த வசனத்திற்கும் ஆய்வுக் குறிப்பை உருவாக்கு அல்லது திற"
+
+msgid "New Note"
+msgstr "புதிய குறிப்பு"
+
+msgid "Export Study Notes"
+msgstr "ஆய்வுக் குறிப்புகளை ஏற்றுமதி செய்"
+
+msgid "Search study notes or verse references… (Ctrl+F)"
+msgstr "ஆய்வுக் குறிப்புகள் அல்லது வசனக் குறிப்புகளைத் தேடு… (Ctrl+F)"
+
+msgid "Recent"
+msgstr "சமீபத்தியவை"
+
+msgid "Group and order notes by date"
+msgstr "தேதியின்படி குறிப்புகளை குழுவாக்கி வரிசைப்படுத்து"
+
+msgid "Group and order notes canonically by Bible book"
+msgstr "வேதாகமப் புத்தகங்களின் திருமுறை வரிசையில் குறிப்புகளை குழுவாக்கி வரிசைப்படுத்து"
+
+msgid "Reverse sort order"
+msgstr "வரிசைப்படுத்தும் முறையை மாற்று"
+
+msgid "Filter notes by Bible book"
+msgstr "வேதாகமப் புத்தகத்தின்படி குறிப்புகளை வடிகட்டு"
+
+msgid "Select a verse in the reader or click New Note above to write your first study note."
+msgstr "உங்கள் முதல் ஆய்வுக் குறிப்பை எழுத வாசிப்பானில் ஒரு வசனத்தைத் தேர்ந்தெடுக்கவும் அல்லது மேலே உள்ள புதிய குறிப்பு என்பதைக் கிளிக் செய்யவும்."
+
+msgid "Try searching for different words or clearing your book filter."
+msgstr "வேறு வார்த்தைகளைத் தேடிப் பார்க்கவும் அல்லது புத்தக வடிகட்டியை நீக்கவும்."
+
+msgid "Clear Filters"
+msgstr "வடிகட்டிகளை அழி"
+
+msgid "Notes"
+msgstr "குறிப்புகள்"
+
+msgid "Note"
+msgstr "குறிப்பு"
+
+msgid "Write a note for this verse…"
+msgstr "இந்த வசனத்திற்கான குறிப்பை எழுதுங்கள்…"
+
+msgid "Chapter"
+msgstr "அதிகாரம்"
+
+msgid "Book"
+msgstr "புத்தகம்"
+
+msgid "All Study Notes"
+msgstr "அனைத்து ஆய்வுக் குறிப்புகள்"
 msgctxt "date"
 msgid "Sunday"
 msgstr "ஞாயிறு"

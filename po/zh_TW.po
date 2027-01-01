@@ -1560,6 +1560,215 @@ msgstr "聖誕節"
 msgid "December 25th. Celebrating the incarnation and birth of Jesus Christ."
 msgstr "12月25日。慶祝耶穌基督道成肉身與降生。"
 
+msgid "Today"
+msgstr "今天"
+
+msgid "Yesterday"
+msgstr "昨天"
+
+msgid "1 word"
+msgstr "1 詞"
+
+msgid "{} words"
+msgstr "{} 詞"
+
+msgid "Back to notes"
+msgstr "返回筆記"
+
+msgid "Copy verse and note"
+msgstr "複製經文與筆記"
+
+msgid "Jump to this verse in the reader and close"
+msgstr "在閱讀器中跳至這節經文並關閉"
+
+msgid "Scripture Context"
+msgstr "經文上下文"
+
+msgid "Write a study note for this verse…"
+msgstr "為這節經文撰寫研經筆記…"
+
+msgid "Delete Note"
+msgstr "刪除筆記"
+
+msgid "Close note drawer"
+msgstr "關閉筆記抽屜"
+
+msgid "Back to notes list"
+msgstr "返回筆記清單"
+
+msgid "Export All as Markdown…"
+msgstr "全部匯出為 Markdown…"
+
+msgid "Copy All as Markdown"
+msgstr "全部複製為 Markdown"
+
+msgid "{} books · {} chapters"
+msgstr "{} 卷書 · {} 章"
+
+msgid "1 matching note"
+msgstr "1 則符合的筆記"
+
+msgid "{} matching notes"
+msgstr "{} 則符合的筆記"
+
+msgid "1 study note"
+msgstr "1 則研經筆記"
+
+msgid "{} study notes"
+msgstr "{} 則研經筆記"
+
+msgid "Open"
+msgstr "開啟"
+
+msgid "Draft"
+msgstr "草稿"
+
+msgid "Empty"
+msgstr "空白"
+
+msgid "Saved"
+msgstr "已儲存"
+
+msgid "{} Ch. {}"
+msgstr "{} 第{}章"
+
+msgid "Updated {} · {}"
+msgstr "更新於 {} · {}"
+
+msgid "New note draft · {}"
+msgstr "新筆記草稿 · {}"
+
+msgid "Deleted note for {}"
+msgstr "已刪除 {} 的筆記"
+
+msgid "Undo"
+msgstr "復原"
+
+msgid "No study notes to copy"
+msgstr "沒有可複製的研經筆記"
+
+msgid "Copied 1 note as Markdown"
+msgstr "已將 1 則筆記複製為 Markdown"
+
+msgid "Copied {} notes as Markdown"
+msgstr "已將 {} 則筆記複製為 Markdown"
+
+msgid "No study notes to export"
+msgstr "沒有可匯出的研經筆記"
+
+msgid "Markdown"
+msgstr "Markdown"
+
+msgid "Export Study Notes as Markdown"
+msgstr "將研經筆記匯出為 Markdown"
+
+msgid "Exported 1 note to Markdown"
+msgstr "已將 1 則筆記匯出為 Markdown"
+
+msgid "Exported {} notes to Markdown"
+msgstr "已將 {} 則筆記匯出為 Markdown"
+
+msgid "Could not export notes: {}"
+msgstr "無法匯出筆記：{}"
+
+msgid "Updated {}"
+msgstr "更新於 {}"
+
+msgid "Other"
+msgstr "其他"
+
+msgid "Show notes list"
+msgstr "顯示筆記清單"
+
+msgid "Expand editor"
+msgstr "展開編輯器"
+
+msgid "No notes in this chapter yet"
+msgstr "本章尚無筆記"
+
+msgid "No notes in this book yet"
+msgstr "本書尚無筆記"
+
+msgid "Notes in {}"
+msgstr "{} 中的筆記"
+
+msgid "Notes in {} {}"
+msgstr "{} {} 中的筆記"
+
+msgid "Warning active. Repositories are hidden and network connections are blocked until approved."
+msgstr "警告已啟用。在核准之前，儲存庫會隱藏，網路連線會被封鎖。"
+
+msgid "Delete Bookmark"
+msgstr "刪除書籤"
+
+msgid "Bookmark options"
+msgstr "書籤選項"
+
+msgid "List view (Master–Detail)"
+msgstr "清單檢視（主從分欄）"
+
+msgid "List"
+msgstr "清單"
+
+msgid "Cards view (Grid + Drawer)"
+msgstr "卡片檢視（格狀 + 抽屜）"
+
+msgid "Cards"
+msgstr "卡片"
+
+msgid "Create or open a study note for any verse"
+msgstr "為任意經文建立或開啟研經筆記"
+
+msgid "New Note"
+msgstr "新增筆記"
+
+msgid "Export Study Notes"
+msgstr "匯出研經筆記"
+
+msgid "Search study notes or verse references… (Ctrl+F)"
+msgstr "搜尋研經筆記或經文引用… (Ctrl+F)"
+
+msgid "Recent"
+msgstr "最近"
+
+msgid "Group and order notes by date"
+msgstr "依日期分組與排序筆記"
+
+msgid "Group and order notes canonically by Bible book"
+msgstr "依聖經書卷正典順序分組與排序筆記"
+
+msgid "Reverse sort order"
+msgstr "反轉排序順序"
+
+msgid "Filter notes by Bible book"
+msgstr "依聖經書卷篩選筆記"
+
+msgid "Select a verse in the reader or click New Note above to write your first study note."
+msgstr "在閱讀器中選擇一節經文，或點擊上方的「新增筆記」以撰寫您的第一則研經筆記。"
+
+msgid "Try searching for different words or clearing your book filter."
+msgstr "請嘗試搜尋其他字詞或清除書卷篩選條件。"
+
+msgid "Clear Filters"
+msgstr "清除篩選"
+
+msgid "Notes"
+msgstr "筆記"
+
+msgid "Note"
+msgstr "筆記"
+
+msgid "Write a note for this verse…"
+msgstr "為這節經文撰寫筆記…"
+
+msgid "Chapter"
+msgstr "章"
+
+msgid "Book"
+msgstr "書卷"
+
+msgid "All Study Notes"
+msgstr "所有研經筆記"
 msgctxt "date"
 msgid "Sunday"
 msgstr "星期日"

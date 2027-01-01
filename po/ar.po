@@ -1560,6 +1560,215 @@ msgstr "عيد الميلاد"
 msgid "December 25th. Celebrating the incarnation and birth of Jesus Christ."
 msgstr "25 ديسمبر. الاحتفال بتجسد يسوع المسيح وميلاده."
 
+msgid "Today"
+msgstr "اليوم"
+
+msgid "Yesterday"
+msgstr "أمس"
+
+msgid "1 word"
+msgstr "كلمة واحدة"
+
+msgid "{} words"
+msgstr "{} كلمات"
+
+msgid "Back to notes"
+msgstr "العودة إلى الملاحظات"
+
+msgid "Copy verse and note"
+msgstr "نسخ الآية والملاحظة"
+
+msgid "Jump to this verse in the reader and close"
+msgstr "الانتقال إلى هذه الآية في القارئ والإغلاق"
+
+msgid "Scripture Context"
+msgstr "سياق الآية"
+
+msgid "Write a study note for this verse…"
+msgstr "اكتب ملاحظة دراسة لهذه الآية…"
+
+msgid "Delete Note"
+msgstr "حذف الملاحظة"
+
+msgid "Close note drawer"
+msgstr "إغلاق درج الملاحظة"
+
+msgid "Back to notes list"
+msgstr "العودة إلى قائمة الملاحظات"
+
+msgid "Export All as Markdown…"
+msgstr "تصدير الكل بصيغة Markdown…"
+
+msgid "Copy All as Markdown"
+msgstr "نسخ الكل بصيغة Markdown"
+
+msgid "{} books · {} chapters"
+msgstr "{} أسفار · {} أصحاحات"
+
+msgid "1 matching note"
+msgstr "ملاحظة مطابقة واحدة"
+
+msgid "{} matching notes"
+msgstr "{} ملاحظات مطابقة"
+
+msgid "1 study note"
+msgstr "ملاحظة دراسة واحدة"
+
+msgid "{} study notes"
+msgstr "{} ملاحظات دراسة"
+
+msgid "Open"
+msgstr "فتح"
+
+msgid "Draft"
+msgstr "مسودة"
+
+msgid "Empty"
+msgstr "فارغة"
+
+msgid "Saved"
+msgstr "تم الحفظ"
+
+msgid "{} Ch. {}"
+msgstr "{} أصحاح {}"
+
+msgid "Updated {} · {}"
+msgstr "تم التحديث {} · {}"
+
+msgid "New note draft · {}"
+msgstr "مسودة ملاحظة جديدة · {}"
+
+msgid "Deleted note for {}"
+msgstr "تم حذف الملاحظة لـ {}"
+
+msgid "Undo"
+msgstr "تراجع"
+
+msgid "No study notes to copy"
+msgstr "لا توجد ملاحظات دراسة لنسخها"
+
+msgid "Copied 1 note as Markdown"
+msgstr "تم نسخ ملاحظة واحدة بصيغة Markdown"
+
+msgid "Copied {} notes as Markdown"
+msgstr "تم نسخ {} ملاحظات بصيغة Markdown"
+
+msgid "No study notes to export"
+msgstr "لا توجد ملاحظات دراسة لتصديرها"
+
+msgid "Markdown"
+msgstr "Markdown"
+
+msgid "Export Study Notes as Markdown"
+msgstr "تصدير ملاحظات الدراسة بصيغة Markdown"
+
+msgid "Exported 1 note to Markdown"
+msgstr "تم تصدير ملاحظة واحدة إلى Markdown"
+
+msgid "Exported {} notes to Markdown"
+msgstr "تم تصدير {} ملاحظات إلى Markdown"
+
+msgid "Could not export notes: {}"
+msgstr "تعذر تصدير الملاحظات: {}"
+
+msgid "Updated {}"
+msgstr "تم التحديث {}"
+
+msgid "Other"
+msgstr "أخرى"
+
+msgid "Show notes list"
+msgstr "إظهار قائمة الملاحظات"
+
+msgid "Expand editor"
+msgstr "توسيع المحرر"
+
+msgid "No notes in this chapter yet"
+msgstr "لا توجد ملاحظات في هذا الأصحاح بعد"
+
+msgid "No notes in this book yet"
+msgstr "لا توجد ملاحظات في هذا السفر بعد"
+
+msgid "Notes in {}"
+msgstr "ملاحظات في {}"
+
+msgid "Notes in {} {}"
+msgstr "ملاحظات في {} {}"
+
+msgid "Warning active. Repositories are hidden and network connections are blocked until approved."
+msgstr "التحذير نشط. المستودعات مخفية واتصالات الشبكة محظورة حتى تتم الموافقة."
+
+msgid "Delete Bookmark"
+msgstr "حذف الإشارة المرجعية"
+
+msgid "Bookmark options"
+msgstr "خيارات الإشارة المرجعية"
+
+msgid "List view (Master–Detail)"
+msgstr "عرض القائمة (رئيسي–تفاصيل)"
+
+msgid "List"
+msgstr "قائمة"
+
+msgid "Cards view (Grid + Drawer)"
+msgstr "عرض البطاقات (شبكة + درج)"
+
+msgid "Cards"
+msgstr "بطاقات"
+
+msgid "Create or open a study note for any verse"
+msgstr "إنشاء أو فتح ملاحظة دراسة لأي آية"
+
+msgid "New Note"
+msgstr "ملاحظة جديدة"
+
+msgid "Export Study Notes"
+msgstr "تصدير ملاحظات الدراسة"
+
+msgid "Search study notes or verse references… (Ctrl+F)"
+msgstr "ابحث في ملاحظات الدراسة أو شواهد الآيات… (Ctrl+F)"
+
+msgid "Recent"
+msgstr "الأحدث"
+
+msgid "Group and order notes by date"
+msgstr "تجميع وترتيب الملاحظات حسب التاريخ"
+
+msgid "Group and order notes canonically by Bible book"
+msgstr "تجميع وترتيب الملاحظات وفق الترتيب القانوني لأسفار الكتاب المقدس"
+
+msgid "Reverse sort order"
+msgstr "عكس ترتيب الفرز"
+
+msgid "Filter notes by Bible book"
+msgstr "تصفية الملاحظات حسب سفر الكتاب المقدس"
+
+msgid "Select a verse in the reader or click New Note above to write your first study note."
+msgstr "اختر آية في القارئ أو انقر على «ملاحظة جديدة» أعلاه لكتابة أول ملاحظة دراسة لك."
+
+msgid "Try searching for different words or clearing your book filter."
+msgstr "جرب البحث عن كلمات مختلفة أو مسح تصفية السفر."
+
+msgid "Clear Filters"
+msgstr "مسح عوامل التصفية"
+
+msgid "Notes"
+msgstr "الملاحظات"
+
+msgid "Note"
+msgstr "ملاحظة"
+
+msgid "Write a note for this verse…"
+msgstr "اكتب ملاحظة لهذه الآية…"
+
+msgid "Chapter"
+msgstr "الأصحاح"
+
+msgid "Book"
+msgstr "السفر"
+
+msgid "All Study Notes"
+msgstr "جميع ملاحظات الدراسة"
 msgctxt "date"
 msgid "Sunday"
 msgstr "الأحد"

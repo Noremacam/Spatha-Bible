@@ -1560,6 +1560,215 @@ msgstr "క్రిస్మస్"
 msgid "December 25th. Celebrating the incarnation and birth of Jesus Christ."
 msgstr "డిసెంబర్ 25. యేసుక్రీస్తు శరీరధారణ మరియు జనన వేడుక."
 
+msgid "Today"
+msgstr "ఈరోజు"
+
+msgid "Yesterday"
+msgstr "నిన్న"
+
+msgid "1 word"
+msgstr "1 పదం"
+
+msgid "{} words"
+msgstr "{} పదాలు"
+
+msgid "Back to notes"
+msgstr "నోట్స్‌కు తిరిగి వెళ్ళండి"
+
+msgid "Copy verse and note"
+msgstr "వచనం మరియు నోట్ కాపీ చేయండి"
+
+msgid "Jump to this verse in the reader and close"
+msgstr "రీడర్‌లో ఈ వచనానికి వెళ్లి మూసివేయండి"
+
+msgid "Scripture Context"
+msgstr "లేఖన సందర్భం"
+
+msgid "Write a study note for this verse…"
+msgstr "ఈ వచనం కోసం స్టడీ నోట్ రాయండి…"
+
+msgid "Delete Note"
+msgstr "నోట్ తొలగించండి"
+
+msgid "Close note drawer"
+msgstr "నోట్ డ్రాయర్ మూసివేయండి"
+
+msgid "Back to notes list"
+msgstr "నోట్స్ జాబితాకు తిరిగి వెళ్ళండి"
+
+msgid "Export All as Markdown…"
+msgstr "అన్నీ Markdown గా ఎగుమతి చేయండి…"
+
+msgid "Copy All as Markdown"
+msgstr "అన్నీ Markdown గా కాపీ చేయండి"
+
+msgid "{} books · {} chapters"
+msgstr "{} పుస్తకాలు · {} అధ్యాయాలు"
+
+msgid "1 matching note"
+msgstr "1 సరిపోలిన నోట్"
+
+msgid "{} matching notes"
+msgstr "{} సరిపోలిన నోట్స్"
+
+msgid "1 study note"
+msgstr "1 స్టడీ నోట్"
+
+msgid "{} study notes"
+msgstr "{} స్టడీ నోట్స్"
+
+msgid "Open"
+msgstr "తెరవండి"
+
+msgid "Draft"
+msgstr "డ్రాఫ్ట్"
+
+msgid "Empty"
+msgstr "ఖాళీ"
+
+msgid "Saved"
+msgstr "సేవ్ చేయబడింది"
+
+msgid "{} Ch. {}"
+msgstr "{} అధ్యా. {}"
+
+msgid "Updated {} · {}"
+msgstr "అప్‌డేట్ {} · {}"
+
+msgid "New note draft · {}"
+msgstr "కొత్త నోట్ డ్రాఫ్ట్ · {}"
+
+msgid "Deleted note for {}"
+msgstr "{} కోసం నోట్ తొలగించబడింది"
+
+msgid "Undo"
+msgstr "రద్దు చేయండి"
+
+msgid "No study notes to copy"
+msgstr "కాపీ చేయడానికి స్టడీ నోట్స్ లేవు"
+
+msgid "Copied 1 note as Markdown"
+msgstr "1 నోట్ Markdown గా కాపీ చేయబడింది"
+
+msgid "Copied {} notes as Markdown"
+msgstr "{} నోట్స్ Markdown గా కాపీ చేయబడ్డాయి"
+
+msgid "No study notes to export"
+msgstr "ఎగుమతి చేయడానికి స్టడీ నోట్స్ లేవు"
+
+msgid "Markdown"
+msgstr "Markdown"
+
+msgid "Export Study Notes as Markdown"
+msgstr "స్టడీ నోట్స్‌ను Markdown గా ఎగుమతి చేయండి"
+
+msgid "Exported 1 note to Markdown"
+msgstr "1 నోట్ Markdown కు ఎగుమతి చేయబడింది"
+
+msgid "Exported {} notes to Markdown"
+msgstr "{} నోట్స్ Markdown కు ఎగుమతి చేయబడ్డాయి"
+
+msgid "Could not export notes: {}"
+msgstr "నోట్స్ ఎగుమతి చేయలేకపోయాము: {}"
+
+msgid "Updated {}"
+msgstr "అప్‌డేట్ {}"
+
+msgid "Other"
+msgstr "ఇతరాలు"
+
+msgid "Show notes list"
+msgstr "నోట్స్ జాబితా చూపించు"
+
+msgid "Expand editor"
+msgstr "ఎడిటర్‌ను విస్తరించు"
+
+msgid "No notes in this chapter yet"
+msgstr "ఈ అధ్యాయంలో ఇంకా నోట్స్ లేవు"
+
+msgid "No notes in this book yet"
+msgstr "ఈ పుస్తకంలో ఇంకా నోట్స్ లేవు"
+
+msgid "Notes in {}"
+msgstr "{} లోని నోట్స్"
+
+msgid "Notes in {} {}"
+msgstr "{} {} లోని నోట్స్"
+
+msgid "Warning active. Repositories are hidden and network connections are blocked until approved."
+msgstr "హెచ్చరిక సక్రియంగా ఉంది. ఆమోదించే వరకు రిపోజిటరీలు దాచబడతాయి, నెట్‌వర్క్ కనెక్షన్‌లు నిరోధించబడతాయి."
+
+msgid "Delete Bookmark"
+msgstr "బుక్‌మార్క్ తొలగించండి"
+
+msgid "Bookmark options"
+msgstr "బుక్‌మార్క్ ఎంపికలు"
+
+msgid "List view (Master–Detail)"
+msgstr "జాబితా వీక్షణ (ప్రధానం–వివరాలు)"
+
+msgid "List"
+msgstr "జాబితా"
+
+msgid "Cards view (Grid + Drawer)"
+msgstr "కార్డ్ వీక్షణ (గ్రిడ్ + డ్రాయర్)"
+
+msgid "Cards"
+msgstr "కార్డులు"
+
+msgid "Create or open a study note for any verse"
+msgstr "ఏ వచనానికైనా స్టడీ నోట్ సృష్టించండి లేదా తెరవండి"
+
+msgid "New Note"
+msgstr "కొత్త నోట్"
+
+msgid "Export Study Notes"
+msgstr "స్టడీ నోట్స్ ఎగుమతి చేయండి"
+
+msgid "Search study notes or verse references… (Ctrl+F)"
+msgstr "స్టడీ నోట్స్ లేదా వచన రిఫరెన్సులను వెతకండి… (Ctrl+F)"
+
+msgid "Recent"
+msgstr "ఇటీవలి"
+
+msgid "Group and order notes by date"
+msgstr "తేదీ ప్రకారం నోట్స్‌ను సమూహపరచి క్రమబద్ధీకరించండి"
+
+msgid "Group and order notes canonically by Bible book"
+msgstr "బైబిల్ పుస్తకం ప్రకారం కాననికల్ క్రమంలో నోట్స్‌ను సమూహపరచి క్రమబద్ధీకరించండి"
+
+msgid "Reverse sort order"
+msgstr "క్రమబద్ధీకరణ క్రమాన్ని తిప్పండి"
+
+msgid "Filter notes by Bible book"
+msgstr "బైబిల్ పుస్తకం ఆధారంగా నోట్స్ ఫిల్టర్ చేయండి"
+
+msgid "Select a verse in the reader or click New Note above to write your first study note."
+msgstr "మీ మొదటి స్టడీ నోట్ రాయడానికి రీడర్‌లో ఒక వచనాన్ని ఎంచుకోండి లేదా పైన ఉన్న కొత్త నోట్ క్లిక్ చేయండి."
+
+msgid "Try searching for different words or clearing your book filter."
+msgstr "వేరే పదాలతో వెతకడానికి ప్రయత్నించండి లేదా పుస్తక ఫిల్టర్‌ను తొలగించండి."
+
+msgid "Clear Filters"
+msgstr "ఫిల్టర్లు తొలగించు"
+
+msgid "Notes"
+msgstr "నోట్స్"
+
+msgid "Note"
+msgstr "నోట్"
+
+msgid "Write a note for this verse…"
+msgstr "ఈ వచనం కోసం నోట్ రాయండి…"
+
+msgid "Chapter"
+msgstr "అధ్యాయం"
+
+msgid "Book"
+msgstr "పుస్తకం"
+
+msgid "All Study Notes"
+msgstr "అన్ని స్టడీ నోట్స్"
 msgctxt "date"
 msgid "Sunday"
 msgstr "ఆదివారం"

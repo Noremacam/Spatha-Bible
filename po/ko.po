@@ -1560,6 +1560,215 @@ msgstr "성탄절"
 msgid "December 25th. Celebrating the incarnation and birth of Jesus Christ."
 msgstr "12월 25일. 예수 그리스도의 성육신과 탄생을 기뻐합니다."
 
+msgid "Today"
+msgstr "오늘"
+
+msgid "Yesterday"
+msgstr "어제"
+
+msgid "1 word"
+msgstr "1단어"
+
+msgid "{} words"
+msgstr "{}단어"
+
+msgid "Back to notes"
+msgstr "노트로 돌아가기"
+
+msgid "Copy verse and note"
+msgstr "구절과 노트 복사"
+
+msgid "Jump to this verse in the reader and close"
+msgstr "리더에서 이 구절로 이동하고 닫기"
+
+msgid "Scripture Context"
+msgstr "성경 문맥"
+
+msgid "Write a study note for this verse…"
+msgstr "이 구절에 대한 연구 노트를 작성하세요…"
+
+msgid "Delete Note"
+msgstr "노트 삭제"
+
+msgid "Close note drawer"
+msgstr "노트 서랍 닫기"
+
+msgid "Back to notes list"
+msgstr "노트 목록으로 돌아가기"
+
+msgid "Export All as Markdown…"
+msgstr "모두 Markdown으로 내보내기…"
+
+msgid "Copy All as Markdown"
+msgstr "모두 Markdown으로 복사"
+
+msgid "{} books · {} chapters"
+msgstr "{}권 · {}장"
+
+msgid "1 matching note"
+msgstr "일치하는 노트 1개"
+
+msgid "{} matching notes"
+msgstr "일치하는 노트 {}개"
+
+msgid "1 study note"
+msgstr "연구 노트 1개"
+
+msgid "{} study notes"
+msgstr "연구 노트 {}개"
+
+msgid "Open"
+msgstr "열기"
+
+msgid "Draft"
+msgstr "초안"
+
+msgid "Empty"
+msgstr "비어 있음"
+
+msgid "Saved"
+msgstr "저장됨"
+
+msgid "{} Ch. {}"
+msgstr "{} {}장"
+
+msgid "Updated {} · {}"
+msgstr "업데이트 {} · {}"
+
+msgid "New note draft · {}"
+msgstr "새 노트 초안 · {}"
+
+msgid "Deleted note for {}"
+msgstr "{}의 노트가 삭제됨"
+
+msgid "Undo"
+msgstr "실행 취소"
+
+msgid "No study notes to copy"
+msgstr "복사할 연구 노트가 없습니다"
+
+msgid "Copied 1 note as Markdown"
+msgstr "노트 1개를 Markdown으로 복사함"
+
+msgid "Copied {} notes as Markdown"
+msgstr "노트 {}개를 Markdown으로 복사함"
+
+msgid "No study notes to export"
+msgstr "내보낼 연구 노트가 없습니다"
+
+msgid "Markdown"
+msgstr "Markdown"
+
+msgid "Export Study Notes as Markdown"
+msgstr "연구 노트를 Markdown으로 내보내기"
+
+msgid "Exported 1 note to Markdown"
+msgstr "노트 1개를 Markdown으로 내보냄"
+
+msgid "Exported {} notes to Markdown"
+msgstr "노트 {}개를 Markdown으로 내보냄"
+
+msgid "Could not export notes: {}"
+msgstr "노트를 내보낼 수 없습니다: {}"
+
+msgid "Updated {}"
+msgstr "업데이트 {}"
+
+msgid "Other"
+msgstr "기타"
+
+msgid "Show notes list"
+msgstr "노트 목록 표시"
+
+msgid "Expand editor"
+msgstr "편집기 확장"
+
+msgid "No notes in this chapter yet"
+msgstr "이 장에는 아직 노트가 없습니다"
+
+msgid "No notes in this book yet"
+msgstr "이 성경에는 아직 노트가 없습니다"
+
+msgid "Notes in {}"
+msgstr "{} 노트"
+
+msgid "Notes in {} {}"
+msgstr "{} {} 노트"
+
+msgid "Warning active. Repositories are hidden and network connections are blocked until approved."
+msgstr "경고가 활성화되어 있습니다. 승인할 때까지 저장소가 숨겨지고 네트워크 연결이 차단됩니다."
+
+msgid "Delete Bookmark"
+msgstr "북마크 삭제"
+
+msgid "Bookmark options"
+msgstr "북마크 옵션"
+
+msgid "List view (Master–Detail)"
+msgstr "목록 보기 (목록–상세)"
+
+msgid "List"
+msgstr "목록"
+
+msgid "Cards view (Grid + Drawer)"
+msgstr "카드 보기 (격자 + 서랍)"
+
+msgid "Cards"
+msgstr "카드"
+
+msgid "Create or open a study note for any verse"
+msgstr "원하는 구절의 연구 노트 만들기 또는 열기"
+
+msgid "New Note"
+msgstr "새 노트"
+
+msgid "Export Study Notes"
+msgstr "연구 노트 내보내기"
+
+msgid "Search study notes or verse references… (Ctrl+F)"
+msgstr "연구 노트 또는 구절 참조 검색… (Ctrl+F)"
+
+msgid "Recent"
+msgstr "최근"
+
+msgid "Group and order notes by date"
+msgstr "날짜별로 노트 그룹화 및 정렬"
+
+msgid "Group and order notes canonically by Bible book"
+msgstr "성경 권별 정경 순서로 노트 그룹화 및 정렬"
+
+msgid "Reverse sort order"
+msgstr "정렬 순서 반전"
+
+msgid "Filter notes by Bible book"
+msgstr "성경 권별로 노트 필터링"
+
+msgid "Select a verse in the reader or click New Note above to write your first study note."
+msgstr "첫 번째 연구 노트를 작성하려면 리더에서 구절을 선택하거나 위의 새 노트를 클릭하세요."
+
+msgid "Try searching for different words or clearing your book filter."
+msgstr "다른 단어로 검색하거나 성경 필터를 지워 보세요."
+
+msgid "Clear Filters"
+msgstr "필터 지우기"
+
+msgid "Notes"
+msgstr "노트"
+
+msgid "Note"
+msgstr "노트"
+
+msgid "Write a note for this verse…"
+msgstr "이 구절에 대한 노트를 작성하세요…"
+
+msgid "Chapter"
+msgstr "장"
+
+msgid "Book"
+msgstr "성경"
+
+msgid "All Study Notes"
+msgstr "모든 연구 노트"
 msgctxt "date"
 msgid "Sunday"
 msgstr "일요일"

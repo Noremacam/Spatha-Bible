@@ -1560,6 +1560,215 @@ msgstr "クリスマス"
 msgid "December 25th. Celebrating the incarnation and birth of Jesus Christ."
 msgstr "12月25日。イエス・キリストの受肉と誕生を祝います。"
 
+msgid "Today"
+msgstr "今日"
+
+msgid "Yesterday"
+msgstr "昨日"
+
+msgid "1 word"
+msgstr "1 語"
+
+msgid "{} words"
+msgstr "{} 語"
+
+msgid "Back to notes"
+msgstr "ノートに戻る"
+
+msgid "Copy verse and note"
+msgstr "聖句とノートをコピー"
+
+msgid "Jump to this verse in the reader and close"
+msgstr "リーダーでこの節に移動して閉じる"
+
+msgid "Scripture Context"
+msgstr "聖句の文脈"
+
+msgid "Write a study note for this verse…"
+msgstr "この節のスタディノートを書く…"
+
+msgid "Delete Note"
+msgstr "ノートを削除"
+
+msgid "Close note drawer"
+msgstr "ノートドロワーを閉じる"
+
+msgid "Back to notes list"
+msgstr "ノート一覧に戻る"
+
+msgid "Export All as Markdown…"
+msgstr "すべてを Markdown としてエクスポート…"
+
+msgid "Copy All as Markdown"
+msgstr "すべてを Markdown としてコピー"
+
+msgid "{} books · {} chapters"
+msgstr "{}書 · {}章"
+
+msgid "1 matching note"
+msgstr "1 件の一致するノート"
+
+msgid "{} matching notes"
+msgstr "{} 件の一致するノート"
+
+msgid "1 study note"
+msgstr "1 件のスタディノート"
+
+msgid "{} study notes"
+msgstr "{} 件のスタディノート"
+
+msgid "Open"
+msgstr "開く"
+
+msgid "Draft"
+msgstr "下書き"
+
+msgid "Empty"
+msgstr "空"
+
+msgid "Saved"
+msgstr "保存済み"
+
+msgid "{} Ch. {}"
+msgstr "{} 第{}章"
+
+msgid "Updated {} · {}"
+msgstr "更新 {} · {}"
+
+msgid "New note draft · {}"
+msgstr "新しいノートの下書き · {}"
+
+msgid "Deleted note for {}"
+msgstr "{} のノートを削除しました"
+
+msgid "Undo"
+msgstr "元に戻す"
+
+msgid "No study notes to copy"
+msgstr "コピーするスタディノートがありません"
+
+msgid "Copied 1 note as Markdown"
+msgstr "1 件のノートを Markdown としてコピーしました"
+
+msgid "Copied {} notes as Markdown"
+msgstr "{} 件のノートを Markdown としてコピーしました"
+
+msgid "No study notes to export"
+msgstr "エクスポートするスタディノートがありません"
+
+msgid "Markdown"
+msgstr "Markdown"
+
+msgid "Export Study Notes as Markdown"
+msgstr "スタディノートを Markdown としてエクスポート"
+
+msgid "Exported 1 note to Markdown"
+msgstr "1 件のノートを Markdown にエクスポートしました"
+
+msgid "Exported {} notes to Markdown"
+msgstr "{} 件のノートを Markdown にエクスポートしました"
+
+msgid "Could not export notes: {}"
+msgstr "ノートをエクスポートできませんでした: {}"
+
+msgid "Updated {}"
+msgstr "更新 {}"
+
+msgid "Other"
+msgstr "その他"
+
+msgid "Show notes list"
+msgstr "ノート一覧を表示"
+
+msgid "Expand editor"
+msgstr "エディターを拡大"
+
+msgid "No notes in this chapter yet"
+msgstr "この章にはまだノートがありません"
+
+msgid "No notes in this book yet"
+msgstr "この書にはまだノートがありません"
+
+msgid "Notes in {}"
+msgstr "{} のノート"
+
+msgid "Notes in {} {}"
+msgstr "{} {} のノート"
+
+msgid "Warning active. Repositories are hidden and network connections are blocked until approved."
+msgstr "警告が有効です。承認されるまで、リポジトリは非表示になり、ネットワーク接続は遮断されます。"
+
+msgid "Delete Bookmark"
+msgstr "ブックマークを削除"
+
+msgid "Bookmark options"
+msgstr "ブックマークのオプション"
+
+msgid "List view (Master–Detail)"
+msgstr "リスト表示（一覧＋詳細）"
+
+msgid "List"
+msgstr "リスト"
+
+msgid "Cards view (Grid + Drawer)"
+msgstr "カード表示（グリッド＋ドロワー）"
+
+msgid "Cards"
+msgstr "カード"
+
+msgid "Create or open a study note for any verse"
+msgstr "任意の節のスタディノートを作成または開く"
+
+msgid "New Note"
+msgstr "新規ノート"
+
+msgid "Export Study Notes"
+msgstr "スタディノートをエクスポート"
+
+msgid "Search study notes or verse references… (Ctrl+F)"
+msgstr "スタディノートや聖句参照を検索… (Ctrl+F)"
+
+msgid "Recent"
+msgstr "最近"
+
+msgid "Group and order notes by date"
+msgstr "日付でノートをグループ化・並び替え"
+
+msgid "Group and order notes canonically by Bible book"
+msgstr "聖書の書順でノートをグループ化・並び替え"
+
+msgid "Reverse sort order"
+msgstr "並び順を反転"
+
+msgid "Filter notes by Bible book"
+msgstr "聖書の書でノートを絞り込む"
+
+msgid "Select a verse in the reader or click New Note above to write your first study note."
+msgstr "リーダーで節を選択するか、上の「新規ノート」をクリックして最初のスタディノートを書きましょう。"
+
+msgid "Try searching for different words or clearing your book filter."
+msgstr "別の単語で検索するか、書の絞り込みを解除してみてください。"
+
+msgid "Clear Filters"
+msgstr "フィルターをクリア"
+
+msgid "Notes"
+msgstr "ノート"
+
+msgid "Note"
+msgstr "ノート"
+
+msgid "Write a note for this verse…"
+msgstr "この節のノートを書く…"
+
+msgid "Chapter"
+msgstr "章"
+
+msgid "Book"
+msgstr "書"
+
+msgid "All Study Notes"
+msgstr "すべてのスタディノート"
 msgctxt "date"
 msgid "Sunday"
 msgstr "日曜日"

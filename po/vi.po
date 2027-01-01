@@ -1560,6 +1560,215 @@ msgstr "Lễ Giáng Sinh"
 msgid "December 25th. Celebrating the incarnation and birth of Jesus Christ."
 msgstr "Ngày 25 tháng 12. Mừng sự nhập thể và giáng sinh của Chúa Giê-xu Christ."
 
+msgid "Today"
+msgstr "Hôm nay"
+
+msgid "Yesterday"
+msgstr "Hôm qua"
+
+msgid "1 word"
+msgstr "1 từ"
+
+msgid "{} words"
+msgstr "{} từ"
+
+msgid "Back to notes"
+msgstr "Quay lại ghi chú"
+
+msgid "Copy verse and note"
+msgstr "Sao chép câu Kinh Thánh và ghi chú"
+
+msgid "Jump to this verse in the reader and close"
+msgstr "Đi đến câu này trong trình đọc và đóng"
+
+msgid "Scripture Context"
+msgstr "Ngữ cảnh Kinh Thánh"
+
+msgid "Write a study note for this verse…"
+msgstr "Viết ghi chú nghiên cứu cho câu này…"
+
+msgid "Delete Note"
+msgstr "Xóa Ghi chú"
+
+msgid "Close note drawer"
+msgstr "Đóng ngăn ghi chú"
+
+msgid "Back to notes list"
+msgstr "Quay lại danh sách ghi chú"
+
+msgid "Export All as Markdown…"
+msgstr "Xuất Tất cả dưới dạng Markdown…"
+
+msgid "Copy All as Markdown"
+msgstr "Sao chép Tất cả dưới dạng Markdown"
+
+msgid "{} books · {} chapters"
+msgstr "{} sách · {} chương"
+
+msgid "1 matching note"
+msgstr "1 ghi chú phù hợp"
+
+msgid "{} matching notes"
+msgstr "{} ghi chú phù hợp"
+
+msgid "1 study note"
+msgstr "1 ghi chú nghiên cứu"
+
+msgid "{} study notes"
+msgstr "{} ghi chú nghiên cứu"
+
+msgid "Open"
+msgstr "Mở"
+
+msgid "Draft"
+msgstr "Bản nháp"
+
+msgid "Empty"
+msgstr "Trống"
+
+msgid "Saved"
+msgstr "Đã lưu"
+
+msgid "{} Ch. {}"
+msgstr "{} Ch. {}"
+
+msgid "Updated {} · {}"
+msgstr "Cập nhật {} · {}"
+
+msgid "New note draft · {}"
+msgstr "Bản nháp ghi chú mới · {}"
+
+msgid "Deleted note for {}"
+msgstr "Đã xóa ghi chú cho {}"
+
+msgid "Undo"
+msgstr "Hoàn tác"
+
+msgid "No study notes to copy"
+msgstr "Không có ghi chú nghiên cứu nào để sao chép"
+
+msgid "Copied 1 note as Markdown"
+msgstr "Đã sao chép 1 ghi chú dưới dạng Markdown"
+
+msgid "Copied {} notes as Markdown"
+msgstr "Đã sao chép {} ghi chú dưới dạng Markdown"
+
+msgid "No study notes to export"
+msgstr "Không có ghi chú nghiên cứu nào để xuất"
+
+msgid "Markdown"
+msgstr "Markdown"
+
+msgid "Export Study Notes as Markdown"
+msgstr "Xuất Ghi chú Nghiên cứu dưới dạng Markdown"
+
+msgid "Exported 1 note to Markdown"
+msgstr "Đã xuất 1 ghi chú sang Markdown"
+
+msgid "Exported {} notes to Markdown"
+msgstr "Đã xuất {} ghi chú sang Markdown"
+
+msgid "Could not export notes: {}"
+msgstr "Không thể xuất ghi chú: {}"
+
+msgid "Updated {}"
+msgstr "Cập nhật {}"
+
+msgid "Other"
+msgstr "Khác"
+
+msgid "Show notes list"
+msgstr "Hiện danh sách ghi chú"
+
+msgid "Expand editor"
+msgstr "Mở rộng trình soạn thảo"
+
+msgid "No notes in this chapter yet"
+msgstr "Chưa có ghi chú nào trong chương này"
+
+msgid "No notes in this book yet"
+msgstr "Chưa có ghi chú nào trong sách này"
+
+msgid "Notes in {}"
+msgstr "Ghi chú trong {}"
+
+msgid "Notes in {} {}"
+msgstr "Ghi chú trong {} {}"
+
+msgid "Warning active. Repositories are hidden and network connections are blocked until approved."
+msgstr "Cảnh báo đang bật. Các kho lưu trữ bị ẩn và kết nối mạng bị chặn cho đến khi được chấp thuận."
+
+msgid "Delete Bookmark"
+msgstr "Xóa Dấu trang"
+
+msgid "Bookmark options"
+msgstr "Tùy chọn dấu trang"
+
+msgid "List view (Master–Detail)"
+msgstr "Chế độ danh sách (Chính–Chi tiết)"
+
+msgid "List"
+msgstr "Danh sách"
+
+msgid "Cards view (Grid + Drawer)"
+msgstr "Chế độ thẻ (Lưới + Ngăn kéo)"
+
+msgid "Cards"
+msgstr "Thẻ"
+
+msgid "Create or open a study note for any verse"
+msgstr "Tạo hoặc mở ghi chú nghiên cứu cho bất kỳ câu nào"
+
+msgid "New Note"
+msgstr "Ghi chú Mới"
+
+msgid "Export Study Notes"
+msgstr "Xuất Ghi chú Nghiên cứu"
+
+msgid "Search study notes or verse references… (Ctrl+F)"
+msgstr "Tìm ghi chú nghiên cứu hoặc tham chiếu câu… (Ctrl+F)"
+
+msgid "Recent"
+msgstr "Gần đây"
+
+msgid "Group and order notes by date"
+msgstr "Nhóm và sắp xếp ghi chú theo ngày"
+
+msgid "Group and order notes canonically by Bible book"
+msgstr "Nhóm và sắp xếp ghi chú theo thứ tự quy điển của sách Kinh Thánh"
+
+msgid "Reverse sort order"
+msgstr "Đảo ngược thứ tự sắp xếp"
+
+msgid "Filter notes by Bible book"
+msgstr "Lọc ghi chú theo sách Kinh Thánh"
+
+msgid "Select a verse in the reader or click New Note above to write your first study note."
+msgstr "Chọn một câu trong trình đọc hoặc nhấp vào Ghi chú Mới ở trên để viết ghi chú nghiên cứu đầu tiên của bạn."
+
+msgid "Try searching for different words or clearing your book filter."
+msgstr "Hãy thử tìm kiếm các từ khác hoặc xóa bộ lọc sách."
+
+msgid "Clear Filters"
+msgstr "Xóa Bộ lọc"
+
+msgid "Notes"
+msgstr "Ghi chú"
+
+msgid "Note"
+msgstr "Ghi chú"
+
+msgid "Write a note for this verse…"
+msgstr "Viết ghi chú cho câu này…"
+
+msgid "Chapter"
+msgstr "Chương"
+
+msgid "Book"
+msgstr "Sách"
+
+msgid "All Study Notes"
+msgstr "Tất cả Ghi chú Nghiên cứu"
 msgctxt "date"
 msgid "Sunday"
 msgstr "Chúa Nhật"
