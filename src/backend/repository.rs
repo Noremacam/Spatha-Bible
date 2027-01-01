@@ -2186,6 +2186,13 @@ About=********************\\par * THIS MODULE IS LOCKED. TO UNLOCK VISIT:\\par *
     }
 
     #[test]
+    fn test_network_access_gate_fails_closed() {
+        let err = check_network_access_allowed(false).unwrap_err();
+        assert!(err.contains("permission has not been granted"));
+        assert!(check_network_access_allowed(true).is_ok());
+    }
+
+    #[test]
     fn test_catalog_cache_roundtrip_validation_and_replace() {
         let temp_dir = std::env::temp_dir().join(format!(
             "spatha-catalog-cache-test-{}-{}",
