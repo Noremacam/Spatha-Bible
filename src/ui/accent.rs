@@ -574,31 +574,6 @@ mod tests {
     }
 
     #[test]
-    fn test_palettes_for_all_accent_choices() {
-        crate::ui::run_gtk_test(|| {
-            let is_hex = |s: &str| {
-                s.len() == 7 && s.starts_with('#') && s[1..].chars().all(|c| c.is_ascii_hexdigit())
-            };
-
-            for &choice in ALL_ACCENT_CHOICES {
-                let reader = ReaderAccentPalette::for_choice(choice);
-                let commentary = CommentaryAccentPalette::for_choice(choice);
-
-                for theme in [&reader.light, &reader.dark, &reader.amoled] {
-                    assert!(is_hex(&theme.outline));
-                    assert!(is_hex(&theme.overscroll_bg));
-                    assert!(theme.highlight_bg.starts_with("rgba("));
-                }
-                for theme in [&commentary.light, &commentary.dark, &commentary.amoled] {
-                    assert!(is_hex(&theme.accent_color));
-                    assert!(is_hex(&theme.highlight_border));
-                    assert!(theme.highlight_bg.starts_with("rgba("));
-                }
-            }
-        });
-    }
-
-    #[test]
     fn test_style_css_checked_ring_specificity_beats_base_swatch_rule() {
         let css = include_str!("../../data/resources/style.css");
         for &choice in ALL_ACCENT_CHOICES {

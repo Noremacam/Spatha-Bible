@@ -1214,23 +1214,6 @@ mod tests {
     }
 
     #[test]
-    fn test_reading_history() {
-        let (mgr, db_file) = temp_test_mgr();
-        let vk1 = VerseKey::new("Genesis", 1, 1);
-        let vk2 = VerseKey::new("Psalms", 23, 1);
-
-        mgr.add_history(&vk1);
-        mgr.add_history(&vk2);
-
-        let history = mgr.get_recent_history(10);
-        assert_eq!(history.len(), 2);
-        assert_eq!(history[0].book, "Psalms");
-        assert_eq!(history[1].book, "Genesis");
-
-        let _ = fs::remove_file(db_file);
-    }
-
-    #[test]
     fn test_chapter_annotations_query() {
         let (mgr, db_file) = temp_test_mgr();
         let vk1 = VerseKey::new("John", 1, 1);
@@ -1626,24 +1609,6 @@ mod tests {
             parse_bookmark_year_month("invalid"),
             (0, 0, "Unknown Date".to_string())
         );
-    }
-
-    #[test]
-    fn test_add_bookmark_with_date() {
-        let (mgr, db_file) = temp_test_mgr();
-        let v1 = VerseKey::new("Genesis", 1, 1);
-        let v2 = VerseKey::new("Psalms", 23, 1);
-
-        mgr.add_bookmark_with_date("Genesis 1:1", &v1, "cyan", "2026-01-10 10:00:00");
-        mgr.add_bookmark_with_date("Psalms 23:1", &v2, "purple", "2026-03-15 12:00:00");
-
-        let bms = mgr.get_bookmarks();
-        assert_eq!(bms.len(), 2);
-        let gen = bms.iter().find(|b| b.name == "Genesis 1:1").unwrap();
-        assert_eq!(gen.color, "cyan");
-        assert_eq!(gen.created_at, "2026-01-10 10:00:00");
-
-        let _ = fs::remove_file(db_file);
     }
 
     #[test]

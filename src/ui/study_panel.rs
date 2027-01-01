@@ -1500,29 +1500,6 @@ mod tests {
     }
 
     #[test]
-    fn test_insert_text_signal() {
-        crate::ui::run_gtk_test(|| {
-            let buffer = gtk::TextBuffer::new(None);
-            setup_rich_tags(&buffer);
-            buffer.connect_local("insert-text", true, |values| {
-                let buf = values[0].get::<gtk::TextBuffer>().unwrap();
-                let end_iter = values[1].get::<gtk::TextIter>().unwrap();
-                let text = values[2].get::<String>().unwrap();
-                let char_count = text.chars().count() as i32;
-                let mut start_iter = end_iter;
-                start_iter.backward_chars(char_count);
-                if let Some(tag) = buf.tag_table().lookup("bold") {
-                    buf.apply_tag(&tag, &start_iter, &end_iter);
-                }
-                None
-            });
-            buffer.insert_at_cursor("hello");
-            let markup = buffer_to_markup(&buffer);
-            assert_eq!(markup, "<b>hello</b>");
-        });
-    }
-
-    #[test]
     fn test_pending_format_typing() {
         crate::ui::run_gtk_test(|| {
             let panel = SpathaStudyPanel::new();

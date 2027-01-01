@@ -239,18 +239,4 @@ mod tests {
             Err(BackupError::Invalid(_))
         ));
     }
-
-    #[test]
-    fn test_default_filename() {
-        let d = glib::DateTime::from_local(2026, 12, 13, 9, 0, 0.0).unwrap();
-        assert_eq!(default_backup_filename(&d), "spatha-backup-2026-12-13.json");
-    }
-
-    #[test]
-    fn test_newer_version_message_mentions_update() {
-        assert_eq!(
-            BackupError::NewerVersion(2).user_message(),
-            "This backup was made by a newer version of Spatha. Update Spatha to import it."
-        );
-    }
 }

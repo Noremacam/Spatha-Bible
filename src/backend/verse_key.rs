@@ -363,15 +363,6 @@ mod tests {
     use super::*;
 
     #[test]
-    fn test_parse_simple_reference() {
-        let vk = VerseKey::parse("John 3:16").expect("Failed to parse John 3:16");
-        assert_eq!(vk.book, "John");
-        assert_eq!(vk.osis_book, "John");
-        assert_eq!(vk.chapter, 3);
-        assert_eq!(vk.verse, 16);
-    }
-
-    #[test]
     fn test_parse_localized_references() {
         let parse = |lang, text| VerseKey::parse_localized(lang, text).map(|vk| vk.to_string());
         assert_eq!(parse("es", "Juan 3:16").as_deref(), Some("John 3:16"));

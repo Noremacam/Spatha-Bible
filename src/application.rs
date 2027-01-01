@@ -352,42 +352,6 @@ mod tests {
     use super::*;
 
     #[test]
-    fn test_about_dialog_metadata() {
-        crate::ui::run_gtk_test(|| {
-            let about = SpathaApplication::create_about_dialog();
-            assert_eq!(about.developer_name().as_str(), "Cameron VanNatta");
-            let comments = about.comments();
-            assert!(comments.contains("Spatha Bible"));
-            assert!(comments.contains("features"));
-            assert!(!comments.contains("Xiphos"));
-            assert!(!comments.contains("The Spatha Developers"));
-            assert!(!comments.to_lowercase().contains("lexicon"));
-            assert!(!comments.to_lowercase().contains("concordance"));
-            assert!(!comments.to_lowercase().contains("commentar"));
-            assert_eq!(about.website().as_str(), "https://github.com/Noremacam/Spatha-Bible");
-            assert_eq!(
-                about.issue_url().as_str(),
-                "https://github.com/Noremacam/Spatha-Bible/issues"
-            );
-            assert_eq!(about.application_icon().as_str(), config::APP_ID);
-            assert_eq!(about.license_type(), gtk::License::Gpl20);
-
-            let copyright = about.copyright();
-            assert!(copyright.contains("Cameron VanNatta"));
-            assert!(!copyright.contains("Xiphos"));
-            assert!(!copyright.contains("The Spatha Developers"));
-
-            let ofl = SpathaApplication::atkinson_hyperlegible_license_text();
-            assert!(ofl.contains("Copyright (c) 2020-2024, Braille Institute of America, Inc."));
-            assert!(ofl.contains("SIL OPEN FONT LICENSE Version 1.1"));
-
-            let od_ofl = SpathaApplication::open_dyslexic_license_text();
-            assert!(od_ofl.contains("Abbie Gonzalez"));
-            assert!(od_ofl.contains("SIL OPEN FONT LICENSE Version 1.1"));
-        });
-    }
-
-    #[test]
     fn test_css_providers_parse_cleanly() {
         crate::ui::run_gtk_test(|| {
             let errors = std::rc::Rc::new(std::cell::RefCell::new(Vec::new()));

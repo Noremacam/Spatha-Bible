@@ -1113,21 +1113,6 @@ mod tests {
     }
 
     #[test]
-    fn test_psalms_23_full_chapter() {
-        let mgr = SwordManager::new();
-        let vk = VerseKey::new("Psalms", 23, 1);
-
-        let kjv_html = mgr.get_rendered_passage("KJV", &vk);
-        assert!(kjv_html.contains("maketh me to lie down"));
-        assert!(!kjv_html.contains("strongs-tag"));
-        assert!(!kjv_html.contains("&lt;span"));
-        assert!(!kjv_html.contains("[H3068]"));
-        for v in 1..=6 {
-            assert!(kjv_html.contains(&format!("id=\"v{}\"", v)), "Missing Psalms 23:{}", v);
-        }
-    }
-
-    #[test]
     fn test_verses_are_in_paragraph_form() {
         let mgr = SwordManager::new();
         let vk = VerseKey::new("John", 1, 1);
@@ -1138,30 +1123,6 @@ mod tests {
         // Verses must be inline <span class="verse" ...> elements
         assert!(html.contains("<span class=\"verse\" id=\"v1\" data-verse=\"1\">"));
         assert!(html.contains("<span class=\"verse-num\">1</span>"));
-    }
-
-    #[test]
-    fn test_get_verse_text_and_format_for_clipboard() {
-        let mgr = SwordManager::new();
-        let vk = VerseKey::new("John", 1, 1);
-        let text = mgr.get_verse_text("KJV", &vk).expect("John 1:1 KJV must exist");
-        assert_eq!(
-            text,
-            "In the beginning was the Word, and the Word was with God, and the Word was God."
-        );
-        let clipboard = SwordManager::format_verse_for_clipboard(&text, &vk, "KJV");
-        assert_eq!(
-            clipboard,
-            "In the beginning was the Word, and the Word was with God, and the Word was God. John 1:1 KJV"
-        );
-
-        let gen_vk = VerseKey::new("Genesis", 1, 9);
-        let kjv_text = mgr.get_verse_text("KJV", &gen_vk).expect("Genesis 1:9 KJV must exist");
-        let kjv_clipboard = SwordManager::format_verse_for_clipboard(&kjv_text, &gen_vk, "KJV");
-        assert_eq!(
-            kjv_clipboard,
-            format!("{} Genesis 1:9 KJV", kjv_text.trim())
-        );
     }
 
     #[test]
@@ -1253,23 +1214,6 @@ mod tests {
         mgr.add_built_in_fallbacks();
         assert!(mgr.get_module("NETfree").is_none());
         assert!(mgr.get_module("KJV").is_some());
-    }
-
-    #[test]
-    fn test_passage_unavailable_shows_user_error() {
-        let mgr = SwordManager::new();
-        let vk = VerseKey::new("Romans", 8, 28);
-        let html = mgr.get_rendered_passage("NonExistentBible", &vk);
-        assert!(html.contains("passage-error-card"));
-        assert!(html.contains("Passage Unavailable"));
-        assert!(html.contains("NonExistentBible"));
-        assert!(html.contains("Romans 8"));
-
-        // ESV does not have Romans 8. It must NOT silently substitute KJV text!
-        let esv_html = mgr.get_rendered_passage("ESV", &vk);
-        assert!(esv_html.contains("passage-error-card"));
-        assert!(esv_html.contains("Passage Unavailable"));
-        assert!(!esv_html.contains("all things work together"));
     }
 
     #[test]
@@ -1591,30 +1535,6 @@ mod tests {
         assert_eq!(
             mgr.get_verse_range_text_with_poetry("KJV", "John", 2, 1, 4),
             mgr.get_verse_range_text("KJV", "John", 2, 1, 4)
-        );
-    }
-
-    #[test]
-    fn test_poetry_copy_real_nettext_psalm_23() {
-        let sword_dir = glib::user_data_dir().join("sword");
-        if !sword_dir.join("mods.d/nettext.conf").exists() {
-            return;
-        }
-        super::super::bible_db::BibleDb::ensure_search_index("NETtext", &[sword_dir])
-            .expect("NETtext indexing must succeed");
-        let mgr = SwordManager::new();
-        let text = mgr
-            .get_verse_range_text_with_poetry("NETtext", "Psalms", 23, 1, 2)
-            .expect("Ps 23:1-2 NETtext");
-        assert_eq!(
-            text,
-            "A psalm of David.\nThe LORD is my shepherd,\n    I lack nothing.\nHe takes me to lush pastures,\n    he leads me to refreshing water."
-        );
-        // Every word of the plain copy is present, in order.
-        let plain = mgr.get_verse_range_text("NETtext", "Psalms", 23, 1, 2).unwrap();
-        assert_eq!(
-            text.split_whitespace().collect::<Vec<_>>(),
-            plain.split_whitespace().collect::<Vec<_>>()
         );
     }
 

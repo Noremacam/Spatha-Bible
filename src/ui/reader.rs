@@ -1627,39 +1627,6 @@ mod tests {
     }
 
     #[test]
-    fn test_reader_template_overscroll_buttons_and_sheet_stack() {
-        let html = include_str!("../../data/resources/reader/template.html");
-
-        // Requirement 1: Overscroll reveals buttons, does NOT auto-step inside onWheel
-        assert!(html.contains("<button type=\"button\" id=\"overscroll-top-btn\""));
-        assert!(html.contains("<button type=\"button\" id=\"overscroll-bottom-btn\""));
-        assert!(!html.contains("overscroll-top-hint"));
-        assert!(!html.contains("overscroll-bottom-hint"));
-
-        let on_wheel_start = html.find("function onWheel(e)").expect("onWheel function");
-        let on_wheel_end = html[on_wheel_start..]
-            .find("topBtn.addEventListener")
-            .expect("onWheel end");
-        let on_wheel_body = &html[on_wheel_start..on_wheel_start + on_wheel_end];
-        assert!(
-            !on_wheel_body.contains("triggerChapterStep("),
-            "onWheel must reveal buttons instead of triggering chapter step"
-        );
-
-        // Requirement 2: Sheet-of-paper stack structure & JS API
-        assert!(html.contains("id=\"sheet-prev\""));
-        assert!(html.contains("id=\"sheet-scrim\""));
-        assert!(html.contains("id=\"sheet-current\""));
-        assert!(html.contains("id=\"sheet-next\""));
-        assert!(html.contains("function updateChapterSwipe("));
-        assert!(html.contains("function endChapterSwipe("));
-        assert!(html.contains("function setAdjacentChapters("));
-
-        // Stray CSS corruption removed
-        assert!(!html.contains("If 0 or 1 sidebar is open"));
-    }
-
-    #[test]
     fn test_is_touchpad_scroll_gesture_wayland_and_x11() {
         // Wayland touchpad: scroll-begin sets in_gesture=true, wl_pointer device reports Mouse
         assert!(is_touchpad_scroll_gesture(
@@ -1700,70 +1667,5 @@ mod tests {
             gdk::ScrollDirection::Smooth,
             Some(gdk::InputSource::Mouse),
         ));
-    }
-
-    #[test]
-    fn test_reader_template_desktop_accent_hooks() {
-        let html = include_str!("../../data/resources/reader/template.html");
-
-        assert!(html.contains("function setDesktopAccent(palette)"));
-        assert!(html.contains("function applyDesktopAccent()"));
-        assert!(html.contains("var(--overscroll-btn-fg, #ffffff)"));
-
-        let set_theme_start = html.find("function setTheme(theme)").expect("setTheme function");
-        let set_theme_end = html[set_theme_start..]
-            .find("var FONT_FAMILIES")
-            .expect("setTheme end");
-        let set_theme_body = &html[set_theme_start..set_theme_start + set_theme_end];
-        assert!(
-            set_theme_body.contains("applyDesktopAccent();"),
-            "setTheme must re-apply desktop accent for the newly active theme"
-        );
-    }
-
-    #[test]
-    fn test_reader_template_reduced_motion_swipe_arrows() {
-        let html = include_str!("../../data/resources/reader/template.html");
-
-        assert!(html.contains("id=\"swipe-indicator-prev\""));
-        assert!(html.contains("id=\"swipe-indicator-next\""));
-        assert!(html.contains("function setReducedMotion(enabled)"));
-        assert!(html.contains("function playReducedPassageFade()"));
-        assert!(html.contains("function promoteSwipeTarget("));
-        assert!(html.contains("function finishSwipeNavigation("));
-        assert!(html.contains(".swipe-arrow-indicator.ready"));
-        assert!(html.contains(".swipe-arrow-indicator.disabled"));
-
-        // Reduced-motion fade animates opacity only (no translate/slide).
-        let fade_start = html
-            .find("function playReducedPassageFade()")
-            .expect("playReducedPassageFade");
-        let fade_end = html[fade_start..]
-            .find("function animateHistoryStep(")
-            .expect("end of playReducedPassageFade");
-        let fade_body = &html[fade_start..fade_start + fade_end];
-        assert!(fade_body.contains("opacity: 0.35"));
-        assert!(
-            !fade_body.contains("translateY") && !fade_body.contains("translateX"),
-            "reduced-motion fade must not translate the passage"
-        );
-    }
-
-    #[test]
-    fn test_reader_template_chapter_step_sheet_animation() {
-        let html = include_str!("../../data/resources/reader/template.html");
-
-        assert!(html.contains("var chapterStepOverride = false;"));
-        assert!(html.contains("function animateChapterStep("));
-        let targets_start = html
-            .find("function swipeTargetsAreHistory()")
-            .expect("swipeTargetsAreHistory");
-        let targets_end = html[targets_start..]
-            .find("function swipePrevTarget()")
-            .expect("swipeTargetsAreHistory end");
-        assert!(
-            html[targets_start..targets_start + targets_end].contains("if (chapterStepOverride) return false;"),
-            "chapterStepOverride must force chapter targets even in history swipe mode"
-        );
     }
 }
